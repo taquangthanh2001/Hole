@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Ads_sv
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: sv
+  m_SharedData: {fileID: 11400000, guid: 546127842ef86ea4abd9f143aaec7d79, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 54928646144
+    m_Localized: Annons på väg!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Localized: SNABB PAUS ELLER NONSTOP-SPEL?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Localized: Annonser gör spelet gratis för alla\nUPPGRADERA TILL ANNONSFRITT FÖR ALLTID!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Localized: Banners och annonspauser under spelet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Localized: Annons efter varje runda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Localized: Kräver internet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Localized: Spela med annonser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Localized: Inga banners.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Localized: Inga avbrott.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Localized: Spela offline när som helst!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Localized: Valfria belöningsvideor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Localized: Bli annonsfri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Localized: Premiumpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Localized: Inga annonser, någonsin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Localized: Offlinespel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Localized: Fortsätt med annonser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Localized: Vi presenterar Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Localized: Låter dig hoppa över ALLA annonspauser i en nivå<br>eller hoppa över en video för en belöning.<br>Första bjuder vi på!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Localized: Spela <color=#ffe817>annonsfritt</color> med en Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Localized: Annonsfri nivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Localized: 30 dagar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Localized: 30 d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Localized: Njut av {0} utan annonsavbrott!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Localized: Ta bort alla påtvingade annonser i <color=#FFE017>30 dagar</color> och få extra förmåner!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

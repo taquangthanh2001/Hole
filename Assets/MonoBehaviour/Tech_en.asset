@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Move</b></color> your hole!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Collect</b></color> in your hole'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Collect</b></color> all these items to complete the level'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Collect</b></color> items to level up!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: YOU ARE DOING GREAT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Tell us how much you enjoy playing:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: NOT NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: TIRED OF ADS?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: DEFAUTL<br>BROWSER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: ADS<br>REMOVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Download Chrome<br>2. Set as default browser<br>3. <color=#FFA500>No ad breaks forever!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: DOWNLOAD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: ALMOST THERE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Get your No Ads<br>if Chrome has been set<br>as default '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: VALIDATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: OOPS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: It seems Google Chrome has<br>not been correctly set as<br><color=#FFA500>the default browser</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: TRY AGAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: CONGRATULATIONS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Now you can eat the world<br>without ad interruptions!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: LET'S GO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Hole.io Support Request
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Write your issue here:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- To provide you with better support, please, do not remove the following lines --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Last completed level: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'Player ID: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'No-ads: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: The game needs to download content. Please, check your internet & try again!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Release: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Downloading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: OOPS!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_vi
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: vi
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Di chuyển</b></color> hố của bạn!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Thu thập</b></color> vào hố của bạn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Thu thập</b></color> tất cả vật phẩm này để hoàn thành màn chơi'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Thu thập</b></color> vật phẩm để lên cấp!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: BẠN ĐANG CHƠI RẤT TỐT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Hãy cho chúng tôi biết bạn thích chơi thế nào:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: ĐỂ SAU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Cảm ơn bạn!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: CHÁN QUẢNG CÁO?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: TRÌNH DUYỆT<br>MẶC ĐỊNH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: XÓA<br>QUẢNG CÁO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Tải Chrome<br>2. Đặt làm trình duyệt mặc định<br>3. <color=#FFA500>Không còn quảng cáo mãi mãi!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: TẢI XUỐNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: SẮP XONG RỒI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Nhận Không Quảng Cáo<br>nếu Chrome đã được đặt<br>làm mặc định '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: XÁC NHẬN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: RẤT TIẾC!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Có vẻ Google Chrome chưa<br>được đặt đúng làm<br><color=#FFA500>trình duyệt mặc định</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: THỬ LẠI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: CHÚC MỪNG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Giờ bạn có thể nuốt cả thế giới<br>mà không bị quảng cáo làm phiền!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: BẮT ĐẦU NÀO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Yêu Cầu Hỗ Trợ Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Viết vấn đề của bạn ở đây:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Để hỗ trợ bạn tốt hơn, vui lòng không xóa các dòng sau --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Màn hoàn thành gần nhất: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'ID người chơi: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'Không quảng cáo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: không có
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Phát hành: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Thử lại
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Tiếp tục
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Đang tải xuống
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Trò chơi cần tải nội dung. Vui lòng kiểm tra kết nối internet & thử lại!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: RẤT TIẾC!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

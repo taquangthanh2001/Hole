@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_pl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 754864128
+    m_Localized: Klasyczny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: Bitwa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: Solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: Zdobądź najlepszy wynik w 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: Bądź ostatnią dziurą
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: Pochłoń 100% mapy w {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: Dołącz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Dziura może pochłonąć mniejszą dziurę
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: Większe obiekty dają więcej punktów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: Kumple ważniejsi niż dziury
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: Pochłoniesz wszystko, jeśli jesteś dość duży
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: Jeśli się nie mieści, nie trać czasu i ruszaj dalej
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: Poszerz swoje horyzonty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: Im większy jesteś, tym większy się staniesz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: To nie miejsce na żart o „twojej grubej mamie”
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: Zacznij od małego, twoja dziura powiększy się z czasem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: Walcz o chwałę
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: Pochłoń wszystko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Battle Royale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "Pochłaniaj przedmioty,\npowiększaj swoją dziurę,\npołykaj wszystkich wrogów"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: Solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: Pochłoń jak najwięcej w mniej niż 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: by być pierwszym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: Przesuń palcem, aby poruszać dziurą
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: GO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: Maks. rozmiar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: Rozmiar {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Localized: Rozm. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: 'Gracze: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: KONIEC CZASU!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: POCHŁONIĘTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: ZWYCIĘSTWO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0} pkt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0} pkt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: KONTYNUUJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: pozostało
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "Zostałeś pochłonięty przez\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: NAGRODA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: Ranking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: Wynik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: Najlepszy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: 4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: 5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: 6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: 7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: 8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: 9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: 10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: 11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: 12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: 13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: 14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: 15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: 16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: 17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: 18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: 19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: 20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: Poszukiwanie skarbów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: Znajdź wszystkie skrzynie ze skarbami!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: Poszukiwanie skarbów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: Znajdź wszystkie skrzynie ze skarbami przed przeciwnikami!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: Nie, dziękuję!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: Przerwa za
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: Nie, dziękuję.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "Dotknij,\naby\nzacząć"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: Dotknij, aby kontynuować
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: atak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: POZIOM {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: Uważaj! Ten poziom <br> jest trochę <color=#FF705D>trudniejszy!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: TRUDNY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: BARDZO TRUDNY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: ZA DARMO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: Koniec czasu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: Graj dalej
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: Zyskaj dodatkowe {0} sekund i graj dalej na tym poziomie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: Dodaj czas i graj dalej!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: Pożarty!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: WSKRZEŚ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: Wskrześ się, aby wrócić i grać dalej!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: Wskrześ się i graj dalej!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: Za darmo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: Poddaj się
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: Kontynuuj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: 'Stracisz:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Poz. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: Wybierz wzmocnienia, aby zacząć z przewagą!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: ZDOBĄDŹ x{0} ZA DARMO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: Tryby gry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>Jedz</color>, aby <color=#FFC60B>rosnąć!</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>Zjedz wszystko</color>, aby zdobyć punkty i wygrać'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: Cel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "CEL \nOSIĄGNIĘTY!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "Zjedz\nwieżę"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: CZAS BONUSOWY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: GRAJ DALEJ <color=#FFC60B><size=150%>+{0}s</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: Poziom nieukończony
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: Spróbuj ponownie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: ZABÓJSTWO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: PODWÓJNE ZABÓJSTWO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: POTRÓJNE ZABÓJSTWO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: WIELOKROTNE ZABÓJSTWO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: MEGA ZABÓJSTWO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: ULTRA ZABÓJSTWO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: POTWORNE ZABÓJSTWO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: SZAŁ ZABIJANIA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: RZEŹ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: DOMINACJA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: NIE DO ZATRZYMANIA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: ŚWIETNIE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: 'Twoje nagrody:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: Odbierz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: Podwójna nagroda!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: Skradzione od
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>Pochłaniaj wszystko</color>, aż zdobędziesz <color=#0DE91B>{0} pkt</color>!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: '<color=yellow>Pochłoń te obiekty</color>, aby ukończyć poziom!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>Pochłoń wszystko</color>, aby ukończyć poziom!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: Znajdź i pochłoń <color=yellow>wielką lśniącą wieżę</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: Dotknij, aby pominąć
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: Urośnij do <color=yellow>rozmiaru {0}</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: Urośnij do <color=yellow>rozmiaru {0}</color>, a potem pochłoń wielką wieżę!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Pakiet Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: Pomiń reklamę.<br>Kontynuuj NATYCHMIAST!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: Przeciągaj, aby się ruszać, pochłaniać i <color=#FDEE4C>rosnąć</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: Poziom {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: Wyjdź
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: Kontynuuj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: Pochłonięto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: Koniec czasu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: Trudny poziom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: Bardzo trudny poziom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: 'Cel:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: Zdobądź <color=#E65C00>{0}</color> punktów!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: Zjedz wszystko!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: Dotknij i przesuń po ekranie, <br> aby się poruszać
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: Zjedz wszystko, aby wygrać poziom!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: Zjedz wszystkie <color=#E65C00>cele</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: Zjedz wszystko, co możesz, aby zdobyć <color=#E65C00>{0}</color> punktów i wygrać poziom!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: Poziom {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: Trudny poziom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: Bardzo trudny poziom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: Dotknij, aby kontynuować
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: Graj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: 'Wybierz wzmocnienia:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: Większy Rozmiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: Dodatkowy Czas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: 'Cele:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: 'Cele:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: Kontynuuj?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: Brawo!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

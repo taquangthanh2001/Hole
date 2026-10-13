@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_nl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: Eén voor Hole, Hole voor één
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Wees een seriemoordenaar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Ontsnapping uit de dierentuin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Bereik de zilveren rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Bereik de gouden rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Bereik de diamanten rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Bereik de platina rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Bereik de meesterrang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Bereik de laatste rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Speel morgen opnieuw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Speel {X} dagen achter elkaar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Scoor {X} punten in klassieke modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Eet {X} mensen op in klassieke modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Eet {X} auto's op in klassieke modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Eet {X} gebouwen op in klassieke modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Eet {X} agenten op in klassieke modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Eindig een klassiek spel als eerste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Verslind {X} holes in klassieke modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Bereik {X} keer de maximale grootte in klassieke modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Duur:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Eindigt over:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Dit toernooi is afgelopen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: OPHALEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: DOORGAAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Geesten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Kippen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Muzieknoten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Watermeloenen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: Ufo's
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Eenden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Robots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: JIJ BENT DE WINNAAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Eet {0} op!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Verzamel meer {0} dan andere spelers!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} is je zojuist voorbijgestreefd!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: Evenement is beschikbaar! Doe nu mee om prijzen te winnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: Evenement is afgelopen. Bekijk je resultaten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: Evenement eindigt binnenkort. Je kunt nog steeds winnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TOERNOOIEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Win geweldige beloningen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Tik om door te gaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Speel levels om <color=#3285FF>{0}</color> te verslinden en strijd met andere spelers om geweldige beloningen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Meedoen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Voltooid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'RANG: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Begint over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: SPOOKTIJD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: KIPPENVLUCHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: CONCERTTOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: WATERMELOENFEEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: ALIENINVASIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: KWAAKAANVAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: A.I.-OVERNAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: Hole Escape eindigt binnenkort! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Snel, pak je grote prijs! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'Hole Escape is bijna afgelopen! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Speel nog één level! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Start met {0} spelers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Versla {0} levels op rij
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Win je gedeelde beloning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: De Hole verslindt je als je een level niet haalt. Versla {0} levels op rij om de grote prijs te winnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Speler op jouw niveau zoeken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Versla <color=#2c5bd3>{0}</color> levels op rij om een grote prijs te winnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Spelers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Hoofdprijs!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Gefeliciteerd!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Je wint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: De muntenbeloning wordt verdeeld over {0} winnaars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Versla <color=#2c5bd3>{0}</color> levels op rij om een grote prijs te winnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Je bent verslonden door de hole!<br>De volgende uitdaging begint over:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: De uitdaging is afgelopen.<br>Veel succes de volgende keer!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Afgelopen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Start!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Claimen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: Nog {0} levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Je hebt de uitdaging verloren.<br>Volgende keer beter!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'Evenement begint over:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Raketten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: WRAAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: TEGENSTANDER WIJZIGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: WRAAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Neem <b>wraak</b> door \n<b>Aanvalslevels</b> te spelen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Tegenstander
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: '<b>{0}</b> geleden'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: WRAAK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: KIEZEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Viel je <b>{0}</b> keer aan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Viel je \n<b>{0}</b> keer aan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: AANVALLEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Advertentievrije boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: Nieuwe <color=#00E5FF>advertentievrije boosts</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Win een <color=#00E5FF>advertentievrije boost</color><br>door Hole Escape te voltooien!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Verdien een<br>advertentievrije boost!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Versla <color=#2c5bd3>{0} levels</color> op rij voor een grote prijs en een <color=#2c5bd3>advertentievrije boost</color> van {1} minuten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Win jouw deel van {0} en een <color=#FDEE4C>advertentievrije boost</color> van {1} minuten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Terwijl de advertentievrije boost actief is, kun je spelen zonder advertentieonderbrekingen!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

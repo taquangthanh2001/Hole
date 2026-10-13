@@ -1,0 +1,359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: General_ko
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ko
+  m_SharedData: {fileID: 11400000, guid: 10926ce76602b824c9726bd83316f99d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3980283904
+    m_Localized: 구매 복구
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764618752
+    m_Localized: 설정
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6366842880
+    m_Localized: 개인정보 처리방침
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710080
+    m_Localized: 사운드
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710081
+    m_Localized: 진동
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710082
+    m_Localized: 도움이 필요하신가요?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3247041987629056
+    m_Localized: 언어
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710084
+    m_Localized: 저장
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256754389274624
+    m_Localized: 닫기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256754393468928
+    m_Localized: 만료됨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15175061698662400
+    m_Localized: 한국어
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394624
+    m_Localized: 플레이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3984478208
+    m_Localized: 예
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3984478209
+    m_Localized: 아니요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7163760640
+    m_Localized: "더 크게\n시작"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346752
+    m_Localized: 드래그해서 이동하고 먹어 치워 성장하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346753
+    m_Localized: 휴식 시간 없음
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346754
+    m_Localized: 오프라인 플레이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346755
+    m_Localized: 시작
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616649355264
+    m_Localized: 취소
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326784
+    m_Localized: 완료
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2146096075517952
+    m_Localized: 시간
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346756
+    m_Localized: 년
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326785
+    m_Localized: 년
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326786
+    m_Localized: 년
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326787
+    m_Localized: 년
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326788
+    m_Localized: 년
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346757
+    m_Localized: 개월
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326789
+    m_Localized: 개월
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326790
+    m_Localized: 개월
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326791
+    m_Localized: 개월
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326792
+    m_Localized: 월
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346758
+    m_Localized: 주
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326793
+    m_Localized: 주
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326794
+    m_Localized: 주
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326795
+    m_Localized: 주
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326796
+    m_Localized: 주
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346759
+    m_Localized: 일
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326797
+    m_Localized: 일
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326798
+    m_Localized: 일
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326799
+    m_Localized: 일
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326800
+    m_Localized: 일
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346760
+    m_Localized: 시간
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326801
+    m_Localized: 시간
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326802
+    m_Localized: 시간
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326803
+    m_Localized: 시간
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326804
+    m_Localized: 시
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346761
+    m_Localized: 분
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326805
+    m_Localized: 분
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326806
+    m_Localized: 분
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326807
+    m_Localized: 분
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326808
+    m_Localized: 분
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346762
+    m_Localized: 초
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2146096075517953
+    m_Localized: 초
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326809
+    m_Localized: 초
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326810
+    m_Localized: 초
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326811
+    m_Localized: 초
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710083
+    m_Localized: 4~12자 사이의 이름을 선택하세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904384
+    m_Localized: 프로필
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904385
+    m_Localized: 프로필 변경 사항이 저장되었습니다
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904386
+    m_Localized: 프로필 변경 사항이 저장되지 않았습니다
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904387
+    m_Localized: 변경된 프로필 사항이 없습니다
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904388
+    m_Localized: 인터넷 없음
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904389
+    m_Localized: 인터넷 연결을 찾을 수 없습니다. 연결 후 다시 시도하세요.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904390
+    m_Localized: 다시 시도
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904391
+    m_Localized: 상점으로 이동
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904392
+    m_Localized: '{0} 후'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904393
+    m_Localized: 레벨 {0}에서 잠금 해제
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904394
+    m_Localized: 광고 안내
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904395
+    m_Localized: 잠시 쉬어가요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904396
+    m_Localized: '{0} {1} 무료'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9441267712
+    m_Localized: 상점
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9441267713
+    m_Localized: 플레이!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616674521088
+    m_Localized: 로딩 중...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18091569138622464
+    m_Localized: 계속
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24989629911392256
+    m_Localized: 레벨 {0}에서 잠금 해제
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663872
+    m_Localized: 어려움
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663873
+    m_Localized: 매우 어려움
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663874
+    m_Localized: 무료!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374319114444800
+    m_Localized: 지금 받기!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374319114444801
+    m_Localized: 도움말
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33744444498792448
+    m_Localized: 복사
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33771683738279936
+    m_Localized: 복사됨!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124213041754112
+    m_Localized: 레벨 {0}에서 잠금 해제
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

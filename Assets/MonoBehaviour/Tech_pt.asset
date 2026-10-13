@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Move</b></color> o teu buraco!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Recolhe</b></color> no teu buraco'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Recolhe</b></color> todos estes itens para completares o nível'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Recolhe</b></color> itens para subires de nível!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: ESTÁS A IR MUITO BEM!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Diz-nos o quanto gostas de jogar:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: AGORA NÃO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Obrigado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: CANSADO DE ANÚNCIOS?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: NAVEGADOR<br>PREDEFINIDO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: ANÚNCIOS<br>REMOVIDOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Descarrega o Chrome<br>2. Define como predefinido<br>3. <color=#FFA500>Sem pausas de anúncios para sempre!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: DESCARREGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: QUASE LÁ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Obtém Sem Anúncios<br>se o Chrome tiver sido definido<br>como predefinição '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: VALIDAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: OPS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Parece que o Google Chrome<br>não foi corretamente definido como<br><color=#FFA500>navegador predefinido</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: TENTAR DE NOVO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: PARABÉNS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Agora podes comer o mundo<br>sem interrupções de anúncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: VAMOS LÁ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Pedido de Suporte Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Escreve aqui o teu problema:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Para que possamos prestar-te um melhor apoio, não removas as linhas seguintes --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Last completed level: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'Player ID: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'No-ads: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Gim ini perlu mengunduh konten. Você pode conectar-se à Internet com segurança e muito mais!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Lançamento: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Tentar novamente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: A descarregar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: Ups!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

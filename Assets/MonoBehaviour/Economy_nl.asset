@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_nl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 775835648
+    m_Localized: Kopen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: DUBBELE BELONING!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Beloningen:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: Verwijder alle verplichte advertenties en krijg extra voordelen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: ophalen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: BOOSTER KOPEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: GROTER GAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Begin het level met <br> een groter gat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: ZANDLOPER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: De zandloper voegt {0} extra seconden toe aan je timer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: Er ging iets mis! Probeer het opnieuw.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: Bedankt voor je aankoop!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: Aankopen zijn hersteld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: Herstellen mislukt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: Laten we het level beginnen met een <color=green>groter gat</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: Laten we het level beginnen met de <color=green>zandloper</color> voor <br> <color=green>{0} extra seconden</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: Beloningen verkregen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: Beste deal!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: Met Skip'Its kun je de beloningen krijgen zonder videoadvertenties te kijken!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: Populairst!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Unieke aanbieding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: Met Skip'Its kun je de beloningen krijgen zonder videoadvertenties te kijken!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: Krijg {0} Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Geen energie meer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: Tijd tot volgende energie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Bijvullen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Krijgen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Groter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Zandloper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Munten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Energie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Edelstenen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Levens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Verwijder verplichte advertenties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Verwijder pauzetijden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Offline spelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: Kom later terug!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: Niet genoeg {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: HAAL OP!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>verwijder verplichte advertenties\nen pauzes</size>\n+ speel offline + {0} <sprite={1}>!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: Edelstenen worden munten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: Aankopen met edelstenen, zoals boosters, gebruiken nu munten.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: Je {0} edelstenen zijn {1} munten geworden - niets verloren!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Claimen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: Geen advertenties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: beloningen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Localized: Gek Pakket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: Nieuwe kaart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: Nieuwe skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: Geen advertenties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Aanbiedingen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Edelsteenpakketten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Muntpakketten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: Gekocht!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Skins hersteld
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: Laten we het level beginnen met een <color=#CC4800>groter gat</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: Laten we het level beginnen met de <color=#CC4800>zandloper</color> voor <color=#CC4800>{0} extra seconden</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Verplichte advertenties verwijderen <br> Offline spelen <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: Sla de video-advertentie over en ontvang de beloning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: Beste aanbieding!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Voor altijd zonder advertenties spelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Skip'it-aanbieding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Gebruik <color=#FFDF48>Skip'its</color> om de beloningen te krijgen zonder de <color=#FFDF48>video-advertenties</color> te bekijken!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

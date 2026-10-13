@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_pt-BR
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: LEMBRANÇAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Complete para ganhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Concluído
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: FECHAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Coma esferas nos níveis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Colecione todas as miniaturas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Desbloqueie a recompensa!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: Nova York
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Roedor Feliz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: Camiseta do Amor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Táxi Amarelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Carrinho de Cachorro-Quente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Touro do Dinheiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Ponte de Cabos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Jacaré do Esgoto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Dama da Liberdade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: Império do Kong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Esse rato de metrô fofo carrega uma fatia gigante de pizza!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Uma camiseta legal para quando a cidade esfria demais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: Sua chance de gritar "Siga aquele carro!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Certificadamente quente. Definitivamente não é cachorro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: O animal espiritual do investidor. Esfregue as costas para dar sorte!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Ainda esperando a atualização sem fio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Um jacaré verde descendo pela privada!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: O maior emoji de boas-vindas do mundo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Não está atacando. Só passeando.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Petisco de Cruzeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Crocante de Lixo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Mordidinha de Rua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Mordida Assustadora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Mordida Tropical
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Caçador do Oceano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Petisco Picante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Tique-Taque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Mega Torre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Sorria para a câmera antes de sermos devorados!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Uma lata de lixo fedorenta. Até monstros precisam de fibras!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Bibi! Próxima parada: a barriga do monstro!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Uma caveira boba sorrindo antes da mordida final!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Uma árvore linda. Diga xis antes de ela sumir!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Um tubarão dentudo sendo engolido! Ah, a ironia!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Um vulcão picante. Que almoço quente!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Tique-taque! Hora do lanche pro monstro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Tire uma selfie rápida antes que o teto caia!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: SOUVENIRS COMPLETOS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: NOVO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: Você recebeu {0} miniaturas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: COLETAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: Os souvenirs desta semana chegaram! Colete todos para ganhar o grande prêmio!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

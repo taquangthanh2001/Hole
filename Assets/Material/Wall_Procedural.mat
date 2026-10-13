@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Wall_Procedural
+  m_Shader: {fileID: 4800000, guid: adf3703c51fffbd478dc302c86ef1e95, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _EMISSION
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2000
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _Lines: 2.35
+      _Modulo: 0.91
+      _Noise_Offset: 1.19
+      _Noise_Scale: 0.45
+      _Offset: 23.76
+      _QueueControl: 0
+      _QueueOffset: 0
+      _Step: 3.6
+      _Step_2: 0.12
+      _Stripe_Density: 1.21
+      _Tiling: -2.2
+      _XRMotionVectorsPass: 1
+    m_Colors:
+      _Base_Color: {r: 0.4901961, g: 0.3137255, b: 0.20000002, a: 1}
+      _Stripe_Color: {r: 0.41509432, g: 0.26164457, b: 0.1938412, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

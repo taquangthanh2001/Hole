@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_sv
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: sv
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 775835648
+    m_Localized: Köp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: DUBBEL BELÖNING!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Belöningar:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: Ta bort alla tvingande annonser och få extra förmåner!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: hämta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: KÖP BOOSTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: STÖRRE HÅL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Starta nivån med <br> ett större hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: TIMGLAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: Timglaset lägger till extra {0} sekunder på din tid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: Något gick fel! Försök igen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: Tack för ditt köp!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: Köpen har återställts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: Återställning misslyckades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: Nu startar vi nivån med ett <color=green>större hål</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: Nu startar vi nivån med <color=green>timglas</color> för att få <br> <color=green>extra {0} sekunder</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: Belöningar mottagna!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: Bäst värde!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: Med Skip'Its kan du få belöningarna utan att titta på videoannonser!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: Populärast!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Unikt erbjudande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: Med Skip'Its kan du få belöningarna utan att titta på videoannonser!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: Få {0} Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Slut på energi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: Tid till nästa energi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Fyll på
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Skaffa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Större
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Timglas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Mynt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Energi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Ädelstenar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Liv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Ta bort tvingande annonser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Ta bort pauser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Spela offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: Kom tillbaka senare!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: Inte tillräckligt med {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: HÄMTA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>ta bort tvingade annonser\noch pauser</size>\n+ spela offline + {0} <sprite={1}>!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: Ädelstenar blir mynt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: Köp med ädelstenar, som boosters, använder nu mynt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: Dina {0} ädelstenar blev {1} mynt – inget förlorat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Hämta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: Inga annonser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: belöningar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Localized: Galet paket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: Ny karta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: Nytt utseende
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: Inga annonser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Erbjudanden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Ädelstenspaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Myntpaket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: Köpt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Utseenden återställda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: Nu startar vi nivån med ett <color=#CC4800>större hål</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: Nu startar vi nivån med <color=#CC4800>timglas</color> för att få <color=#CC4800>extra {0} sekunder</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Ta bort tvingade annonser <br> Spela offline <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: Hoppa över videoannonsen och få belöningen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: Bästa erbjudandet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Spela utan annonser för alltid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Skip'it-erbjudande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Använd <color=#FFDF48>Skip'its</color> för att få belöningarna utan att titta på <color=#FFDF48>videoannonserna</color>!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

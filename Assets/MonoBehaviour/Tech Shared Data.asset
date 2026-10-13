@@ -1,0 +1,172 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Tech Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: Tech
+  m_TableCollectionNameGuidString: 02b74b7fe17560c4c90ff6b4adeca9fd
+  m_Entries:
+  - m_Id: 738086912
+    m_Key: TXT_TUTORIAL_FTUE1_MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Key: TXT_TUTORIAL_FTUE1_EAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Key: TXT_TUTORIAL_FTUE1_MISSIONS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Key: TXT_TUTORIAL_FTUE2_LEVEL_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Key: TXT_RATE_US_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Key: TXT_RATE_US_POPUP_BODY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Key: TXT_RATE_US_POPUP_CLOSE_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Key: TXT_RATE_US_POPUP_THANKS_TOAST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Key: TXT_CHROME_PROMO_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Key: TXT_CHROME_PROMO_DEFAULT_BROWSER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Key: TXT_CHROME_PROMO_ADS_REMOVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Key: TXT_CHROME_PROMO_POPUP_MAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Key: TXT_CHROME_PROMO_DOWNLOAD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Key: TXT_CHROME_PROMO_CLAIM_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Key: TXT_CHROME_PROMO_CLAIM_MAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Key: TXT_CHROME_PROMO_VALIDATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Key: TXT_CHROME_PROMO_NOT_DEFAULT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Key: TXT_CHROME_PROMO_NOT_DEFAULT_MAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Key: TXT_CHROME_PROMO_NOT_DEFAULT_TRY_AGAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Key: TXT_CHROME_PROMO_REWARD_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Key: TXT_CHROME_PROMO_REWARD_MAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Key: TXT_CHROME_PROMO_REWARD_LETS_GO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Key: TXT_SUPPORT_EMAIL_SUBJECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Key: TXT_SUPPORT_WRITE_ISSUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Key: TXT_SUPPORT_DO_NOT_REMOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Key: TXT_SUPPORT_LAST_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Key: TXT_SUPPORT_PLAYER_ID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Key: TXT_SUPPORT_NO_ADS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Key: TXT_SUPPORT_COHORTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Key: TXT_SUPPORT_COHORTS_NONE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Key: TXT_CONTENT_RELEASE_BADGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Key: TXT_CONTENT_DOWNLOAD_RETRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Key: TXT_CONTENT_CLOSE_DOWNLOAD_POPUP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Key: TXT_CONTENT_DOWNLOAD_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Key: TXT_CONTENT_DOWNLOAD_FAILED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Key: TXT_CONTENT_DOWNLOAD_ERROR_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2804809453882310817
+  references:
+    version: 2
+    RefIds:
+    - rid: 2804809453882310817
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781614873392

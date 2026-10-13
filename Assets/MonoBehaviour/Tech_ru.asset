@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Двигайте</b></color> свою дыру!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Собирайте</b></color> в свою дыру'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Соберите</b></color> все эти предметы, чтобы пройти уровень'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Собирайте</b></color> предметы, чтобы повышать уровень!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: У ВАС ВСЁ ОТЛИЧНО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Расскажите, насколько Вам нравится играть:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: НЕ СЕЙЧАС
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Спасибо!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: УСТАЛИ ОТ РЕКЛАМЫ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: БРАУЗЕР<br>ПО УМОЛЧАНИЮ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: РЕКЛАМА<br>УДАЛЕНА
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Скачайте Chrome<br>2. Установите как браузер по умолчанию<br>3. <color=#FFA500>Никакой рекламы навсегда!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: СКАЧАТЬ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: ВЫ ПОЧТИ У ЦЕЛИ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Получите режим без рекламы,<br>если Chrome установлен<br>по умолчанию '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: ПОДТВЕРДИТЬ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: УПС!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Похоже, Google Chrome<br>не установлен правильно как<br><color=#FFA500>браузер по умолчанию</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: ПОПРОБОВАТЬ СНОВА
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: ПОЗДРАВЛЯЕМ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Теперь Вы можете съесть мир<br>без рекламных пауз!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: ВПЕРЁД
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Запрос в службу поддержки Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Опишите свою проблему здесь:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Чтобы обеспечить лучшую поддержку, пожалуйста, не удаляйте следующие строки --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Last completed level: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'Player ID: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'No-ads: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: В этой игре было богатейшее скачивание контента. Проверьте свое подключение к Интернету и ответ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Версия: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Повторить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Продолжить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Загрузка
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: Ой!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

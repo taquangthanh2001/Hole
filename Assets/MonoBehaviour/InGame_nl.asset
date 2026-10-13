@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_nl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 754864128
+    m_Localized: Klassiek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: Gevecht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: Solorun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: Behaal de beste score in 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: Wees het laatste gat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: Eet 100% van de map op in {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: Meedoen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Een gat kan een kleiner gat opeten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: Grotere objecten geven meer punten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: Vrienden gaan voor gaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: Je kunt alles opeten als je groot genoeg bent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: Als het niet past, verspil geen tijd en ga verder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: Verruim je horizon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: Hoe groter je bent, hoe groter je wordt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: Dit is geen plek voor een 'Je moeder is zo dik'-grap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: Begin klein, je gat wordt langzaam maar zeker groter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: Vecht voor de glorie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: Eet alles op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Battle Royale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "Eet dingen op,\nvergroot je gat,\nverslind al je vijanden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: Solorun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: Eet zoveel mogelijk op in minder dan 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: om de eerste te zijn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: Sleep met je vinger om je gat te bewegen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: GO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: Max. grootte!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: Grootte {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Localized: Gr {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: 'Spelers: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: TIJD OP!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: OPGEGETEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: OVERWINNING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0} pt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0} pts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: DOORGAAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: resterend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "Je bent opgegeten door\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: BELONING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: Klassement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: Beste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: 1e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: 2e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: 3e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: 4e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: 5e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: 6e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: 7e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: 8e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: 9e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: 10e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: 11e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: 12e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: 13e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: 14e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: 15e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: 16e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: 17e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: 18e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: 19e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: 20e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: Schattenjacht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: Vind alle schatkisten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: Schattenjacht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: Vind alle schatkisten vóór je tegenstanders!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: Nee, bedankt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: Pauze over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: Nee, bedankt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "Tik\nom\nte starten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: Tik om door te gaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: aanval
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: LEVEL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: Pas op! Dit level <br> is wat <color=#FF705D>moeilijker!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: MOEILIJK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: SUPERMOEILIJK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: Tijd voorbij!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: Doorspelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: Krijg {0} extra seconden en speel het level verder!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: Voeg extra tijd toe om door te spelen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: Opgegeten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: HERLEEF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: Herleef om terug te komen en verder te spelen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: Herleef en speel verder!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: Gratis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: Opgeven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: Doorgaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: 'Je verliest:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Niv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: Kies boosters om met een voorsprong te beginnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: KRIJG x{0} GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: Spelmodi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>Eet</color> om te <color=#FFC60B>groeien!</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>Eet alles op</color> om te scoren en te winnen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: Doel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "DOEL \nBEREIKT!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "Eet de\ntoren op"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: BONUSTIJD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: BLIJF SPELEN <color=#FFC60B><size=150%>+{0}s</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: Level mislukt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: Opnieuw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: KILL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: DUBBELE KILL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: TRIPLE KILL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: MULTI KILL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: MEGA KILL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: ULTRA KILL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: MONSTER KILL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: KILLING SPREE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: RAMPAGE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: DOMINATIE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: NIET TE STOPPEN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: UITSTEKEND!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: 'Je beloningen:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: Ophalen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: Dubbele beloning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: Gestolen van
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>Eet alles op</color> tot je <color=#0DE91B>{0} punten</color> hebt!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: '<color=yellow>Eet deze dingen op</color> om het level te winnen!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>Eet alles op</color> om het level te winnen!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: Vind en eet de <color=yellow>Grote Glimmende Toren</color> op!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: Tik om over te slaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: Groei tot <color=yellow>Grootte {0}</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: Groei tot <color=yellow>Grootte {0}</color> en eet dan de Grote Toren op!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Skip'Its-pakket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: Sla de advertentie over.<br>Ga DIRECT verder!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: Sleep om te bewegen, eten & <color=#FDEE4C>groeien</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: Verlaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: Doorgaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: Opgegeten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: Tijd is om!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: Moeilijk level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: Heel moeilijk level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: 'Doel:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: Verdien <color=#E65C00>{0}</color> punten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: Eet alles op!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: Tik en sleep op het scherm <br> om te bewegen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: Eet alles op om het level te winnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: Eet alle <color=#E65C00>doelen</color> op!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: Eet zoveel je kan om <color=#E65C00>{0}</color> punten te scoren en het level te winnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: Moeilijk level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: Heel moeilijk level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: Tik om door te gaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: Spelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: 'Kies boosters:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: Groter Formaat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: Extra Tijd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: 'Doelen:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: 'Doelen:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: Doorgaan?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: Goed gedaan!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

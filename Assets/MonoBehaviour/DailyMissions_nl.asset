@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: DailyMissions_nl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: 49b45fe93fa97eb4b9a3f84a59881b13, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 725504000
+    m_Localized: MISSIE VOLTOOID!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1509838848
+    m_Localized: Dag {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1509838849
+    m_Localized: 'Volgende: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1509838850
+    m_Localized: Meer beloningen morgen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033152
+    m_Localized: DAGELIJKSE MISSIES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033153
+    m_Localized: 'Win normale levels om ze te voltooien:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033154
+    m_Localized: GEFELICITEERD! Kom later terug voor nieuwe missies!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033155
+    m_Localized: Openstaande beloningen van voltooide missies zijn toegekend.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033156
+    m_Localized: KOM OP!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033157
+    m_Localized: Win {0} levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033158
+    m_Localized: Eet {0} rivaliserende holes op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033159
+    m_Localized: Win een {0}-level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033160
+    m_Localized: Eet {0} voertuigen op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033161
+    m_Localized: Eet {0} mensen op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033162
+    m_Localized: Eet {0} gebouwen op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033163
+    m_Localized: Win {0} keer op rij
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033164
+    m_Localized: Bereik grootte {0}, {1} keer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033165
+    m_Localized: Win een spelersaanval
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1514033166
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3292712563367936
+    m_Localized: Voltooi de missie hierboven!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3291182611292160
+    m_Localized: Ophalen
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

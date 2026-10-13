@@ -1,0 +1,174 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36baaa8bdcb9d8b49b9199833965d2c3, type: 3}
+  m_Name: CameraServiceBlenderSettings
+  m_EditorClassIdentifier:
+  m_CustomBlends:
+  - m_From: VCam_Intro_CoreAndFeel(Clone)
+    m_To: '**ANY CAMERA**'
+    m_Blend:
+      m_Style: 7
+      m_Time: 1.2
+      m_CustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0.0032496392
+          outSlope: 0.0032496392
+          weightedMode: 3
+          inWeight: 0
+          outWeight: 0.49079183
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.008043634
+          outSlope: 0.008043634
+          weightedMode: 3
+          inWeight: 0.5948435
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+  - m_From: VCam_Intro_ZoomOut(Clone)
+    m_To: '**ANY CAMERA**'
+    m_Blend:
+      m_Style: 7
+      m_Time: 1.8
+      m_CustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: -0.6365146
+          outSlope: 0.0051248586
+          weightedMode: 3
+          inWeight: 0
+          outWeight: 0.33832183
+        - serializedVersion: 3
+          time: 0.15
+          value: 0
+          inSlope: -0
+          outSlope: -0.009977922
+          weightedMode: 3
+          inWeight: 0.30840227
+          outWeight: 0.41083974
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: -0
+          outSlope: -0
+          weightedMode: 1
+          inWeight: 0.5904854
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 0
+  - m_From: VCam_Intro_Away(Clone)
+    m_To: '**ANY CAMERA**'
+    m_Blend:
+      m_Style: 7
+      m_Time: 2.8
+      m_CustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: -0.6365146
+          outSlope: 0.0051248586
+          weightedMode: 3
+          inWeight: 0
+          outWeight: 0.33832183
+        - serializedVersion: 3
+          time: 0.07
+          value: 0
+          inSlope: -0
+          outSlope: -0.009977922
+          weightedMode: 3
+          inWeight: 0.30840227
+          outWeight: 0.41083974
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 1
+          inWeight: 0.5904854
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 0
+  - m_From: VCam_Intro_Away2(Clone)
+    m_To: '**ANY CAMERA**'
+    m_Blend:
+      m_Style: 7
+      m_Time: 2.8
+      m_CustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: -0.6365146
+          outSlope: 0.0051248586
+          weightedMode: 3
+          inWeight: 0
+          outWeight: 0.33832183
+        - serializedVersion: 3
+          time: 0.07
+          value: 0
+          inSlope: 0
+          outSlope: -0.009977922
+          weightedMode: 3
+          inWeight: 0.30840227
+          outWeight: 0.41083974
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          weightedMode: 1
+          inWeight: 0.5904854
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 0
+  - m_From: VCam_Intro_SurgeLevels(Clone)
+    m_To: '**ANY CAMERA**'
+    m_Blend:
+      m_Style: 7
+      m_Time: 1.2
+      m_CustomCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0.0032496392
+          outSlope: 0.0032496392
+          weightedMode: 3
+          inWeight: 0
+          outWeight: 0.49079183
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0.008043634
+          outSlope: 0.008043634
+          weightedMode: 3
+          inWeight: 0.5948435
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4

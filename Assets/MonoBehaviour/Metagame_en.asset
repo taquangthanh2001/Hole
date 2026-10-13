@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 767447040
+    m_Localized: New skin unlocked!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Bear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: Cow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Deer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Elephant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Giraffe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: Horse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Penguin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Rabbit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Snake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Spider
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Wolf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: New Map Unlocked !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: STORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: HOLES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: Complete levels to open a chest!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: Level Chest Reward!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: Beat <color=#{1}>{0} levels</color> before others to win amazing rewards!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: Win amazing rewards!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Play Levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: You won the <color={1}><size=78>{0} </size></color>place!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: City Race ends soon! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: You are {0} levels away from completing the race and getting a 🎁!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Ended
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: City Race 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: Hurry! {0} is about to catch up in the Level Race! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Attack other players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Start the attack of a random player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Attack their map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: Get their loot!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: '{0}''s Map'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: You Stole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: Great!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: Excellent!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: Perfect!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: Complete the level <color=#ffc107>as quickly as possible</color> to get {0} stars!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Your Rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Magic Box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Unlock at level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: Beat the levels on your first try to get power-ups on the start of the next level!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Lvl {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Unlock at
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Out of lives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Time to next life
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Refill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Get
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: PLAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: ATTACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: NEXT MAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "NEW MAP \nUNLOCKED!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: LEVEL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: Halfway there!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: Almost there!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: Unlock a <color=#5cc300>new map</color> by winning levels!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: Visit it in the next level!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: City
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Pirates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Dinosaurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Mars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Winter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Sci-Fi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Food
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368019279872
+    m_Localized: HOLES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Classic Holes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: Unlocked Holes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: Special Holes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611523
+    m_Localized: Alien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Bat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: ManBat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Black Hole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Cat Ginger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Cat Grey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Cauldron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Clown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Classic Hole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Dog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Elf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: Mr. Toad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Gingerbread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Grinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Hedgehog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Kitty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Mole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: Mr Piggy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Pirate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: Polar Bear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Poop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Pug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Raccoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Rainbow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Ring of Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Sandworm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Santa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Skull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Snowflake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Snowman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Spider
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Spinner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Spiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Thunder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Vampire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: White Tiger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Wrestler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Level Succeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: Well done!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Limited Time Event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Special Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Survey Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Help us make the game better. Participate in a short anonymous survey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: DO YOUR REALLY WANT TO QUIT THE GAME?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: You need to unlock this first!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'REWARD:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>GAME</size> \n REWARDS'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Level completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: '{0}''s Map'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Holes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Unlock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Random
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Classics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Specials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: Selected!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_sv
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: sv
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 754864128
+    m_Localized: Klassiskt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: Strid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: Solorunda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: Få bäst poäng på 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: Var det sista hålet kvar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: Ät 100 % av kartan på {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: Gå med
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Ett hål kan äta ett mindre hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: Större föremål ger mer poäng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: Polare före hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: Du kan äta vad som helst om du är stor nog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: Om det inte får plats, slösa inte tid utan gå vidare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: Vidga dina vyer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: Ju större du är, desto större blir du
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: Det här är inte plats för ett "din morsa är så fet"-skämt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: Börja smått, ditt hål växer sakta men säkert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: Kämpa för äran
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: Ät upp allt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Battle Royale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "Ät saker,\nförstora ditt hål,\nsvälj alla dina fiender"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: Solorunda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: Ät så mycket som möjligt på under 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: för att bli först
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: Dra fingret för att flytta ditt hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: GO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: Maxstorlek!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: Storlek {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Localized: Str {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: 'Spelare: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: TIDEN ÄR UTE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: UPPÄTEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: SEGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0} p'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0} p'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: FORTSÄTT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: kvar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "Du har blivit uppäten av\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: BELÖNING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: Rankning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: Poäng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: Bästa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: 1:a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: 2:a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: 3:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: 4:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: 5:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: 6:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: 7:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: 8:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: 9:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: 10:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: 11:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: 12:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: 13:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: 14:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: 15:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: 16:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: 17:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: 18:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: 19:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: 20:e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: Skattjakt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: Hitta alla skattkistor!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: Skattjakt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: Hitta alla skattkistor före dina motståndare!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: Nej tack!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: Paus om
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: Nej tack.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "Tryck\nför att\nstarta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: Tryck för att fortsätta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: NIVÅ {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: Var försiktig! Den här nivån <br> är lite <color=#FF705D>svårare!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: SVÅR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: SUPERSVÅR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: Tiden är ute!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: Fortsätt spela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: Få {0} extra sekunder och fortsätt spela nivån!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: Lägg till extra tid för att fortsätta spela!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: Uppäten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: ÅTERUPPLIVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: Återuppliva för att komma tillbaka och fortsätta spela!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: Återuppliva och fortsätt spela!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: Gratis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: Ge upp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: Fortsätt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: 'Du kommer att förlora:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Nivå {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: Välj boosters för att börja med ett övertag!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: FÅ x{0} GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: Spellägen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>Ät</color> för att <color=#FFC60B>växa!</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>Ät allt</color> för att få poäng och vinna'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: Mål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "MÅL \nUPPNÅTT!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "Ät\ntornet"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: BONUSTID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: FORTSÄTT SPELA <color=#FFC60B><size=150%>+{0}s</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: Nivå misslyckad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: Försök igen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: DÖDAT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: DUBBELDÖD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: TRIPPELDÖD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: MULTIDÖD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: MEGADÖD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: ULTRADÖD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: MONSTERDÖD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: DÖDSRUSCH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: FRAMFART!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: DOMINANS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: OSTOPPBAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: UTMÄRKT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: 'Dina belöningar:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: Hämta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: Dubbel belöning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: Stulet från
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>Ät upp allt</color> tills du får <color=#0DE91B>{0} poäng</color>!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: '<color=yellow>Ät upp de här sakerna</color> för att klara nivån!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>Ät upp allt</color> för att klara nivån!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: Hitta och ät upp det <color=yellow>stora glänsande tornet</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: Tryck för att hoppa över
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: Väx till <color=yellow>storlek {0}</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: Väx till <color=yellow>storlek {0}</color> och ät sedan det stora tornet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Skip'Its-paket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: Hoppa över annonsen.<br>Fortsätt DIREKT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: Dra för att röra dig, ät & <color=#FDEE4C>väx</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: Nivå {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: Avsluta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: Fortsätt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: Uppäten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: Tiden är ute!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: Svår nivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: Mycket svår nivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: 'Mål:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: Samla <color=#E65C00>{0}</color> poäng!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: Ät upp allt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: Tryck och dra på skärmen <br> för att röra dig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: Ät upp allt för att vinna nivån!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: Ät upp alla <color=#E65C00>mål</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: Ät så mycket du kan för att få <color=#E65C00>{0}</color> poäng och vinna nivån!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: Nivå {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: Svår nivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: Mycket svår nivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: Tryck för att fortsätta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: Spela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: 'Välj boosters:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: Större Storlek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: Extra tid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: 'Mål:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: 'Mål:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: Fortsätt?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: Bra jobbat!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_de
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Bewege</b></color> dein Loch!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Sammle</b></color> in deinem Loch'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Sammle</b></color> alle diese Gegenstände, um das Level abzuschließen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Sammle</b></color> Gegenstände, um aufzusteigen!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: DU MACHST DAS GROSSARTIG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Sag uns, wie viel Spaß du am Spielen hast:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: NICHT JETZT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Danke!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: GENUG VON WERBUNG?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: STANDARD<br>BROWSER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: WERBUNG<br>ENTFERNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Chrome herunterladen<br>2. Als Standardbrowser festlegen<br>3. <color=#FFA500>Für immer keine Werbeunterbrechungen!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: HERUNTERLADEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: FAST GESCHAFFT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Erhalte „Keine Werbung“<br>wenn Chrome als<br>Standard festgelegt wurde '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: BESTÄTIGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: OOPS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Es scheint, dass Google Chrome<br>nicht korrekt als<br><color=#FFA500>Standardbrowser</color> festgelegt wurde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: ERNEUT VERSUCHEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: GLÜCKWUNSCH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Jetzt kannst du die Welt essen<br>ohne Werbeunterbrechungen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: LOS GEHT'S
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Hole.io Support-Anfrage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Schreibe dein Problem hier:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Um dir besser helfen zu können, entferne bitte nicht die folgenden Zeilen --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Last completed level: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'Player ID: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'No-ads: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Das Spiel muss Inhalte herunterladen. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es erneut!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Veröffentlichung: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Erneut versuchen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Weiter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Wird heruntergeladen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: HOPPLA!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

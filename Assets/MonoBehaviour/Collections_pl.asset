@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_pl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: PAMIĄTKI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Ukończ, by wygrać
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Ukończono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: ZAMKNIJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Pochłaniaj kule na poziomach!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Zbierz wszystkie figurki!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Odblokuj nagrodę!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: Nowy Jork
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Wesoły gryzoń
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: Koszulka z sercem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Żółta taksówka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Wózek z hot dogami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Byk pieniędzy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Most wiszący
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Aligator z kanałów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Pani Wolność
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: Imperium Konga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Ten uroczy szczur z metra niesie wielki kawałek pizzy!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Fajna koszulka na chłodne dni w mieście.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: Twoja szansa, by krzyknąć „Za tamtym autem!”
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Gorący jak diabli. Na pewno nie pies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: Zwierzę duchowe inwestora. Potrzyj go dla szczęścia!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Wciąż czeka na bezprzewodową aktualizację.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Zielony aligator płynący w dół toalety!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: Największe emoji powitania na świecie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Nie sieje zniszczenia. Po prostu zwiedza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Rejsowa przekąska
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Śmieciowy chrupek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Uliczny kąsek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Straszny chrup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Tropikalny gryz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Łowca oceanu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Pikantny smakołyk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Tik tak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Megawieża
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Uśmiech do kamery, zanim nas zjedzą!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Śmierdzący kosz na śmieci. Nawet potwory potrzebują błonnika!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Bip bip! Następny przystanek: brzuch potwora!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Zabawna czaszka uśmiecha się przed ostatnim chrupnięciem!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Ładne drzewko. Powiedz „cheese”, zanim zniknie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Zębaty rekin połknięty! Co za ironia!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Pikantny wulkan. To dopiero gorący obiad!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Tik-tak! Czas na przekąskę dla potwora.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Zrób szybkie selfie, zanim dach spadnie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: PAMIĄTKI UKOŃCZONE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: NOWE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: 'Otrzymano figurki: {0}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: ODBIERZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: Nadeszły pamiątki tego tygodnia! Zbierz je wszystkie, aby zdobyć wielką nagrodę!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

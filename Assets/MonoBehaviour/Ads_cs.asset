@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Ads_cs
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: cs
+  m_SharedData: {fileID: 11400000, guid: 546127842ef86ea4abd9f143aaec7d79, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 54928646144
+    m_Localized: Přichází reklama!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Localized: KRÁTKÁ PAUZA, NEBO HRA BEZ PŘESTÁVEK?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Localized: Reklamy udržují hru zdarma pro všechny\nPŘEJDI NA VERZI BEZ REKLAM NAVŽDY!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Localized: Bannery a reklamní přestávky během hry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Localized: Reklama po každém kole.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Localized: Vyžadováno připojení.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Localized: Hrát s reklamami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Localized: Žádné bannery.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Localized: Žádné přerušování.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Localized: Hraj offline kdykoliv!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Localized: Volitelná videa za odměnu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Localized: Bez reklam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Localized: Prémiový balíček
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Localized: Žádné reklamy, nikdy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Localized: Hraní offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Localized: Pokračovat s reklamami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Localized: Představujeme Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Localized: Umožňuje přeskočit VŠECHNY reklamní přestávky v úrovni<br>nebo přeskočit video za odměnu.<br>První je na nás!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Localized: Hraj <color=#ffe817>bez reklam</color> pomocí Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Localized: Úroveň bez reklam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Localized: 30 dní
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Localized: 30 d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Localized: Užij si {0} bez přerušování reklamami!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Localized: Odstraň všechny povinné reklamy po dobu <color=#FFE017>30 dní</color> a získej výhody navíc!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

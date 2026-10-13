@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 754864128
+    m_Localized: Clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: Batalha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: Corrida solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: Participar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "Come coisas,\naumenta o teu buraco,\nengole todos os teus inimigos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: ser o primeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: Arrasta o dedo para mover o teu buraco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: VAI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: Tamanho Máximo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: Tamanho {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: 'Jogadores: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: TEMPO ESGOTADO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: COMIDO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: VITÓRIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0} pt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0} pts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: CONTINUAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: restante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "Foste comido por\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: RECOMPENSA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: Classificação
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: Pontuação
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: Melhor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: 1.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: 2.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: 3.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: 4.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: 5.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: 6.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: 7.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: 8.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: 9.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: 10.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: 11.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: 12.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: 13.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: 14.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: 15.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: 16.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: 17.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: 18.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: 19.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: 20.º
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: Não, obrigado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: Pausa em
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: Não, obrigado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "Toca\npara\ncomeçar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: Toca para continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: ataque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: Consegue a melhor pontuação em 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: Sê o último buraco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: Come 100% do mapa em {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Um buraco pode comer um buraco mais pequeno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: Objetos maiores dão mais pontos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: Amigos antes de buracos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: Podes comer qualquer coisa se fores suficientemente grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: Se não couber, não percas tempo e continua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: Alarga os teus horizontes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: Quanto maior fores, maior te tornarás
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: Este não é o lugar para uma piada do tipo "a tua mãe é tão gorda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: Começa pequeno, o teu buraco vai aumentar pouco a pouco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: Luta pela glória
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: Come tudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Battle Royale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: Corrida solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: Come o máximo possível em menos de 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: Caça ao tesouro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: Encontra todos os baús do tesouro!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: Caça ao tesouro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: Encontra todos os baús do tesouro antes dos teus adversários!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: NÍVEL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: Cuidado! Este nível <br> é um pouco <color=#FF705D>mais difícil!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: DIFÍCIL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: SUPER DIFÍCIL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: GRATUITO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: Tempo Esgotado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: Continuar a Jogar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: Obtém {0} segundos extra e continua a jogar o nível!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: Comido!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: REVIVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: Revive para voltares e continuares a jogar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: Grátis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: Desistir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: 'Vais Perder:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Nv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: Seleciona Impulsos para começar com vantagem!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: OBTÉM x{0} GRATUITAMENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: Modos de Jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>Come</color> para <color=#FFC60B>crescer!</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>Come tudo</color> para marcar pontos e ganhar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: Objetivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "OBJETIVO \nALCANÇADO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "Come a\nTorre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: TEMPO DE BÓNUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: CONTINUAR A JOGAR <color=#FFC60B><size=150%>+{0}s</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: Nível Falhado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: Tentar novamente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: ELIMINAÇÃO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: DUPLA ELIMINAÇÃO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: TRIPLA ELIMINAÇÃO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: ELIMINAÇÃO MÚLTIPLA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: MEGA ELIMINAÇÃO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: ULTRA ELIMINAÇÃO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: ELIMINAÇÃO MONSTRUOSA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: SÉRIE DE ELIMINAÇÕES!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: FÚRIA DESCONTROLADA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: DOMINAÇÃO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: IMPARÁVEL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: EXCELENTE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: 'As tuas recompensas:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: Reclamar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: Recompensa dupla!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: Roubado a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>Come tudo</color> até teres <color=#0DE91B>{0} pontos</color>!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: '<color=yellow>Come estes itens</color> para ganhar o nível!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>Come tudo</color> para ganhar o nível!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: Encontra e come a <color=yellow>Grande Torre Brilhante</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: Toca para saltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: Cresce até ao <color=yellow>Tamanho {0}</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: Cresce até ao <color=yellow>Tamanho {0}</color> e depois come a Grande Torre!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Pacote de Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: Salta o anúncio.<br>Continua DE IMEDIATO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: Arrasta para mover, comer e <color=#FDEE4C>crescer</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Localized: Tam. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: Nível {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: Sair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: Adicione tempo extra para continuar jogando!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: Reviva e continue jogando!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: Comido!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: Tempo esgotado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: Nível Difícil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: Nível Muito Difícil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: 'Objetivo:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: Marca <color=#E65C00>{0}</color> pontos!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: Come tudo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: Toca e arrasta no ecrã <br> para te moveres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: Come tudo para ganhar o nível!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: Come todos os <color=#E65C00>objetivos</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: Come tudo o que conseguires para marcares <color=#E65C00>{0}</color> pontos e ganhares o nível!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: Nível {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: Nível Difícil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: Nível Muito Difícil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: Toca para continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: Jogar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: 'Selecionar Impulsos:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: Mais Tamanho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: Tempo Extra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: 'Objetivos:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: 'Objetivos:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: Continuar?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: Muito bem!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

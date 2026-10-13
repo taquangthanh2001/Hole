@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Water_Default
+  m_Shader: {fileID: 4800000, guid: 9bfb53399c163fb4d88319ae5909bacc, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _EMISSION
+  m_LightmapFlags: 2
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2001
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _Angle_Offset: 5
+      _Cell_Density: 2.74
+      _Noise: 2.79
+      _Noise_Animation_Strength: 0.253
+      _Pattern_Animation_Strength: 0.43
+      _Pattern_Opacity: 0.047
+      _Pattern_Scale: 0.24
+      _QueueControl: 1
+      _QueueOffset: 0
+      _Wave_Scale: 0.5
+      _XRMotionVectorsPass: 1
+    m_Colors:
+      _Pattern_Color: {r: 0, g: 1, b: 0.9687028, a: 0}
+      _Pattern_Tiling: {r: 0.64, g: 3.09, b: 0, a: 0}
+      _Vector2: {r: 0.36, g: 2.97, b: 0, a: 0}
+      _Water_Color: {r: 0, g: 0.5886146, b: 0.6981132, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

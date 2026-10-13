@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: СУВЕНИРЫ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Завершите, чтобы выиграть
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Завершено
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: ЗАКРЫТЬ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Съедайте шары на каждом уровне!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Соберите все фигурки!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Разблокируйте главный приз!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: Нью-Йорк
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Весёлый грызун
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: Футболка любви
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Жёлтое такси
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Тележка с хот-догами
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Денежный бык
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Вантовый мост
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Канализационный аллигатор
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Леди Свобода
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: Империя Конга
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Эта милая крыса из метро несёт огромный кусок пиццы!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Крутая рубашка для прохладного городского вечера.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: Твой шанс крикнуть «Следуй за той машиной!»
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Сертифицированно горячий. Точно не собака.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: Тотемное животное инвестора. Потри спину — к удаче!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Всё ещё ждёт беспроводного обновления.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Зелёный аллигатор плывёт по унитазу!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: Самый большой в мире приветственный эмодзи.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Не буйствует. Просто на экскурсии.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Круизная закуска
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Хруст мусора
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Уличный укус
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Жуткий укус
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Тропический укус
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Океанский охотник
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Острое угощение
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Тик-так
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Мегабашня
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Улыбнись камере, пока нас не съели!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Вонючий мусорный бак. Даже монстрам нужна клетчатка!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Биип-биип! Следующая остановка: брюхо монстра!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Глупый череп улыбается перед последним укусом!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Красивое дерево. Скажи «сыр», пока оно не исчезло!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Зубастую акулу едят! О, ирония!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Огненный вулкан. Вот это горячий обед!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Тик-так! Время перекуса для монстра.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Сделай быстрое селфи, пока крыша не упала!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: СУВЕНИРЫ СОБРАНЫ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: НОВЫЙ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: Вы получили {0} фигурок!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: ЗАБРАТЬ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: Сувениры этой недели прибыли! Соберите их все, чтобы получить главный приз!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

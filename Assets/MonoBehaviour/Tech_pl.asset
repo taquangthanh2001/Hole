@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_pl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Poruszaj</b></color> swoją dziurą!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Wciągaj</b></color> do swojej dziury'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Zbierz</b></color> wszystkie te przedmioty, aby ukończyć poziom'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Zbieraj</b></color> przedmioty, aby awansować!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: IDZIE CI ŚWIETNIE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Powiedz nam, jak dobrze się bawisz:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: NIE TERAZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Dziękujemy!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: MASZ DOŚĆ REKLAM?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: DOMYŚLNA<br>PRZEGLĄDARKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: REKLAMY<br>USUNIĘTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Pobierz Chrome<br>2. Ustaw jako domyślną przeglądarkę<br>3. <color=#FFA500>Bez przerw na reklamy na zawsze!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: POBIERZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: JUŻ PRAWIE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Odbierz Brak Reklam,<br>jeśli Chrome został ustawiony<br>jako domyślny '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: POTWIERDŹ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: OJEJ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Wygląda na to, że Google Chrome<br>nie został poprawnie ustawiony jako<br><color=#FFA500>domyślna przeglądarka</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: SPRÓBUJ PONOWNIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: GRATULACJE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Teraz możesz pożerać świat<br>bez przerw na reklamy!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: DO DZIEŁA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Prośba o pomoc Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Opisz swój problem tutaj:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Aby zapewnić Ci lepszą pomoc, prosimy nie usuwać poniższych linii --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Ostatni ukończony poziom: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'ID gracza: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'Brak reklam: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: brak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Wersja: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Ponów
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Kontynuuj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Pobieranie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Gra musi pobrać zawartość. Sprawdź połączenie z internetem i spróbuj ponownie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: OJEJ!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

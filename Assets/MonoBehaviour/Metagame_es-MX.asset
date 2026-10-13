@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_es-MX
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es-MX
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3228368019279872
+    m_Localized: AGUJEROS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Agujeros clásicos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: Agujeros desbloqueados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: Agujeros especiales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 767447040
+    m_Localized: ¡Nuevo skin desbloqueado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611523
+    m_Localized: Alien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Pelota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Murciélago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: HombreMurciélago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Agujero negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Gato naranja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Gato gris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Caldero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Payaso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Agujero clásico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Perro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Dragón
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Elfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: Sr. Sapo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Fantasma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Galleta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Triturador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Corazón
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Erizo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Gatito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Topo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: Señor Cerdito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Pirata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: Oso polar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Popó
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Pug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Mapache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Arcoíris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Anillo de fuego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Gusano de arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Santa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Calavera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Copo de nieve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Muñeco de nieve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Araña
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Spinner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Espiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Trueno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Vampiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: Tigre blanco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Luchador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Oso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: Vaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Venado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Elefante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Jirafa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: Caballo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Pingüino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Serpiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Araña
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Lobo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: ¡Nuevo mapa desbloqueado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: TIENDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: AGUJEROS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: ¡Completa niveles para abrir un cofre!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: ¡Recompensa del cofre de nivel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: ¡Supera <color=#{1}>{0} niveles</color> antes que los demás para ganar recompensas increíbles!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: ¡Gana recompensas increíbles!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Jugar niveles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: ¡Ganaste el <color={1}><size=78>{0} </size></color>lugar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: ¡La Carrera de Ciudad termina pronto! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: ¡Estás a {0} niveles de completar la carrera y ganar un 🎁!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Nivel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Terminó
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: Carrera de Ciudad 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: ¡Apúrate! ¡{0} está por alcanzarte en la Carrera de Niveles! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Nivel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Ataca a otros jugadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Inicia el ataque a un jugador al azar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Ataca su mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: ¡Consigue su botín!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: Mapa de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: Robaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: ¡Genial!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: ¡Excelente!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: ¡Perfecto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: ¡Completa el nivel <color=#ffc107>lo más rápido posible</color> para conseguir {0} estrellas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Tus recompensas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Caja mágica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Se desbloquea en el nivel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: ¡Supera los niveles al primer intento para conseguir potenciadores al inicio del siguiente nivel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Nvl {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Se desbloquea en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Lleno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Sin vidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Tiempo para la siguiente vida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Rellenar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Conseguir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: JUGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: ATACAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: SIGUIENTE MAPA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "¡NUEVO MAPA \nDESBLOQUEADO!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: NIVEL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: ¡Vas a la mitad!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: ¡Ya casi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: ¡Desbloquea un <color=#5cc300>nuevo mapa</color> ganando niveles!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: ¡Visítalo en el próximo nivel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: Ciudad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Piratas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Dinosaurios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Marte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Invierno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Ciencia ficción
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Comida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Nivel superado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: ¡Bien hecho!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Completado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Evento por tiempo limitado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Nivel especial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Hora de la encuesta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Ayúdanos a mejorar el juego. Participa en una breve encuesta anónima
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: ¿REALMENTE QUIERES SALIR DEL JUEGO?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: ¡Primero debes desbloquear esto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'RECOMPENSA:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>RECOMPENSAS</size> \n DE JUEGO'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Nivel completado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: Mapa de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Inicio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Agujeros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Desbloquear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Aleatorio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Clásicos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Especiales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: ¡Elegido!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

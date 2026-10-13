@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 775835648
+    m_Localized: Купить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: ДВОЙНАЯ НАГРАДА!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Награды:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: Уберите всю принудительную рекламу и получите дополнительные бонусы!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: забрать
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: КУПИТЬ УСИЛИТЕЛЬ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: БОЛЬШАЯ ДЫРА
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Начните уровень с <br> большей дырой
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: ПЕСОЧНЫЕ ЧАСЫ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: Песочные часы добавляют {0} секунд к Вашему таймеру
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: Что-то пошло не так! Попробуйте ещё раз.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: Спасибо за покупку!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: Покупки восстановлены
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: Ошибка восстановления
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: Начнём уровень с <color=green>большей дырой</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: Начнём уровень с <color=green>песочными часами</color>, чтобы получить <br> <color=green>дополнительные {0} секунд</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: БЕСПЛАТНО
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: Награды получены!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: Лучшая цена!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: С помощью Skip'Its Вы можете получать награды без просмотра видеорекламы!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: Самое популярное!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Уникальное предложение
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: С помощью Skip'Its Вы можете получать награды без просмотра видеорекламы!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: Получите {0} Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Энергия закончилась
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: До следующей энергии
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Пополнить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Получить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Больше
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Песочные часы
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Монеты
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Энергия
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Самоцветы
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Жизни
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Убрать принудительную рекламу
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Убрать перерывы
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Играть офлайн
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: Вернитесь позже!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: Недостаточно {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: ПОЛУЧИТЬ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>уберите принудительную рекламу\nи перерывы</size>\n+ играйте офлайн + {0} <sprite={1}>!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: Самоцветы становятся Монетами!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: Покупки за Самоцветы, например Усилители, теперь будут использовать Монеты.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: Ваши {0} Самоцветов стали {1} Монетами — ничего не потеряно!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Забрать
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: Без рекламы
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: награды
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Localized: Безумный набор
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: Новая карта
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: Новый скин
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: Без рекламы
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Акции
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Наборы самоцветов
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Наборы монет
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: Куплено!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Скины восстановлены
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: Начните уровень с <color=#CC4800>большей дырой</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: Начните уровень с <color=#CC4800>песочными часами</color>, чтобы получить <color=#CC4800>дополнительные {0} секунд</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Убрать принудительную рекламу <br> Играть офлайн <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: Пропустите видеорекламу и получите награду!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: Лучшее предложение!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Играть без рекламы навсегда
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Предложение Skip'it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Используйте <color=#FFDF48>Skip'its</color>, чтобы получать награды, не просматривая <color=#FFDF48>видеорекламу</color>!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

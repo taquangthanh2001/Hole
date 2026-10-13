@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Ads_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 546127842ef86ea4abd9f143aaec7d79, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 54928646144
+    m_Localized: Anúncio a chegar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Localized: PAUSA RÁPIDA OU JOGO NON-STOP?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Localized: Os anúncios mantêm o jogo gratuito para todos\nMUDA PARA SEM ANÚNCIOS PARA SEMPRE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Localized: Banners e pausas de anúncios durante o jogo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Localized: Anúncio após cada ronda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Localized: Necessário estar online.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Localized: Jogar com anúncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Localized: Sem banners.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Localized: Sem interrupções.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Localized: Joga offline a qualquer momento!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Localized: Vídeos recompensados opcionais.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Localized: Ficar Sem Anúncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Localized: Pacote Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Localized: Sem Anúncios, para sempre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Localized: Jogo Offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Localized: Continuar com anúncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Localized: Apresentamos os Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Localized: Permite-te saltar TODAS as pausas de anúncios num nível<br>ou saltar um vídeo para receber uma recompensa.<br>O primeiro é por nossa conta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Localized: Joga <color=#ffe817>Sem Anúncios</color> usando um Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Localized: Nível sem anúncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Localized: 30 dias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Localized: 30 d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Localized: Desfrute de {0} de zero interrupções de anúncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Localized: Remova todos os anúncios forçados durante <color=#FFE017>30 dias</color> e ganhe vantagens extras!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

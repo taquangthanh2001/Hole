@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_cs
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: cs
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3228368019279872
+    m_Localized: DÍRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Klasické díry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: Odemčené díry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: Speciální díry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 767447040
+    m_Localized: Nový vzhled odemčen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611523
+    m_Localized: Mimozemšťan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Míč
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Netopýr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: ManBat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Černá díra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Zrzavá kočka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Šedá kočka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Kotlík
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Klaun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Klasická díra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Pes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Drak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Elf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: Pan Ropucha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Duch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Perník
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Grinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Srdce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Ježek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Kočička
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Krtek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: Pan Prasátko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Pirát
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: Lední medvěd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Hovínko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Mops
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Mýval
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Duha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Ohnivý kruh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Písečný červ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Santa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Lebka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Sněhová vločka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Sněhulák
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Pavouk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Spinner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Spirála
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Hrom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Tornádo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Upír
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: Bílý tygr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Wrestler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Medvěd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Kočka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: Kráva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Jelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Slon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Žirafa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: Kůň
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Tučňák
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Králík
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Had
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Pavouk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Vlk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: Nová mapa odemčena!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: OBCHOD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: DÍRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: úroveň
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: Dokonči úrovně a otevři truhlu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: Odměna z truhly za úroveň!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: Poraz <color=#{1}>{0} úrovní</color> dřív než ostatní a získej skvělé odměny!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: Získej skvělé odměny!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Hraj úrovně
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: Vyhrál jsi <color={1}><size=78>{0}</size></color>. místo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: Městský závod brzy končí! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: Jsi {0} úrovní od dokončení závodu a získání 🎁!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Úroveň {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Skončilo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: Městský závod 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: Pospěš si! {0} tě brzy dostihne v Závodě úrovní! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Úroveň {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Zaútoč na ostatní hráče
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Spusť útok náhodného hráče
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Zaútoč na jejich mapu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: Získej jejich kořist!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: Mapa hráče {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: Ukradl jsi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: Skvělé!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: Vynikající!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: Dokonalé!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: Dokonči úroveň <color=#ffc107>co nejrychleji</color> a získej {0} hvězdy!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Tvé odměny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Kouzelná krabice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Odemkni na úrovni {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: Dokonči úrovně na první pokus a získej vylepšení na začátku další úrovně!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Úr. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Odemkni na
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Plno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Došly životy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Čas do dalšího života
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Doplnit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Získat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: HRÁT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: ZAÚTOČIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: DALŠÍ MAPA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "NOVÁ MAPA \nODEMČENA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: ÚROVEŇ {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: Poloviční cesta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: Skoro tam!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: Odemkni <color=#5cc300>novou mapu</color> vítězstvím v úrovních!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: Navštiv ji v další úrovni!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: Město
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Piráti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Dinosauři
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Mars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Zima
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Sci-Fi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Jídlo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Úroveň dokončena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: Výborně!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Úroveň
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Dokončeno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Akce na omezenou dobu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Speciální úroveň
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Čas na dotazník
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Pomoz nám vylepšit hru. Zúčastni se krátkého anonymního dotazníku
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: OPRAVDU CHCEŠ UKONČIT HRU?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: Nejprve to musíš odemknout!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'ODMĚNA:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>HERNÍ</size> \n ODMĚNY'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Úroveň dokončena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: Mapa hráče {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Domů
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Obchod
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Díry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Odemknout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Náhodně
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Klasika
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Speciály
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: Vybráno!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

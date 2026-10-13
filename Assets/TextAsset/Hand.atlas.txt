@@ -1,0 +1,7 @@
+Hand.png
+size:182,182
+filter:Linear,Linear
+pma:true
+Hand
+bounds:2,2,173,178
+offsets:3,0,176,178

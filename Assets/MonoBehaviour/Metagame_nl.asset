@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_nl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3228368019279872
+    m_Localized: GATEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Klassieke gaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: Ontgrendelde gaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: Speciale gaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 767447040
+    m_Localized: Nieuwe skin ontgrendeld!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611523
+    m_Localized: Alien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Bal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Vleermuis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: ManBat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Zwart gat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Rode kat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Grijze kat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Ketel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Clown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Klassiek gat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Hond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Draak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Elf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: Mr. Toad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Spook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Peperkoek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Grinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Hart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Egel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Poesje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Mol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: Meneer Big
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Piraat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: IJsbeer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Drol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Mopshond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Wasbeer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Regenboog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Vuurring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Zandworm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Kerstman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Schedel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Sneeuwvlok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Sneeuwpop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Spin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Spinner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Spiraal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Donder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Vampier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: Witte Tijger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Worstelaar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Beer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Kat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: Koe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Hert
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Olifant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Giraf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: Paard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Pinguïn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Konijn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Slang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Spin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Wolf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: Nieuwe map ontgrendeld!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: WINKEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: GATEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: Voltooi levels om een kist te openen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: Levelkistbeloning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: Voltooi <color=#{1}>{0} levels</color> vóór anderen en win geweldige beloningen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: Win geweldige beloningen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Speel levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: Je won de <color={1}><size=78>{0} </size></color>plaats!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: Stadsrace eindigt binnenkort! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: Je bent {0} levels verwijderd van het voltooien van de race en een 🎁!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Beëindigd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: Stadsrace 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: Snel! {0} staat op het punt je in te halen in de Levelrace! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Val andere spelers aan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Start de aanval op een willekeurige speler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Val hun map aan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: Bemachtig hun buit!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: Map van {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: Je hebt gestolen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: Goed!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: Uitstekend!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: Perfect!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: Voltooi het level <color=#ffc107>zo snel mogelijk</color> om {0} sterren te krijgen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Jouw beloningen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Toverdoos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Ontgrendel op level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: Voltooi de levels in één keer en krijg power-ups aan het begin van het volgende level!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Lvl {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Ontgrendel op
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Vol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Geen levens meer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Tijd tot volgend leven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Aanvullen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Krijgen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: SPELEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: AANVALLEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: VOLGENDE MAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "NIEUWE KAART \nVRIJGESPEELD!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: LEVEL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: Halverwege!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: Bijna klaar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: Speel een <color=#5cc300>nieuwe kaart</color> vrij door levels te winnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: Bezoek het in het volgende level!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: Stad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Piraten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Dinosauriërs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Mars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Winter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Sci-Fi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Eten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Level Voltooid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: Goed gedaan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Voltooid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Tijdelijk Evenement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Speciaal Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Enquêtetijd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Help ons de game te verbeteren. Doe mee aan een korte anonieme enquête
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: WIL JE DE GAME ECHT AFSLUITEN?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: Je moet dit eerst vrijspelen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'BELONING:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>GAME</size> \n BELONINGEN'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Level voltooid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: Kaart van {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Winkel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Gaten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Ontgrendel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Willekeurig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Klassiekers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Specials
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: Gekozen!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

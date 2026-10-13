@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_id
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: id
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: OLEH-OLEH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Selesaikan untuk menang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Selesai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: TUTUP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Makan Bola di setiap level!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Kumpulkan semua figur!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Buka hadiah besar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: Kota New York
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Hewan Pengerat Bahagia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: Kaos Cinta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Taksi Kuning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Gerobak Hot Dog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Banteng Uang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Jembatan Kabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Buaya Selokan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Wanita Kebebasan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: Kerajaan Kong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Tikus subway yang lucu ini membawa potongan pizza raksasa!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Kaos keren untuk saat kota terlalu dingin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: Kesempatanmu untuk berteriak "Ikuti mobil itu!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Resmi panas. Pasti bukan anjing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: Hewan spiritual investor. Gosok punggungnya untuk keberuntungan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Masih menunggu peningkatan nirkabel.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Buaya hijau yang berenang di dalam toilet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: Emoji selamat datang terbesar di dunia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Tidak mengamuk. Hanya jalan-jalan.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Camilan Kapal Pesiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Kerenyahan Sampah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Camilan Jalanan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Gigitan Seram
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Gigitan Tropis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Pemburu Laut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Camilan Pedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Tik Tok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Mega Menara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Senyum untuk kamera sebelum kita dimakan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Tempat sampah bau. Bahkan monster butuh serat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Tin tin! Pemberhentian berikutnya: perut monster!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Tengkorak lucu yang tersenyum sebelum gigitan terakhir!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Pohon yang indah. Bilang cheese sebelum hilang!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Hiu bergigi yang dimakan! Ironis sekali!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Gunung berapi pedas. Itu makan siang yang panas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Tik tok! Saatnya camilan untuk monster.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Ambil selfie cepat sebelum atapnya jatuh!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: OLEH-OLEH LENGKAP!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: BARU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: Kamu menerima {0} figur!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: AMBIL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: Suvenir minggu ini telah tiba! Kumpulkan semuanya untuk mendapatkan hadiah besar!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

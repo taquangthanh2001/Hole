@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_ko
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ko
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: 기념품
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: 완성하여 획득하기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: 완성됨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: 닫기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: 레벨에서 구슬을 먹어치우세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: 피규어를 모두 모으세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: 보상을 잠금 해제하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: 뉴욕시
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: 행복한 쥐
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: 러브 티셔츠
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: 노란 택시
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: 핫도그 수레
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: 돈의 황소
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: 케이블 다리
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: 하수구 악어
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: 자유의 여신
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: 콩의 제국
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: 이 귀여운 지하철 쥐가 거대한 피자 조각을 들고 있어요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: 도시가 너무 쌀쌀할 때 입기 좋은 멋진 셔츠.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: '"저 차를 따라가!"라고 외칠 기회예요.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: 인증된 핫(hot). 확실히 도그(dog)는 아님.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: 투자자의 수호 동물. 행운을 위해 등을 쓰다듬어 보세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: 아직도 무선 업그레이드를 기다리는 중.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: 변기 속으로 헤엄쳐 내려가는 초록 악어!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: 세계에서 가장 큰 환영 이모지.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: 난동이 아니에요. 그냥 관광 중.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: 크루즈 간식
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: 쓰레기 와작
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: 거리의 한입
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: 으스스한 한입
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: 열대의 한입
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: 바다의 사냥꾼
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: 매콤한 간식
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: 똑딱똑딱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: 메가 타워
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: 먹히기 전에 카메라를 보고 웃어요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: 냄새나는 쓰레기통. 괴물도 섬유질이 필요해요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: '빵빵! 다음 정류장: 괴물의 뱃속!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: 마지막 한입 전에 웃고 있는 익살스러운 해골!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: 예쁜 나무. 사라지기 전에 치즈~ 하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: 이빨 가득한 상어가 잡아먹혔어요! 아, 이런 아이러니가!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: 매콤한 화산. 완전 뜨거운 점심이네요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: 똑딱똑딱! 괴물의 간식 시간이에요.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: 지붕이 떨어지기 전에 얼른 셀카 한 장!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: 기념품 완성!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: 신규
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: 피규어 {0}개를 받았습니다!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: 수집
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: 이번 주 기념품이 도착했어요! 모두 모아서 큰 상품을 받으세요!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,25 @@
+fileFormatVersion: 2
+guid: afcf00b266b68bc4ebfcff6cd46f7223
+timeCreated: 1791776508
+licenseType: Free
+TrueTypeFontImporter:
+  serializedVersion: 4
+  externalObjects: {}
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - Liberation Sans
+  fallbackFontReferences: []
+  customCharacters:
+  fontRenderingMode: 0
+  output:
+    hasEmptyFontData: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData:
+  assetBundleName: 29617ab1ffd332b1aff9da01e0ba8d0c
+  assetBundleVariant:

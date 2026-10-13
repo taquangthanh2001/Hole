@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: WallRingOverlay_landmark
+  m_Shader: {fileID: 4800000, guid: 008c4e04da2dc1b449db8feec84fd681, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _WALL_RING_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 1998
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _DistortTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 2800000, guid: d3b00ec53e5d4344e8d3ec0ed8078492, type: 3}
+        m_Scale: {x: 17, y: 0.5}
+        m_Offset: {x: 0, y: 0}
+      _MaskTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _SecondTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _BillboardCylindrical: 0
+      _BillboardOn: 0
+      _BlackAlphaOn: 0
+      _Blendmode: 1
+      _ChannelTintOn: 0
+      _CullMode: 0
+      _DissolveAmount: 1
+      _DissolveOn: 0
+      _DissolveRedChannel: 0
+      _DissolveSmoothness: 0.05
+      _DistortOn: 0
+      _DstBlend: 1
+      _EdgeFadeContrast: 1
+      _EdgeFadePower: 2
+      _FadeHeight: 0.269
+      _FresnelOn: 0
+      _FresnelPower: 2
+      _Intensity: 1
+      _MaskOn: 0
+      _NoiseAmount: 0
+      _OverlayFadeHeight: 1
+      _SrcBlend: 5
+      _TintAlphaMode: 0
+      _TintNormalize: 0
+      _UseCustom: 0
+      _WRFadeHeight: 0.29
+      _WRWaveAmplitude: 0.176
+      _WRWaveFrequency: 1
+      _WRWaveSpeed: 1
+      _WallRingOn: 1
+      _WaveAmplitude: 0.176
+      _WaveFrequency: 1
+      _WaveSpeed: 1
+      _ZTest: 4
+      _ZWrite: 0
+    m_Colors:
+      _Color: {r: 0.7578583, g: 0.7235402, b: 0.5326457, a: 1}
+      _FresnelColor: {r: 1, g: 1, b: 1, a: 0}
+      _MainPanning: {r: 0, g: 0, b: 0, a: 0}
+      _OverlayColor: {r: 262144, g: 195648.88, b: 0, a: 1}
+      _SecondPanning: {r: 0, g: 0, b: 0, a: 0}
+      _ThirdPanning: {r: 0, g: 0, b: 0, a: 0}
+      _TintColorA: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorB: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorG: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorR: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

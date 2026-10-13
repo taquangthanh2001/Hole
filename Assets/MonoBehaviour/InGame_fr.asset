@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 754864128
+    m_Localized: Classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: Bataille
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: Partie Solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: Fais le meilleur score en {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: Soit le dernier trou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: Mange toute la map en moins de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: Rejoindre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Un trou peut manger un trou plus petit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: LEs objetsplus gros donnent plus de points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: Les potes avant les puits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: Tu peux manger n'importe quoi si tu es assez gros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: Si ça ne rentre pas, ne perds pas ton temps et passe à autre chose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: Elargis tes horizons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: Plus tu es gros, plus tu deviens gros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: Ce n'est pas le lieu pour les blagues "Ta mère est si grosse que..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: Commence petit, ton trou se dilatera petit à petit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: Bats toi avec gloire !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: Mange tout!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Battle Royale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "Mange,\nGrossis ton trou,\nAvale tes ennemis"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: Partie Solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: Mange le plus possible en moins de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2 mn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: Pour être le premier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: Utilise ton doigt pour bouger ton trou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: Go !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: Taille max
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: Taille {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: 'Joueurs: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: FIN DU TEMPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: MORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: VICTOIRE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0} pt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0} pts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: CONTINUER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: restant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "Tu as été mangé par\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: RECOMPENSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: Classement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: Score
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: Meilleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: 1er
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: 2e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: 3e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: 4e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: 5e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: 6e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: 7e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: 8e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: 9e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: 10e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: 11e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: 12e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: 13e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: 14e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: 15e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: 16e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: 17e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: 18e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: 19e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: 20e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: Chasse au trésor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: Trouve tous les coffres au trésor !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: Chasse au trésor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: Trouve tous les coffres au trésor avant tes adversaires !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: Non, merci !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: Pause dans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: Non, merci.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "Touche\npour\ncommencer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: Touche pour continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: attaquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: NIVEAU {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: Attention ! Ce niveau <br> est un peu plus <color=#FF705D>difficile !</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: DIFFICILE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: TRÈS DIFFICILE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: GRATUIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: Temps écoulé !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: Continuer à Jouer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: Obtiens {0} secondes supplémentaires et continue à jouer ce niveau !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: Mangé !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: REVIVRE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: Revis pour revenir et continuer à jouer !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: Gratuit !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: Abandonner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: Continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: 'Tu vas perdre :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Niv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: Sélectionne des Boosters pour commencer avec un avantage !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: OBTIENS x{0} GRATUITEMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: Modes de jeu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>Mange</color> pour <color=#FFC60B>grandir !</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>Mange tout</color> pour marquer des points et gagner'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: Objectif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "OBJECTIF \nATTEINT !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "Mange\nla tour"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: TEMPS BONUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: CONTINUER À JOUER <color=#FFC60B><size=150%>+{0} s</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: Niveau échoué
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: Réessayer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: ÉLIMINATION !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: DOUBLE ÉLIMINATION !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: TRIPLE ÉLIMINATION !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: ÉLIMINATION MULTIPLE !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: MÉGA ÉLIMINATION !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: ULTRA ÉLIMINATION !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: ÉLIMINATION MONSTRUEUSE !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: SÉRIE D'ÉLIMINATIONS !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: DÉCHAÎNEMENT !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: DOMINATION !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: INARRÊTABLE !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: EXCELLENT !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: 'Tes récompenses :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: Récupérer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: Récompense double !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: Volé à
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>Mange tout</color> jusqu''à obtenir <color=#0DE91B>{0} points</color> !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: '<color=yellow>Mange ces objets</color> pour gagner le niveau !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>Mange tout</color> pour gagner le niveau !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: Trouve et mange la <color=yellow>Grande Tour Brillante</color> !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: Touche pour passer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: Grandis jusqu'à la <color=yellow>Taille {0}</color> !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: Grandis jusqu'à la <color=yellow>Taille {0}</color> puis mange la Grande Tour !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Pack Skip'It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: Passe la pub.<br>Continue INSTANTANÉMENT !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: Glisse pour te déplacer, manger et <color=#FDEE4C>grandir</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Localized: T. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: Niveau {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: Quitter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: Continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: Ajoutez du temps extra pour continuer à jouer !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: Ressuscitez et continuez à jouer !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: Dévoré !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: Temps écoulé !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: 'Objectif :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: Marquez <color=#E65C00>{0}</color> points !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: Mangez tout !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: Niveau difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: Niveau très difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: Touchez l'écran et faites glisser <br> pour vous déplacer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: Mangez tout pour gagner le niveau !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: Mangez tous les <color=#E65C00>objectifs</color> !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: Mangez tout ce que vous pouvez pour marquer <color=#E65C00>{0}</color> points et gagner le niveau !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: Niveau {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: Niveau difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: Niveau très difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: Touche pour continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: Jouer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: 'Sélectionnez les Boosters :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: Agrandissement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: Temps Bonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: 'Objectifs :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: 'Objectifs :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: Continuer ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: Bien joué !
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

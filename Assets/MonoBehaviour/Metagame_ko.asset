@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_ko
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ko
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3228368069611523
+    m_Localized: 에일리언
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: 어몽
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: 볼
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: 박쥐
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: 맨배트
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: 블랙홀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: 대쉬
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: 루나
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: 진저 고양이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: 회색 고양이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: 가마솥
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: 광대
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: 클래식 구멍
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: 디아블로
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: 강아지
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: 드래곤
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: 엘프
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: 이모지
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: 프랑켄슈타인
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: 미스터 두꺼비
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: 유령
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: 진저브레드
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: 고질라
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: 분쇄기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: 하트
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: 고슴도치
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: 카와이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: 키티
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: 두더지
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: 미키
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: 에디
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: 판다
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: 미스터 피기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: 해적
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: 북극곰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: 똥
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: 퍼그
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: 너구리
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: 무지개
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: 불의 고리
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: 루돌프
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: 모래 벌레
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: 산타
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: 리플리
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: 해골
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: 눈송이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: 눈사람
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: 스파이더
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: 스피너
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: 나선
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: 갓파
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: 천둥
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: 토네이도
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: 뱀파이어
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: 모비
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: 백호
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: 레슬러
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: 얼
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: 잠금 해제
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: 랜덤
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: 선택됨!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368019279872
+    m_Localized: 홀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: 클래식 홀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: 잠금 해제된 홀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: 스페셜 홀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 767447040
+    m_Localized: 새 스킨 잠금 해제!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: 곰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: 고양이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: 소
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: 사슴
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: 코끼리
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: 기린
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: 말
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: 펭귄
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: 토끼
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: 뱀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: 거미
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: 늑대
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: 새 맵 잠금 해제!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: 상점
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: 홀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: 레벨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: 레벨을 완료하여 상자를 열어보세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: 레벨 상자 보상!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: 다른 사람보다 먼저 <color=#{1}>{0}개 레벨</color>을 클리어하고 멋진 보상을 받으세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: 멋진 보상을 받으세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: 레벨 플레이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: '<color={1}><size=78>{0}</size></color>위를 차지했습니다!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: 도시 레이스 곧 종료! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: 레이스 완료 및 🎁 획득까지 {0}개 레벨 남았습니다!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: 레벨 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: 종료됨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: 도시 레이스 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: 서두르세요! {0}이(가) 레벨 레이스에서 곧 따라잡습니다! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: 레벨 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: 다른 플레이어 공격
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: 무작위 플레이어 공격 시작
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: 그들의 맵 공격
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: 전리품을 획득하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: '{0}의 맵'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: 획득한 전리품
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: 좋아요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: 훌륭해요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: 완벽해요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: '<color=#ffc107>최대한 빠르게</color> 레벨을 완료하고 별 {0}개를 획득하세요!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: 보상
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: 매직 박스
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: 레벨 {0}에서 잠금 해제
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: 첫 시도에 레벨을 클리어하고 다음 레벨 시작 시 파워업을 받으세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: 레벨 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: 잠금 해제
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: 가득 참
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: 생명 소진
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: 다음 생명까지
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: 충전
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: 획득
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: 플레이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: 공격
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: 다음 맵
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "새 맵 \n잠금 해제!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: 레벨 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: 절반 왔어요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: 거의 다 왔어요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: 레벨에서 승리해 <color=#5cc300>새 맵</color>을 잠금 해제하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: 다음 레벨에서 방문하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: 도시
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: 해적
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: 공룡
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: 화성
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: 겨울
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: SF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: 음식
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: 레벨 성공
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: 잘했어요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: 레벨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: 완료
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: 한정 시간 이벤트
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: 스페셜 레벨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: 설문조사 시간
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: 더 나은 게임을 만들 수 있도록 도와주세요. 짧은 익명 설문조사에 참여해 주세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: 정말 게임을 종료하시겠습니까?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: 먼저 잠금을 해제해야 합니다!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: '보상:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>게임</size> \n 보상'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: 레벨 완료
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: '{0}의 맵'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: 홈
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: 상점
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: 홀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: 클래식
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: 스페셜
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

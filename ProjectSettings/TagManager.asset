@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - PipeBottom
+  - PipeCore
+  - FallingObject
+  - PipeDestroy
+  - HoleTrigger
+  - FxTemporaire
+  - Ground
+  - Collectable
+  - Giftcar
+  - Creature
+  - NewHomeCamera
+  - MapBounds
+  - HoleMove
+  - PipeEatingStart
+  - InfiniteTowerGround
+  - InfiniteTowerAvoid
+  - InfiniteTower
+  - LootLairFallingObject
+  - FallingObjectFleeingIgnore
+  - FallingObjectPeople
+  - TrainEater
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - OnGround
+  - HoleTriggers
+  - HoleColliders
+  - InHole
+  - HoleOverlaps
+  - Ground
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - InGameAds
+  - InvisibleWall
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: UI_Old
+    uniqueID: 2548131727
+    locked: 0
+  - name: UI_02
+    uniqueID: 2927061305
+    locked: 0
+  - name: UI
+    uniqueID: 1816997929
+    locked: 0
+  m_RenderingLayers:
+  - Default

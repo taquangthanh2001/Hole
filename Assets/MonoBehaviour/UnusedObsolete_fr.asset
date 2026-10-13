@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UnusedObsolete_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: da8448f671da03f46b0c135354a5a71a, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 780029952
+    m_Localized: COULEURS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029953
+    m_Localized: Pseudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029954
+    m_Localized: Rang +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029955
+    m_Localized: MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029956
+    m_Localized: Super !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029957
+    m_Localized: Regarder une video pour commencer PLUS GROS ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029958
+    m_Localized: Sélectionner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029959
+    m_Localized: Modes de jeu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976192
+    m_Localized: Temps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976193
+    m_Localized: Amis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976194
+    m_Localized: Multijoueur local
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976195
+    m_Localized: Multijoueur local
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976196
+    m_Localized: Créer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976197
+    m_Localized: Nouvelle session
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976198
+    m_Localized: Session existante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170496
+    m_Localized: Retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170497
+    m_Localized: Prêt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170498
+    m_Localized: Pas prêt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170499
+    m_Localized: '{0} place restante'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170500
+    m_Localized: '{0} places restantes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170502
+    m_Localized: Aide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170503
+    m_Localized: Prêt ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170504
+    m_Localized: Taille +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170505
+    m_Localized: Meurtre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170506
+    m_Localized: Double meurtre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170507
+    m_Localized: Triple meurtre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170508
+    m_Localized: Quadruple meurtre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170509
+    m_Localized: Quintuple meurtre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170510
+    m_Localized: Sextuple meurtre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170511
+    m_Localized: Tueur en série
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170512
+    m_Localized: 'Tués: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170513
+    m_Localized: "Retour en jeu\ndans"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170514
+    m_Localized: TOTAL
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

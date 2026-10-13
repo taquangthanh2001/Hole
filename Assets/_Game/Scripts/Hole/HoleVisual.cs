@@ -1,0 +1,180 @@
+using UnityEngine;
+
+namespace HoleGame
+{
+    /// <summary>
+    /// Procedural hole visuals at unit radius (the root is scaled by radius):
+    /// stencil mask disc, dark interior tube, glowing rim. Also owns the ring of wall colliders.
+    /// </summary>
+    public class HoleVisual : MonoBehaviour
+    {
+        const int Segments = 48;
+        const int WallCount = 20;
+        const float Depth = 6f;     // interior tube depth at unit radius
+        const float RimWidth = 0.16f; // rim+glow width relative to radius
+
+        static Mesh s_disc, s_tube, s_ring;
+
+        Transform m_scaled;
+        Material m_interiorMat, m_rimMat;
+        Transform m_wallRoot;
+        BoxCollider[] m_walls;
+        float m_builtRadius = -1;
+
+        public void Build(Color color, Shader maskShader, Shader interiorShader, Shader rimShader)
+        {
+            EnsureMeshes();
+            m_scaled = new GameObject("Visual").transform;
+            m_scaled.SetParent(transform, false);
+
+            var mask = CreatePart("Mask", s_disc, new Material(maskShader));
+            mask.transform.localPosition = new Vector3(0, 0.14f, 0);
+
+            m_interiorMat = new Material(interiorShader);
+            m_interiorMat.SetColor("_TopColor", Color.Lerp(color, Color.black, 0.75f));
+            m_interiorMat.SetColor("_BottomColor", Color.black);
+            CreatePart("Interior", s_tube, m_interiorMat);
+
+            m_rimMat = new Material(rimShader);
+            m_rimMat.SetColor("_Color", color);
+            var rim = CreatePart("Rim", s_ring, m_rimMat);
+            rim.transform.localPosition = new Vector3(0, 0.16f, 0);
+
+            // Wall colliders: separate unscaled root so box sizes stay sane.
+            m_wallRoot = new GameObject("Walls").transform;
+            m_wallRoot.SetParent(transform, false);
+            m_walls = new BoxCollider[WallCount];
+            for (int i = 0; i < WallCount; i++)
+            {
+                var w = new GameObject("Wall" + i);
+                w.layer = GameLayers.HoleColliders;
+                w.transform.SetParent(m_wallRoot, false);
+                m_walls[i] = w.AddComponent<BoxCollider>();
+            }
+        }
+
+        GameObject CreatePart(string name, Mesh mesh, Material mat)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(m_scaled, false);
+            go.AddComponent<MeshFilter>().sharedMesh = mesh;
+            var mr = go.AddComponent<MeshRenderer>();
+            mr.sharedMaterial = mat;
+            mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            mr.receiveShadows = false;
+            return go;
+        }
+
+        public void SetRadius(float r, float groundY)
+        {
+            m_scaled.localScale = new Vector3(r, 1, r);
+            m_interiorMat.SetFloat("_GroundY", groundY);
+            m_interiorMat.SetFloat("_FadeDepth", 0.6f + r * 0.9f);
+            if (Mathf.Abs(r - m_builtRadius) < 0.02f) return;
+            m_builtRadius = r;
+
+            const float wallHeight = 60f;
+            const float thickness = 2f;
+            float segLen = 2f * Mathf.PI * r / WallCount * 1.15f;
+            for (int i = 0; i < WallCount; i++)
+            {
+                float a = i * Mathf.PI * 2f / WallCount;
+                var dir = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
+                var t = m_walls[i].transform;
+                t.localPosition = dir * (r + thickness * 0.5f) + Vector3.down * (wallHeight * 0.5f + 0.02f);
+                t.localRotation = Quaternion.LookRotation(dir);
+                m_walls[i].size = new Vector3(segLen, wallHeight, thickness);
+            }
+        }
+
+        public void SetVisible(bool visible)
+        {
+            m_scaled.gameObject.SetActive(visible);
+            m_wallRoot.gameObject.SetActive(visible);
+        }
+
+        public void SetColor(Color color)
+        {
+            m_rimMat.SetColor("_Color", color);
+            m_interiorMat.SetColor("_TopColor", Color.Lerp(color, Color.black, 0.75f));
+        }
+
+        static void EnsureMeshes()
+        {
+            if (s_disc) return;
+
+            // Disc (unit radius) for the stencil mask.
+            s_disc = new Mesh { name = "HoleDisc" };
+            var dv = new Vector3[Segments + 1];
+            var dt = new int[Segments * 3];
+            dv[0] = Vector3.zero;
+            for (int i = 0; i < Segments; i++)
+            {
+                float a = i * Mathf.PI * 2f / Segments;
+                dv[i + 1] = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
+                dt[i * 3] = 0;
+                dt[i * 3 + 1] = (i + 1) % Segments + 1;
+                dt[i * 3 + 2] = i + 1;
+            }
+            s_disc.vertices = dv;
+            s_disc.triangles = dt;
+            s_disc.RecalculateBounds();
+
+            // Tube: open cylinder from y=0 down to -Depth, plus a black floor.
+            s_tube = new Mesh { name = "HoleTube" };
+            var tv = new Vector3[(Segments + 1) * 2 + Segments + 1];
+            var tt = new System.Collections.Generic.List<int>();
+            for (int i = 0; i <= Segments; i++)
+            {
+                float a = i * Mathf.PI * 2f / Segments;
+                var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
+                tv[i * 2] = d;
+                tv[i * 2 + 1] = d + Vector3.down * Depth;
+            }
+            for (int i = 0; i < Segments; i++)
+            {
+                int a0 = i * 2, a1 = i * 2 + 1, b0 = i * 2 + 2, b1 = i * 2 + 3;
+                tt.AddRange(new[] { a0, b0, a1, a1, b0, b1 });
+            }
+            int floorCenter = (Segments + 1) * 2;
+            tv[floorCenter] = Vector3.down * Depth;
+            for (int i = 0; i < Segments; i++)
+            {
+                float a = i * Mathf.PI * 2f / Segments;
+                tv[floorCenter + 1 + i] = new Vector3(Mathf.Cos(a), -Depth, Mathf.Sin(a));
+            }
+            for (int i = 0; i < Segments; i++)
+                tt.AddRange(new[] { floorCenter, floorCenter + 1 + i, floorCenter + 1 + (i + 1) % Segments });
+            s_tube.vertices = tv;
+            s_tube.SetTriangles(tt, 0);
+            s_tube.RecalculateBounds();
+            s_tube.bounds = new Bounds(Vector3.down * Depth * 0.5f, new Vector3(2.2f, Depth + 1, 2.2f));
+
+            // Ring: inner radius 1, outer 1 + RimWidth*2 (solid band then glow). uv.x 0..1 across.
+            s_ring = new Mesh { name = "HoleRing" };
+            var rv = new Vector3[(Segments + 1) * 2];
+            var ruv = new Vector2[(Segments + 1) * 2];
+            var rt = new int[Segments * 6];
+            float outer = 1f + RimWidth * 2.2f;
+            for (int i = 0; i <= Segments; i++)
+            {
+                float a = i * Mathf.PI * 2f / Segments;
+                var d = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
+                rv[i * 2] = d * 0.985f;
+                rv[i * 2 + 1] = d * outer;
+                ruv[i * 2] = new Vector2(0, i / (float)Segments);
+                ruv[i * 2 + 1] = new Vector2(1, i / (float)Segments);
+            }
+            for (int i = 0; i < Segments; i++)
+            {
+                int a0 = i * 2, a1 = i * 2 + 1, b0 = i * 2 + 2, b1 = i * 2 + 3;
+                rt[i * 6] = a0; rt[i * 6 + 1] = a1; rt[i * 6 + 2] = b0;
+                rt[i * 6 + 3] = b0; rt[i * 6 + 4] = a1; rt[i * 6 + 5] = b1;
+            }
+            s_ring.vertices = rv;
+            s_ring.uv = ruv;
+            s_ring.triangles = rt;
+            s_ring.RecalculateBounds();
+        }
+    }
+}

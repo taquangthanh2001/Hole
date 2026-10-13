@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 775835648
+    m_Localized: Comprar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: RECOMPENSA DUPLA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Recompensas:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: Remove todos os anúncios forçados e ganha vantagens extra!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: reclamar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: COMPRAR IMPULSO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: BURACO MAIOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Começa o nível com <br> um Buraco Maior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: AREIA DO TEMPO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: A Areia do Tempo adiciona {0} segundos extra ao teu cronómetro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: Vamos começar o nível com um <color=green>Buraco Maior</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: Vamos começar o nível com <color=green>Areia do Tempo</color> para teres <br> <color=green>{0} segundos extra</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: Sem anúncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: recompensas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: Algo correu mal! Tenta novamente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: Obrigado pela tua compra!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: As compras foram restauradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: Falha ao restaurar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: GRATUITO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: Recompensas Obtidas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: Melhor Oferta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: Com os Skip'Its podes obter as recompensas sem ver os anúncios em vídeo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: Mais Popular!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Oferta única
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: Com os Skip'Its podes obter as recompensas sem ver os anúncios em vídeo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: Obtém {0} Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Sem energia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: Tempo até à próxima energia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Reabastecer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Obter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Maior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Areia do Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Moedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Energia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Gemas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Vidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Remover Anúncios Forçados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Remover Tempos de Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Jogar Offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: Volta mais tarde!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: '{0} insuficiente'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: OBTÉM JÁ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>remove anúncios forçados\ne tempos de pausa</size>\n+ joga offline + {0} <sprite={1}>!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: As Gemas tornam-se Moedas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: As compras com Gemas, como os Impulsos, vão agora usar Moedas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: As tuas {0} Gemas tornaram-se {1} Moedas - nada perdido!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Reclamar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Localized: Pacote insano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: Novo mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: Nova skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: Sem anúncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Ofertas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Pacotes de gemas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Pacotes de moedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: Comprado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Skins restauradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: Vamos começar o nível com um <color=#CC4800>buraco maior</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: Vamos começar o nível com <color=#CC4800>areia do tempo</color> para teres <color=#CC4800>{0} segundos extra</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Remover anúncios forçados <br> Jogar offline <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: Salta o anúncio de vídeo e recebe a recompensa!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: Melhor oferta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Jogar sem anúncios para sempre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Oferta Skip'it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Usa os <color=#FFDF48>Skip'its</color> para conseguires as recompensas sem veres os <color=#FFDF48>anúncios de vídeo</color>!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

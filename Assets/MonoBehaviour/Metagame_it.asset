@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_it
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 767447040
+    m_Localized: Nuovo aspetto sbloccato!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Orso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Gatto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: Mucca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Cervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Elefante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Giraffa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: Cavallo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Pinguino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Coniglio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Serpente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Ragno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Lupo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: Nuova mappa sbloccata!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: NEGOZIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: BUCHI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: livello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: Completa i livelli per aprire un forziere!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: Supera <color=#{1}>{0} livelli</color> prima degli altri per vincere ricompense fantastiche!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: Vinci ricompense fantastiche!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Gioca i livelli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: Hai vinto il <color={1}><size=78>{0} </size></color>posto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: La Gara di città termina presto! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: Ti restano {0} livelli per completare la gara e ottenere un 🎁!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Terminato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: Gara di città 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: Sbrigati! {0} è sul punto di raggiungerti nella Gara dei Livelli! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Livello {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Attacca altri giocatori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Inizia l'attacco di un giocatore a caso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Attacca la loro mappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: Prendi il loro bottino!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: Mappa di {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: Hai rubato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: Fantastico!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: Eccellente!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: Perfetto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: Completa il livello <color=#ffc107>il più velocemente possibile</color> per ottenere {0} stelle!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Le tue ricompense
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Scatola magica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Sbloccato al livello {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: Supera i livelli al primo tentativo per ottenere potenziamenti all'inizio del livello successivo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Liv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Sblocca a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Pieno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Vite finite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Tempo per la prossima vita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Ricarica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Ottieni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: GIOCA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: ATTACCA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: MAPPA SUCCESSIVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "NUOVA MAPPA \nSBLOCCATA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: LIVELLO {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: A metà strada!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: Ci sei quasi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: Sblocca una <color=#5cc300>nuova mappa</color> vincendo livelli!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: Visitala nel prossimo livello!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: Città
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Pirati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Dinosauri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Marte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Inverno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Fantascienza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Cibo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368019279872
+    m_Localized: BUCHI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Classiche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: Sbloccati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: Speciali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611523
+    m_Localized: Alieno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Palla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Pipistrello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: ManBat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Buco Nero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Gatto Rosso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Gatto Grigio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Calderone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Pagliaccio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Buco Classico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Cane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Drago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Elfo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: Sig. Rospo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Fantasma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Pan di Zenzero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Tritacarne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Cuore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Riccio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Gattino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Talpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: Sig. Porcello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Pirata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: Orso Polare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Pupù
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Carlino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Procione
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Arcobaleno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Anello di Fuoco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Verme della Sabbia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Babbo Natale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Teschio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Fiocco di Neve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Pupazzo di Neve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Ragno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Girandola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Spirale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Tuono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Vampiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: Tigre Bianca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Lottatore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Livello raggiunto con successo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: Ben fatto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Livello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Completato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Evento a tempo limitato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Livello speciale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Tempo di sondaggio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Aiutaci a migliorare il gioco. Partecipa a un breve sondaggio anonimo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: VUOI DAVVERO SMETTERE DI GIOCARE?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: Prima devi sbloccarlo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'RICOMPENSA:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>GIOCO</size> \n RICOMPENSE'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Livello completato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: Mappa di {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: Ricompensa forziere livello!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Livello {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Negozio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Buchi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Sblocca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Casuale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Classici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Speciali
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: Scelto!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

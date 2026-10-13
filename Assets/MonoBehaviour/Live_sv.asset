@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_sv
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: sv
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: En för hålet, hålet för en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Var en seriemördare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Rymning från djurparken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Nå silverrangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Nå guldrangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Nå diamantrangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Nå platinarangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Nå mästarrangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Nå den sista rangen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Spela igen imorgon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Spela {X} dagar i rad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Få {X} poäng i klassiskt läge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Ät {X} personer i klassiskt läge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Ät {X} bilar i klassiskt läge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Ät {X} byggnader i klassiskt läge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Ät {X} poliser i klassiskt läge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Sluta ett klassiskt spel på förstaplatsen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Döda {X} hål i klassiskt läge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Nå maxstorleken {X} gånger i klassiskt läge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: STARTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Varaktighet:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Slutar om:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Den här turneringen är slut!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: SAMLA IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: FORTSÄTT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Spöken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Hönor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Noter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Vattenmeloner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: UFO:n
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Ankor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Robotar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: DU ÄR VINNAREN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Ät {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Få fler {0} än andra spelare!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} har precis gått om dig!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: Eventet är tillgängligt! Gå med nu för att vinna priser!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: Eventet är slut. Kolla dina resultat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: Eventet slutar snart. Du kan fortfarande vinna det!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TURNERINGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Vinn fantastiska belöningar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Tryck för att fortsätta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Spela banor för att äta <color=#3285FF>{0}</color> och tävla med andra spelare om fantastiska belöningar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Gå med!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Klart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'RANG: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Börjar om
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: SPÖKTID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: LABBHÖNSJAKT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: KONSERTTURNÉ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: VATTENMELONFEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: UTOMJORDISK INVASION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: KVACKATTACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: A.I.-ÖVERTAGANDE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: Hole Escape slutar snart! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Skynda dig och ta ditt stora pris! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'Hole Escape är nästan slut! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Spela en bana till! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Börja med {0} spelare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Klara {0} banor i rad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Vinn din delade belöning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: Hålet äter upp dig om du misslyckas med en bana. Klara {0} banor i rad för att få det stora priset!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Söker spelare på din nivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Klara <color=#2c5bd3>{0}</color> banor i rad för att få ett stort pris!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Banor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Spelare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Storvinst!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Grattis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Du vinner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: Myntbelöningen delas mellan {0} vinnare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Klara <color=#2c5bd3>{0}</color> banor i rad för att få ett stort pris!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Du har blivit uppäten av hålet!<br>Nästa utmaning börjar om:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: Utmaningen har avslutats.<br>Lycka till nästa gång!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Avslutad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Bana {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Starta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Hämta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: '{0} banor kvar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Du har förlorat utmaningen.<br>Bättre lycka nästa gång!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'Eventet börjar om:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Raketer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: HÄMND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: BYT MOTSTÅNDARE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: HÄMND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Ta <b>Hämnd</b> genom att spela \n<b>Attacknivåer</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Motståndare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: för <b>{0}</b> sedan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: HÄMND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: VÄLJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Attackerade dig <b>{0}</b> gånger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Attackerade dig \n<b>{0}</b> gånger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ATTACKERA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Annonsfri boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: Nya <color=#00E5FF>Annonsfria boostar</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Vinn en <color=#00E5FF>Annonsfri boost</color><br>genom att klara Hole Escape!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Tjäna en<br>Annonsfri boost!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Klara <color=#2c5bd3>{0} nivåer</color> i rad för att få ett stort pris och en {1} minuters <color=#2c5bd3>Annonsfri boost!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Vinn din del av {0} och en {1} minuters <color=#FDEE4C>Annonsfri boost</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Medan Annonsfri boost är aktiv kan du spela utan annonspauser!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

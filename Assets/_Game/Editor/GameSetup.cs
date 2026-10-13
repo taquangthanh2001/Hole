@@ -1,0 +1,726 @@
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.UI;
+
+namespace HoleGame.EditorTools
+{
+    /// <summary>
+    /// One-click project setup: layers, URP pipeline with the ground stencil pass, level database,
+    /// the Game scene (camera, managers, full UI) and build settings. Safe to re-run.
+    /// </summary>
+    public static class GameSetup
+    {
+        const string Root = "Assets/_Game";
+        const string ScenePath = Root + "/Scenes/Game.unity";
+        const string LevelsPath = Root + "/Data/Levels.asset";
+        const string PipelinePath = Root + "/Rendering/GamePipeline.asset";
+        const string RendererPath = Root + "/Rendering/GameRenderer.asset";
+
+        [MenuItem("Tools/Hole Game/1. Setup Everything", priority = 0)]
+        public static void SetupEverything()
+        {
+            SetupLayers();
+            SetupPipeline();
+            var levels = SetupLevels(true);
+            BuildScene(levels);
+            SetupBuildSettings(levels);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[GameSetup] Done. Open Assets/_Game/Scenes/Game.unity and press Play.");
+        }
+
+        [MenuItem("Tools/Hole Game/Reset Player Progress")]
+        static void ResetProgress()
+        {
+            PlayerPrefs.DeleteKey("hole.unlocked");
+            PlayerPrefs.DeleteKey("hole.coins");
+            PlayerPrefs.Save();
+            Debug.Log("[GameSetup] Progress reset: back to level 1, 0 coins.");
+        }
+
+        [MenuItem("Tools/Hole Game/Unlock All Levels")]
+        static void UnlockAll()
+        {
+            PlayerPrefs.SetInt("hole.unlocked", 999);
+            PlayerPrefs.Save();
+        }
+
+        // ------------------------------------------------------------------ layers
+
+        [MenuItem("Tools/Hole Game/Setup Layers")]
+        public static void SetupLayers()
+        {
+            var tm = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/TagManager.asset")[0]);
+            var layers = tm.FindProperty("layers");
+            void Set(int i, string n)
+            {
+                var p = layers.GetArrayElementAtIndex(i);
+                if (p.stringValue != n) p.stringValue = n;
+            }
+            Set(GameLayers.OnGround, "OnGround");
+            Set(GameLayers.HoleColliders, "HoleColliders");
+            Set(GameLayers.InHole, "InHole");
+            Set(GameLayers.Ground, "Ground");
+            tm.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // ------------------------------------------------------------------ rendering
+
+        [MenuItem("Tools/Hole Game/Setup Render Pipeline")]
+        public static void SetupPipeline()
+        {
+            EnsureFolder(Root + "/Rendering");
+            var data = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(RendererPath);
+            if (!data)
+            {
+                data = ScriptableObject.CreateInstance<UniversalRendererData>();
+                AssetDatabase.CreateAsset(data, RendererPath);
+            }
+            int groundMask = 1 << GameLayers.Ground;
+            data.opaqueLayerMask = ~groundMask;
+            data.transparentLayerMask = ~groundMask;
+
+            // Remove old features we created, then add fresh ones.
+            foreach (var f in data.rendererFeatures.ToList())
+                if (f && f.name.StartsWith("Ground"))
+                {
+                    data.rendererFeatures.Remove(f);
+                    Object.DestroyImmediate(f, true);
+                }
+            data.rendererFeatures.RemoveAll(f => !f);
+            AddGroundFeature(data, "GroundOpaque", RenderPassEvent.AfterRenderingOpaques, RenderQueueType.Opaque, groundMask);
+            AddGroundFeature(data, "GroundTransparent", RenderPassEvent.AfterRenderingTransparents, RenderQueueType.Transparent, groundMask);
+            SyncFeatureMap(data);
+            EditorUtility.SetDirty(data);
+
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(PipelinePath);
+            if (!pipeline)
+            {
+                pipeline = UniversalRenderPipelineAsset.Create(data);
+                AssetDatabase.CreateAsset(pipeline, PipelinePath);
+            }
+            pipeline.supportsHDR = false;
+            pipeline.msaaSampleCount = 2;
+            pipeline.renderScale = 1f;
+            pipeline.shadowDistance = 40f;
+            pipeline.supportsCameraDepthTexture = false;
+            pipeline.supportsCameraOpaqueTexture = false;
+            var so = new SerializedObject(pipeline);
+            so.FindProperty("m_MainLightShadowsSupported").boolValue = false;
+            so.FindProperty("m_AdditionalLightsRenderingMode").intValue = 0;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(pipeline);
+
+            GraphicsSettings.defaultRenderPipeline = pipeline;
+            int current = QualitySettings.GetQualityLevel();
+            for (int i = 0; i < QualitySettings.names.Length; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.renderPipeline = pipeline;
+            }
+            QualitySettings.SetQualityLevel(current, false);
+            AssetDatabase.SaveAssets();
+        }
+
+        static void AddGroundFeature(UniversalRendererData data, string name, RenderPassEvent evt, RenderQueueType queue, int mask)
+        {
+            var ro = ScriptableObject.CreateInstance<RenderObjects>();
+            ro.name = name;
+            ro.settings.passTag = name;
+            ro.settings.Event = evt;
+            ro.settings.filterSettings.RenderQueueType = queue;
+            ro.settings.filterSettings.LayerMask = mask;
+            ro.settings.stencilSettings.overrideStencilState = true;
+            ro.settings.stencilSettings.stencilReference = 1;
+            ro.settings.stencilSettings.stencilCompareFunction = CompareFunction.NotEqual;
+            ro.settings.stencilSettings.passOperation = StencilOp.Keep;
+            ro.settings.stencilSettings.failOperation = StencilOp.Keep;
+            ro.settings.stencilSettings.zFailOperation = StencilOp.Keep;
+            AssetDatabase.AddObjectToAsset(ro, data);
+            data.rendererFeatures.Add(ro);
+        }
+
+        static void SyncFeatureMap(UniversalRendererData data)
+        {
+            var so = new SerializedObject(data);
+            var map = so.FindProperty("m_RendererFeatureMap");
+            map.ClearArray();
+            for (int i = 0; i < data.rendererFeatures.Count; i++)
+            {
+                AssetDatabase.TryGetGUIDAndLocalFileIdentifier(data.rendererFeatures[i], out _, out long id);
+                map.InsertArrayElementAtIndex(i);
+                map.GetArrayElementAtIndex(i).longValue = id;
+            }
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // ------------------------------------------------------------------ levels
+
+        struct L
+        {
+            public string Scene, Name; public float Time, Skill; public int Goal, Bots, BotLevel, Coins;
+            public L(string scene, string name, int goal, float time, int bots, float skill, int botLevel, int coins)
+            { Scene = scene; Name = name; Goal = goal; Time = time; Bots = bots; Skill = skill; BotLevel = botLevel; Coins = coins; }
+        }
+
+        static readonly L[] DefaultLevels =
+        {
+            //     scene                       name              goal  time bots skill botLvl coins
+            new L("S_Diego_City001",          "Downtown",        200, 100, 2, 0.25f, 1,  40),
+            new L("S_Adria_Alley3",           "Back Alley",      200, 100, 3, 0.30f, 1,  50),
+            new L("S_Nacho_Restaurant",       "Taco Town",       210, 110, 3, 0.35f, 1,  50),
+            new L("S_Aleksandr_UFO_NEW",      "UFO Square",      240, 110, 3, 0.40f, 1,  60),
+            new L("S_Adria_Casual",           "Riverside",       250, 120, 4, 0.40f, 1,  60),
+            new L("M_FTUE_01",                "Main Street",     260, 120, 4, 0.45f, 1,  70),
+            new L("City_Rebalanced_01",       "Restaurant Row",  330, 130, 4, 0.45f, 1,  70),
+            new L("M_DemoDay",                "Demo Day",        300, 130, 5, 0.50f, 2,  80),
+            new L("M_VroomService",           "Vroom Service",   380, 140, 5, 0.50f, 2,  80),
+            new L("M_LittleVenice",           "Little Venice",   250, 140, 5, 0.55f, 2,  90),
+            new L("M_BeachPlease",            "Beach Please",    500, 150, 5, 0.55f, 2,  90),
+            new L("M_Eduardo_Medium01",       "The Archives",    380, 150, 5, 0.60f, 2, 100),
+            new L("M_Aleksandr_City",         "Traffic Jam",     450, 150, 6, 0.60f, 2, 100),
+            new L("M_Lawn&Order",             "Lawn & Order",    330, 160, 6, 0.65f, 2, 110),
+            new L("Residental_Area",          "Suburbs",         320, 160, 6, 0.65f, 3, 110),
+            new L("S_Sandwiched",             "Sandwiched",      450, 160, 6, 0.70f, 3, 120),
+            new L("M_Diego_City",             "Big Downtown",    550, 170, 6, 0.70f, 3, 120),
+            new L("S_PyramidScheme",          "Pyramid Scheme",  470, 170, 7, 0.75f, 3, 130),
+            new L("L_Aleksandr_City_Islands", "City Islands",    600, 180, 7, 0.75f, 3, 130),
+            new L("L_Adria_Kaiju",            "Kaiju Attack",    560, 180, 7, 0.80f, 3, 150),
+            new L("City_Rebalanced_02",       "Metropolis",      400, 150, 7, 0.90f, 4, 200),
+        };
+
+        [MenuItem("Tools/Hole Game/Reset Level Database")]
+        static void ResetLevelsMenu() { var db = SetupLevels(true); AssetDatabase.SaveAssets(); SetupBuildSettings(db); }
+
+        static LevelDatabase SetupLevels(bool overwrite)
+        {
+            EnsureFolder(Root + "/Data");
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
+            if (!db)
+            {
+                db = ScriptableObject.CreateInstance<LevelDatabase>();
+                AssetDatabase.CreateAsset(db, LevelsPath);
+                overwrite = true;
+            }
+            if (overwrite)
+            {
+                db.Levels = DefaultLevels.Where(l => FindScene(l.Scene) != null).Select(l => new LevelDef
+                {
+                    SceneName = l.Scene, DisplayName = l.Name, Goal = l.Goal, TimeLimit = l.Time,
+                    Bots = l.Bots, BotSkill = l.Skill, BotStartLevel = l.BotLevel, CoinReward = l.Coins,
+                }).ToList();
+                EditorUtility.SetDirty(db);
+            }
+            return db;
+        }
+
+        static string FindScene(string name)
+        {
+            return AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes" })
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .FirstOrDefault(p => System.IO.Path.GetFileNameWithoutExtension(p) == name);
+        }
+
+        static void SetupBuildSettings(LevelDatabase db)
+        {
+            var scenes = new List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(ScenePath, true) };
+            foreach (var l in db.Levels)
+            {
+                var p = FindScene(l.SceneName);
+                if (p != null && scenes.All(s => s.path != p)) scenes.Add(new EditorBuildSettingsScene(p, true));
+            }
+            EditorBuildSettings.scenes = scenes.ToArray();
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+            PlayerSettings.productName = "Hole Eater";
+            PlayerSettings.runInBackground = true;
+        }
+
+        // ------------------------------------------------------------------ scene
+
+        static TMP_FontAsset s_font;
+        static Sprite s_rounded, s_circle, s_bg;
+
+        [MenuItem("Tools/Hole Game/Rebuild Game Scene")]
+        public static void RebuildSceneOnly() => BuildScene(SetupLevels(false));
+
+        static void BuildScene(LevelDatabase levels)
+        {
+            if (!levels) levels = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
+            Debug.Log($"[GameSetup] Building scene with level db: {(levels ? levels.Levels.Count + " levels" : "NULL")}");
+            EnsureFolder(Root + "/Scenes");
+            s_font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset");
+            if (!s_font) s_font = TMP_Settings.defaultFontAsset;
+            s_rounded = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+            s_circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+            s_bg = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Background.psd");
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            // NewScene unloads unused assets, so re-fetch everything loaded before it.
+            levels = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
+            s_font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset");
+            if (!s_font) s_font = TMP_Settings.defaultFontAsset;
+
+            // Camera
+            var camGo = new GameObject("Main Camera");
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.22f, 0.42f, 0.78f);
+            cam.fieldOfView = 42f;
+            cam.nearClipPlane = 0.5f;
+            cam.farClipPlane = 600f;
+            camGo.AddComponent<UniversalAdditionalCameraData>();
+            var follow = camGo.AddComponent<FollowCamera>();
+            camGo.AddComponent<OccluderFader>();
+            camGo.transform.position = new Vector3(0, 30, -20);
+            camGo.transform.rotation = Quaternion.Euler(56, 0, 0);
+
+            // Managers
+            var holesGo = new GameObject("HoleManager");
+            var holes = holesGo.AddComponent<HoleManager>();
+            SetRef(holes, "m_maskShader", Shader.Find("HoleGame/HoleMask"));
+            SetRef(holes, "m_interiorShader", Shader.Find("HoleGame/HoleInterior"));
+            SetRef(holes, "m_rimShader", Shader.Find("HoleGame/HoleRim"));
+
+            var es = new GameObject("EventSystem");
+            es.AddComponent<EventSystem>();
+            es.AddComponent<StandaloneInputModule>();
+
+            // Canvas
+            var canvasGo = new GameObject("Canvas", typeof(RectTransform));
+            var canvas = canvasGo.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvasGo.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0f;
+            canvasGo.AddComponent<GraphicRaycaster>();
+            var cr = (RectTransform)canvasGo.transform;
+
+            var (hudRoot, hud, overlay, joystick) = BuildHUD(cr);
+            var home = BuildHome(cr);
+            var result = BuildResult(cr);
+            var (loading, loadingText) = BuildLoading(cr);
+
+            var audioGo = new GameObject("Audio");
+            var audio = audioGo.AddComponent<AudioManager>();
+            audioGo.AddComponent<AudioListener>();
+            SetRef(audio, "m_music", Clip("Groove.ogg"));
+            SetRefs(audio, "m_swallowSmall", new Object[] { Clip("Swallow_Small_1.wav"), Clip("Swallow_Small_2.wav"), Clip("Swallow_Small_3.wav"), Clip("Swallow_Small_4.wav") });
+            SetRef(audio, "m_swallowBig", Clip("Landmark_swallow.wav"));
+            SetRef(audio, "m_sizeUp", Clip("Size_Up.wav"));
+            SetRef(audio, "m_kill", Clip("KillSwallow.wav"));
+            SetRef(audio, "m_eaten", Clip("Defeat.wav"));
+            SetRef(audio, "m_win", Clip("Victory.ogg"));
+            SetRef(audio, "m_lose", Clip("Game_Over.ogg"));
+            SetRef(audio, "m_click", Clip("UI_Click.wav"));
+            SetRef(audio, "m_tick", Clip("Timer_Tick.wav"));
+            SetRef(audio, "m_coin", Clip("collect_coin.wav"));
+
+            var gmGo = new GameObject("GameManager");
+            var gm = gmGo.AddComponent<GameManager>();
+            SetRef(gm, "m_levels", levels);
+            SetRef(gm, "m_holes", holes);
+            SetRef(gm, "m_camera", follow);
+            SetRef(gm, "m_hud", hud);
+            SetRef(gm, "m_overlay", overlay);
+            SetRef(gm, "m_joystick", joystick);
+            SetRef(gm, "m_home", home);
+            SetRef(gm, "m_result", result);
+            SetRef(gm, "m_hudRoot", hudRoot);
+            SetRef(gm, "m_loading", loading);
+            SetRef(gm, "m_loadingText", loadingText);
+            SetRefs(gm, "m_vatMaterials", AssetDatabase.FindAssets("t:Material", new[] { "Assets/Material" })
+                .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<Material>)
+                .Where(m => m && m.IsKeywordEnabled("_MS_USE_VAT")).Cast<Object>().ToArray());
+
+            EditorSceneManager.SaveScene(scene, ScenePath);
+        }
+
+        static (GameObject, GameHUD, WorldOverlay, FloatingJoystick) BuildHUD(RectTransform parent)
+        {
+            var root = Stretch("HUD", parent);
+            var hud = root.gameObject.AddComponent<GameHUD>();
+
+            // Joystick area (bottom-most so everything else draws on top).
+            var area = Stretch("JoystickArea", root);
+            var areaImg = area.gameObject.AddComponent<Image>();
+            areaImg.color = new Color(0, 0, 0, 0);
+            var baseRt = ImageRect("Base", area, s_circle, new Color(1, 1, 1, 0.22f), new Vector2(0, -620), new Vector2(250, 250));
+            var knob = ImageRect("Knob", baseRt, s_circle, new Color(1, 1, 1, 0.9f), Vector2.zero, new Vector2(110, 110));
+            var joystick = area.gameObject.AddComponent<FloatingJoystick>();
+            SetRef(joystick, "m_base", baseRt);
+            SetRef(joystick, "m_knob", knob);
+
+            // World overlay (labels, popups, arrows).
+            var overlayRt = Stretch("WorldOverlay", root);
+            var overlay = overlayRt.gameObject.AddComponent<WorldOverlay>();
+            var label = new GameObject("LabelTemplate", typeof(RectTransform)).GetComponent<RectTransform>();
+            label.SetParent(overlayRt, false);
+            label.sizeDelta = new Vector2(220, 90);
+            var name = Text("Name", label, "Bot", 30, Color.white, new Vector2(0, 24), new Vector2(300, 40));
+            name.outlineWidth = 0.2f;
+            var bar = ImageRect("Bar", label, s_rounded, new Color(0, 0, 0, 0.45f), new Vector2(0, -8), new Vector2(130, 16));
+            bar.GetComponent<Image>().type = Image.Type.Sliced;
+            var fill = ImageRect("Fill", bar, s_rounded, new Color(1f, 0.75f, 0.15f), Vector2.zero, Vector2.zero);
+            Fill(fill);
+            MakeFilled(fill.GetComponent<Image>());
+            var size = Text("Size", label, "Size 1", 26, Color.white, new Vector2(0, -36), new Vector2(200, 34));
+            size.outlineWidth = 0.2f;
+            var popup = Text("PopupTemplate", overlayRt, "+1", 44, Color.white, Vector2.zero, new Vector2(200, 60));
+            popup.fontStyle = FontStyles.Bold;
+            popup.outlineWidth = 0.25f;
+            var arrowSprite = LoadSprite("Assets/Sprite/Icon_Arrow.asset") ?? s_circle;
+            var arrow = ImageRect("ArrowTemplate", overlayRt, arrowSprite, Color.white, Vector2.zero, new Vector2(58, 58));
+            SetRef(overlay, "m_labelTemplate", label);
+            SetRef(overlay, "m_popupTemplate", popup);
+            SetRef(overlay, "m_arrowTemplate", arrow);
+            foreach (var g in overlayRt.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+
+            // Top bar
+            var top = Anchored("TopBar", root, new Vector2(0.5f, 1f), new Vector2(0, -150), new Vector2(1040, 250));
+            var lvlBadge = ImageRect("LevelBadge", top, s_rounded, new Color(0.1f, 0.12f, 0.25f, 0.75f), new Vector2(-400, 85), new Vector2(200, 62));
+            lvlBadge.GetComponent<Image>().type = Image.Type.Sliced;
+            var levelText = Text("Text", lvlBadge, "LEVEL 1", 30, Color.white, Vector2.zero, new Vector2(190, 60));
+            levelText.fontStyle = FontStyles.Bold;
+
+            var clockSprite = LoadSprite("Assets/Sprite/Icon_Clock.asset") ?? s_circle;
+            var clock = ImageRect("ClockIcon", top, clockSprite, new Color(0.3f, 0.9f, 0.3f), new Vector2(-70, 85), new Vector2(54, 54));
+            var timer = Text("Timer", top, "02:00", 48, Color.white, new Vector2(40, 85), new Vector2(170, 64));
+            timer.fontStyle = FontStyles.Bold;
+            timer.outlineWidth = 0.2f;
+
+            var skullSprite = LoadSprite("Assets/Sprite/Skull.asset") ?? s_circle;
+            ImageRect("SkullIcon", top, skullSprite, Color.white, new Vector2(330, 85), new Vector2(54, 54));
+            var kills = Text("Kills", top, "0", 44, Color.white, new Vector2(400, 85), new Vector2(90, 64));
+            kills.alignment = TextAlignmentOptions.MidlineLeft;
+            kills.outlineWidth = 0.2f;
+
+            var scoreLabel = Text("ScoreLabel", top, "SCORE", 34, Color.white, new Vector2(0, 22), new Vector2(300, 44));
+            scoreLabel.fontStyle = FontStyles.Bold;
+            scoreLabel.outlineWidth = 0.2f;
+            var scoreBg = ImageRect("ScoreBar", top, s_rounded, new Color(0.08f, 0.1f, 0.2f, 0.8f), new Vector2(0, -32), new Vector2(980, 50));
+            scoreBg.GetComponent<Image>().type = Image.Type.Sliced;
+            var scoreFill = ImageRect("Fill", scoreBg, s_rounded, new Color(0.45f, 0.95f, 0.25f), Vector2.zero, Vector2.zero);
+            Fill(scoreFill, 5);
+            MakeFilled(scoreFill.GetComponent<Image>());
+            var scoreText = Text("ScoreText", scoreBg, "0/500", 32, Color.white, new Vector2(-20, 0), new Vector2(940, 50));
+            scoreText.alignment = TextAlignmentOptions.MidlineRight;
+            scoreText.fontStyle = FontStyles.Bold;
+            scoreText.outlineWidth = 0.25f;
+
+            // Hint
+            var hint = Anchored("Hint", root, new Vector2(0.5f, 1f), new Vector2(0, -330), new Vector2(1000, 90));
+            var hintBg = hint.gameObject.AddComponent<Image>();
+            hintBg.sprite = s_rounded;
+            hintBg.type = Image.Type.Sliced;
+            hintBg.color = new Color(0, 0, 0, 0.55f);
+            var hintGroup = hint.gameObject.AddComponent<CanvasGroup>();
+            var hintText = Text("Text", hint, "Eat everything!", 36, Color.white, Vector2.zero, new Vector2(960, 86));
+            hintText.fontStyle = FontStyles.Bold;
+
+            // Center messages
+            var streak = Text("Streak", root, "DOUBLE KILL!", 96, Color.white, new Vector2(0, 360), new Vector2(1000, 130));
+            streak.fontStyle = FontStyles.Bold | FontStyles.Italic;
+            streak.outlineWidth = 0.3f;
+            streak.outlineColor = new Color32(30, 20, 60, 255);
+            var subStreak = Text("SubStreak", root, "You ate Bot", 44, new Color(1f, 0.9f, 0.4f), new Vector2(0, 270), new Vector2(1000, 70));
+            subStreak.outlineWidth = 0.25f;
+            var banner = Text("Banner", root, "LEVEL COMPLETE!", 100, new Color(1f, 0.85f, 0.2f), new Vector2(0, 80), new Vector2(1040, 160));
+            banner.fontStyle = FontStyles.Bold;
+            banner.outlineWidth = 0.3f;
+            banner.outlineColor = new Color32(90, 40, 0, 255);
+            var respawn = Text("Respawn", root, "Respawning in 3...", 50, Color.white, new Vector2(0, -120), new Vector2(1000, 80));
+            respawn.outlineWidth = 0.25f;
+            foreach (var t in new[] { streak, subStreak, banner, respawn }) t.raycastTarget = false;
+            foreach (var g in top.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+            foreach (var g in hint.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+
+            SetRef(hud, "m_levelText", levelText);
+            SetRef(hud, "m_timerText", timer);
+            SetRef(hud, "m_killsText", kills);
+            SetRef(hud, "m_scoreFill", scoreFill.GetComponent<Image>());
+            SetRef(hud, "m_scoreText", scoreText);
+            SetRef(hud, "m_hint", hintGroup);
+            SetRef(hud, "m_hintText", hintText);
+            SetRef(hud, "m_streakText", streak);
+            SetRef(hud, "m_subStreakText", subStreak);
+            SetRef(hud, "m_bannerText", banner);
+            SetRef(hud, "m_respawnText", respawn);
+            SetRef(hud, "m_timerIcon", clock.GetComponent<Image>());
+
+            root.gameObject.SetActive(false);
+            return (root.gameObject, hud, overlay, joystick);
+        }
+
+        static HomeScreen BuildHome(RectTransform parent)
+        {
+            var root = Stretch("Home", parent);
+            var home = root.gameObject.AddComponent<HomeScreen>();
+
+            // Soft gradient-ish dim at top and bottom for readability.
+            var topShade = Anchored("TopShade", root, new Vector2(0.5f, 1f), new Vector2(0, 0), new Vector2(1080, 700));
+            topShade.pivot = new Vector2(0.5f, 1f);
+            topShade.anchoredPosition = Vector2.zero;
+            var ts = topShade.gameObject.AddComponent<Image>();
+            ts.color = new Color(0.1f, 0.05f, 0.3f, 0.35f);
+            ts.raycastTarget = false;
+
+            var title = Text("Title", root, "HOLE.IO", 190, Color.white, Vector2.zero, new Vector2(1000, 230));
+            Anchor(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, -260));
+            title.fontStyle = FontStyles.Bold | FontStyles.Italic;
+            title.outlineWidth = 0.28f;
+            title.outlineColor = new Color32(40, 60, 200, 255);
+            var tagline = Text("Tagline", root, "EAT THE WHOLE CITY", 46, new Color(1f, 0.88f, 0.3f), Vector2.zero, new Vector2(1000, 70));
+            Anchor(tagline.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, -400));
+            tagline.outlineWidth = 0.25f;
+
+            // Coins
+            var coinsPanel = Anchored("Coins", root, new Vector2(0f, 1f), new Vector2(170, -80), new Vector2(260, 76));
+            var cp = coinsPanel.gameObject.AddComponent<Image>();
+            cp.sprite = s_rounded; cp.type = Image.Type.Sliced; cp.color = new Color(0.1f, 0.1f, 0.25f, 0.7f);
+            ImageRect("Icon", coinsPanel, LoadSprite("Assets/Sprite/Currency_Icon_Coins.asset") ?? s_circle, Color.white, new Vector2(-88, 0), new Vector2(64, 64));
+            var coins = Text("Text", coinsPanel, "0", 40, Color.white, new Vector2(30, 0), new Vector2(170, 70));
+            coins.alignment = TextAlignmentOptions.MidlineLeft;
+            coins.fontStyle = FontStyles.Bold;
+
+            // Level info
+            var lvl = Text("Level", root, "LEVEL 1", 96, Color.white, Vector2.zero, new Vector2(900, 120));
+            Anchor(lvl.rectTransform, new Vector2(0.5f, 0f), new Vector2(0, 820));
+            lvl.fontStyle = FontStyles.Bold;
+            lvl.outlineWidth = 0.28f;
+            lvl.outlineColor = new Color32(20, 20, 60, 255);
+            var map = Text("Map", root, "Downtown", 50, new Color(0.85f, 0.92f, 1f), Vector2.zero, new Vector2(900, 70));
+            Anchor(map.rectTransform, new Vector2(0.5f, 0f), new Vector2(0, 740));
+            map.outlineWidth = 0.25f;
+
+            // Level dots + arrows
+            var dots = Anchored("Dots", root, new Vector2(0.5f, 0f), new Vector2(0, 600), new Vector2(620, 110));
+            for (int i = 0; i < 5; i++)
+            {
+                var d = ImageRect("Dot" + i, dots, s_circle, Color.gray, new Vector2(-240 + i * 120, 0), new Vector2(88, 88));
+                var t = Text("Label", d, (i + 1).ToString(), 40, Color.white, Vector2.zero, new Vector2(88, 88));
+                t.fontStyle = FontStyles.Bold;
+                t.outlineWidth = 0.2f;
+            }
+            var prev = Button("Prev", root, "<", new Color(0.25f, 0.3f, 0.55f), new Vector2(0.5f, 0f), new Vector2(-430, 600), new Vector2(110, 110), 60);
+            var next = Button("Next", root, ">", new Color(0.25f, 0.3f, 0.55f), new Vector2(0.5f, 0f), new Vector2(430, 600), new Vector2(110, 110), 60);
+
+            var sound = Button("Sound", root, "SOUND\nON", new Color(0.25f, 0.3f, 0.55f), new Vector2(1f, 1f), new Vector2(-100, -90), new Vector2(150, 110), 30);
+            var play = Button("Play", root, "PLAY", new Color(0.33f, 0.82f, 0.2f), new Vector2(0.5f, 0f), new Vector2(0, 330), new Vector2(620, 190), 96);
+
+            SetRef(home, "m_levelText", lvl);
+            SetRef(home, "m_mapText", map);
+            SetRef(home, "m_coinsText", coins);
+            SetRef(home, "m_playButton", play);
+            SetRef(home, "m_prevButton", prev);
+            SetRef(home, "m_nextButton", next);
+            SetRef(home, "m_dotsRoot", dots);
+            SetRef(home, "m_soundButton", sound);
+            SetRef(home, "m_soundLabel", sound.GetComponentInChildren<TMP_Text>());
+            root.gameObject.SetActive(false);
+            return home;
+        }
+
+        static ResultScreen BuildResult(RectTransform parent)
+        {
+            var root = Stretch("Result", parent);
+            var dim = root.gameObject.AddComponent<Image>();
+            dim.color = new Color(0.03f, 0.03f, 0.12f, 0.72f);
+            var result = root.gameObject.AddComponent<ResultScreen>();
+
+            var confettiRt = Stretch("Confetti", root);
+            var confetti = confettiRt.gameObject.AddComponent<UIConfetti>();
+            SetRef(confetti, "m_sprite", s_bg);
+
+            var title = Text("Title", root, "Well Done!", 150, new Color(1f, 0.85f, 0.25f), new Vector2(0, 420), new Vector2(1040, 200));
+            title.fontStyle = FontStyles.Bold | FontStyles.Italic;
+            title.outlineWidth = 0.3f;
+            title.outlineColor = new Color32(120, 40, 0, 255);
+            var sub = Text("Subtitle", root, "Score 500", 44, Color.white, new Vector2(0, 280), new Vector2(1000, 70));
+
+            var reward = Anchored("Reward", root, new Vector2(0.5f, 0.5f), new Vector2(0, 110), new Vector2(420, 150));
+            var rb = reward.gameObject.AddComponent<Image>();
+            rb.sprite = s_rounded; rb.type = Image.Type.Sliced; rb.color = new Color(0.15f, 0.12f, 0.35f, 0.9f);
+            ImageRect("Icon", reward, LoadSprite("Assets/Sprite/Currency_Icon_Coins_Big.asset") ?? LoadSprite("Assets/Sprite/Currency_Icon_Coins.asset") ?? s_circle, Color.white, new Vector2(-110, 0), new Vector2(120, 120));
+            var rewardText = Text("Text", reward, "+50", 80, Color.white, new Vector2(60, 0), new Vector2(240, 120));
+            rewardText.fontStyle = FontStyles.Bold;
+
+            var primary = Button("Primary", root, "NEXT", new Color(0.33f, 0.82f, 0.2f), new Vector2(0.5f, 0.5f), new Vector2(0, -220), new Vector2(600, 180), 90);
+            var homeBtn = Button("HomeBtn", root, "HOME", new Color(0.35f, 0.4f, 0.65f), new Vector2(0.5f, 0.5f), new Vector2(0, -430), new Vector2(380, 130), 60);
+
+            SetRef(result, "m_title", title);
+            SetRef(result, "m_subtitle", sub);
+            SetRef(result, "m_reward", rewardText);
+            SetRef(result, "m_rewardRoot", reward.gameObject);
+            SetRef(result, "m_primary", primary);
+            SetRef(result, "m_primaryLabel", primary.GetComponentInChildren<TMP_Text>());
+            SetRef(result, "m_home", homeBtn);
+            SetRef(result, "m_confetti", confetti);
+            root.gameObject.SetActive(false);
+            return result;
+        }
+
+        static (CanvasGroup, TMP_Text) BuildLoading(RectTransform parent)
+        {
+            var root = Stretch("Loading", parent);
+            var bg = root.gameObject.AddComponent<Image>();
+            bg.color = new Color(0.16f, 0.36f, 0.9f);
+            var group = root.gameObject.AddComponent<CanvasGroup>();
+            group.alpha = 1;
+            var title = Text("Title", root, "HOLE.IO", 170, Color.white, new Vector2(0, 160), new Vector2(1000, 220));
+            title.fontStyle = FontStyles.Bold | FontStyles.Italic;
+            title.outlineWidth = 0.28f;
+            title.outlineColor = new Color32(20, 30, 120, 255);
+            ImageRect("HoleIcon", root, s_circle, new Color(0.02f, 0.03f, 0.1f), new Vector2(0, -120), new Vector2(260, 110));
+            var text = Text("Text", root, "Loading...", 60, Color.white, Vector2.zero, new Vector2(800, 90));
+            Anchor(text.rectTransform, new Vector2(0.5f, 0f), new Vector2(0, 260));
+            text.fontStyle = FontStyles.Bold;
+            return (group, text);
+        }
+
+        // ------------------------------------------------------------------ UI helpers
+
+        static RectTransform Stretch(string name, Transform parent)
+        {
+            var rt = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            return rt;
+        }
+
+        static RectTransform Anchored(string name, Transform parent, Vector2 anchor, Vector2 pos, Vector2 size)
+        {
+            var rt = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            rt.SetParent(parent, false);
+            rt.anchorMin = rt.anchorMax = anchor;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+            return rt;
+        }
+
+        static void Anchor(RectTransform rt, Vector2 anchor, Vector2 pos)
+        {
+            rt.anchorMin = rt.anchorMax = anchor;
+            rt.anchoredPosition = pos;
+        }
+
+        static RectTransform ImageRect(string name, Transform parent, Sprite sprite, Color color, Vector2 pos, Vector2 size)
+        {
+            var rt = Anchored(name, parent, new Vector2(0.5f, 0.5f), pos, size);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = sprite;
+            img.color = color;
+            img.preserveAspect = sprite != s_rounded;
+            return rt;
+        }
+
+        static void Fill(RectTransform rt, float inset = 3)
+        {
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = new Vector2(inset, inset);
+            rt.offsetMax = new Vector2(-inset, -inset);
+        }
+
+        static void MakeFilled(Image img)
+        {
+            img.sprite = s_bg;
+            img.type = Image.Type.Filled;
+            img.fillMethod = Image.FillMethod.Horizontal;
+            img.fillOrigin = 0;
+            img.fillAmount = 0.5f;
+            img.preserveAspect = false;
+        }
+
+        static TextMeshProUGUI Text(string name, Transform parent, string text, float size, Color color, Vector2 pos, Vector2 box)
+        {
+            var rt = Anchored(name, parent, new Vector2(0.5f, 0.5f), pos, box);
+            var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+            if (s_font) t.font = s_font;
+            t.text = text;
+            t.fontSize = size;
+            t.color = color;
+            t.alignment = TextAlignmentOptions.Center;
+            t.textWrappingMode = TextWrappingModes.NoWrap;
+            t.overflowMode = TextOverflowModes.Overflow;
+            t.raycastTarget = false;
+            return t;
+        }
+
+        static Button Button(string name, Transform parent, string label, Color color, Vector2 anchor, Vector2 pos, Vector2 size, float fontSize)
+        {
+            var rt = Anchored(name, parent, anchor, pos, size);
+            var shadow = ImageRect("Shadow", rt, s_rounded, new Color(0, 0, 0, 0.35f), new Vector2(0, -12), size);
+            shadow.GetComponent<Image>().type = Image.Type.Sliced;
+            shadow.GetComponent<Image>().raycastTarget = false;
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = s_rounded;
+            img.type = Image.Type.Sliced;
+            img.color = color;
+            var btn = rt.gameObject.AddComponent<UnityEngine.UI.Button>();
+            var colors = btn.colors;
+            colors.pressedColor = new Color(0.8f, 0.8f, 0.8f);
+            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.5f);
+            btn.colors = colors;
+            var t = Text("Label", rt, label, fontSize, Color.white, new Vector2(0, 4), size);
+            t.fontStyle = FontStyles.Bold;
+            t.outlineWidth = 0.25f;
+            t.outlineColor = new Color32(0, 0, 0, 160);
+            shadow.SetAsFirstSibling();
+            return btn;
+        }
+
+        static Sprite LoadSprite(string path)
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            if (s) return s;
+            return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().FirstOrDefault();
+        }
+
+        static AudioClip Clip(string file)
+        {
+            var c = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/AudioClip/" + file);
+            if (!c) Debug.LogWarning("[GameSetup] missing audio " + file);
+            return c;
+        }
+
+        static void SetRefs(Object target, string field, Object[] values)
+        {
+            var so = new SerializedObject(target);
+            var p = so.FindProperty(field);
+            p.arraySize = values.Length;
+            for (int i = 0; i < values.Length; i++) p.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void SetRef(Object target, string field, Object value)
+        {
+            var so = new SerializedObject(target);
+            var p = so.FindProperty(field);
+            if (p == null) { Debug.LogError($"[GameSetup] {target.GetType().Name}.{field} not found"); return; }
+            p.objectReferenceValue = value;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            if (value && !p.objectReferenceValue)
+                Debug.LogError($"[GameSetup] Could not assign {value.GetType().FullName} '{value.name}' to {target.GetType().Name}.{field} (field type {p.type})");
+        }
+
+        static void EnsureFolder(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path)) return;
+            var parent = System.IO.Path.GetDirectoryName(path).Replace('\\', '/');
+            EnsureFolder(parent);
+            AssetDatabase.CreateFolder(parent, System.IO.Path.GetFileName(path));
+        }
+    }
+}

@@ -1,0 +1,8 @@
+Hand_pointer.png
+size:130,132
+format:RGBA4444
+filter:Linear,Linear
+pma:true
+Hand_Pointer
+bounds:2,2,126,128
+offsets:2,0,128,128

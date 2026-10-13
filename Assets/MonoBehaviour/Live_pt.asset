@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2352893952
+    m_Localized: INÍCIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Duração:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Termina em:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Este torneio terminou!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: RECOLHER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: CONTINUAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Fantasmas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Galinhas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Notas Musicais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Melancias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: OVNIs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Patos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Robôs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: TU ÉS O VENCEDOR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Come {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Obtém mais {0} do que os outros jogadores!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} acabou de te passar!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: O evento está disponível! Participa já para ganhar prémios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: O evento terminou. Vê os teus resultados!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: O evento termina em breve. Ainda o podes ganhar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TORNEIOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Ganha Recompensas Incríveis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Toca para Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Joga níveis para comer <color=#3285FF>{0}</color> e competir com outros jogadores por recompensas incríveis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Participar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Terminado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'CLASSIFICAÇÃO: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Começa em
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: HORA ASSUSTADORA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: FUGA DAS GALINHAS DO LABORATÓRIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: TOURNÉ DE CONCERTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: FESTIVAL DA MELANCIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: INVASÃO ALIENÍGENA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: ATAQUE DE PATOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: INVASÃO DA IA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 788418560
+    m_Localized: Um por Buraco, Buraco por Um
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Sê um assassino em série
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Fuga do Zoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Alcança a Classificação Prata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Alcança a Classificação Ouro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Alcança a Classificação Diamante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Alcança a Classificação Platina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Alcança a Classificação Mestre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Alcança a Última Classificação
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Joga novamente amanhã
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Joga {X} dias consecutivos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Marca {X} pontos no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Come {X} pessoas no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Come {X} carros no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Come {X} edifícios no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Come {X} polícias no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Termina um jogo clássico em primeiro lugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Elimina {X} buracos no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Alcança o tamanho máximo {X} vezes no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: O Hole Escape termina em breve! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Despacha-te e vai buscar o teu grande prémio! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'O Hole Escape está quase a terminar! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Joga mais um nível! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Começa com {0} jogadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Completa {0} níveis seguidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Ganha a tua recompensa partilhada!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: O Buraco vai comer-te se falhares um nível. Completa {0} níveis seguidos para ganhares o grande prémio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: A encontrar jogadores do teu nível
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Completa <color=#2c5bd3>{0}</color> níveis seguidos para ganhares um grande prémio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Níveis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Jogadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Grande Prémio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Parabéns!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Ganhaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: A recompensa de moedas é dividida entre {0} vencedores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Completa <color=#2c5bd3>{0}</color> níveis seguidos para ganhares um grande prémio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Foste comido pelo buraco!<br>O próximo desafio começa em:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: O desafio terminou.<br>Boa sorte para a próxima!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Terminado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Nível {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Início!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Reclamar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: '{0} níveis restantes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Perdeste o desafio.<br>Mais sorte para a próxima!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'O evento começa em:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Foguetões
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: VINGANÇA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: MUDAR DE ADVERSÁRIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: VINGANÇA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Tira a tua <b>Vingança</b> a jogar \nos <b>níveis de Ataque</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Adversário
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: Há <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: VINGANÇA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: SELECIONAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Atacou-te <b>{0}</b> vezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Atacou-te \n<b>{0}</b> vezes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ATACAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Impulso Sem Anúncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: Novos <color=#00E5FF>Impulsos Sem Anúncios</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Ganha um <color=#00E5FF>Impulso Sem Anúncios</color><br>ao completares o Hole Escape!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Ganha um<br>Impulso Sem Anúncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Completa <color=#2c5bd3>{0} níveis</color> seguidos para ganhares um grande prémio e um Impulso <color=#2c5bd3>Sem Anúncios</color> de {1} minutos!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Ganha a tua parte de {0} e um Impulso <color=#FDEE4C>Sem Anúncios</color> de {1} minutos!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Enquanto o Impulso Sem Anúncios estiver ativo, podes jogar sem pausas de anúncios!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

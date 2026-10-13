@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_ru
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ru
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 754864128
+    m_Localized: Классика
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: Битва
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: Одиночный забег
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: Наберите лучший счёт за 2 мин
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: Станьте последней дырой
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: Съешьте 100% карты за {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: Войти
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Большая дыра может съесть меньшую
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: Большие объекты дают больше очков
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: Друзья важнее дыр
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: Если Вы достаточно большой, можете съесть всё что угодно
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: Если не влезает — не тратьте время, двигайтесь дальше
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: Расширьте свои горизонты
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: Чем больше Вы становитесь, тем быстрее растёте
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: Здесь не место для шуток про маму
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: Начните с малого — дыра будет расти постепенно
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: Сражайтесь за славу
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: Съешьте всё
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Королевская битва
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "Ешьте всё подряд,\nувеличивайте дыру,\nпоглощайте всех врагов"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: Одиночный забег
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: Съешьте как можно больше менее чем за 2 мин
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2 мин
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: чтобы стать первым
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: Проведите пальцем, чтобы двигать дыру
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: ВПЕРЁД!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: Максимум!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: Размер {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: 'Игроки: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: ВРЕМЯ ВЫШЛО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: СЪЕДЕН
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: ПОБЕДА
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0} оч'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0} оч'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: ПРОДОЛЖИТЬ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: осталось
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "Вас съел\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: НАГРАДА
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: Рейтинг
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: Счёт
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: Лучший
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: 1-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: 2-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: 3-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: 4-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: 5-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: 6-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: 7-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: 8-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: 9-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: 10-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: 11-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: 12-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: 13-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: 14-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: 15-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: 16-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: 17-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: 18-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: 19-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: 20-е
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: с
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: Охота за сокровищами
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: Найдите все сундуки с сокровищами!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: Охота за сокровищами
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: Найдите все сундуки с сокровищами раньше соперников!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: Нет, спасибо!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: Перерыв через
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: Нет, спасибо.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "Нажмите\nчтобы\nначать"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: Нажмите, чтобы продолжить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: атаковать
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: УРОВЕНЬ {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: Осторожно! Этот уровень <br> немного <color=#FF705D>сложнее!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: SUPER HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: БЕСПЛАТНО
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: Время вышло!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: Продолжить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: Получите {0} дополнительных секунд и продолжите играть уровень!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: Съеден!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: ВОЗРОДИТЬСЯ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: Возродитесь, чтобы вернуться и продолжить игру!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: Бесплатно!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: Сдаться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: Продолжить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: 'Вы потеряете:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Ур. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: Выберите усилители, чтобы начать с преимуществом!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: ПОЛУЧИТЕ x{0} БЕСПЛАТНО
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: Режимы игры
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>Ешьте</color>, чтобы <color=#FFC60B>расти!</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>Съешьте всё</color>, чтобы набрать очки и победить'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: Цель
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "ЦЕЛЬ \nДОСТИГНУТА!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "Съешьте\nбашню"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: БОНУСНОЕ ВРЕМЯ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: ПРОДОЛЖИТЬ <color=#FFC60B><size=150%>+{0} с</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: Уровень провален
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: Повторить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: УБИЙСТВО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: ДВОЙНОЕ УБИЙСТВО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: ТРОЙНОЕ УБИЙСТВО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: МУЛЬТИУБИЙСТВО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: МЕГАУБИЙСТВО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: УЛЬТРАУБИЙСТВО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: ЧУДОВИЩНОЕ УБИЙСТВО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: ПОЛОСА УБИЙСТВ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: БЕЗУМИЕ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: ДОМИНИРОВАНИЕ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: НЕУДЕРЖИМЫЙ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: ПРЕВОСХОДНО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: 'Ваши награды:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: Забрать
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: Двойная награда!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: Украдено у
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>Съешьте всё</color>, пока не наберёте <color=#0DE91B>{0} очков</color>!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: '<color=yellow>Съешьте эти предметы</color>, чтобы пройти уровень!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>Съешьте всё</color>, чтобы пройти уровень!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: Найдите и съешьте <color=yellow>Большую сверкающую башню</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: Нажмите, чтобы пропустить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: Вырастите до <color=yellow>размера {0}</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: Вырастите до <color=yellow>размера {0}</color>, затем съешьте Большую башню!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Пакет Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: Пропустите рекламу.<br>Продолжить МГНОВЕННО!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: Тяните, чтобы двигаться, есть и <color=#FDEE4C>расти</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Localized: Р-р {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: Уровень {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: Выйти
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: Продолжить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: Добавьте дополнительное время, чтобы продолжить игру!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: Возродись и продолжай играть!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: Съеден!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: Время вышло!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: Сложный уровень
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: Очень сложный уровень
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: 'Цель:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: Наберите <color=#E65C00>{0}</color> очков!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: Съешьте всё!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: Нажмите и проведите по экрану, <br> чтобы двигаться
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: Съешьте всё, чтобы выиграть уровень!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: Съешьте все <color=#E65C00>цели</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: Съешьте всё, что можете, чтобы набрать <color=#E65C00>{0}</color> очков и выиграть уровень!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: Уровень {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: Сложный уровень
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: Очень сложный уровень
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: Нажмите, чтобы продолжить
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: Играть
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: 'Выберите усилители:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: Увеличить размер
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: Больше времени
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: 'Цели:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: 'Цели:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: Продолжить?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: Отличная работа!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

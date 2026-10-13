@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_id
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: id
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 754864128
+    m_Localized: Klasik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: Pertarungan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: Mode solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: Dapatkan skor terbaik dalam 2 menit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: Jadilah lubang terakhir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: Makan 100% peta dalam {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: Gabung
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Lubang besar bisa memakan lubang yang lebih kecil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: Objek yang lebih besar memberikan lebih banyak poin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: Teman lebih penting dari lubang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: Kamu bisa memakan apa saja jika cukup besar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: Jika tidak cukup, jangan buang waktu dan lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: Perluas wawasanmu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: Semakin besar kamu, semakin besar kamu akan menjadi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: Ini bukan tempat untuk lelucon tentang ibu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: Mulai dari kecil, lubangmu akan membesar sedikit demi sedikit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: Bertarung demi kejayaan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: Makan semuanya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Battle Royale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "Makan benda,\nbesarkan lubangmu,\ntelan semua musuhmu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: Mode solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: Makan sebanyaknya dalam waktu kurang dari 2 menit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2 mnt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: untuk menjadi yang pertama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: Seret jarimu untuk menggerakkan lubangmu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: MULAI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: Ukuran Maksimal!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: Ukuran {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: 'Pemain: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: WAKTU HABIS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: TERMAKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: MENANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0} pt'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0} pts'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: LANJUTKAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: tersisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "Kamu telah dimakan oleh\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: HADIAH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: Peringkat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: Skor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: Terbaik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: ke-1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: ke-2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: ke-3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: ke-4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: ke-5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: ke-6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: ke-7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: ke-8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: ke-9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: ke-10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: ke-11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: ke-12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: ke-13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: ke-14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: ke-15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: ke-16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: ke-17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: ke-18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: ke-19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: ke-20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: Perburuan harta karun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: Temukan semua peti harta karun!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: Perburuan harta karun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: Temukan semua peti harta karun sebelum lawanmu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: Tidak, terima kasih!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: Waktu istirahat dalam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: Tidak, terima kasih.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "Ketuk\nuntuk\nmulai"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: Ketuk untuk lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: serang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: LEVEL {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: Hati-hati! Level ini <br> sedikit lebih <color=#FF705D>sulit!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: SULIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: SANGAT SULIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: Waktu Habis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: Lanjutkan Bermain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: Dapatkan {0} detik ekstra dan lanjutkan bermain level ini!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: Termakan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: HIDUPKAN KEMBALI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: Hidupkan kembali untuk balik dan lanjutkan bermain!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: Gratis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: Menyerah
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: Lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: 'Kamu Akan Kehilangan:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Lv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: Pilih Booster untuk mulai dengan keuntungan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: DAPATKAN x{0} GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: Mode Permainan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>Makan</color> untuk <color=#FFC60B>Tumbuh!</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>Makan Semuanya</color> untuk Mencetak Skor dan Menang'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: Target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "TARGET \nTERCAPAI!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "Makan\nMenara"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: WAKTU BONUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: LANJUTKAN BERMAIN <color=#FFC60B><size=150%>+{0} d</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: Level Gagal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: Coba Lagi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: BUNUH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: PEMBUNUHAN GANDA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: PEMBUNUHAN TRIPEL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: PEMBUNUHAN GANDA BANYAK!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: MEGA PEMBUNUHAN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: ULTRA PEMBUNUHAN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: PEMBUNUHAN MONSTER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: RANGKAIAN PEMBUNUHAN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: AMUKAN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: DOMINASI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: TAK TERHENTIKAN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: LUAR BIASA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: 'Hadiahmu:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: Ambil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: Hadiah ganda!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: Dicuri dari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>Makan semuanya</color> sampai kamu mendapatkan <color=#0DE91B>{0} poin</color>!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: '<color=yellow>Makan item ini</color> untuk menang di level ini!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>Makan semuanya</color> untuk menang di level ini!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: Temukan dan Makan <color=yellow>Menara Besar yang Berkilau</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: Ketuk untuk lewati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: Tumbuh hingga <color=yellow>Ukuran {0}</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: Tumbuh hingga <color=yellow>Ukuran {0}</color> lalu Makan Menara Besar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Paket Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: Lewati iklan.<br>Lanjutkan SEKARANG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: Seret untuk Bergerak, Makan & <color=#FDEE4C>Tumbuh</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Localized: Ukr. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: Keluar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: Lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: Tambahkan waktu ekstra untuk terus bermain!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: Bangkit dan terus bermain!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: Dimakan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: Waktu habis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: Level Sulit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: Level Sangat Sulit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: 'Tujuan:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: Kumpulkan <color=#E65C00>{0}</color> poin!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: Makan semuanya!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: Sentuh dan geser di layar <br> untuk bergerak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: Makan semuanya untuk menang di level ini!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: Makan semua <color=#E65C00>tujuan</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: Makan sebanyak mungkin untuk mencetak <color=#E65C00>{0}</color> poin dan menang di level ini!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: Level Sulit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: Level Sangat Sulit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: Ketuk untuk lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: Main
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: 'Pilih Booster:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: Tambah Ukuran
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: Waktu Tambahan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: 'Tujuan:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: 'Tujuan:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: Lanjutkan?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: Kerja Bagus!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

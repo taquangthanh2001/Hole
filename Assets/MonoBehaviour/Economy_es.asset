@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 775835648
+    m_Localized: Comprar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: ¡RECOMPENSA DOBLE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Recompensas:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: ¡Elimina todos los anuncios obligatorios y consigue ventajas extra!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: reclamar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: COMPRAR POTENCIADOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: AGUJERO MÁS GRANDE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Empieza el nivel con <br> un agujero más grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: RELOJ DE ARENA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: El reloj de arena añade {0} segundos extra a tu cronómetro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: ¡Algo salió mal! Inténtalo de nuevo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: ¡Gracias por tu compra!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: Las compras se restauraron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: Error al restaurar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: ¡Empecemos el nivel con un <color=green>agujero más grande</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: ¡Empecemos el nivel con el <color=green>reloj de arena</color> para conseguir <br> <color=green>{0} segundos extra</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: GRATIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: ¡Recompensas obtenidas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: ¡Mejor valor!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: Con los Skip'Its puedes conseguir las recompensas sin ver los anuncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: ¡Más popular!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Oferta única
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: Con los Skip'Its puedes conseguir las recompensas sin ver los anuncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: ¡Consigue {0} Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Sin energía
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: Tiempo para la próxima energía
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Recargar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Conseguir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Más grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Reloj de arena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Monedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Energía
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Gemas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Vidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Elimina los anuncios obligatorios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Elimina las pausas de anuncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Jugar sin conexión
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: ¡Vuelve más tarde!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: No tienes suficiente {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: ¡CONSÍGUELO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>elimina los anuncios obligatorios\ny las pausas </size>\n+ juega sin conexión + {0} <sprite={1}>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: ¡Las Gemas se convierten en Monedas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: Las compras con Gemas, como los potenciadores, ahora usarán Monedas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: 'Tus {0} Gemas se convirtieron en {1} Monedas: ¡No se pierde nada!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Reclamar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: Sin anuncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: recompensas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Localized: Pack loco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: Nuevo mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: Nueva skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: Sin anuncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Ofertas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Pack de gemas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Pack de monedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: ¡Comprado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Skins restauradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: ¡Empecemos el nivel con un <color=#CC4800>agujero más grande</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: ¡Empecemos el nivel con el <color=#CC4800>reloj de arena</color> para conseguir <color=#CC4800>{0} segundos extra</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Eliminar los anuncios forzados <br> Jugar offline <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: ¡Sáltate el anuncio de vídeo y consigue la recompensa!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: ¡Mejor oferta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Jugar sin anuncios para siempre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Oferta Skip'it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Usa los <color=#FFDF48>Skip'its</color> para conseguir las recompensas sin ver los <color=#FFDF48>anuncios de vídeo</color>!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

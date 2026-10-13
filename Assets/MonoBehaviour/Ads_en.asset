@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Ads_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 546127842ef86ea4abd9f143aaec7d79, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 54928646144
+    m_Localized: Incoming Ad!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Localized: QUICK BREAK OR NONSTOP PLAY?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Localized: Ads keep the game free for everyone\nUPGRADE TO AD-FREE FOREVER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Localized: Banners & Ad breaks during gameplay.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Localized: Ad after each round.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Localized: Online required.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Localized: Play with Ads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Localized: No banners.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Localized: No interruptions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Localized: Play offline anytime!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Localized: Optional rewarded videos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Localized: Go Ad-Free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Localized: Premium Pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Localized: No Ads, ever
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Localized: Offline Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Localized: Continue with Ads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Localized: Introducing Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Localized: Lets you skip ALL ad breaks in a level<br>or skip a video for a reward.<br>The first one's on us!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Localized: Play <color=#ffe817>Ad-Free</color> by using a Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Localized: Ad-free level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Localized: 30 days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Localized: 30 d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Localized: Enjoy {0} of no ad interruptions!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Localized: Remove all forced ads during <color=#FFE017>30 days</color> and get extra perks!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

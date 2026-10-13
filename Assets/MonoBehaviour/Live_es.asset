@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: Uno para el agujero, el agujero para todos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Sé un asesino en serie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Fuga del zoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Alcanza el rango de Plata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Alcanza el rango de Oro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Alcanza el rango de Diamante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Alcanza el rango de Platino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Alcanza el rango de Maestro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Alcanza el último rango
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Juega de nuevo mañana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Juega {X} días consecutivos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Consigue {X} puntos en modo clásico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Cómete a {X} personas en modo clásico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Cómete {X} coches en modo clásico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Cómete {X} edificios en modo clásico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Cómete a {X} policías en modo clásico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Termina una partida clásica en primer lugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Elimina a {X} agujeros en modo clásico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Alcanza el tamaño máximo {X} veces en modo clásico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: EMPEZAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Duración:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Termina en:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: ¡Este torneo ha terminado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: RECOGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: CONTINUAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Fantasmas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Pollos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Notas musicales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Sandías
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: Ovnis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Patos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Robots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: ¡ERES EL GANADOR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: ¡Cómete {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: ¡Consigue más {0} que otros jugadores!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: ¡{0} acaba de superarte!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: ¡El evento está disponible! ¡Únete ahora para conseguir premios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: El evento ha terminado. ¡Consulta tus resultados!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: El evento terminará pronto. ¡Todavía puedes ganarlo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TORNEOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: ¡Gana increíbles recompensas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Toca para continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: ¡Juega niveles para comerte <color=#3285FF>{0}</color> y compite con otros jugadores por increíbles recompensas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: ¡Unirse!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Terminado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'RANGO: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Empieza en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: TIEMPO ESPELUZNANTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: FUGA DE POLLOS DEL LABORATORIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: GIRA DE CONCIERTOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: FESTIVAL DE LA SANDÍA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: INVASIÓN ALIENÍGENA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: ATAQUE DE PATOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: DOMINIO DE LA IA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: ¡La Fuga del Agujero termina pronto! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: ¡Apúrate y consigue tu gran premio! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: '¡La Fuga del Agujero casi termina! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: '¡Juega un nivel más! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Empieza con {0} jugadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Supera {0} niveles seguidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: ¡Gana tu recompensa compartida!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: El agujero te comerá si fallas un nivel. ¡Supera {0} niveles seguidos para conseguir el gran premio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Buscando jugadores de tu nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Supera <color=#2c5bd3>{0}</color> niveles seguidos para conseguir un gran premio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Niveles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Jugadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: ¡Gran premio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: ¡Felicidades!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Ganas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: La recompensa en monedas se divide entre {0} ganadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Supera <color=#2c5bd3>{0}</color> niveles seguidos para conseguir un gran premio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: '¡Fuiste devorado por el agujero!<br>El próximo desafío empezará en:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: El desafío ha terminado.<br>¡Buena suerte la próxima vez!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Terminado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Nivel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: ¡Empezar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Reclamar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: '{0} niveles restantes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Perdiste el desafío.<br>¡Mejor suerte la próxima vez!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'El evento empezará en:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Cohetes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: CAMBIAR OPONENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: VENGANZA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Consigue <b>venganza</b> jugando \n<b>niveles de ataque</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Oponente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: hace <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: VENGANZA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Te atacó <b>{0}</b> veces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Te atacó \n<b>{0}</b> veces"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ATACAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Potenciador sin anuncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: ¡Nuevos <color=#00E5FF>potenciadores sin anuncios</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: ¡Gana un <color=#00E5FF>potenciador sin anuncios</color><br>completando la Fuga del Agujero!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: ¡Consigue un<br>potenciador sin anuncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Supera <color=#2c5bd3>{0} niveles</color> seguidos para conseguir un gran premio y un <color=#2c5bd3>potenciador sin anuncios</color> de {1} minutos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Gana tu parte de {0} y un <color=#FDEE4C>potenciador sin anuncios</color> de {1} minutos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Mientras el potenciador sin anuncios esté activo, ¡puedes jugar sin interrupciones de anuncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: VENGANZA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: SELECCIONAR
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

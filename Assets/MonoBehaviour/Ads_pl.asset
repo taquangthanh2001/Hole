@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Ads_pl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: 546127842ef86ea4abd9f143aaec7d79, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 54928646144
+    m_Localized: Nadchodzi reklama!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Localized: KRÓTKA PRZERWA CZY GRA BEZ PRZERW?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Localized: Reklamy sprawiają, że gra jest darmowa dla wszystkich\nPRZEJDŹ NA WERSJĘ BEZ REKLAM NA ZAWSZE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Localized: Banery i przerwy reklamowe podczas gry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Localized: Reklama po każdej rundzie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Localized: Wymagane połączenie z internetem.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Localized: Graj z reklamami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Localized: Bez banerów.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Localized: Bez przerywników.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Localized: Graj offline kiedy chcesz!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Localized: Opcjonalne filmy z nagrodami.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Localized: Bez reklam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Localized: Pakiet Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Localized: Bez reklam, na zawsze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Localized: Gra offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Localized: Kontynuuj z reklamami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Localized: Poznaj Skip'Ity!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Localized: Pozwala pominąć WSZYSTKIE przerwy reklamowe na poziomie<br>lub pominąć film, by zdobyć nagrodę.<br>Pierwszy jest od nas!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Localized: Graj <color=#ffe817>bez reklam</color>, używając Skip'Ita!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Localized: Poziom bez reklam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Localized: 30 dni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Localized: 30 d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Localized: Ciesz się grą bez przerywników reklamowych przez {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Localized: Usuń wszystkie wymuszone reklamy przez <color=#FFE017>30 dni</color> i zdobądź dodatkowe korzyści!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

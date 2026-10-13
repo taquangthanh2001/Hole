@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_id
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: id
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Gerakkan</b></color> lubangmu!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Kumpulkan</b></color> di lubangmu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Kumpulkan</b></color> semua item ini untuk menyelesaikan level'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Kumpulkan</b></color> item untuk naik level!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: KAMU LUAR BIASA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Beri tahu kami seberapa kamu menikmati bermain:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: TIDAK SEKARANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Terima kasih!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: BOSAN DENGAN IKLAN?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: BROWSER<br>BAWAAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: IKLAN<br>DIHAPUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Unduh Chrome<br>2. Atur sebagai browser bawaan<br>3. <color=#FFA500>Tanpa jeda iklan selamanya!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: UNDUH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: HAMPIR SELESAI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Dapatkan Tanpa Iklan<br>jika Chrome telah diatur<br>sebagai bawaan '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: VALIDASI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: OOPS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Sepertinya Google Chrome<br>belum diatur dengan benar sebagai<br><color=#FFA500>browser bawaan</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: COBA LAGI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: SELAMAT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Sekarang kamu bisa memakan dunia<br>tanpa gangguan iklan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: AYO MULAI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Permintaan Dukungan Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Tulis masalahmu di sini:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Untuk memberikan dukungan yang lebih baik, mohon jangan hapus baris berikut --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Last completed level: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'Player ID: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'No-ads: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Gim ini perlu mengunduh konten. Silakan periksa koneksi internet Anda dan coba lagi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Versi: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Coba Lagi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Mengunduh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: Ups!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

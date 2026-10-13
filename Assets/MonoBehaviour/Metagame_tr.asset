@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_tr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: tr
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 767447040
+    m_Localized: Yeni kostüm açıldı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Ayı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Kedi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: İnek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Geyik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Fil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Zürafa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: At
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Penguen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Tavşan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Yılan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Örümcek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Kurt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: Yeni Harita Açıldı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: MAĞAZA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: DELİKLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: seviye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: Sandık açmak için seviyeleri tamamla!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: Harika ödüller kazanmak için diğerlerinden önce <color=#{1}>{0} seviye</color> geç!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: Harika ödüller kazan!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Seviyeleri Oyna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: '<color={1}><size=78>{0} </size></color>oldun!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: Şehir Yarışı yakında bitiyor! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: Yarışı tamamlamaya ve 🎁 kazanmaya {0} seviye kaldı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Sona erdi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: Şehir Yarışı 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: Acele et! {0} Seviye Yarışında sana yetişmek üzere! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Seviye {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Diğer oyunculara saldır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Rastgele bir oyuncuya saldırıyı başlat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Haritalarına saldır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: Yağmalarını al!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: '{0}''ın Haritası'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: Çaldığın
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: Harika!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: Mükemmel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: Mükemmel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: '{0} yıldız almak için seviyeyi <color=#ffc107>mümkün olduğunca hızlı</color> tamamla!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Ödüllerin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Sihirli Kutu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Seviye {0}'de açılır
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: Sonraki seviyenin başında güçlendirici almak için seviyeleri ilk denemede geç!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Sv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Açılma seviyesi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Dolu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Can kalmadı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Sonraki cana kalan süre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Doldur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Al
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: OYNA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: SALDIR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: SONRAKİ HARİTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "YENİ HARİTA \nAÇILDI!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: SEVİYE {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: Yarısı tamamlandı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: Az kaldı!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: Seviyeleri kazanarak <color=#5cc300>yeni bir harita</color> aç!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: Sonraki seviyede ziyaret et!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: Şehir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Korsanlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Dinozorlar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Mars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Kış
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Bilim Kurgu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Yemek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368019279872
+    m_Localized: DELİKLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Klasik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: 'Kilitlenmemiş '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: 'Özel '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611523
+    m_Localized: Uzaylı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Top
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Yarasa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: ManBat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Kara Delik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Sarı Kedi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Gri Kedi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Kazan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Palyaço
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Klasik Delik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Köpek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Ejderha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Elf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: Bay Kurbağa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Hayalet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Zencefilli Kurabiye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Öğütücü
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Kalp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Kirpi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Kedicik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Köstebek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: Bay Domuz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Korsan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: Kutup Ayısı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Bok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Pug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Rakun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Gökkuşağı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Ateş Halkası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Kum Kurdu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Noel Baba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Kafatası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Kar Tanesi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Kardan Adam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Örümcek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Fırıldak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Spiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Gök Gürültüsü
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Hortum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Vampir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: Beyaz Kaplan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Güreşçi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Seviye Başarısı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: Tebrikler!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Seviye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Tamamlanmış
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Sınırlı Süreli Etkinlik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Özel Seviye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Anket Zamanı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Oyunu daha iyi hale getirmemize yardımcı olun. Kısa ve anonim bir ankete katılın.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: OYUNU GERÇEKTEN BIRAKMAK MI İSTİYORSUN?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: Önce bunu açmanız gerekiyor!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'ÖDÜL:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>OYUN</size> \n ÖDÜLLER'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Tamamlanan seviye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: '{0}''ın Haritası'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: Seviye Sandığı Ödülü!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Seviye {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Ana Sayfa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Mağaza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Delikler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Aç
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Rastgele
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Klasik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Özel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: Seçildi!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

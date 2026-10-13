@@ -1,0 +1,648 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: InGame Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: InGame
+  m_TableCollectionNameGuidString: 3de05d116ad14564f88ad0f212bc210f
+  m_Entries:
+  - m_Id: 754864128
+    m_Key: TXT_GM_CLASSIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Key: TXT_GM_BATTLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Key: TXT_GM_SOLORUN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Key: TXT_GM_TIMER_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Key: TXT_GM_BATTLE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Key: TXT_GM_SOLORUN_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Key: TXT_MULTI_JOIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Key: TXT_LOADING_TIPS_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Key: TXT_LOADING_TIPS_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Key: TXT_LOADING_TIPS_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Key: TXT_LOADING_TIPS_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Key: TXT_LOADING_TIPS_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Key: TXT_LOADING_TIPS_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Key: TXT_LOADING_TIPS_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Key: TXT_LOADING_TIPS_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Key: TXT_LOADING_TIPS_8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Key: TXT_LOADING_TIPS_9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Key: TXT_LOADING_TIPS_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Key: TXT_LOADING_BR_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Key: TXT_LOADING_BR_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Key: TXT_LOADING_SPEED_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Key: TXT_LOADING_SPEED_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Key: TXT_LOADING_TIMER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Key: TXT_LOADING_TIMER_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Key: TXT_GAME_TUTORIAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Key: TXT_GAME_GO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Key: TXT_GAME_SIZE_MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Key: TXT_GAME_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Key: TXT_GAME_SIZE_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Key: TXT_GAME_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Key: TXT_GAME_OVER_TIME_OUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Key: TXT_GAME_OVER_EATEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Key: TXT_GAME_OVER_VICTORY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Key: TXT_GAME_POINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Key: TXT_GAME_POINTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Key: TXT_GAME_CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Key: TXT_GAME_OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Key: TXT_GAME_REMAINING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Key: TXT_GAME_EATEN_BY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Key: TXT_GAME_REWARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Key: TXT_GAME_RANKING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Key: TXT_GAME_SCORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Key: TXT_GAME_BEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Key: TXT_GAME_POSITION_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Key: TXT_GAME_POSITION_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Key: TXT_GAME_POSITION_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Key: TXT_GAME_POSITION_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Key: TXT_GAME_POSITION_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Key: TXT_GAME_POSITION_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Key: TXT_GAME_POSITION_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Key: TXT_GAME_POSITION_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Key: TXT_GAME_POSITION_8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Key: TXT_GAME_POSITION_9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Key: TXT_GAME_POSITION_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Key: TXT_GAME_POSITION_11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Key: TXT_GAME_POSITION_12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Key: TXT_GAME_POSITION_13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Key: TXT_GAME_POSITION_14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Key: TXT_GAME_POSITION_15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Key: TXT_GAME_POSITION_16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Key: TXT_GAME_POSITION_17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Key: TXT_GAME_POSITION_18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Key: TXT_GAME_POSITION_19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Key: TXT_GAME_SECOND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Key: TXT_GM_EVENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Key: TXT_GM_EVENT_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Key: TXT_LOADING_EVENT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Key: TXT_LOADING_EVENT_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Key: TXT_GAME_THANKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Key: TXT_GAME_HALFTIME_IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Key: TXT_GAME_NO_THANKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Key: TXT_TAP_TO_START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Key: TXT_TAP_CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Key: TXT_ATTACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Key: TXT_PREGAME_BOOSTER_CURRENT_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Key: TXT_PREGAME_DIFFICULTY_TUTORIAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Key: TXT_PREGAME_DIFFICULTY_HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Key: TXT_PREGAME_DIFFICULTY_SUPER_HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Key: TXT_PREGAME_BOOSTER_FREE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Key: TXT_CONTINUE_OFFER_TIMEUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Key: TXT_CONTINUE_OFFER_TIMEUP_ACTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Key: TXT_CONTINUE_OFFER_TIMEUP_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Key: TXT_CONTINUE_OFFER_TIMEUP_INFO_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Key: TXT_CONTINUE_OFFER_DEATH_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Key: TXT_CONTINUE_OFFER_DEATH_ACTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Key: TXT_CONTINUE_OFFER_DEATH_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Key: TXT_CONTINUE_OFFER_DEATH_INFO_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Key: TXT_CONTINUE_OFFER_FREE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Key: TXT_CONTINUE_OFFER_DISMISS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Key: TXT_CONTINUE_OFFER_END_GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Key: TXT_CONTINUE_OFFER_LOST_REWARDS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Key: TXT_PREGAME_BOOSTER_REQ_LVL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Key: TXT_PREGAME_BOOSTER_SELECT_BOOSTER_V221
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Key: TXT_PREGAME_RV_FREE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Key: TXT_GAME_MODES_HUB_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Key: TXT_SMALL_CITY_1_EAT_TO_GROW_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Key: TXT_SMALL_CITY_1_EAT_TO_WIN_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Key: TXT_EAT_100_GOAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Key: TXT_KEEP_GOING_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Key: TXT_EAT_THE_TOWER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Key: TXT_EAT_100_GOAL_COMPLETED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Key: TXT_CONTINUE_OFFER_TIMEUP_ACTION_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Key: TXT_RETRY_LEVEL_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Key: TXT_RETRY_LEVEL_ACTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Key: TXT_EMPASIZE_KILL_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Key: TXT_EMPASIZE_KILL_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Key: TXT_EMPASIZE_KILL_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Key: TXT_EMPASIZE_KILL_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Key: TXT_EMPASIZE_KILL_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Key: TXT_EMPASIZE_KILL_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Key: TXT_EMPASIZE_KILL_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Key: TXT_EMPASIZE_KILL_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Key: TXT_EMPASIZE_KILL_8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Key: TXT_EMPASIZE_KILL_9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Key: TXT_EMPASIZE_KILL_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Key: TXT_END_GAME_SCREEN_EXCELLENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Key: TXT_END_GAME_SCREEN_YOUR_REWARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Key: TXT_END_GAME_SCREEN_CLAIM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Key: TXT_END_GAME_SCREEN_DOUBLE_REWARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Key: TXT_END_GAME_STOLEN_FROM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Key: TXT_GOAL_REMINDER_SCORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Key: TXT_GOAL_REMINDER_EAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Key: TXT_GOAL_REMINDER_PERCENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Key: TXT_GOAL_REMINDER_EAT_TOWER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Key: TXT_TAP_TO_SKIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Key: TXT_GOAL_REMINDER_REACH_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Key: TXT_GOAL_REMINDER_REACH_LEVEL_AND_EAT_TOWER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Key: TXT_CONTINUE_OFFER_SKIP_ITS_PACK_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Key: TXT_CONTINUE_OFFER_SKIP_ITS_PACK_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Key: TXT_LOOPING_TUTORIAL_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Key: TXT_IN_GAME_SETTINGS_SCREEN_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Key: TXT_IN_GAME_SETTINGS_SCREEN_QUIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Key: TXT_IN_GAME_SETTINGS_SCREEN_CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Key: TXT_GAME_OVER_HUD_EATEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Key: TXT_GAME_OVER_HUD_TIMEUP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Key: TXT_IN_GAME_SETTINGS_SCREEN_HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Key: TXT_IN_GAME_SETTINGS_SCREEN_SUPER_HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Key: TXT_GOAL_INFO_GOAL_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Key: TXT_GOAL_INFO_GOAL_TITLE_PLURAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Key: TXT_GOAL_INFO_SCORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Key: TXT_GOAL_INFO_EAT_EVERYTHING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Key: TXT_PREGAME_TUTORIAL_SCREEN_DRAG_TO_MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Key: TXT_PREGAME_TUTORIAL_SCREEN_EAT_EVERYTHING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Key: TXT_PREGAME_TUTORIAL_SCREEN_GOALS_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Key: TXT_PREGAME_TUTORIAL_SCREEN_SCORE_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Key: TXT_PREGAME_POPUP_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Key: TXT_PREGAME_POPUP_LEVEL_LABEL_HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Key: TXT_PREGAME_POPUP_LEVEL_LABEL_VERY_HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Key: TXT_PREGAME_TUTORIAL_SCREEN_TAP_TO_CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Key: TXT_PREGAME_POPUP_PLAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Key: TXT_PREGAME_POPUP_SELECT_BOOSTERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Key: TXT_PREGAME_POPUP_BOOSTER_SIZE_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Key: TXT_PREGAME_POPUP_BOOSTER_EXTRA_TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Key: TXT_WIN_SCREEN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Key: TXT_CONTINUE_OFFER_END_GAME_TITLE
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2804809453882310812
+  references:
+    version: 2
+    RefIds:
+    - rid: 2804809453882310812
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781614872456

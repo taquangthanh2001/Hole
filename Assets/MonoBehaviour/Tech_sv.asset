@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_sv
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: sv
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Flytta</b></color> ditt hål!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Samla</b></color> i ditt hål'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Samla</b></color> alla dessa föremål för att klara nivån'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Samla</b></color> föremål för att gå upp i nivå!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: DET GÅR JÄTTEBRA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Berätta hur mycket du gillar att spela:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: INTE NU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Tack!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: TRÖTT PÅ ANNONSER?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: STANDARD-<br>WEBBLÄSARE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: ANNONSER<br>BORTTAGNA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Ladda ner Chrome<br>2. Ställ in som standardwebbläsare<br>3. <color=#FFA500>Inga annonspauser någonsin!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: LADDA NER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: NÄSTAN KLART!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Få dina Inga annonser<br>om Chrome har ställts in<br>som standard '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: BEKRÄFTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: HOPPSAN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Det verkar som att Google Chrome inte<br>har ställts in korrekt som<br><color=#FFA500>standardwebbläsaren</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: FÖRSÖK IGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: GRATTIS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Nu kan du äta upp världen<br>utan annonsavbrott!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: KÖR IGÅNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Supportförfrågan för Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Skriv ditt problem här:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- För att kunna ge dig bättre support, ta inte bort följande rader --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Senast avklarade nivå: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'Spelar-ID: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'Inga annonser: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: inga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Release: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Försök igen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Fortsätt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Laddar ner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Spelet behöver ladda ner innehåll. Kontrollera din internetanslutning och försök igen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: HOPPSAN!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

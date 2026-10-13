@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_pt-BR
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: Um pelo Buraco, o Buraco por Um
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Seja um serial killer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Fuga do Zoológico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Alcance o Ranking Prata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Alcance o Ranking Ouro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Alcance o Ranking Diamante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Alcance o Ranking Platina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Alcance o Ranking Mestre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Alcance o Último Ranking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Jogue novamente amanhã
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Jogue {X} dias seguidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Marque {X} pontos no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Coma {X} pessoas no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Coma {X} carros no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Coma {X} prédios no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Coma {X} policiais no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Termine uma partida clássica em primeiro lugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Elimine {X} buracos no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Alcance o tamanho máximo {X} vezes no modo clássico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: INICIAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Duração:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Termina em:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Este torneio terminou!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: COLETAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: CONTINUAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Fantasmas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Galinhas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Notas Musicais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Melancias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: OVNIs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Patos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Robôs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: VOCÊ É O VENCEDOR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Coma {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Consiga mais {0} que os outros jogadores!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} acabou de te ultrapassar!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: Evento disponível! Participe agora para ganhar prêmios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: O evento terminou. Confira seus resultados!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: O evento vai acabar em breve. Você ainda pode vencer!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TORNEIOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Ganhe recompensas incríveis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Toque para continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Jogue as fases para engolir <color=#3285FF>{0}</color> e concorra com outros jogadores por recompensas incríveis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Participar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Concluído
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'CLASSIFICAÇÃO: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Começa em
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: HORA ASSUSTADORA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: FUGA DAS GALINHAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: TURNÊ DE SHOWS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: FESTA DA MELANCIA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: INVASÃO ALIENÍGENA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: ATAQUE DOS PATOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: DOMÍNIO DA I.A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: A Fuga do Buraco acaba logo! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Corra e pegue seu grande prêmio! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'A Fuga do Buraco está quase acabando! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Jogue mais uma fase! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Comece com {0} jogadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Vença {0} fases seguidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Ganhe sua recompensa compartilhada!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: O Buraco vai te engolir se você perder uma fase. Vença {0} fases seguidas para levar o grande prêmio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Procurando jogador do seu nível
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Vença <color=#2c5bd3>{0}</color> fases seguidas para levar um grande prêmio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Fases
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Jogadores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Grande prêmio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Parabéns!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Você ganhou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: A recompensa de moedas é dividida entre {0} vencedores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Vença <color=#2c5bd3>{0}</color> fases seguidas para levar um grande prêmio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Você foi engolido pelo buraco!<br>O próximo desafio começa em:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: O desafio acabou.<br>Boa sorte na próxima!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Encerrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Nível {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Começar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Resgatar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: '{0} fases restantes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Você perdeu o desafio.<br>Mais sorte na próxima!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'O evento começa em:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Foguetes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: VINGANÇA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: MUDAR OPONENTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: VINGANÇA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Faça sua <b>Vingança</b> jogando \n<b>níveis de Ataque</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Oponente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: há <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: VINGANÇA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: SELECIONAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Atacou você <b>{0}</b> vezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Atacou você \n<b>{0}</b> vezes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ATACAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Impulso Sem Anúncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: Novos <color=#00E5FF>Impulsos Sem Anúncios</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Ganhe um <color=#00E5FF>Impulso Sem Anúncios</color><br>completando o Fuga do Buraco!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Ganhe um<br>Impulso Sem Anúncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Vença <color=#2c5bd3>{0} níveis</color> seguidos para ganhar um grande prêmio e um <color=#2c5bd3>Impulso Sem Anúncios</color> de {1} minutos!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Ganhe sua parte de {0} e um <color=#FDEE4C>Impulso Sem Anúncios</color> de {1} minutos!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Enquanto o Impulso Sem Anúncios estiver ativo, você pode jogar sem intervalos de anúncios!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

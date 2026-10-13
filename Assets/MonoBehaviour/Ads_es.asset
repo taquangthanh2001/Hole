@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Ads_es
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 546127842ef86ea4abd9f143aaec7d79, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 54928646144
+    m_Localized: ¡Anuncio entrante!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Localized: ¿UNA BREVE PAUSA O SEGUIR JUGANDO?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Localized: Los anuncios mantienen el juego gratis para todos\n¡ACTUALIZA A SIN ANUNCIOS PARA SIEMPRE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Localized: Banners e interrupciones publicitarias durante el juego.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Localized: Anuncio después de cada partida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Localized: Conexión requerida.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Localized: Jugar con anuncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Localized: Sin banners.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Localized: Sin interrupciones.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Localized: ¡Juega sin conexión cuando quieras!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Localized: Videos opcionales con recompensa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Localized: Eliminar anuncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Localized: Pack Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Localized: Sin anuncios, nunca mas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Localized: Juego sin conexión
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Localized: Continuar con anuncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Localized: ¡Presentamos los Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Localized: Te permite omitir TODAS las interrupciones publicitarias de un nivel<br>u omitir un video a cambio de una recompensa.<br>¡El primero va por nuestra cuenta!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Localized: ¡Juega <color=#ffe817>sin anuncios</color> usando un Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Localized: Nivel sin anuncios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Localized: 30 días
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Localized: 30 d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Localized: ¡Disfruta de {0} sin interrupciones de anuncios!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Localized: ¡Disfruta de {0} sin interrupciones de anuncios!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

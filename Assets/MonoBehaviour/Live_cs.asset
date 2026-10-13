@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_cs
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: cs
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: Jeden pro díru, díra pro všechny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Staň se sériovým vrahem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Útěk ze zoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Dosáhni stříbrné hodnosti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Dosáhni zlaté hodnosti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Dosáhni diamantové hodnosti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Dosáhni platinové hodnosti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Dosáhni mistrovské hodnosti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Dosáhni poslední hodnosti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Zahraj si zase zítra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Hraj {X} dní po sobě
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Získej {X} bodů v klasickém režimu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Sněz {X} lidí v klasickém režimu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Sněz {X} aut v klasickém režimu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Sněz {X} budov v klasickém režimu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Sněz {X} policistů v klasickém režimu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Skonči klasickou hru na prvním místě
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Znič {X} děr v klasickém režimu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Dosáhni maximální velikosti {X}× v klasickém režimu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Trvání:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Končí za:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Tento turnaj skončil!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: VYZVEDNOUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: POKRAČOVAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Duchové
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Kuřata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Notičky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Melouny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: UFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Kachny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Roboti
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: JSI VÍTĚZ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Sněz {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Získej více {0} než ostatní hráči!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} tě právě předehnal!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: Událost je k dispozici! Připoj se teď a získej ceny!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: Událost skončila. Zkontroluj své výsledky!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: Událost brzy skončí. Pořád můžeš vyhrát!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TURNAJE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Vyhraj úžasné odměny!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Klepni pro pokračování
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Hraj úrovně, pohlť <color=#3285FF>{0}</color> a soutěž s ostatními hráči o úžasné odměny!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Připojit se!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Dokončeno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'POŘADÍ: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Začíná za
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: STRAŠIDELNÝ ČAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: ÚTĚK KUŘAT Z LABORATOŘE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: KONCERTNÍ TURNÉ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: MELOUNOVÝ FESTIVAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: INVAZE MIMOZEMŠŤANŮ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: KACHNÍ ÚTOK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: PŘEVZETÍ MOCI A.I.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: Útěk z díry brzy končí! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Pospěš si a získej velkou výhru! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'Útěk z díry je téměř u konce! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Zahraj ještě jednu úroveň! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Začni s {0} hráči
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Dokonči {0} úrovní v řadě
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Vyhraj svou sdílenou odměnu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: Pokud úroveň nezvládneš, díra tě pohltí. Dokonči {0} úrovní v řadě a získej velkou výhru!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Hledání hráče na tvé úrovni
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Dokonči <color=#2c5bd3>{0}</color> úrovní v řadě a získej velkou výhru!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Úrovně
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Hráči
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Hlavní výhra!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Gratulujeme!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Vyhráváš
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: Odměna v mincích se dělí mezi {0} vítězů
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Dokonči <color=#2c5bd3>{0}</color> úrovní v řadě a získej velkou výhru!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Díra tě pohltila!<br>Další výzva začne za:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: Výzva skončila.<br>Hodně štěstí příště!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Skončilo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Úroveň {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Start!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Vyzvednout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: Zbývá {0} úrovní
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Výzvu jsi prohrál.<br>Hodně štěstí příště!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'Událost začne za:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Rakety
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: POMSTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: ZMĚNIT SOUPEŘE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: POMSTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Získej <b>pomstu</b> hraním \n<b>útočných úrovní</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Soupeř
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: před <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: POMSTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: VYBRAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Napadl tě <b>{0}</b>×
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Napadl tě \n<b>{0}</b>×"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ÚTOK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Boost bez reklam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: Nový <color=#00E5FF>Boost bez reklam</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Vyhraj <color=#00E5FF>Boost bez reklam</color><br>dokončením Hole Escape!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Získej<br>Boost bez reklam!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Zvládni <color=#2c5bd3>{0} úrovní</color> po sobě a získej velkou odměnu a {1}min <color=#2c5bd3>Boost bez reklam!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Vyhraj svůj podíl z {0} a {1}min <color=#FDEE4C>Boost bez reklam</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Když je Boost bez reklam aktivní, můžeš hrát bez reklamních přestávek!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

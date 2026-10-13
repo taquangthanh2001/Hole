@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_vi
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: vi
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3228368069611523
+    m_Localized: Người Ngoài Hành Tinh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Bóng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Dơi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: ManBat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Hố Đen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Mèo Vàng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Mèo Xám
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Vạc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Hề
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Lỗ Cổ Điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Chó
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Rồng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Tiên
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: Ông Cóc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Ma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Bánh Gừng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Máy Xay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Trái Tim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Nhím
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Mèo Con
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Chuột Chũi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Gấu Trúc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: Ông Lợn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Cướp Biển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: Gấu Bắc Cực
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Phân
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Chó Pug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Gấu Mèo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Cầu Vồng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Vòng Lửa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Sâu Cát
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Ông Già Noel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Đầu Lâu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Bông Tuyết
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Người Tuyết
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Nhện
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Con Quay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Xoắn Ốc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Sấm Sét
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Lốc Xoáy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Ma Cà Rồng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: Hổ Trắng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Đấu Sĩ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368019279872
+    m_Localized: HỐ ĐEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Hố Cổ Điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: Hố Đã Mở Khóa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: Hố Đặc Biệt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 767447040
+    m_Localized: Đã mở khóa giao diện mới!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Gấu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Mèo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: Bò
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Hươu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Voi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Hươu Cao Cổ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: Ngựa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Chim Cánh Cụt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Thỏ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Rắn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Nhện
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Sói
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: Đã Mở Khóa Bản Đồ Mới!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: CỬA HÀNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: HỐ ĐEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: cấp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: Hoàn thành các cấp để mở rương!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: Phần Thưởng Rương Cấp Độ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: Vượt qua <color=#{1}>{0} cấp</color> trước người khác để giành phần thưởng tuyệt vời!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: Giành phần thưởng tuyệt vời!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Chơi Các Cấp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: Bạn giành được vị trí <color={1}><size=78>{0} </size></color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: Đua Thành Phố sắp kết thúc! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: Bạn chỉ còn {0} cấp nữa là hoàn thành cuộc đua và nhận 🎁!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Cấp {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Đã Kết Thúc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: Đua Thành Phố 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: Nhanh lên! {0} sắp bắt kịp trong Cuộc Đua Cấp Độ! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Cấp {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Tấn công người chơi khác
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Bắt đầu tấn công một người chơi ngẫu nhiên
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Tấn công bản đồ của họ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: Cướp chiến lợi phẩm của họ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: Bản Đồ của {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: Bạn Đã Cướp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: Tuyệt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: Xuất sắc!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: Hoàn hảo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: Hoàn thành màn chơi <color=#ffc107>càng nhanh càng tốt</color> để nhận {0} sao!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Phần Thưởng Của Bạn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Hộp Ma Thuật
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Mở khóa ở cấp {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: Vượt qua các màn ngay lần đầu để nhận vật phẩm tăng sức mạnh khi bắt đầu màn tiếp theo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Cấp {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Mở khóa ở
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Đầy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Hết mạng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Thời gian đến mạng tiếp theo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Nạp đầy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Nhận
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: CHƠI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: TẤN CÔNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: BẢN ĐỒ TIẾP THEO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "BẢN ĐỒ MỚI \nĐÃ MỞ KHÓA!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: CẤP {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: Được nửa đường rồi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: Sắp xong rồi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: Mở khóa <color=#5cc300>bản đồ mới</color> bằng cách thắng các màn chơi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: Khám phá nó ở màn tiếp theo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: Thành Phố
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Cướp Biển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Khủng Long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Sao Hỏa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Mùa Đông
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Khoa Học Viễn Tưởng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Đồ Ăn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Vượt Màn Thành Công
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: Làm tốt lắm!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Màn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Đã Hoàn Thành
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Sự Kiện Có Thời Hạn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Màn Đặc Biệt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Giờ Khảo Sát
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Giúp chúng tôi cải thiện trò chơi. Tham gia một cuộc khảo sát ẩn danh ngắn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: BẠN CÓ CHẮC MUỐN THOÁT KHỎI TRÒ CHƠI?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: Bạn cần mở khóa cái này trước!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'PHẦN THƯỞNG:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>PHẦN THƯỞNG</size> \n TRÒ CHƠI'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Đã hoàn thành màn chơi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: Bản đồ của {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Trang Chủ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Cửa Hàng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Hố đen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Mở khóa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Ngẫu nhiên
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Cổ Điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Đặc Biệt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: Đã Chọn!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

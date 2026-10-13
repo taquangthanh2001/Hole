@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ae8fd0400f9b649bfbd4e3bd9c3dca, type: 3}
+  m_Name: Levels
+  m_EditorClassIdentifier: Assembly-CSharp::HoleGame.LevelDatabase
+  Levels:
+  - DisplayName: Downtown
+    SceneName: S_Diego_City001
+    Goal: 200
+    TimeLimit: 100
+    Bots: 2
+    BotSkill: 0.25
+    BotStartLevel: 1
+    CoinReward: 40
+  - DisplayName: Back Alley
+    SceneName: S_Adria_Alley3
+    Goal: 200
+    TimeLimit: 100
+    Bots: 3
+    BotSkill: 0.3
+    BotStartLevel: 1
+    CoinReward: 50
+  - DisplayName: Taco Town
+    SceneName: S_Nacho_Restaurant
+    Goal: 210
+    TimeLimit: 110
+    Bots: 3
+    BotSkill: 0.35
+    BotStartLevel: 1
+    CoinReward: 50
+  - DisplayName: UFO Square
+    SceneName: S_Aleksandr_UFO_NEW
+    Goal: 240
+    TimeLimit: 110
+    Bots: 3
+    BotSkill: 0.4
+    BotStartLevel: 1
+    CoinReward: 60
+  - DisplayName: Riverside
+    SceneName: S_Adria_Casual
+    Goal: 250
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.4
+    BotStartLevel: 1
+    CoinReward: 60
+  - DisplayName: Main Street
+    SceneName: M_FTUE_01
+    Goal: 260
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.45
+    BotStartLevel: 1
+    CoinReward: 70
+  - DisplayName: Restaurant Row
+    SceneName: City_Rebalanced_01
+    Goal: 330
+    TimeLimit: 130
+    Bots: 4
+    BotSkill: 0.45
+    BotStartLevel: 1
+    CoinReward: 70
+  - DisplayName: Demo Day
+    SceneName: M_DemoDay
+    Goal: 300
+    TimeLimit: 130
+    Bots: 5
+    BotSkill: 0.5
+    BotStartLevel: 2
+    CoinReward: 80
+  - DisplayName: Vroom Service
+    SceneName: M_VroomService
+    Goal: 380
+    TimeLimit: 140
+    Bots: 5
+    BotSkill: 0.5
+    BotStartLevel: 2
+    CoinReward: 80
+  - DisplayName: Little Venice
+    SceneName: M_LittleVenice
+    Goal: 250
+    TimeLimit: 140
+    Bots: 5
+    BotSkill: 0.55
+    BotStartLevel: 2
+    CoinReward: 90
+  - DisplayName: Beach Please
+    SceneName: M_BeachPlease
+    Goal: 500
+    TimeLimit: 150
+    Bots: 5
+    BotSkill: 0.55
+    BotStartLevel: 2
+    CoinReward: 90
+  - DisplayName: The Archives
+    SceneName: M_Eduardo_Medium01
+    Goal: 380
+    TimeLimit: 150
+    Bots: 5
+    BotSkill: 0.6
+    BotStartLevel: 2
+    CoinReward: 100
+  - DisplayName: Traffic Jam
+    SceneName: M_Aleksandr_City
+    Goal: 450
+    TimeLimit: 150
+    Bots: 6
+    BotSkill: 0.6
+    BotStartLevel: 2
+    CoinReward: 100
+  - DisplayName: Lawn & Order
+    SceneName: M_Lawn&Order
+    Goal: 330
+    TimeLimit: 160
+    Bots: 6
+    BotSkill: 0.65
+    BotStartLevel: 2
+    CoinReward: 110
+  - DisplayName: Suburbs
+    SceneName: Residental_Area
+    Goal: 320
+    TimeLimit: 160
+    Bots: 6
+    BotSkill: 0.65
+    BotStartLevel: 3
+    CoinReward: 110
+  - DisplayName: Sandwiched
+    SceneName: S_Sandwiched
+    Goal: 450
+    TimeLimit: 160
+    Bots: 6
+    BotSkill: 0.7
+    BotStartLevel: 3
+    CoinReward: 120
+  - DisplayName: Big Downtown
+    SceneName: M_Diego_City
+    Goal: 550
+    TimeLimit: 170
+    Bots: 6
+    BotSkill: 0.7
+    BotStartLevel: 3
+    CoinReward: 120
+  - DisplayName: Pyramid Scheme
+    SceneName: S_PyramidScheme
+    Goal: 470
+    TimeLimit: 170
+    Bots: 7
+    BotSkill: 0.75
+    BotStartLevel: 3
+    CoinReward: 130
+  - DisplayName: City Islands
+    SceneName: L_Aleksandr_City_Islands
+    Goal: 600
+    TimeLimit: 180
+    Bots: 7
+    BotSkill: 0.75
+    BotStartLevel: 3
+    CoinReward: 130
+  - DisplayName: Kaiju Attack
+    SceneName: L_Adria_Kaiju
+    Goal: 560
+    TimeLimit: 180
+    Bots: 7
+    BotSkill: 0.8
+    BotStartLevel: 3
+    CoinReward: 150
+  - DisplayName: Metropolis
+    SceneName: City_Rebalanced_02
+    Goal: 400
+    TimeLimit: 150
+    Bots: 7
+    BotSkill: 0.9
+    BotStartLevel: 4
+    CoinReward: 200

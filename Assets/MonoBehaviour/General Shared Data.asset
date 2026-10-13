@@ -1,0 +1,364 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: General Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: General
+  m_TableCollectionNameGuidString: 819773509d6485242b03847d266e8bc5
+  m_Entries:
+  - m_Id: 15175061698662400
+    m_Key: TXT_LANGUAGE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394624
+    m_Key: TXT_PLAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980283904
+    m_Key: TXT_SETTINGS_RESTORE_PURCHASES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3984478208
+    m_Key: TXT_YES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3984478209
+    m_Key: TXT_NO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764618752
+    m_Key: TXT_SETTINGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6366842880
+    m_Key: TXT_SETTINGS_PRIVACY_POLICY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7163760640
+    m_Key: TXT_START_BIGGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346752
+    m_Key: TXT_DRAG_TO_MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346753
+    m_Key: TXT_NO_HALFTIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346754
+    m_Key: TXT_PLAY_OFFLINE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346755
+    m_Key: TXT_START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616649355264
+    m_Key: TXT_CANCEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326784
+    m_Key: TXT_FINISH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2146096075517952
+    m_Key: TXT_TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346756
+    m_Key: TXT_TIME_YEAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326785
+    m_Key: TXT_TIME_YEARS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326786
+    m_Key: TXT_TIME_YEAR_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326787
+    m_Key: TXT_TIME_YEARS_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326788
+    m_Key: TXT_TIME_YEAR_ABBR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346757
+    m_Key: TXT_TIME_MONTH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326789
+    m_Key: TXT_TIME_MONTHS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326790
+    m_Key: TXT_TIME_MONTH_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326791
+    m_Key: TXT_TIME_MONTHS_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326792
+    m_Key: TXT_TIME_MONTH_ABBR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346758
+    m_Key: TXT_TIME_WEEK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326793
+    m_Key: TXT_TIME_WEEKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326794
+    m_Key: TXT_TIME_WEEK_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326795
+    m_Key: TXT_TIME_WEEKS_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326796
+    m_Key: TXT_TIME_WEEK_ABBR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346759
+    m_Key: TXT_TIME_DAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326797
+    m_Key: TXT_TIME_DAYS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326798
+    m_Key: TXT_TIME_DAY_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326799
+    m_Key: TXT_TIME_DAYS_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326800
+    m_Key: TXT_TIME_DAY_ABBR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346760
+    m_Key: TXT_TIME_HOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326801
+    m_Key: TXT_TIME_HOURS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326802
+    m_Key: TXT_TIME_HOUR_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326803
+    m_Key: TXT_TIME_HOURS_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326804
+    m_Key: TXT_TIME_HOUR_ABBR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346761
+    m_Key: TXT_TIME_MINUTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326805
+    m_Key: TXT_TIME_MINUTES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326806
+    m_Key: TXT_TIME_MINUTE_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326807
+    m_Key: TXT_TIME_MINUTES_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326808
+    m_Key: TXT_TIME_MINUTE_ABBR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346762
+    m_Key: TXT_TIME_SECOND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2146096075517953
+    m_Key: TXT_TIME_SECONDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326809
+    m_Key: TXT_TIME_SECOND_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326810
+    m_Key: TXT_TIME_SECONDS_SHORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326811
+    m_Key: TXT_TIME_SECOND_ABBR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710080
+    m_Key: TXT_SETTINGS_SOUND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710081
+    m_Key: TXT_SETTINGS_VIBRATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3247041987629056
+    m_Key: TXT_SETTINGS_LANGUAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710082
+    m_Key: TXT_SETTINGS_CONTACT_SUPPORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710083
+    m_Key: TXT_SETTINGS_CHANGE_PLAYER_NAME_ERROR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710084
+    m_Key: TXT_SAVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904384
+    m_Key: TXT_SETTINGS_PLAYER_PROFILE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904385
+    m_Key: TXT_SETTINGS_PLAYER_PROFILE_CHANGES_SAVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904386
+    m_Key: TXT_SETTINGS_PLAYER_PROFILE_CHANGES_NOT_SAVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904387
+    m_Key: TXT_SETTINGS_PLAYER_PROFILE_NO_CHANGES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904388
+    m_Key: TXT_NO_INTERNET_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904389
+    m_Key: TXT_NO_INTERNET_BODY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904390
+    m_Key: TXT_NO_INTERNET_RETRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904391
+    m_Key: TXT_GO_TO_STORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904392
+    m_Key: TXT_TIME_IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904393
+    m_Key: TXT_FOOTER_UNLOCK_AT_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904394
+    m_Key: TXT_TAKE_A_BREAK_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904395
+    m_Key: TXT_TAKE_A_BREAK_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904396
+    m_Key: TXT_NO_INTERNET_PREMIUM_OFFER_REWARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9441267712
+    m_Key: TXT_NEW_LOBBY_FOOTER_SHOP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9441267713
+    m_Key: TXT_NEW_LOBBY_PLAY_BUTTON_TEXT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616674521088
+    m_Key: TXT_LOADING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256754389274624
+    m_Key: TXT_CLOSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256754393468928
+    m_Key: TXT_EXPIRED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18091569138622464
+    m_Key: TXT_CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24989629911392256
+    m_Key: TXT_BOOSTER_UNLOCK_AT_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663872
+    m_Key: TXT_LEVEL_LABEL_HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663873
+    m_Key: TXT_LEVEL_LABEL_VERY_HARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663874
+    m_Key: TXT_FREE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374319114444800
+    m_Key: TXT_GET_NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374319114444801
+    m_Key: TXT_SETTINGS_HELP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33744444498792448
+    m_Key: TXT_SETTINGS_COPY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33771683738279936
+    m_Key: TXT_SETTINGS_COPIED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124213041754112
+    m_Key: TXT_UNLOCKS_AT_LEVEL
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2804809453882310810
+  references:
+    version: 2
+    RefIds:
+    - rid: 2804809453882310810
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781614871505

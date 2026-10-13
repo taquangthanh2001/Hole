@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_cs
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: cs
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 754864128
+    m_Localized: Klasika
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: Souboj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: Sólo hra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: Získej nejlepší skóre za 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: Buď poslední díra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: Sněz 100 % mapy za {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: Připojit se
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Díra může sníst menší díru
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: Větší objekty dávají více bodů
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: Kámoši jsou přednější než díry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: Když jsi dost velký, sníš cokoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: Když se to nevejde, neztrácej čas a jeď dál
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: Rozšiř si obzory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: Čím větší jsi, tím větší budeš
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: Tady není místo na vtip o tlusté mamce
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: Začni malý, tvá díra se postupně roztáhne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: Bojuj o slávu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: Sněz všechno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Battle Royale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "Jez věci,\nzvětšuj svou díru,\nspolkni všechny nepřátele"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: Sólo hra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: Sněz co nejvíc za méně než 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2 min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: abys byl první
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: Táhni prstem a pohybuj dírou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: GO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: Max. velikost!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: Velikost {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593454638485504
+    m_Localized: Vel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: 'Hráči: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: ČAS VYPRŠEL!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: SEŽRÁN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: VÍTĚZSTVÍ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0} b'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0} b'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: POKRAČOVAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: zbývá
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "Byl jsi sežrán\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: ODMĚNA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: Pořadí
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: Skóre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: Nejlepší
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: 4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: 5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: 6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: 7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: 8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: 9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: 10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: 11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: 12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: 13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: 14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: 15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: 16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: 17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: 18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: 19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: 20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: Hon za pokladem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: Najdi všechny truhly s pokladem!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: Hon za pokladem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: Najdi všechny truhly s pokladem dřív než soupeři!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: Ne, děkuji!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: Přestávka za
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: Ne, děkuji.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "Klepnutím\nspustit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: Klepnutím pokračovat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: útok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: ÚROVEŇ {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: Pozor! Tato úroveň <br> je trochu <color=#FF705D>těžší!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: TĚŽKÉ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: SUPER TĚŽKÉ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: ZDARMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: Čas vypršel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: Pokračovat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: Získej {0} sekund navíc a pokračuj v úrovni!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: Přidej si čas navíc a hraj dál!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: Sežráno!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: OŽIVIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: Ožij a pokračuj ve hře!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: Ožij a hraj dál!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: Zdarma!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: Vzdát se
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: Pokračovat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: 'Přijdeš o:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Úr. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: Vyber si boostery a získej výhodu na startu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: ZÍSKEJ x{0} ZDARMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: Herní režimy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>Žer</color> a <color=#FFC60B>rosti!</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>Sežer všechno</color>, získej skóre a vyhraj'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: Cíl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "CÍL \nSPLNĚN!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "Sežer\nvěž"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: BONUSOVÝ ČAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: HRAJ DÁL <color=#FFC60B><size=150%>+{0}s</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: Úroveň nesplněna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: Zkusit znovu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: ZÁSAH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: DVOJITÝ ZÁSAH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: TROJITÝ ZÁSAH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: VÍCENÁSOBNÝ ZÁSAH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: MEGA ZÁSAH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: ULTRA ZÁSAH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: OBŘÍ ZÁSAH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: ŘÁDĚNÍ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: MASAKR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: NADVLÁDA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: NEZASTAVITELNÝ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: VÝBORNĚ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: 'Tvé odměny:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: Vyzvednout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: Dvojnásobná odměna!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: Ukradeno od
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>Sněz všechno</color>, dokud nezískáš <color=#0DE91B>{0} bodů</color>!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: '<color=yellow>Sněz tyto předměty</color> a dokonči úroveň!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>Sněz všechno</color> a dokonči úroveň!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: Najdi a sněz <color=yellow>velkou zářivou věž</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: Klepnutím přeskočíš
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: Vyrosti na <color=yellow>velikost {0}</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: Vyrosti na <color=yellow>velikost {0}</color> a pak sněz velkou věž!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Balíček Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: Přeskoč reklamu.<br>Pokračuj OKAMŽITĚ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: Táhni pro pohyb, jez a <color=#FDEE4C>rosti</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: Úroveň {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: Ukončit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: Pokračovat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: Sežráno!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: Čas vypršel!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: Těžká úroveň
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: Velmi těžká úroveň
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: 'Cíl:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: Získej <color=#E65C00>{0}</color> bodů!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: Sněz všechno!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: Klepni a táhni po obrazovce <br> pro pohyb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: Sněz všechno a vyhraj úroveň!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: Sněz všechny <color=#E65C00>cíle</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: Sněz, co můžeš, a získej <color=#E65C00>{0}</color> bodů a vyhraj úroveň!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: Úroveň {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: Těžká úroveň
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: Velmi těžká úroveň
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: Klepnutím pokračovat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: Hrát
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: 'Vyberte si boostery:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: Větší Velikost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: Čas Navíc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: 'Cíle:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: 'Cíle:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: Pokračovat?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: Výborně!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

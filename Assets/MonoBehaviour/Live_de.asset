@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_de
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: Einer für Loch, Loch für einen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Sei ein Serienkiller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Zoo-Ausbruch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Erreiche den Silber-Rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Erreiche den Gold-Rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Erreiche den Diamant-Rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Erreiche den Platin-Rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Erreiche den Meister-Rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Erreiche den letzten Rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Morgen wieder spielen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Spiele {X} aufeinanderfolgende Tage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Erziele {X} Punkte im klassischen Modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Iss {X} Menschen im klassischen Modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Iss {X} Autos im klassischen Modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Iss {X} Gebäude im klassischen Modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Iss {X} Polizisten im klassischen Modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Beende ein klassisches Spiel auf dem ersten Platz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Töte {X} Löcher im klassischen Modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Erreiche {X} Mal die Maximalgröße im klassischen Modus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Dauer:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Endet in:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Dieses Turnier ist beendet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: SAMMELN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: WEITER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Geister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Hühner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Musiknoten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Wassermelonen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: UFOs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Enten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Roboter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: DU BIST DER GEWINNER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Iss {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Erhalte mehr {0} als andere Spieler!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} hat dich gerade überholt!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: Das Event ist verfügbar! Nimm jetzt teil, um Preise zu gewinnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: Das Event ist beendet. Sieh dir deine Ergebnisse an!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: Das Event endet bald. Du kannst es noch gewinnen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TURNIERE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Gewinne tolle Belohnungen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Tippen, um fortzufahren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Spiele Level, um <color=#3285FF>{0}</color> zu essen und mit anderen Spielern um tolle Belohnungen zu konkurrieren!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Beitreten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Fertig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'RANG: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Beginnt in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: GRUSELZEIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: LABOR-HÜHNERLAUF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: KONZERTTOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: WASSERMELONEN-FEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: ALIEN-INVASION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: QUAK-ANGRIFF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: KI-ÜBERNAHME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: Hole Escape endet bald! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Schnell, hol dir deinen tollen Preis! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'Hole Escape ist fast vorbei! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Spiele noch ein Level! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Starte mit {0} Spielern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Schließe {0} Level in Folge ab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Gewinne deine geteilte Belohnung!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: Das Loch wird dich fressen, wenn du ein Level nicht schaffst. Schließe {0} Level in Folge ab, um den großen Preis zu erhalten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Spieler auf deinem Level werden gesucht
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Schließe <color=#2c5bd3>{0}</color> Level in Folge ab, um einen tollen Preis zu erhalten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Spieler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Hauptpreis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Glückwunsch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Du gewinnst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: Die Münzbelohnung wird unter {0} Gewinnern aufgeteilt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Schließe <color=#2c5bd3>{0}</color> Level in Folge ab, um einen tollen Preis zu erhalten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Du wurdest vom Loch gefressen!<br>Die nächste Herausforderung beginnt in:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: Die Herausforderung ist beendet.<br>Viel Glück nächstes Mal!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Beendet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Start!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Abholen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: '{0} Level übrig'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Du hast die Herausforderung verloren.<br>Viel Glück nächstes Mal!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'Das Event beginnt in:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Raketen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: RACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: GEGNER WECHSELN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: RACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Hole dir <b>Rache</b>, indem du \n<b>Angriffslevel</b> spielst"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Gegner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: Vor <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: RACHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: AUSWÄHLEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Hat dich <b>{0}</b> Mal angegriffen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Hat dich \n<b>{0}</b> Mal angegriffen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ANGRIFF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Werbefreier Boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: Neue <color=#00E5FF>werbefreie Boosts</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Gewinne einen <color=#00E5FF>werbefreien Boost</color><br>, indem du Hole Escape abschließt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Verdiene einen<br>werbefreien Boost!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Schließe <color=#2c5bd3>{0} Level</color> in Folge ab, um einen tollen Preis und einen {1}-minütigen <color=#2c5bd3>werbefreien Boost</color> zu erhalten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Gewinne deinen Anteil von {0} und einen {1}-minütigen <color=#FDEE4C>werbefreien Boost</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Während der werbefreie Boost aktiv ist, kannst du ohne Werbepausen spielen!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

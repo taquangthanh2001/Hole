@@ -1,0 +1,359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: General_id
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: id
+  m_SharedData: {fileID: 11400000, guid: 10926ce76602b824c9726bd83316f99d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3980283904
+    m_Localized: Pulihkan Pembelian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764618752
+    m_Localized: Pengaturan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6366842880
+    m_Localized: Kebijakan Privasi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710080
+    m_Localized: Suara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710081
+    m_Localized: Getaran
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710082
+    m_Localized: Butuh bantuan?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394624
+    m_Localized: MAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3984478208
+    m_Localized: Ya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3984478209
+    m_Localized: Tidak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7163760640
+    m_Localized: "mulai\nlebih besar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346752
+    m_Localized: SERET UNTUK BERGERAK, MAKAN & TUMBUH!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346753
+    m_Localized: Tanpa waktu istirahat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346754
+    m_Localized: Main Offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346755
+    m_Localized: mulai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616649355264
+    m_Localized: batal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326784
+    m_Localized: selesai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2146096075517952
+    m_Localized: Waktu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346756
+    m_Localized: tahun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326785
+    m_Localized: tahun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326786
+    m_Localized: thn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326787
+    m_Localized: thn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326788
+    m_Localized: t
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346757
+    m_Localized: bulan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326789
+    m_Localized: bulan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326790
+    m_Localized: bln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326791
+    m_Localized: bln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326792
+    m_Localized: bln
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346758
+    m_Localized: minggu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326793
+    m_Localized: minggu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326794
+    m_Localized: mgg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326795
+    m_Localized: mgg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326796
+    m_Localized: m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346759
+    m_Localized: hari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326797
+    m_Localized: hari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326798
+    m_Localized: hari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326799
+    m_Localized: hari
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326800
+    m_Localized: h
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346760
+    m_Localized: jam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326801
+    m_Localized: jam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326802
+    m_Localized: j
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326803
+    m_Localized: j
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326804
+    m_Localized: j
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346761
+    m_Localized: menit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326805
+    m_Localized: menit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326806
+    m_Localized: mnt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326807
+    m_Localized: mnt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326808
+    m_Localized: m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346762
+    m_Localized: detik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2146096075517953
+    m_Localized: detik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326809
+    m_Localized: d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326810
+    m_Localized: d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326811
+    m_Localized: d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710083
+    m_Localized: Pilih nama antara 4 hingga 12 karakter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904384
+    m_Localized: Profil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904385
+    m_Localized: Perubahan profil disimpan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904386
+    m_Localized: Perubahan profil TIDAK disimpan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904387
+    m_Localized: Tidak ada perubahan profil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904388
+    m_Localized: Tidak Ada Internet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904389
+    m_Localized: Koneksi internet tidak ditemukan, silakan hubungkan dan coba lagi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904390
+    m_Localized: Coba Lagi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904391
+    m_Localized: Ke toko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904392
+    m_Localized: dalam {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904393
+    m_Localized: Terbuka pada level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904394
+    m_Localized: Iklan Akan Datang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904395
+    m_Localized: Ayo istirahat sebentar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904396
+    m_Localized: '{0} {1} Gratis'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9441267712
+    m_Localized: TOKO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9441267713
+    m_Localized: MAIN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616674521088
+    m_Localized: Memuat...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3247041987629056
+    m_Localized: Bahasa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710084
+    m_Localized: Simpan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256754389274624
+    m_Localized: Tutup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256754393468928
+    m_Localized: Kadaluwarsa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15175061698662400
+    m_Localized: Bahasa Indonesia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18091569138622464
+    m_Localized: Lanjutkan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24989629911392256
+    m_Localized: Terbuka pada level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663872
+    m_Localized: Sulit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663873
+    m_Localized: Sangat Sulit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663874
+    m_Localized: Gratis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374319114444800
+    m_Localized: Dapatkan sekarang!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374319114444801
+    m_Localized: Bantuan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33744444498792448
+    m_Localized: Salin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33771683738279936
+    m_Localized: Disalin!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124213041754112
+    m_Localized: Terbuka di Level {0}
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

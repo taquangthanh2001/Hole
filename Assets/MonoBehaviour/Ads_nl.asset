@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Ads_nl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: 546127842ef86ea4abd9f143aaec7d79, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 54928646144
+    m_Localized: Advertentie op komst!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Localized: KORTE PAUZE OF NONSTOP SPELEN?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Localized: Advertenties houden het spel gratis voor iedereen\nUPGRADE NAAR VOOR ALTIJD RECLAMEVRIJ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Localized: Banners en reclamepauzes tijdens het spelen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Localized: Advertentie na elke ronde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Localized: Online vereist.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Localized: Speel met advertenties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Localized: Geen banners.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Localized: Geen onderbrekingen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Localized: Altijd offline spelen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Localized: Optionele beloningsvideo's.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Localized: Word reclamevrij
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Localized: Premiumpakket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Localized: Nooit meer advertenties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Localized: Offline spelen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Localized: Ga door met advertenties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Localized: Maak kennis met Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Localized: Laat je ALLE reclamepauzes in een level overslaan<br>of sla een video over voor een beloning.<br>De eerste krijg je van ons!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Localized: Speel <color=#ffe817>reclamevrij</color> met een Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Localized: Reclamevrij level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Localized: 30 dagen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Localized: 30 d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Localized: Geniet {0} lang van geen reclameonderbrekingen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Localized: Verwijder alle verplichte advertenties gedurende <color=#FFE017>30 dagen</color> en krijg extra voordelen!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

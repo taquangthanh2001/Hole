@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_pl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pl
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: Jedna dziura dla wszystkich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Zostań seryjnym zabójcą
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Ucieczka z zoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Osiągnij srebrną rangę
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Osiągnij złotą rangę
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Osiągnij diamentową rangę
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Osiągnij platynową rangę
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Osiągnij rangę mistrza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Osiągnij ostatnią rangę
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Zagraj ponownie jutro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Graj przez {X} dni z rzędu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Zdobądź {X} punktów w trybie klasycznym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Zjedz {X} osób w trybie klasycznym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Zjedz {X} samochodów w trybie klasycznym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Zjedz {X} budynków w trybie klasycznym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Zjedz {X} policjantów w trybie klasycznym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Zakończ klasyczną grę na pierwszym miejscu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Zniszcz {X} dziur w trybie klasycznym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Osiągnij maksymalny rozmiar {X} razy w trybie klasycznym
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Czas trwania:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Koniec za:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Ten turniej dobiegł końca!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: ODBIERZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: KONTYNUUJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Duchy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Kury
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Nuty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Arbuzy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: UFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Kaczki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Roboty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: WYGRAŁEŚ!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: 'Zjedz: {0}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Zdobądź więcej {0} niż inni gracze!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} właśnie Cię wyprzedził!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: Wydarzenie jest dostępne! Dołącz teraz, aby zdobyć nagrody!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: Wydarzenie zakończone. Sprawdź swoje wyniki!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: Wydarzenie wkrótce się zakończy. Wciąż możesz wygrać!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TURNIEJE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Zdobądź niesamowite nagrody!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Dotknij, aby kontynuować
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Graj na poziomach, aby pochłaniać <color=#3285FF>{0}</color> i rywalizuj z innymi graczami o niesamowite nagrody!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Dołącz!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Ukończono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'POZYCJA: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Rozpoczęcie za
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: STRASZNY CZAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: UCIECZKA KURCZAKÓW Z LABU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: TRASA KONCERTOWA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: FESTIWAL ARBUZÓW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: INWAZJA OBCYCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: ATAK KWA-KWA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: PRZEJĘCIE PRZEZ S.I.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: Ucieczka od dziury wkrótce się kończy! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Pospiesz się i odbierz wielką nagrodę! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'Ucieczka od dziury prawie skończona! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Zagraj jeszcze jeden poziom! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Zacznij z {0} graczami
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Pokonaj {0} poziomów z rzędu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Zdobądź wspólną nagrodę!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: Dziura cię pochłonie, jeśli nie ukończysz poziomu. Pokonaj {0} poziomów z rzędu, aby zdobyć wielką nagrodę!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Szukanie gracza na twoim poziomie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Pokonaj <color=#2c5bd3>{0}</color> poziomów z rzędu, aby zdobyć wielką nagrodę!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Poziomy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Gracze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Główna nagroda!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Gratulacje!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Wygrywasz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: Nagroda w monetach jest dzielona między {0} zwycięzców
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Pokonaj <color=#2c5bd3>{0}</color> poziomów z rzędu, aby zdobyć wielką nagrodę!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Zostałeś pochłonięty przez dziurę!<br>Następne wyzwanie rozpocznie się za:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: Wyzwanie się zakończyło.<br>Powodzenia następnym razem!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Zakończono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Poziom {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Start!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Odbierz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: 'Pozostało poziomów: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Przegrałeś wyzwanie.<br>Powodzenia następnym razem!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'Wydarzenie rozpocznie się za:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Rakiety
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: ZEMSTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: ZMIEŃ PRZECIWNIKA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: ZEMSTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Dokonaj <b>zemsty</b>, grając na \n<b>poziomach ataku</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Przeciwnik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: '<b>{0}</b> temu'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: ZEMSTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: WYBIERZ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Zaatakował cię <b>{0}</b> razy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Zaatakował cię \n<b>{0}</b> razy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ATAKUJ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Bonus bez reklam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: Nowe <color=#00E5FF>bonusy bez reklam</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Zdobądź <color=#00E5FF>bonus bez reklam</color>,<br>ukańczając Ucieczkę z dziury!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Zdobądź<br>bonus bez reklam!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Ukończ <color=#2c5bd3>{0} poziomów</color> z rzędu, aby zdobyć dużą nagrodę i {1}-minutowy <color=#2c5bd3>bonus bez reklam!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Zdobądź swoją część {0} i {1}-minutowy <color=#FDEE4C>bonus bez reklam</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Gdy bonus bez reklam jest aktywny, możesz grać bez przerw na reklamy!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

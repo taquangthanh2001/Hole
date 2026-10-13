@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_vi
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: vi
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3256740912975872
+    m_Localized: Gói điên cuồng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: Bản đồ mới
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: Skin mới
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: Không quảng cáo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Ưu đãi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Gói đá quý
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Gói xu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: Đã mua!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Skin đã được khôi phục
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: Mua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: PHẦN THƯỞNG GẤP ĐÔI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Phần thưởng:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: Loại bỏ mọi quảng cáo bắt buộc và nhận thêm đặc quyền!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: nhận
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: MUA VẬT TĂNG CƯỜNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: HỐ TO HƠN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Bắt đầu màn chơi với <br> một Hố To Hơn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: ĐỒNG HỒ CÁT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: Đồng hồ cát thêm {0} giây vào bộ đếm giờ của bạn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: Đã xảy ra lỗi! Vui lòng thử lại.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: Cảm ơn bạn đã mua hàng!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: Đã khôi phục giao dịch mua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: Khôi phục thất bại
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: Hãy bắt đầu màn chơi với một <color=green>Hố To Hơn</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: Hãy bắt đầu màn chơi với <color=green>Đồng Hồ Cát</color> để nhận <br> <color=green>thêm {0} giây</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: MIỄN PHÍ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: Đã Nhận Phần Thưởng!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: Giá Trị Nhất!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: Với Skip’Its bạn có thể nhận phần thưởng mà không cần xem quảng cáo video!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: Phổ Biến Nhất!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Ưu đãi độc nhất
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: Với Skip’Its bạn có thể nhận phần thưởng mà không cần xem quảng cáo video!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: Nhận {0} Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Hết năng lượng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: Thời gian đến năng lượng tiếp theo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Nạp lại
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Nhận
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Hố To Hơn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Đồng Hồ Cát
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Xu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Năng lượng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Đá quý
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Mạng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Loại bỏ Quảng Cáo Bắt Buộc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Loại bỏ Thời Gian Nghỉ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Chơi Ngoại Tuyến
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: Hãy quay lại sau!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: Không đủ {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: NHẬN NGAY!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>xóa quảng cáo bắt buộc\nvà thời gian nghỉ</size>\n+ chơi ngoại tuyến + {0} <sprite={1}>!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: Ngọc thành Xu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: Mua sắm bằng Ngọc, như Booster, giờ sẽ dùng Xu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: '{0} Ngọc của bạn đã thành {1} Xu - không mất gì cả!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Nhận
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: Không quảng cáo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: phần thưởng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: Hãy bắt đầu màn chơi với một <color=#CC4800>hố to hơn</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: Hãy bắt đầu màn chơi với <color=#CC4800>Đồng Hồ Cát</color> để nhận <color=#CC4800>thêm {0} giây</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Xóa quảng cáo bắt buộc <br> Chơi ngoại tuyến <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: Bỏ qua quảng cáo video và nhận phần thưởng!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: Ưu Đãi Tốt Nhất!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Chơi không quảng cáo mãi mãi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Ưu Đãi Skip'it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Sử dụng <color=#FFDF48>Skip'its</color> để nhận thưởng mà không cần xem <color=#FFDF48>quảng cáo video</color>!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

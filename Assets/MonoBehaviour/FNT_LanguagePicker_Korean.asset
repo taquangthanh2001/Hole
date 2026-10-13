@@ -1,0 +1,251 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
+  m_Name: FNT_LanguagePicker_Korean
+  m_EditorClassIdentifier:
+  m_Version: 1.1.0
+  m_FaceInfo:
+    m_FaceIndex: 0
+    m_FamilyName: Noto Sans KR
+    m_StyleName: Medium
+    m_PointSize: 30
+    m_Scale: 1
+    m_UnitsPerEM: 1000
+    m_LineHeight: 43.440002
+    m_AscentLine: 34.800003
+    m_CapLine: 23
+    m_MeanLine: 17
+    m_Baseline: 0
+    m_DescentLine: -8.64
+    m_SuperscriptOffset: 34.800003
+    m_SuperscriptSize: 0.5
+    m_SubscriptOffset: -8.64
+    m_SubscriptSize: 0.5
+    m_UnderlineOffset: -4.5
+    m_UnderlineThickness: 1.5
+    m_StrikethroughOffset: 6.8
+    m_StrikethroughThickness: 1.5
+    m_TabWidth: 7
+  m_Material: {fileID: 2100000, guid: 62fbfbfd26aa214429723d527c8391de, type: 2}
+  m_SourceFontFileGUID: 042fdb810831dbe46be70377b6e1f306
+  m_CreationSettings:
+    sourceFontFileName:
+    sourceFontFileGUID: 042fdb810831dbe46be70377b6e1f306
+    faceIndex: 0
+    pointSizeSamplingMode: 1
+    pointSize: 30
+    padding: 6
+    paddingMode: 2
+    packingMode: 4
+    atlasWidth: 128
+    atlasHeight: 64
+    characterSetSelectionMode: 7
+    characterSequence: 국어한
+    referencedFontAssetGUID: 75872f45cda09124495a5cf0c13ee208
+    referencedTextAssetGUID: 54e65123874fa95479848d30ae64690d
+    fontStyle: 0
+    fontStyleModifier: 0
+    renderMode: 16422
+    includeFontFeatures: 0
+  m_SourceFontFile: {fileID: 0}
+  m_SourceFontFilePath:
+  m_AtlasPopulationMode: 0
+  InternalDynamicOS: 0
+  m_GlyphTable:
+  - m_Index: 64
+    m_Metrics:
+      m_Width: 16.046875
+      m_Height: 2.15625
+      m_HorizontalBearingX: 0.421875
+      m_HorizontalBearingY: -2.25
+      m_HorizontalAdvance: 16.859375
+    m_GlyphRect:
+      m_X: 7
+      m_Y: 47
+      m_Width: 16
+      m_Height: 2
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+  - m_Index: 10620
+    m_Metrics:
+      m_Width: 24.84375
+      m_Height: 26.1875
+      m_HorizontalBearingX: 1.375
+      m_HorizontalBearingY: 23.703125
+      m_HorizontalAdvance: 27.59375
+    m_GlyphRect:
+      m_X: 46
+      m_Y: 7
+      m_Width: 25
+      m_Height: 26
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+  - m_Index: 16835
+    m_Metrics:
+      m_Width: 22.328125
+      m_Height: 27.46875
+      m_HorizontalBearingX: 1.828125
+      m_HorizontalBearingY: 24.953125
+      m_HorizontalAdvance: 27.59375
+    m_GlyphRect:
+      m_X: 84
+      m_Y: 7
+      m_Width: 22
+      m_Height: 28
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+  - m_Index: 20843
+    m_Metrics:
+      m_Width: 25.234375
+      m_Height: 26.859375
+      m_HorizontalBearingX: 1.40625
+      m_HorizontalBearingY: 24.9375
+      m_HorizontalAdvance: 27.59375
+    m_GlyphRect:
+      m_X: 7
+      m_Y: 7
+      m_Width: 26
+      m_Height: 27
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+  m_CharacterTable:
+  - m_ElementType: 1
+    m_Unicode: 95
+    m_GlyphIndex: 64
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 44397
+    m_GlyphIndex: 10620
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 50612
+    m_GlyphIndex: 16835
+    m_Scale: 1
+  - m_ElementType: 1
+    m_Unicode: 54620
+    m_GlyphIndex: 20843
+    m_Scale: 1
+  m_AtlasTextures:
+  - {fileID: 2800000, guid: d0d2217177944d241bdbe86a0f475978, type: 3}
+  m_AtlasTextureIndex: 0
+  m_IsMultiAtlasTexturesEnabled: 1
+  m_GetFontFeatures: 0
+  m_ClearDynamicDataOnBuild: 0
+  m_AtlasWidth: 128
+  m_AtlasHeight: 64
+  m_AtlasPadding: 6
+  m_AtlasRenderMode: 16422
+  m_UsedGlyphRects:
+  - m_X: 0
+    m_Y: 0
+    m_Width: 39
+    m_Height: 40
+  - m_X: 39
+    m_Y: 0
+    m_Width: 38
+    m_Height: 39
+  - m_X: 77
+    m_Y: 0
+    m_Width: 35
+    m_Height: 41
+  - m_X: 0
+    m_Y: 40
+    m_Width: 29
+    m_Height: 15
+  m_FreeGlyphRects:
+  - m_X: 39
+    m_Y: 39
+    m_Width: 38
+    m_Height: 24
+  - m_X: 112
+    m_Y: 0
+    m_Width: 15
+    m_Height: 63
+  - m_X: 0
+    m_Y: 55
+    m_Width: 127
+    m_Height: 8
+  - m_X: 29
+    m_Y: 41
+    m_Width: 98
+    m_Height: 22
+  - m_X: 29
+    m_Y: 40
+    m_Width: 48
+    m_Height: 23
+  m_FontFeatureTable:
+    m_MultipleSubstitutionRecords: []
+    m_LigatureSubstitutionRecords: []
+    m_GlyphPairAdjustmentRecords: []
+    m_MarkToBaseAdjustmentRecords: []
+    m_MarkToMarkAdjustmentRecords: []
+  m_ShouldReimportFontFeatures: 0
+  m_FallbackFontAssetTable: []
+  m_FontWeightTable:
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  - regularTypeface: {fileID: 0}
+    italicTypeface: {fileID: 0}
+  fontWeights: []
+  normalStyle: 0
+  normalSpacingOffset: 0
+  boldStyle: 0.75
+  boldSpacing: 7
+  italicStyle: 35
+  tabSize: 10
+  m_fontInfo:
+    Name:
+    PointSize: 0
+    Scale: 0
+    CharacterCount: 0
+    LineHeight: 0
+    Baseline: 0
+    Ascender: 0
+    CapHeight: 0
+    Descender: 0
+    CenterLine: 0
+    SuperscriptOffset: 0
+    SubscriptOffset: 0
+    SubSize: 0
+    Underline: 0
+    UnderlineThickness: 0
+    strikethrough: 0
+    strikethroughThickness: 0
+    TabWidth: 0
+    Padding: 0
+    AtlasWidth: 0
+    AtlasHeight: 0
+  m_glyphInfoList: []
+  m_KerningTable:
+    kerningPairs: []
+  fallbackFontAssets: []
+  atlas: {fileID: 0}

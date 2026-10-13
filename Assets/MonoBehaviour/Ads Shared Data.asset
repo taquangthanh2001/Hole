@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Ads Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: Ads
+  m_TableCollectionNameGuidString: 316765e2115ac7542b3cb7cd689a9ba0
+  m_Entries:
+  - m_Id: 54928646144
+    m_Key: TXT_AD_OR_PAY_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Key: TXT_AD_OR_PAY_SUBTITLE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Key: TXT_AD_OR_PAY_SUBTITLE_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Key: TXT_AD_OR_PAY_ADS_LIST_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Key: TXT_AD_OR_PAY_ADS_LIST_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Key: TXT_AD_OR_PAY_ADS_LIST_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Key: TXT_AD_OR_PAY_ADS_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Key: TXT_AD_OR_PAY_NOADS_LIST_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Key: TXT_AD_OR_PAY_NOADS_LIST_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Key: TXT_AD_OR_PAY_NOADS_LIST_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Key: TXT_AD_OR_PAY_NOADS_LIST_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Key: TXT_AD_OR_PAY_NOADS_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Key: TXT_AD_OR_PAY_ADS_BUNDLE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Key: TXT_AD_OR_PAY_ADS_BUNDLE_ITEM_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Key: TXT_AD_OR_PAY_ADS_BUNDLE_ITEM_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Key: TXT_AD_OR_PAY_ADS_BUNDLE_DECLINE_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Key: TXT_SKIP_ADS_UNLOCK_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Key: TXT_SKIP_ADS_UNLOCK_POPUP_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Key: TXT_SKIP_ADS_PREGAME_POPUP_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617682
+    m_Key: TXT_SKIP_ADS_LOST_REWARD_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Key: TXT_SKIP_ADS_LOST_REWARD_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Key: TXT_NO_ADS_30_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Key: TXT_NO_ADS_30_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Key: TXT_NO_ADS_30_TOASTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Key: TXT_NO_ADS_30_POPUP
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2804809520829169856
+  references:
+    version: 2
+    RefIds:
+    - rid: 2804809520829169856
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781893366541

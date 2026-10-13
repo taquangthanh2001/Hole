@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_de
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: SOUVENIRS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Abschließen, um zu gewinnen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Abgeschlossen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: SCHLIESSEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Iss Kugeln in den Leveln!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Sammle alle Figuren!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Schalte die Belohnung frei!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: New York City
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Fröhlicher Nager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: Love-Shirt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Gelbes Taxi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Hot-Dog-Stand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Geldbulle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Hängebrücke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Kanalalligator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Lady Freedom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: Kongs Reich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Diese süße U-Bahn-Ratte trägt ein riesiges Stück Pizza!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Ein lässiges Shirt für kühle Tage in der Stadt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: 'Deine Chance zu rufen: "Folgen Sie diesem Auto!"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Garantiert scharf. Definitiv kein Hund.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: Das Glückstier des Investors. Reib seinen Rücken für Glück!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Wartet immer noch auf das drahtlose Upgrade.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Ein grüner Alligator, der die Toilette runterschwimmt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: Das größte Willkommens-Emoji der Welt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Kein Amoklauf. Nur Sightseeing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Kreuzfahrt-Snack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Müll-Crunch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Straßen-Snack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Gruseliger Bissen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Tropischer Bissen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Ozeanjäger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Scharfer Snack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Tick Tack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Mega-Turm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Lächle für die Kamera, bevor wir gefressen werden!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Ein stinkender Mülleimer. Auch Monster brauchen Ballaststoffe!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Piep piep! Nächster Halt: der Bauch des Monsters!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Ein alberner Schädel, der vor dem letzten Bissen lächelt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Ein hübscher Baum. Lächeln, bevor er verschwindet!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Ein zahniger Hai wird gefressen! Was für eine Ironie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Ein scharfer Vulkan. Das ist ein heißes Mittagessen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Tick Tack! Es ist Snackzeit für das Monster.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Mach schnell ein Selfie, bevor das Dach einstürzt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: SOUVENIRS VOLLSTÄNDIG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: NEU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: Du hast {0} Figuren erhalten!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: SAMMELN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: Die Souvenirs der Woche sind eingetroffen! Sammel sie alle, um den großen Preis zu gewinnen!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

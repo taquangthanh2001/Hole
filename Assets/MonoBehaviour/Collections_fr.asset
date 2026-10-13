@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: SOUVENIRS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Termine pour gagner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Terminé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: FERMER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Mange des Sphères à chaque niveau !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Récupère toutes les figurines !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Débloque le gros prix !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: New York
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Rongeur heureux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: T-shirt de l'amour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Taxi jaune
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Stand à hot-dogs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Taureau de l'argent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Pont à câbles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Alligator des égouts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Dame Liberté
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: L'empire de Kong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Ce mignon rat de métro porte une part de pizza géante !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Un t-shirt sympa pour quand la ville devient trop fraîche.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: Ta chance de crier « Suis cette voiture ! »
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Certifié chaud. Définitivement pas un chien.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: L'animal totem de l'investisseur. Frotte son dos pour porter chance !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Toujours en attente de la mise à jour sans fil.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Un alligator vert qui nage dans les toilettes !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: Le plus grand emoji de bienvenue du monde.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Pas en train de tout détruire. Juste en visite.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Snack de croisière
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Croquant des ordures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Grignotage de rue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Bouchée effrayante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Bouchée tropicale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Chasseur des océans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Friandise épicée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Tic-Tac
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Méga Tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Souris à la caméra avant qu'on soit mangés !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Une poubelle qui sent mauvais. Même les monstres ont besoin de fibres !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Bip bip ! Prochain arrêt : le ventre du monstre !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Un crâne rigolo qui sourit avant la bouchée finale !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Un bel arbre. Dis cheese avant qu'il ne disparaisse !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Un requin aux dents pointues qui se fait manger ! Quelle ironie !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Un volcan épicé. Voilà un déjeuner bien chaud !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Tic-tac ! C'est l'heure du goûter pour le monstre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Prends vite un selfie avant que le toit ne s'effondre !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: SOUVENIRS TERMINÉS !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: NOUVEAU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: Tu as reçu {0} figurines !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: RÉCUPÉRER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: Les souvenirs de la semaine sont arrivés ! Collectez-les tous pour remporter le grand prix !
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

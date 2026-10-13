@@ -1,0 +1,69 @@
+using System;
+using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace HoleGame
+{
+    public class HomeScreen : MonoBehaviour
+    {
+        [SerializeField] TMP_Text m_levelText;
+        [SerializeField] TMP_Text m_mapText;
+        [SerializeField] TMP_Text m_coinsText;
+        [SerializeField] Button m_playButton;
+        [SerializeField] Button m_prevButton;
+        [SerializeField] Button m_nextButton;
+        [SerializeField] Transform m_dotsRoot; // children: Image dots with child TMP label
+        [SerializeField] Button m_soundButton;
+        [SerializeField] TMP_Text m_soundLabel;
+
+        public event Action OnPlay;
+        public event Action<int> OnBrowse; // -1 / +1
+        public event Action OnSound;
+
+        void Awake()
+        {
+            m_playButton.onClick.AddListener(() => OnPlay?.Invoke());
+            m_prevButton.onClick.AddListener(() => OnBrowse?.Invoke(-1));
+            m_nextButton.onClick.AddListener(() => OnBrowse?.Invoke(+1));
+            if (m_soundButton) m_soundButton.onClick.AddListener(() => OnSound?.Invoke());
+        }
+
+        void Update()
+        {
+            // Breathing PLAY button.
+            float s = 1f + Mathf.Sin(Time.unscaledTime * 4f) * 0.035f;
+            m_playButton.transform.localScale = new Vector3(s, s, 1);
+        }
+
+        public void Show(int selected, int unlocked, int total, string mapName, int coins, bool soundOn)
+        {
+            if (m_soundLabel) m_soundLabel.text = soundOn ? "SOUND\nON" : "SOUND\nOFF";
+            gameObject.SetActive(true);
+            m_levelText.text = $"LEVEL {selected + 1}";
+            m_mapText.text = mapName;
+            m_coinsText.text = coins.ToString();
+            m_prevButton.interactable = selected > 0;
+            m_nextButton.interactable = selected < Mathf.Min(unlocked, total - 1);
+
+            // Dots show a window of 5 levels around the selection.
+            int count = m_dotsRoot.childCount;
+            int first = Mathf.Clamp(selected - count / 2, 0, Mathf.Max(0, total - count));
+            for (int i = 0; i < count; i++)
+            {
+                int lvl = first + i;
+                var dot = m_dotsRoot.GetChild(i);
+                dot.gameObject.SetActive(lvl < total);
+                var img = dot.GetComponent<Image>();
+                var label = dot.GetComponentInChildren<TMP_Text>();
+                label.text = (lvl + 1).ToString();
+                bool cur = lvl == selected;
+                img.color = cur ? new Color(0.35f, 0.85f, 0.3f) : lvl < unlocked ? new Color(0.55f, 0.6f, 0.75f) : lvl == unlocked ? new Color(0.75f, 0.8f, 0.95f) : new Color(0.35f, 0.38f, 0.5f);
+                dot.localScale = Vector3.one * (cur ? 1.25f : 1f);
+            }
+        }
+
+        public void Hide() => gameObject.SetActive(false);
+    }
+}

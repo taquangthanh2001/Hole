@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_nl
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: nl
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: SOUVENIRS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Voltooi om te winnen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Voltooid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: SLUITEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Eet bollen in levels!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Verzamel alle figuurtjes!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Ontgrendel de beloning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: New York City
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Blije Knaagdier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: Love Shirt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Gele Taxi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Hotdogkar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Geldstier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Kabelbrug
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Rioolalligator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Vrouwe Vrijheid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: Kongs Rijk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Deze schattige metrorat draagt een reuzegrote pizzapunt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Een gaaf shirt voor als de stad te koud wordt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: Jouw kans om "Volg die auto!" te roepen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Gegarandeerd hot. Zeker geen dog.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: Het geestesdier van de belegger. Wrijf over z'n rug voor geluk!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Wacht nog steeds op de draadloze upgrade.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Een groene alligator die door de wc zwemt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: De grootste welkom-emoji ter wereld.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Geen rampage. Gewoon toerisme.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Cruisesnack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Vuilnisknak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Straathapje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Spookhap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Tropische Beet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Oceaanjager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Pittige Traktatie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Tik Tak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Megatoren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Lach naar de camera voor we opgegeten worden!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Een stinkende vuilnisbak. Zelfs monsters hebben vezels nodig!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Toet toet! Volgende halte: de buik van het monster!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Een malle schedel die lacht voor de laatste hap!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Een mooie boom. Zeg cheese voor hij verdwijnt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Een haai met tanden die opgeslokt wordt! Oh, de ironie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Een pittige vulkaan. Dat is een hete lunch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Tik tak! Het is snacktijd voor het monster.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Maak snel een selfie voordat het dak valt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: SOUVENIRS VOLTOOID!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: NIEUW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: Je hebt {0} beeldjes ontvangen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: VERZAMELEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: De souvenirs van deze week zijn er! Verzamel ze allemaal om de grote prijs te winnen!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

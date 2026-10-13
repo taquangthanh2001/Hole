@@ -1,0 +1,932 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UnusedObsolete Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: UnusedObsolete
+  m_TableCollectionNameGuidString: 729ed4f0d70303545a2328560be2a556
+  m_Entries:
+  - m_Id: 780029952
+    m_Key: TXT_COLORS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029953
+    m_Key: TXT_PSEUDO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029954
+    m_Key: TXT_RANKUP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029955
+    m_Key: TXT_RANKMAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029956
+    m_Key: TXT_GREAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029957
+    m_Key: TXT_RV_ASK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029958
+    m_Key: TXT_SELECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029959
+    m_Key: TXT_GM_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976192
+    m_Key: TXT_GM_TIMER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976193
+    m_Key: TXT_GM_MULTI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976194
+    m_Key: TXT_GM_MULTI_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976195
+    m_Key: TXT_MULTI_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976196
+    m_Key: TXT_MULTI_CREATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976197
+    m_Key: TXT_MULTI_NEWROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976198
+    m_Key: TXT_MULTI_EXISTING_ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170496
+    m_Key: TXT_MULTI_BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170497
+    m_Key: TXT_MULTI_READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170498
+    m_Key: TXT_MULTI_NOT_READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170499
+    m_Key: TXT_MULTI_REMAINING_SLOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170500
+    m_Key: TXT_MULTI_REMAINING_SLOTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170502
+    m_Key: TXT_LOADING_TIPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170503
+    m_Key: TXT_GAME_READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170504
+    m_Key: TXT_GAME_SIZE_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170505
+    m_Key: TXT_GAME_KILL_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170506
+    m_Key: TXT_GAME_KILL_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170507
+    m_Key: TXT_GAME_KILL_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170508
+    m_Key: TXT_GAME_KILL_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170509
+    m_Key: TXT_GAME_KILL_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170510
+    m_Key: TXT_GAME_KILL_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170511
+    m_Key: TXT_GAME_SERIAL_KILL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170512
+    m_Key: TXT_GAME_KILLS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170513
+    m_Key: TXT_GAME_RESURRECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170514
+    m_Key: TXT_GAME_TOTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170515
+    m_Key: TXT_SKINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170516
+    m_Key: TXT_GRAPHICS_SETTINGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170517
+    m_Key: TXT_GRAPHICS_LOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170518
+    m_Key: TXT_GRAPHICS_HIGH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394624
+    m_Key: TXT_SKIN_ZOO_ESCAPE_CAPTURE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394625
+    m_Key: TXT_DURATION_MN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394626
+    m_Key: TXT_DURATION_MN_S
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394627
+    m_Key: TXT_DURATION_S
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394628
+    m_Key: TXT_IAP_LOADING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312384
+    m_Key: TXT_IAP_TRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312385
+    m_Key: TXT_IAP_UNLOCK_NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312386
+    m_Key: TXT_ACHIEVEMENT_EAT_ZOMBIE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312387
+    m_Key: TXT_ACHIEVEMENT_EAT_GHOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312388
+    m_Key: TXT_ACHIEVEMENT_EAT_TOMBSTONE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312389
+    m_Key: TXT_ACHIEVEMENT_EAT_PUMPKIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312390
+    m_Key: TXT_HALLOWEEN_EVENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312391
+    m_Key: TXT_EVENT_BONUS_PLAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312392
+    m_Key: TXT_GAME_WHEEL_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312393
+    m_Key: TXT_GAME_WHEEL_SPIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312394
+    m_Key: TXT_GAME_YOU_WON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312395
+    m_Key: TXT_GAME_COLLECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312396
+    m_Key: TXT_GAME_REWARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312397
+    m_Key: TXT_NEWS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312398
+    m_Key: TXT_GAME_WHEEL_SPIN_REMAINING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312399
+    m_Key: TXT_GAME_HALFTIME_EXTR_TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312400
+    m_Key: TXT_GAME_REVENGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312401
+    m_Key: TXT_GAME_COME_BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312402
+    m_Key: TXT_GAME_CLICK_TO_CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312403
+    m_Key: TXT_GAME_GET_BIGGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312404
+    m_Key: TXT_AMAZON_PRIME_DONT_SHOW_AGAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312405
+    m_Key: TXT_AMAZON_PRIME_CONTENT_VIEW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312406
+    m_Key: TXT_AMAZON_PRIME_LANDING_VIEW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312407
+    m_Key: TXT_AMAZON_PRIME_OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312408
+    m_Key: TXT_AMAZON_PRIME_INFO_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312409
+    m_Key: TXT_AMAZON_PRIME_ERROR_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312410
+    m_Key: TXT_AMAZON_PRIME_ERROR_TEXT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312411
+    m_Key: TXT_AMAZON_PRIME_CLAIM_TEXT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312412
+    m_Key: TXT_AMAZON_PRIME_LOGIN_CLAIM_TEXT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312413
+    m_Key: TXT_SKIN_COST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898496
+    m_Key: TXT_ONBOARDING_VIDEO_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898497
+    m_Key: TXT_GAME_GIVE_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898498
+    m_Key: TXT_GAME_TIMES_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898499
+    m_Key: TXT_GAME_PLUS_SECONDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898500
+    m_Key: TXT_GAME_PLAY_ON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898501
+    m_Key: TXT_HOME_ARENA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898502
+    m_Key: TXT_PROG_GOAL_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898503
+    m_Key: TXT_ENDLESS_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898504
+    m_Key: TXT_ENDLESS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898505
+    m_Key: TXT_REMOVE_HALFTIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898506
+    m_Key: TXT_HALFTIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898507
+    m_Key: TXT_PREMIUM_NO_ADS_BONUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898508
+    m_Key: TXT_GEMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898509
+    m_Key: TXT_OFFLINE_WELCOME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898510
+    m_Key: TXT_OFFLINE_REWARD_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898511
+    m_Key: TXT_OFFLINE_MAX_PROD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898512
+    m_Key: TXT_UNITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898513
+    m_Key: TXT_GOLD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898514
+    m_Key: TXT_TRY_SKIN_HEADER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898515
+    m_Key: TXT_TRY_SKIN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898516
+    m_Key: TXT_TRY_SKIN_RV_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898517
+    m_Key: TXT_STICKERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898518
+    m_Key: TXT_STARTS_IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898519
+    m_Key: TXT_POWER_UPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898520
+    m_Key: TXT_ATTACK_WITH_BOOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898521
+    m_Key: TXT_CHANGE_TEAM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898522
+    m_Key: TXT_SEE_REWARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898524
+    m_Key: TXT_GOT_IT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898525
+    m_Key: TXT_ENDLESS_TRY_NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898527
+    m_Key: TXT_UPGRADE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898528
+    m_Key: TXT_DEPLOY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898530
+    m_Key: TXT_PREMIUM_GEMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898531
+    m_Key: TXT_LIVE_OPS_INTRO_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898532
+    m_Key: TXT_LIVE_OPS_WINNER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898533
+    m_Key: TXT_LIVE_OPS_HEADER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898534
+    m_Key: TXT_LIVE_OPS_COLLECT_NOTIFICATION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898535
+    m_Key: TXT_LIVE_OPS_COLLECT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898536
+    m_Key: TXT_TRY_SKIN_TITLE_RV
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898537
+    m_Key: TXT_TRY_SKIN_TITLE_FREE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898538
+    m_Key: TXT_TRY_SKIN_FREE_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898539
+    m_Key: TXT_BOOSTER_UNLOCK_HEADER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898540
+    m_Key: TXT_BOOSTER_UNLOCK_MAGNET_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898541
+    m_Key: TXT_BOOSTER_UNLOCK_MAGNET_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898542
+    m_Key: TXT_BOOSTER_BUY_MORE_MAGNET_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898543
+    m_Key: TXT_BOOSTER_MAGNET_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898544
+    m_Key: TXT_BOOSTER_UNLOCK_COFFEE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898545
+    m_Key: TXT_BOOSTER_UNLOCK_COFFEE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898546
+    m_Key: TXT_BOOSTER_BUY_MORE_COFFEE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898547
+    m_Key: TXT_BOOSTER_COFFEE_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898548
+    m_Key: TXT_BOOSTER_UNLOCK_SHRINK_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898549
+    m_Key: TXT_BOOSTER_UNLOCK_SHRINK_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898550
+    m_Key: TXT_BOOSTER_BUY_MORE_SHRINK_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898551
+    m_Key: TXT_BOOSTER_SHRINK_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898552
+    m_Key: TXT_BOOSTER_UNLOCK_FREEZE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898553
+    m_Key: TXT_BOOSTER_UNLOCK_FREEZE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898554
+    m_Key: TXT_BOOSTER_BUY_MORE_FREEZE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898555
+    m_Key: TXT_BOOSTER_FREEZE_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898556
+    m_Key: TXT_BOOSTER_UNLOCK_BIGGER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898557
+    m_Key: TXT_BOOSTER_UNLOCK_BIGGER_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898558
+    m_Key: TXT_BOOSTER_BUY_MORE_BIGGER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898559
+    m_Key: TXT_BOOSTER_BIGGER_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898560
+    m_Key: TXT_BOOSTER_UNLOCK_SANDGLASS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898561
+    m_Key: TXT_BOOSTER_UNLOCK_SANDGLASS_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898562
+    m_Key: TXT_BOOSTER_BUY_MORE_SANDGLASS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898563
+    m_Key: TXT_BOOSTER_SANDGLASS_HINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898564
+    m_Key: TXT_BOOSTER_MAGNET_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898565
+    m_Key: TXT_BOOSTER_MAGNET_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898566
+    m_Key: TXT_BOOSTER_COFFEE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898567
+    m_Key: TXT_BOOSTER_COFFEE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898568
+    m_Key: TXT_BOOSTER_SHRINK_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898569
+    m_Key: TXT_BOOSTER_SHRINK_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898570
+    m_Key: TXT_BOOSTER_FREEZE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898571
+    m_Key: TXT_BOOSTER_FREEZE_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898572
+    m_Key: TXT_BOOSTER_MAGNET_TOOLTIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898573
+    m_Key: TXT_BOOSTER_COFFEE_TOOLTIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898574
+    m_Key: TXT_BOOSTER_SHRINK_TOOLTIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898575
+    m_Key: TXT_PREGAME_BOOSTER_SELECT_BOOSTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898576
+    m_Key: TXT_IAP_SUCCESS_GEMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261824
+    m_Key: TXT_SETTINGS_MUSIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261825
+    m_Key: TXT_SMALL_CITY_1_GET_BIGGER_TO_EAT_IT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261826
+    m_Key: TXT_SMALL_CITY_1_USE_JOY_TO_MOVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261827
+    m_Key: TXT_SAGA_MAP_NEW_MAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261828
+    m_Key: TXT_SETTINGS_YOUR_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261829
+    m_Key: TXT_SETTINGS_CHANGE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261830
+    m_Key: TXT_SETTINGS_CHANGE_YOUR_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261831
+    m_Key: TXT_SETTINGS_CHOOSE_YOUR_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261832
+    m_Key: TXT_SKIPITS_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261833
+    m_Key: TXT_SKIPITS_OFFER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261834
+    m_Key: TXT_4X_OCCUPATION_REWARD_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261835
+    m_Key: TXT_4X_RETURNING_UNITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456128
+    m_Key: TXT_4X_CONQUEST_DESCRIPTION_BATTLE_WON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456129
+    m_Key: TXT_4X_CONQUEST_DESCRIPTION_ENEMY_DEFEATED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456130
+    m_Key: TXT_4X_CONQUEST_REWARD_BATTLE_WON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456131
+    m_Key: TXT_4X_CONQUEST_REWARD_ENEMY_DEFEATED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456132
+    m_Key: TXT_4X_EXPEDITION_SUCCESS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456133
+    m_Key: TXT_4X_EXPEDITION_SUCCESS_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456134
+    m_Key: TXT_4X_EXPEDITION_FAILURE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456135
+    m_Key: TXT_4X_EXPEDITION_FAILURE_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456136
+    m_Key: TXT_4X_EXPEDITION_START_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456137
+    m_Key: TXT_4X_EXPEDITION_START_SUCCESS_CHANCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456138
+    m_Key: TXT_4X_EXPEDITION_START_FAILURE_CHANCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456139
+    m_Key: TXT_4X_EXPEDITION_START_UNCERTAIN_CHANCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456140
+    m_Key: TXT_4X_EXPEDITION_YOUR_UNITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456141
+    m_Key: TXT_4X_EXPEDITION_TARGET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456142
+    m_Key: TXT_4X_EXPEDITION_SPEEDUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456143
+    m_Key: TXT_4X_EXPEDITION_SPEEDUP_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456144
+    m_Key: TXT_4X_EXPEDITION_START_CONFIRMATION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456145
+    m_Key: TXT_4X_EXPEDITION_START_CONFIRMATION_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456146
+    m_Key: TXT_4X_OCCUPATION_PROGRESS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456147
+    m_Key: TXT_4X_OCCUPATION_PROGRESS_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456148
+    m_Key: TXT_4X_OCCUPATION_PROGRESS_SPEED_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456149
+    m_Key: TXT_PLAY_WITH_BOOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456150
+    m_Key: TXT_4X_PRODUCTION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456151
+    m_Key: TXT_4X_PRODUCTION_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456152
+    m_Key: TXT_4X_PRODUCTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456153
+    m_Key: TXT_4X_PRODUCTION_UPGRADE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456154
+    m_Key: TXT_4X_PRODUCTION_UPGRADING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456155
+    m_Key: TXT_KEEP_GOING_SKIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456156
+    m_Key: TXT_KEEP_GOING_NEXT_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456157
+    m_Key: TXT_LEVEL_RACE_OBJECTIVE_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456158
+    m_Key: TXT_KEEP_GOING_NEXT_LEVEL_TOOLTIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456159
+    m_Key: TXT_USE_IT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456160
+    m_Key: TXT_POWER_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456161
+    m_Key: TXT_HALF_TIME_NO_MARK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456162
+    m_Key: TXT_HOLE_ESCAPE_LEVEL_PROGRESS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456163
+    m_Key: TXT_4X_YOU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456164
+    m_Key: TXT_SETTINGS_PLAYER_PROFILE_TITLE_FIRST_TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456165
+    m_Key: TXT_SURVEY_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456166
+    m_Key: TXT_BONUS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456167
+    m_Key: TXT_FEVER_TIME_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456168
+    m_Key: TXT_RESOURCES_BOOSTER_COFFEE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456169
+    m_Key: TXT_RESOURCES_BOOSTER_FREEZE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456170
+    m_Key: TXT_RESOURCES_BOOSTER_MAGNET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456171
+    m_Key: TXT_RESOURCES_BOOSTER_SHRINK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456172
+    m_Key: TXT_RESOURCES_BRICKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456173
+    m_Key: TXT_RESOURCES_ENERGY4XMAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456174
+    m_Key: TXT_RESOURCES_TROOPS4XMAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456175
+    m_Key: TXT_PREMIUM_ITEM_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456176
+    m_Key: TXT_REVENGE_SWITCH_POPUP_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456177
+    m_Key: TXT_REVENGE_ATTACKED_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456178
+    m_Key: TXT_REVENGE_ATTACKED_POPUP_DAYS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456179
+    m_Key: TXT_REVENGE_ATTACKED_TIMES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456180
+    m_Key: TXT_BREAK_TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456181
+    m_Key: TXT_4X_COMPENSATE_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456182
+    m_Key: TXT_4X_COMPENSATE_POPUP_SUBTITLE_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456183
+    m_Key: TXT_4X_COMPENSATE_POPUP_SUBTITLE_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456184
+    m_Key: TXT_4X_COMPENSATE_POPUP_SUBTITLE_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456185
+    m_Key: TXT_PREMIUM_COINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456200
+    m_Key: TXT_DAILY_MISSIONS_COMPLETED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456201
+    m_Key: TXT_DAILY_MISSIONS_LOCKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6236819456
+    m_Key: TXT_COLLECTIONS_ALBUM_NAME_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6236819457
+    m_Key: TXT_COLLECTIONS_ALBUM_NAME_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6236819458
+    m_Key: TXT_GAME_RESULTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6236819459
+    m_Key: TXT_COLLECTIONS_SELFIE
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2804809453882310811
+  references:
+    version: 2
+    RefIds:
+    - rid: 2804809453882310811
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781614872269

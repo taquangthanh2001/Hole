@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 767447040
+    m_Localized: Nouvelle apparence débloquée !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Ours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: Vache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Cerf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Éléphant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Girafe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: Cheval
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Pingouin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Lapin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Serpent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Araignée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Loup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: Nouvelle carte débloquée !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: BOUTIQUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: TROUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: niveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: Termine des niveaux pour ouvrir un coffre !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: Termine <color=#{1}>{0} niveaux</color> avant les autres pour gagner des récompenses incroyables !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: Gagne des récompenses incroyables !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Jouer des niveaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: Tu as terminé <color={1}><size=78>{0} </size></color>place !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: La Course de la ville se termine bientôt ! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: Il te reste {0} niveaux pour terminer la course et obtenir un 🎁 !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Terminé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: Course de la ville 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: Vite ! {0} est sur le point de te rattraper dans la Course de niveaux ! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Niveau {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Attaque d'autres joueurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Lance l'attaque d'un joueur au hasard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Attaque leur carte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: Récupère leur butin !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: Carte de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: Tu as volé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: Génial !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: Excellent !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: Parfait !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: Termine le niveau <color=#ffc107>le plus vite possible</color> pour obtenir {0} étoiles !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Tes récompenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Boîte magique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Débloqué au niveau {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: Termine les niveaux du premier coup pour obtenir des bonus au début du niveau suivant !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Niv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Débloqué à
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Plein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Plus de vies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Temps avant la prochaine vie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Recharger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Obtenir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: JOUER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: ATTAQUER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: CARTE SUIVANTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "NOUVELLE CARTE \nDÉBLOQUÉE !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: NIVEAU {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: À mi-chemin !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: Presque arrivé !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: Débloque une <color=#5cc300>nouvelle carte</color> en gagnant des niveaux !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: Découvre-la au prochain niveau !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: Ville
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Pirates
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Dinosaures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Mars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Hiver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Science-fiction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Nourriture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368019279872
+    m_Localized: TROUS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Classiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: Déverrouillés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: Spéciaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611523
+    m_Localized: Alien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Balle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Chauve-souris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: ManBat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Trou Noir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Chat Roux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Chat Gris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Chaudron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Clown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Trou Classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Chien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Elfe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: M. Crapaud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Fantôme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Pain d'Épice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Broyeur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Cœur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Hérisson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Chaton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Taupe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: M. Cochon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Pirate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: Ours Polaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Caca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Carlin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Raton Laveur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Arc-en-ciel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Anneau de Feu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolph
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Ver des Sables
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Père Noël
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Crâne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Flocon de Neige
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Bonhomme de Neige
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Araignée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Toupie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Spirale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Tonnerre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Vampire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: Tigre Blanc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Lutteur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Niveau réussi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: Bien joué!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Niveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Complété
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Événement à durée limitée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Niveau spécial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Temps d'enquête
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Aidez-nous à améliorer le jeu. Participez à un court sondage anonyme.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: VOULEZ-VOUS VRAIMENT QUITTER LE JEU ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: Vous devez d'abord déverrouiller ceci !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'RECOMPENSE:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>JEU</size> \n RÉCOMPENSES'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Niveau terminé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: Carte de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Accueil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Boutique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Trous
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Débloquer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Aléatoire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Classiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Spéciaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: Récompense de coffre de niveau !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Niveau {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: Sélectionné !
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

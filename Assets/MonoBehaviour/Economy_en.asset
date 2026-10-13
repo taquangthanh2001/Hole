@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 775835648
+    m_Localized: Buy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: DOUBLE REWARD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Rewards:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: Remove all forced ads and get extra perks!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: BUY BOOSTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: BIGGER HOLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Start the level with <br> a Bigger Hole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: SANGLASS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: Sandglass adds extra {0} seconds to your timer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: Something went wrong! Please try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: Thank you for your purchase!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: Purchases were restored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: Restore failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: Let's start the level with a <color=green>Bigger Hole</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: Let's start the level with <color=green>Sandglass</color> to get <br> <color=green>extra {0} seconds</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: FREE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: Rewards Obtained!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: Best Value!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: With Skip’Its you can get the rewards without watching the video ads!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: Most Popular!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Unique offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: With Skip’Its you can get the rewards without watching the video ads!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: Get {0} Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Out of energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: Time to next energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Refill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Get
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Bigger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Sandglass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Energy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Gems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Lives
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Remove Forced ADS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Remove Break Times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Play Offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: Come back later!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: Not enough {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: GET IT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>remove forced ads\nand break times</size>\n+ play offline + {0} <sprite={1}>!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: Gems become Coins!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: Purchases with Gems, like Boosters, will now use Coins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: Your {0} Gems became {1} Coins - nothing lost!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: No ads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Localized: Crazy Pack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: New Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: New Skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: No Ads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Deals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Gem Packs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Coin Packs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: Purchased!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Skins restored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: Let's start the level with a <color=#CC4800>bigger hole</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: Let's start the level with <color=#CC4800>sandglass</color> to get <color=#CC4800>extra {0} seconds</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Remove forced ads <br> Play offline <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: Skip the video ad and get the reward!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: Best Offer!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Play without ads forever
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Skip’it Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Use <color=#FFDF48>Skip’its</color> to get the rewards without watching the <color=#FFDF48>video ads</color>!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

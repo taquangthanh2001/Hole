@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_cs
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: cs
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 775835648
+    m_Localized: Koupit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: DVOJNÁSOBNÁ ODMĚNA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Odměny:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: Odstraň všechny nucené reklamy a získej bonusy navíc!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: vyzvednout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: KOUPIT BOOSTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: VĚTŠÍ DÍRA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Začni úroveň <br> s větší dírou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: PŘESÝPACÍ HODINY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: Přesýpací hodiny přidají {0} sekund navíc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: Něco se pokazilo! Zkus to prosím znovu.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: Děkujeme za nákup!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: Nákupy byly obnoveny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: Obnovení selhalo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: Začneme úroveň s <color=green>větší dírou</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: Začneme úroveň s <color=green>přesýpacími hodinami</color> a získáme <br> <color=green>{0} sekund navíc</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: ZDARMA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: Získané odměny!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: Nejlepší hodnota!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: Se Skip'Its můžeš získat odměny bez sledování video reklam!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: Nejoblíbenější!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Jedinečná nabídka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: Se Skip'Its můžeš získat odměny bez sledování video reklam!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: Získej {0} Skip'Its!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Došla energie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: Čas do další energie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Doplnit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Získat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Větší
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Přesýpací hodiny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Mince
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Energie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Drahokamy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Životy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Odstranit nucené reklamy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Odstranit přestávky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Hrát offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: Vrať se později!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: Nedostatek {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: ZÍSKAT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>odstraň vynucené reklamy\na přestávky</size>\n+ hraj offline + {0} <sprite={1}>!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: Drahokamy se mění na mince!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: Nákupy za drahokamy, jako Boostery, teď budou používat mince.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: Tvých {0} drahokamů se změnilo na {1} mincí – nic není ztraceno!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Získat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: Žádné reklamy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: odměny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Localized: Šílený balíček
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: Nová mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: Nový vzhled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: Žádné reklamy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Nabídky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Balíčky drahokamů
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Balíčky mincí
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: Zakoupeno!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Vzhledy obnoveny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: Začneme úroveň s <color=#CC4800>větší dírou</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: Začneme úroveň s <color=#CC4800>přesýpacími hodinami</color> a získáme <color=#CC4800>{0} sekund navíc</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Odstranit vynucené reklamy <br> Hrát offline <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: Přeskoč video reklamu a získej odměnu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: Nejlepší nabídka!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Hrát bez reklam navždy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Nabídka Skip'it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Použij <color=#FFDF48>Skip'its</color> a získej odměny bez sledování <color=#FFDF48>video reklam</color>!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

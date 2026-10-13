@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_it
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: SOUVENIR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Completa per vincere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Completato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: CHIUDI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Mangia Sfere in ogni livello!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Raccogli tutte le statuette!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Sblocca il grande premio!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: New York
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Roditore felice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: Maglietta dell'amore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Taxi giallo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Carretto di hot dog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Toro dei soldi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Ponte a cavi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Alligatore di fogna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Signora Libertà
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: L'impero di Kong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Questo simpatico topo della metro porta una fetta di pizza gigante!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Una maglietta fantastica per quando la città diventa troppo fredda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: La tua occasione per gridare "Segui quell'auto!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Caldo certificato. Decisamente non è un cane.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: L'animale guida dell'investitore. Strofinagli la schiena per fortuna!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Ancora in attesa dell'aggiornamento wireless.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Un alligatore verde che nuota nello scarico del water!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: L'emoji di benvenuto più grande del mondo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Non sta facendo danni. Sta solo facendo turismo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Spuntino da crociera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Croccante d'immondizia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Spuntino di strada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Boccone spaventoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Morso tropicale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Cacciatore oceanico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Stuzzichino piccante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Tic Tac
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Megatorre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Sorridi alla telecamera prima che ci mangino!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Un bidone della spazzatura maleodorante. Anche i mostri hanno bisogno di fibre!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Bip bip! Prossima fermata: la pancia del mostro!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Un teschio buffo che sorride prima del morso finale!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Un bell'albero. Sorridi prima che se ne vada!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Uno squalo con tanti denti che viene mangiato! Che ironia!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Un vulcano piccante. Che pranzo bollente!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Tic tac! È ora dello spuntino per il mostro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Fai un selfie veloce prima che cada il tetto!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: SOUVENIR COMPLETATI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: NUOVO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: Hai ricevuto {0} statuette!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: RACCOGLI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: I souvenir di questa settimana sono arrivati! Raccoglili tutti per ottenere il grande premio!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

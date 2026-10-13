@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Game/Scenes/Game.unity
+    guid: c652b26eec9e46e4bbc4b75e37833927
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Diego_City001.unity
+    guid: 08044b4106cbeff4893560296c0fc30c
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Adria_Alley3.unity
+    guid: a6e657b73945cb747aa36585930e261b
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Nacho_Restaurant.unity
+    guid: d6642b4366e714c4e8b02de828f256f8
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Aleksandr_UFO_NEW.unity
+    guid: ce752c6689be0ec4fa3755ba5d05cce8
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Adria_Casual.unity
+    guid: 1415dc0bbf37ed34a9f8d967026908fc
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_FTUE_01.unity
+    guid: d1077c105419b2d4c88b88338f3c9dfb
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/City_Rebalanced_01.unity
+    guid: 5c902c73461d32440b21725d260828de
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_DemoDay.unity
+    guid: 434e50caf9a03b942b5fc5bd60f452f5
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_VroomService.unity
+    guid: f2604979c2ebe5e459119272435b62e1
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_LittleVenice.unity
+    guid: a924ea17e53802f488e6b9d9fe6b4d64
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_BeachPlease.unity
+    guid: 906db757362c918439c5234e2698e86e
+  - enabled: 1
+    path: Assets/Scenes/Maps/M_Eduardo_Medium01.unity
+    guid: e177f7ef0d3eca348bbcc04a8317b6a3
+  - enabled: 1
+    path: Assets/Scenes/Maps/M_Aleksandr_City.unity
+    guid: 74a19ab5d89f3aa4d9570f088dbe1442
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_Lawn&Order.unity
+    guid: 96131cae2e7910c41b30c57742747d90
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/Residental_Area.unity
+    guid: 60feb093cfabd6e41b5f9f6ebe0f98df
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/S_Sandwiched.unity
+    guid: 1b657a59121008642a4674bd0a7cad8c
+  - enabled: 1
+    path: Assets/Scenes/Maps/M_Diego_City.unity
+    guid: 2447e196af64be844a1513a0350a3624
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/S_PyramidScheme.unity
+    guid: 682bf66e53c66844f9bd0a7652064f75
+  - enabled: 1
+    path: Assets/Scenes/Maps/L_Aleksandr_City_Islands.unity
+    guid: f26089628c1789643b737a0bdd441f76
+  - enabled: 1
+    path: Assets/Scenes/Maps/L_Adria_Kaiju.unity
+    guid: c55fe98adc5ef694a92ab2796911a071
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/City_Rebalanced_02.unity
+    guid: 86730148260294745b1b7e36c62b046a
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 0bb0021bc40f67a4488b81c6f8a17dc9, type: 2}
+  m_UseUCBPForAssetBundles: 0

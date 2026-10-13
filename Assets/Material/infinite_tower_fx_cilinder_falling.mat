@@ -1,0 +1,165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: infinite_tower_fx_cilinder_falling
+  m_Shader: {fileID: 4800000, guid: 008c4e04da2dc1b449db8feec84fd681, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _DISTORTION_ON
+  - _FRESNEL_ON
+  - _MASK_ON
+  m_InvalidKeywords:
+  - _FLIPBOOKBLENDING_OFF
+  - _SURFACE_TYPE_TRANSPARENT
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 3000
+  stringTagMap: {}
+  disabledShaderPasses:
+  - DepthOnly
+  - SHADOWCASTER
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _DistortTex:
+        m_Texture: {fileID: 2800000, guid: 6c748eee8e2fc25458ed383309b93ae6, type: 3}
+        m_Scale: {x: 5, y: 2}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 2800000, guid: 50a363e6721f7b74b967ead2c121f4fa, type: 3}
+        m_Scale: {x: 5, y: 5}
+        m_Offset: {x: 0, y: 0}
+      _MaskTex:
+        m_Texture: {fileID: 2800000, guid: 54cfb1b67bbc365478d040dfe286e24f, type: 3}
+        m_Scale: {x: 50, y: 0.05}
+        m_Offset: {x: 0, y: 0.75}
+      _SecondTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _AlphaClip: 0
+      _AlphaCutoff: 0.5
+      _AlphaToMask: 0
+      _BillboardCylindrical: 0
+      _BillboardOn: 0
+      _BlackAlphaOn: 0
+      _Blend: 0
+      _BlendModePreserveSpecular: 1
+      _BlendOp: 0
+      _Blendmode: 1
+      _BumpScale: 1
+      _CameraFadingEnabled: 0
+      _CameraFarFadeDistance: 2
+      _CameraNearFadeDistance: 1
+      _ChannelTintOn: 0
+      _ClearCoatMask: 0
+      _ClearCoatSmoothness: 0
+      _ColorMode: 0
+      _Cull: 0
+      _CullMode: 0
+      _Cutoff: 0.5
+      _DetailAlbedoMapScale: 1
+      _DetailNormalMapScale: 1
+      _DissolveAmount: 1
+      _DissolveOn: 0
+      _DissolveRedChannel: 0
+      _DissolveSmoothness: 0.05
+      _Dissolve_Count: 1
+      _DistortOn: 1
+      _DistortionBlend: 0.5
+      _DistortionEnabled: 0
+      _DistortionScrollX: 0.05
+      _DistortionScrollY: -1
+      _DistortionStrength: 0.275
+      _DistortionStrengthScaled: 0.1
+      _DstBlend: 1
+      _DstBlendAlpha: 10
+      _EdgeFadeContrast: 2.05
+      _EdgeFadePower: 0.49
+      _EnvironmentReflections: 1
+      _FlipbookBlending: 0
+      _FlipbookMode: 0
+      _FresnelColorStrength: 5
+      _FresnelOn: 1
+      _FresnelOpacityStrength: 1
+      _FresnelPower: 0.1
+      _GlossMapScale: 0
+      _Glossiness: 0
+      _GlossyReflections: 0
+      _Intensity: 1
+      _MaskOn: 1
+      _Metallic: 0
+      _Mode: 0
+      _NoiseAmount: 0.275
+      _Noise_Amount: -0.15
+      _OcclusionStrength: 1
+      _Opacity: 1
+      _OpacityMaskMultiplier: 1
+      _OpacityMult: 0.218
+      _Parallax: 0.005
+      _QueueOffset: 0
+      _ReceiveShadows: 1
+      _ScrollSpeedX: 0.05
+      _ScrollSpeedY: -1
+      _Smoothness: 0.5
+      _SmoothnessTextureChannel: 0
+      _SoftParticlesEnabled: 0
+      _SoftParticlesFarFadeDistance: 1
+      _SoftParticlesNearFadeDistance: 0
+      _SpecularHighlights: 1
+      _SrcBlend: 5
+      _SrcBlendAlpha: 1
+      _Surface: 1
+      _SwizzleNormalMapChannelsNM: 0
+      _TintAlphaMode: 0
+      _TintNormalize: 0
+      _UseColor: 0
+      _UseCustom: 0
+      _Use_BlackAlpha: 0
+      _Use_Custom: 0
+      _Use_Mask: 1
+      _Use_SecondColor: 1
+      _Use_SecondTex: 0
+      _Use_ThirdTex: 0
+      _WRFadeHeight: 0.85
+      _WRWaveAmplitude: 0.05
+      _WRWaveFrequency: 3
+      _WRWaveSpeed: 1
+      _WallRingOn: 0
+      _WorkflowMode: 1
+      _ZTest: 4
+      _ZWrite: 0
+    m_Colors:
+      _BaseColor: {r: 0.43999997, g: 0.9564652, b: 1, a: 0.078431375}
+      _BaseColorAddSubDiff: {r: 0, g: 0, b: 0, a: 0}
+      _CameraFadeParams: {r: 0, g: Infinity, b: 0, a: 0}
+      _Color: {r: 0.43999994, g: 0.9564652, b: 1, a: 0.078431375}
+      _Dissolve_smooth_minmax: {r: 0, g: 1, b: 0, a: 0}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _FresnelColor: {r: 0.08116757, g: 0.8460161, b: 0.9056604, a: 1}
+      _MainPanning: {r: 0.05, g: -1, b: 0, a: 0}
+      _MainSecond_Panning: {r: 0, g: 0, b: 0, a: 0}
+      _Main_Color: {r: 1, g: 1, b: 1, a: 1}
+      _SecondPanning: {r: 0, g: 0, b: 0, a: 0}
+      _SoftParticleFadeParams: {r: 0, g: 0, b: 0, a: 0}
+      _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+      _ThirdPanning: {r: 0.05, g: -1, b: 0, a: 0}
+      _Third_Panning: {r: 0, g: 0, b: 0, a: 0}
+      _Tint: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorA: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorB: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorG: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorR: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

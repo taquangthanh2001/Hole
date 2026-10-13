@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!200 &20000000
+ShaderVariantCollection:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ShaderVariants
+  m_Shaders:
+  - first: {fileID: 4800000, guid: e0422d9fe7113284db54c8dc160b1cbf, type: 3}
+    second:
+      variants:
+      - keywords: BEVEL_ON TRANSITION_SHINY UNDERLAY_ON
+        passType: 0
+      - keywords: COLOR_FILTER
+        passType: 0
+      - keywords: EDGE_SHINY OUTLINE_ON TRANSITION_SHINY UNDERLAY_ON
+        passType: 0
+      - keywords: EDGE_SHINY OUTLINE_ON UNDERLAY_ON
+        passType: 0
+      - keywords: OUTLINE_ON TRANSITION_SHINY UNDERLAY_ON
+        passType: 0
+  - first: {fileID: 4800000, guid: 570073a86ba4d41488958f3edca53fdb, type: 3}
+    second:
+      variants:
+      - keywords: COLOR_FILTER
+        passType: 0
+      - keywords: COLOR_FILTER UNDERLAY_ON
+        passType: 0
+      - keywords: EDGE_PLAIN TRANSITION_SHINY
+        passType: 0
+      - keywords: EDGE_SHINY TRANSITION_SHINY
+        passType: 0
+      - keywords: GRADATION_COLOR2 TRANSITION_SHINY
+        passType: 0
+      - keywords: TARGET_HUE TRANSITION_SHINY
+        passType: 0
+      - keywords: TRANSITION_SHINY
+        passType: 0
+  - first: {fileID: 4800000, guid: 5ad8cb3905316354e8f243881647c853, type: 3}
+    second:
+      variants:
+      - keywords:
+        passType: 0
+      - keywords: COLOR_FILTER
+        passType: 0
+      - keywords: COLOR_FILTER GRADATION_COLOR2
+        passType: 0
+      - keywords: COLOR_FILTER GRADATION_GRADIENT
+        passType: 0
+      - keywords: COLOR_FILTER TONE_GRAYSCALE
+        passType: 0
+      - keywords: COLOR_FILTER TRANSITION_SHINY
+        passType: 0
+      - keywords: GRADATION_COLOR2
+        passType: 0
+      - keywords: GRADATION_COLOR2 TRANSITION_SHINY
+        passType: 0
+      - keywords: GRADATION_COLOR2 UNITY_UI_ALPHACLIP
+        passType: 0
+      - keywords: GRADATION_GRADIENT
+        passType: 0
+      - keywords: SAMPLING_BLUR_DETAIL
+        passType: 0
+      - keywords: SAMPLING_BLUR_FAST
+        passType: 0
+      - keywords: SAMPLING_BLUR_MEDIUM
+        passType: 0
+      - keywords: SAMPLING_EDGE_ALPHA
+        passType: 0
+      - keywords: SAMPLING_EDGE_LUMINANCE
+        passType: 0
+      - keywords: SAMPLING_PIXELATION
+        passType: 0
+      - keywords: SAMPLING_RGB_SHIFT
+        passType: 0
+      - keywords: TONE_GRAYSCALE
+        passType: 0
+      - keywords: TONE_NEGATIVE
+        passType: 0
+      - keywords: TONE_RETRO
+        passType: 0
+      - keywords: TONE_SEPIA
+        passType: 0
+      - keywords: TRANSITION_SHINY
+        passType: 0

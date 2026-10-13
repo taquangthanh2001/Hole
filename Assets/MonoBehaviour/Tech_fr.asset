@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Déplace</b></color> ton trou !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Récupère</b></color> dans ton trou'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Récupère</b></color> tous ces objets pour terminer le niveau'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Récupère</b></color> des objets pour monter de niveau !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: TU TE DÉBROUILLES SUPER BIEN !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Dis-nous à quel point tu aimes jouer :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: PAS MAINTENANT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Merci !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: FATIGUÉ DES PUBS ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: NAVIGATEUR<br>PAR DÉFAUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: PUBS<br>SUPPRIMÉES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Télécharge Chrome<br>2. Définis-le comme navigateur par défaut<br>3. <color=#FFA500>Plus jamais de pauses pub !</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: TÉLÉCHARGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: PRESQUE FINI !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Obtiens ton mode sans pub<br>si Chrome a été défini<br>comme navigateur par défaut '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: VALIDER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: OUPS !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Il semble que Google Chrome<br>n'ait pas été correctement défini comme<br><color=#FFA500>navigateur par défaut</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: RÉESSAYER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: FÉLICITATIONS !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Maintenant tu peux manger le monde<br>sans interruptions publicitaires !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: C'EST PARTI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Demande d'assistance Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Écris ton problème ici :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Pour t'offrir une meilleure assistance, merci de ne pas supprimer les lignes suivantes --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Last completed level: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'Player ID: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'No-ads: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Le jeu nécessite le téléchargement de contenu. Veuillez vérifier votre connexion internet et réessayer !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Version : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Réessayer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Téléchargement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: OUPS !
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

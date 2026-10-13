@@ -1,0 +1,559 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace HoleGame
+{
+    /// <summary>
+    /// Prepares a ripped Hole.io map scene for our gameplay at load time:
+    /// ground goes to the stencil-cut Ground layer, FallingObjects become Edibles, stray colliders are disabled.
+    /// Works on any map that follows the Arena/{Ground,MapBounds,FallingObjects,SpawnPoints} layout.
+    /// </summary>
+    public class MapRuntime
+    {
+        public Transform Arena { get; private set; }
+        public float GroundY { get; private set; }
+        public Bounds PlayBounds { get; private set; }
+        public readonly List<Vector3> SpawnPoints = new List<Vector3>();
+        public readonly List<Edible> Edibles = new List<Edible>();
+        public readonly Dictionary<Rigidbody, Edible> ByBody = new Dictionary<Rigidbody, Edible>();
+        public int TotalPoints { get; private set; }
+        public readonly List<List<Vector3>> CarPaths = new List<List<Vector3>>();
+        public readonly List<List<Vector3>> CharacterPaths = new List<List<Vector3>>();
+
+        public static MapRuntime Build(Scene scene, Material[] vatMaterials = null)
+        {
+            var map = new MapRuntime();
+            map.FixVertexAnimations(scene, vatMaterials);
+            map.Setup(scene);
+            return map;
+        }
+
+        static readonly Dictionary<Material, Material> s_staticCopies = new Dictionary<Material, Material>();
+
+        /// <summary>
+        /// The original game assigned each character its own vertex-animation atlas from code (lost in the rip),
+        /// so many characters share a VAT material whose data belongs to another mesh and explode / flicker.
+        /// Re-match by vertex count; characters with no matching atlas are shown in their rest pose.
+        /// </summary>
+        void FixVertexAnimations(Scene scene, Material[] vatMaterials)
+        {
+            var byCount = new Dictionary<int, Material>();
+            if (vatMaterials != null)
+                foreach (var m in vatMaterials)
+                    if (m && m.HasProperty("_VATVertexCount")) byCount[Mathf.RoundToInt(m.GetFloat("_VATVertexCount"))] = m;
+            int matched = 0, frozen = 0;
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    var mat = r.sharedMaterial;
+                    if (!mat || !mat.IsKeywordEnabled("_MS_USE_VAT")) continue;
+                    var mf = r.GetComponent<MeshFilter>();
+                    int count = mf && mf.sharedMesh ? mf.sharedMesh.vertexCount : -1;
+                    if (count == Mathf.RoundToInt(mat.GetFloat("_VATVertexCount"))) { matched++; continue; }
+                    if (byCount.TryGetValue(count, out var good)) { r.sharedMaterial = good; matched++; continue; }
+                    if (!s_staticCopies.TryGetValue(mat, out var still))
+                    {
+                        still = new Material(mat) { name = mat.name + "_Static" };
+                        still.DisableKeyword("_MS_USE_VAT");
+                        s_staticCopies[mat] = still;
+                    }
+                    r.sharedMaterial = still;
+                    frozen++;
+                }
+            if (matched + frozen > 0) Debug.Log($"[MapRuntime] VAT characters: animated={matched} static={frozen}");
+        }
+
+        void Setup(Scene scene)
+        {
+            var roots = scene.GetRootGameObjects();
+            Arena = roots.Select(r => r.name == "Arena" ? r.transform : r.transform.Find("Arena")).FirstOrDefault(a => a);
+            if (!Arena)
+            {
+                Debug.LogError($"[MapRuntime] No Arena in {scene.name}");
+                return;
+            }
+
+            // 1) Ground collider + ground height.
+            var groundCols = Arena.GetComponentsInChildren<Collider>(true)
+                .Where(c => c.name == "GroundCollider" && !c.attachedRigidbody).ToList();
+            Bounds gb;
+            if (groundCols.Count > 0)
+            {
+                gb = groundCols[0].bounds;
+                foreach (var c in groundCols)
+                {
+                    c.enabled = true;
+                    c.isTrigger = false;
+                    c.gameObject.layer = GameLayers.Ground;
+                    gb.Encapsulate(c.bounds);
+                }
+                GroundY = groundCols.Max(c => c.bounds.max.y);
+            }
+            else
+            {
+                gb = new Bounds(Vector3.zero, new Vector3(100, 1, 100));
+                GroundY = 0;
+                var go = new GameObject("GroundCollider(Generated)");
+                go.transform.SetParent(Arena, false);
+                go.layer = GameLayers.Ground;
+                var box = go.AddComponent<BoxCollider>();
+                box.center = new Vector3(0, -0.5f, 0);
+                box.size = new Vector3(400, 1, 400);
+                groundCols.Add(box);
+            }
+
+            // Playable area: the original marks it with a SpriteMask (bright area) or a WarningTrigger box.
+            Bounds? area = null;
+            var mapBoundsRoot = Arena.Find("MapBounds");
+            if (mapBoundsRoot)
+            {
+                var mask = mapBoundsRoot.GetComponentsInChildren<SpriteMask>(true).FirstOrDefault();
+                if (mask && mask.bounds.size.x * mask.bounds.size.z > 400f) area = mask.bounds;
+                if (area == null)
+                {
+                    var warn = mapBoundsRoot.GetComponentsInChildren<Collider>(true).FirstOrDefault(c => c.name == "WarningTrigger");
+                    if (warn && warn.bounds.size.x * warn.bounds.size.z > 400f) area = warn.bounds;
+                }
+            }
+
+            // 2) Disable every other static collider (old triggers, tower grounds, kill zones...).
+            foreach (var root in roots)
+                foreach (var c in root.GetComponentsInChildren<Collider>(true))
+                    if (!c.attachedRigidbody && !groundCols.Contains(c)) c.enabled = false;
+
+            // 3) Ground visuals -> Ground layer so the stencil pass can cut holes into them.
+            var groundRoot = Arena.Find("Ground");
+            if (groundRoot)
+                foreach (var r in groundRoot.GetComponentsInChildren<Renderer>(true))
+                    r.gameObject.layer = GameLayers.Ground;
+            var mapBounds = Arena.Find("MapBounds");
+            if (mapBounds)
+                foreach (var r in mapBounds.GetComponentsInChildren<Renderer>(true))
+                    r.gameObject.layer = GameLayers.Ground;
+            // Flat decals lying on the ground (no rigidbody, very thin) behave like ground too.
+            foreach (var r in Arena.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r.gameObject.layer == GameLayers.Ground || r.GetComponentInParent<Rigidbody>()) continue;
+                var b = r.bounds;
+                if (b.size.y < 0.25f && b.max.y < GroundY + 0.3f && b.size.x * b.size.z > 1f)
+                    r.gameObject.layer = GameLayers.Ground;
+            }
+
+            ResolveGroundZFighting();
+            BuildWalkGrid();
+
+            // 4) Edibles.
+            var falling = Arena.Find("FallingObjects");
+            {
+                // Every rigidbody in the arena is food: FallingObjects, but also NPC queues under Movables etc.
+                var bodies = Arena.Cast<Transform>()
+                    .Where(sec => !s_nonEdibleSections.Contains(sec.name) || sec.name == "Movables")
+                    .SelectMany(sec => sec.GetComponentsInChildren<Rigidbody>(true));
+                var detached = new GameObject("DetachedGround").transform;
+                detached.SetParent(Arena, false);
+                foreach (var rb in bodies.ToList())
+                {
+                    if (!rb.gameObject.activeInHierarchy) continue;
+                    // Floors baked into prefabs (grass patches, sidewalks) stay as ground when the object is eaten.
+                    foreach (var r in rb.GetComponentsInChildren<MeshRenderer>(true))
+                    {
+                        if (r.transform == rb.transform || r.transform.childCount > 0) continue;
+                        var fb = r.bounds;
+                        if (fb.size.y < 0.35f && fb.size.x * fb.size.z > 2f && fb.max.y < GroundY + 0.5f)
+                        {
+                            foreach (var c in r.GetComponents<Collider>()) c.enabled = false;
+                            r.transform.SetParent(detached, true);
+                            r.gameObject.layer = GameLayers.Ground;
+                        }
+                    }
+                    if (!rb.TryGetComponent<Edible>(out var e)) e = rb.gameObject.AddComponent<Edible>();
+                    e.Init(rb);
+                    Edibles.Add(e);
+                    ByBody[rb] = e;
+                    TotalPoints += e.Points;
+                }
+                if (falling) BuildGroups(falling);
+            }
+
+            // 4b) Scenery without a rigidbody (crowds, props) gets a kinematic body so it can be eaten too.
+            MakeSceneryEdible();
+
+            // 4c) Some maps (tutorial maps especially) have content floating where no ground exists:
+            // hide it, it was never meant to be reachable.
+            HideOffGroundEdibles();
+
+            // 5) Play area: ground collider footprint, a bit inset.
+            var pb = area ?? gb;
+            if (area.HasValue)
+            {
+                // Never larger than the physical ground.
+                pb.SetMinMax(Vector3.Max(pb.min, gb.min), Vector3.Min(pb.max, gb.max));
+            }
+            // The play area is where real ground exists.
+            if (m_hasGrid)
+            {
+                var min = Vector3.Max(pb.min, new Vector3(m_gridMin.x, pb.min.y, m_gridMin.y));
+                var max = Vector3.Min(pb.max, new Vector3(m_gridMax.x, pb.max.y, m_gridMax.y));
+                if (max.x - min.x > 10f && max.z - min.z > 10f) pb.SetMinMax(min, max);
+            }
+            // Where the content actually is: keep the play area around the edibles.
+            if (Edibles.Count > 20)
+            {
+                var xs = Edibles.Select(e => e.WorldBounds().center.x).OrderBy(v => v).ToList();
+                var zs = Edibles.Select(e => e.WorldBounds().center.z).OrderBy(v => v).ToList();
+                int lo = Mathf.FloorToInt(xs.Count * 0.015f), hi = Mathf.CeilToInt(xs.Count * 0.985f) - 1;
+                var cmin = new Vector3(xs[lo] - 2.5f, pb.min.y, zs[lo] - 2.5f);
+                var cmax = new Vector3(xs[hi] + 2.5f, pb.max.y, zs[hi] + 2.5f);
+                var min = Vector3.Max(pb.min, cmin);
+                var max = Vector3.Min(pb.max, cmax);
+                if (max.x - min.x > 20f && max.z - min.z > 20f) pb.SetMinMax(min, max);
+            }
+            var inset = 1.5f;
+            PlayBounds = new Bounds(new Vector3(pb.center.x, GroundY, pb.center.z),
+                new Vector3(Mathf.Max(4, pb.size.x - inset * 2), 0, Mathf.Max(4, pb.size.z - inset * 2)));
+
+            // 6) Spawn points.
+            var spawnRoot = Arena.Find("SpawnPoints");
+            if (spawnRoot)
+                foreach (var t in spawnRoot.GetComponentsInChildren<Transform>(true))
+                    if (t.childCount == 0 && t != spawnRoot && PlayBounds.Contains(new Vector3(t.position.x, GroundY, t.position.z)) && IsOnGround(t.position))
+                        SpawnPoints.Add(new Vector3(t.position.x, GroundY, t.position.z));
+            if (SpawnPoints.Count < 8)
+                for (int i = 0; i < 16; i++)
+                    SpawnPoints.Add(RandomPointInBounds());
+
+            // 7) Paths for moving cars / pedestrians.
+            var movables = Arena.Find("Movables");
+            if (movables)
+            {
+                ReadPaths(movables, "CarPaths", CarPaths);
+                ReadPaths(movables, "CharacterPaths", CharacterPaths);
+            }
+
+            SetupTraffic();
+
+            Debug.Log($"[MapRuntime] {scene.name}: edibles={Edibles.Count} points={TotalPoints} groundY={GroundY:F2} bounds={PlayBounds.size} spawns={SpawnPoints.Count} carPaths={CarPaths.Count} charPaths={CharacterPaths.Count} movers={m_movers}");
+        }
+
+        /// <summary>
+        /// Ground tiles, grass patches and decals often lie in exactly the same plane; the original shader
+        /// biased them in depth. Lift flat pieces by a few millimetres, smaller pieces on top of bigger ones.
+        /// </summary>
+        void ResolveGroundZFighting()
+        {
+            int moved = 0;
+            foreach (var r in Arena.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r.gameObject.layer != GameLayers.Ground || r is SpriteRenderer || r is SpriteMask) continue;
+                var b = r.bounds;
+                if (b.size.y > 0.06f || b.size.x > 400f) continue; // only flat pieces, not water planes
+                float area = b.size.x * b.size.z;
+                int tier = area > 400f ? 0 : area > 30f ? 1 : area > 8f ? 2 : 3;
+                var t = r.transform;
+                if (t.childCount > 0) continue;
+                t.position += Vector3.up * (0.006f + tier * 0.006f);
+                moved++;
+            }
+            if (moved > 0) Debug.Log($"[MapRuntime] lifted {moved} flat ground pieces to avoid z-fighting");
+        }
+
+        void BuildGroups(Transform falling)
+        {
+            // FallingObjects/<MapName>_FallingObjects/<Category>/<GroupRoot>/.../rigidbody
+            var container = falling.childCount == 1 ? falling.GetChild(0) : falling;
+            var byRoot = new Dictionary<Transform, EdibleGroup>();
+            foreach (var e in Edibles)
+            {
+                var t = e.transform;
+                Transform groupRoot = null;
+                while (t && t.parent && t.parent.parent != container && t.parent != container) t = t.parent;
+                if (t && t.parent && t.parent.parent == container) groupRoot = t;
+                if (!groupRoot || groupRoot == e.transform) continue;
+                if (!byRoot.TryGetValue(groupRoot, out var g)) byRoot[groupRoot] = g = new EdibleGroup();
+                g.Members.Add(e);
+                e.Group = g;
+            }
+            // Only small clusters (a building's floors, a stack of crates) collapse together;
+            // big containers are just folders and must not wake hundreds of bodies at once.
+            foreach (var g in byRoot.Values)
+                if (g.Members.Count < 2 || g.Members.Count > 12)
+                    foreach (var m in g.Members) m.Group = null;
+        }
+
+        static void ReadPaths(Transform movables, string name, List<List<Vector3>> into)
+        {
+            var root = movables.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == name);
+            if (!root) return;
+            foreach (Transform spline in root)
+            {
+                var pts = spline.Cast<Transform>().Where(c => c.name.StartsWith("CP")).OrderBy(c => c.name).Select(c => c.position).ToList();
+                if (pts.Count >= 2) into.Add(pts);
+            }
+        }
+
+        int m_movers;
+
+        static readonly HashSet<string> s_nonEdibleSections = new HashSet<string>
+        {
+            "Ground", "MapBounds", "Triggers", "SpawnPoints", "Movables", "Coins", "Gems", "LiveOpsSpawners",
+        };
+
+        void MakeSceneryEdible()
+        {
+            int added = 0;
+            foreach (Transform section in Arena)
+            {
+                if (s_nonEdibleSections.Contains(section.name)) continue;
+                // Pass 1: flat pieces (grass patches, markings, floor tiles) are ground, never food.
+                foreach (var r in section.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r is SpriteRenderer || r.GetComponentInParent<Rigidbody>()) continue;
+                    var fb = r.bounds;
+                    if (fb.size.y < 0.35f && fb.size.x * fb.size.z > 1f) r.gameObject.layer = GameLayers.Ground;
+                }
+                var done = new HashSet<Transform>();
+                foreach (var r in section.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (r is SpriteRenderer || r is ParticleSystemRenderer || !r.gameObject.activeInHierarchy) continue;
+                    if (r.GetComponentInParent<Rigidbody>()) continue;
+                    // Flat pieces (grass patches, road markings, floor tiles) are ground, never food.
+                    var rb0 = r.bounds;
+                    if (r.gameObject.layer == GameLayers.Ground || (rb0.size.y < 0.35f && rb0.size.x * rb0.size.z > 1f))
+                    {
+                        r.gameObject.layer = GameLayers.Ground;
+                        continue;
+                    }
+                    // Climb to the object's root: stop before reaching a folder that holds many objects.
+                    var t = r.transform;
+                    while (t.parent && t.parent != section && t.parent.GetComponentsInChildren<Renderer>(true).Length <= 12)
+                    {
+                        var pb = RendererBounds(t.parent);
+                        if (pb.size.x > 25f || pb.size.z > 25f) break;
+                        if (t.parent.GetComponentsInChildren<Renderer>(true).Any(x => x.gameObject.layer == GameLayers.Ground)) break;
+                        t = t.parent;
+                    }
+                    if (!done.Add(t) || t.GetComponentInParent<Rigidbody>()) continue;
+                    var b = RendererBounds(t);
+                    if (b.size.x > 40f || b.size.z > 40f || b.max.y < GroundY + 0.05f) continue;
+                    foreach (var c in t.GetComponentsInChildren<Collider>(true)) { c.enabled = true; c.isTrigger = false; }
+                    var rb = t.gameObject.AddComponent<Rigidbody>();
+                    rb.isKinematic = true;
+                    var e = t.gameObject.AddComponent<Edible>();
+                    e.Init(rb);
+                    Edibles.Add(e);
+                    ByBody[rb] = e;
+                    TotalPoints += e.Points;
+                    added++;
+                }
+            }
+            if (added > 0) Debug.Log($"[MapRuntime] made {added} scenery objects edible");
+        }
+
+        static Bounds RendererBounds(Transform t)
+        {
+            var rs = t.GetComponentsInChildren<Renderer>(true);
+            if (rs.Length == 0) return new Bounds(t.position, Vector3.zero);
+            var b = rs[0].bounds;
+            foreach (var r in rs) b.Encapsulate(r.bounds);
+            return b;
+        }
+
+        /// <summary>Clone a few cars / pedestrians and send them along the map's paths.</summary>
+        void SetupTraffic()
+        {
+            var vehicles = Edibles.Where(e => IsUnder(e.transform, "Vehicles") && e.Group == null && e.Metric > 1.5f && e.Metric < 6f).ToList();
+            var people = Edibles.Where(e => IsUnder(e.transform, "Characters") && e.Group == null && e.Metric < 1.5f).ToList();
+            SpawnMovers(CarPaths, vehicles, 22f, 5.5f, 4);
+            SpawnMovers(CharacterPaths, people, 9f, 1.4f, 5);
+        }
+
+        void SpawnMovers(List<List<Vector3>> paths, List<Edible> templates, float spacing, float speed, int maxPerPath)
+        {
+            if (templates.Count == 0) return;
+            foreach (var path in paths)
+            {
+                float length = 0;
+                for (int i = 1; i < path.Count; i++) length += Vector3.Distance(path[i - 1], path[i]);
+                int count = Mathf.Clamp(Mathf.RoundToInt(length / spacing), 1, maxPerPath);
+                for (int k = 0; k < count; k++)
+                {
+                    var template = templates[Random.Range(0, templates.Count)];
+                    var start = path[(k * path.Count / count) % path.Count];
+                    var clone = Object.Instantiate(template.gameObject, new Vector3(start.x, template.transform.position.y, start.z), template.transform.rotation, template.transform.parent);
+                    clone.name = template.name + "_Moving";
+                    var rb = clone.GetComponent<Rigidbody>();
+                    var e = clone.GetComponent<Edible>();
+                    e.Init(rb);
+                    Edibles.Add(e);
+                    ByBody[rb] = e;
+                    TotalPoints += e.Points;
+                    var mover = clone.AddComponent<PathMover>();
+                    mover.Init(e, path, speed * Random.Range(0.85f, 1.15f), (k * path.Count / count) % path.Count, ForwardYawOffset(clone.transform));
+                    m_movers++;
+                }
+            }
+        }
+
+        static float ForwardYawOffset(Transform t)
+        {
+            // Models are authored either along local Z or local X; drive along the long axis.
+            var r = t.GetComponentInChildren<MeshFilter>();
+            if (!r || !r.sharedMesh) return 0f;
+            var b = r.sharedMesh.bounds;
+            var sx = Mathf.Abs(r.transform.lossyScale.x) * b.size.x;
+            var sz = Mathf.Abs(r.transform.lossyScale.z) * b.size.z;
+            var local = Quaternion.Inverse(t.rotation) * r.transform.rotation;
+            var longAxis = sx > sz ? local * Vector3.right : local * Vector3.forward;
+            return Mathf.Abs(longAxis.x) > Mathf.Abs(longAxis.z) ? 90f : 0f;
+        }
+
+        static bool IsUnder(Transform t, string name)
+        {
+            for (var p = t.parent; p; p = p.parent)
+                if (p.name == name) return true;
+            return false;
+        }
+
+        static string GetPath(Transform t) => t.parent ? GetPath(t.parent) + "/" + t.name : t.name;
+
+        public Vector3 RandomPointInBounds()
+        {
+            var b = PlayBounds;
+            Vector3 p = b.center;
+            for (int i = 0; i < 40; i++)
+            {
+                p = new Vector3(Random.Range(b.min.x, b.max.x), GroundY, Random.Range(b.min.z, b.max.z));
+                if (IsOnGround(p)) return p;
+            }
+            return p;
+        }
+
+        // ------------------------------------------------------------------ walkable ground grid
+
+        const float CellSize = 1f;
+        bool[] m_cells;
+        int m_gw, m_gh;
+        Vector2 m_gridMin, m_gridMax;
+        bool m_hasGrid;
+
+        void BuildWalkGrid()
+        {
+            var groundRoot = Arena.Find("Ground");
+            if (!groundRoot) return;
+            var rects = groundRoot.GetComponentsInChildren<Renderer>(true)
+                .Where(r => r.enabled && r.gameObject.activeInHierarchy && !(r is SpriteRenderer))
+                .Select(r => r.bounds)
+                .Where(b => b.size.x < 300f && b.size.z < 300f && b.size.x * b.size.z > 0.5f && b.max.y > GroundY - 1.5f)
+                .ToList();
+            if (rects.Count == 0) return;
+            m_gridMin = new Vector2(rects.Min(b => b.min.x), rects.Min(b => b.min.z));
+            m_gridMax = new Vector2(rects.Max(b => b.max.x), rects.Max(b => b.max.z));
+            m_gw = Mathf.CeilToInt((m_gridMax.x - m_gridMin.x) / CellSize) + 1;
+            m_gh = Mathf.CeilToInt((m_gridMax.y - m_gridMin.y) / CellSize) + 1;
+            if ((long)m_gw * m_gh > 4_000_000) return;
+            m_cells = new bool[m_gw * m_gh];
+            foreach (var b in rects)
+            {
+                int x0 = Mathf.FloorToInt((b.min.x - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x - m_gridMin.x) / CellSize);
+                int z0 = Mathf.FloorToInt((b.min.z - m_gridMin.y) / CellSize), z1 = Mathf.FloorToInt((b.max.z - m_gridMin.y) / CellSize);
+                for (int z = Mathf.Max(0, z0); z <= Mathf.Min(m_gh - 1, z1); z++)
+                    for (int x = Mathf.Max(0, x0); x <= Mathf.Min(m_gw - 1, x1); x++)
+                        m_cells[z * m_gw + x] = true;
+            }
+            KeepLargestGroundArea();
+            m_hasGrid = true;
+        }
+
+        /// <summary>Islands cut off by water would trap holes: keep only the biggest connected ground area.</summary>
+        void KeepLargestGroundArea()
+        {
+            var label = new int[m_cells.Length];
+            var sizes = new List<int> { 0 };
+            var stack = new Stack<int>();
+            for (int start = 0; start < m_cells.Length; start++)
+            {
+                if (!m_cells[start] || label[start] != 0) continue;
+                int id = sizes.Count, count = 0;
+                label[start] = id;
+                stack.Push(start);
+                while (stack.Count > 0)
+                {
+                    int c = stack.Pop();
+                    count++;
+                    int x = c % m_gw, z = c / m_gw;
+                    void Visit(int nx, int nz)
+                    {
+                        if (nx < 0 || nz < 0 || nx >= m_gw || nz >= m_gh) return;
+                        int n = nz * m_gw + nx;
+                        if (m_cells[n] && label[n] == 0) { label[n] = id; stack.Push(n); }
+                    }
+                    Visit(x + 1, z); Visit(x - 1, z); Visit(x, z + 1); Visit(x, z - 1);
+                }
+                sizes.Add(count);
+            }
+            if (sizes.Count <= 2) return;
+            int best = 1;
+            for (int i = 2; i < sizes.Count; i++) if (sizes[i] > sizes[best]) best = i;
+            int minX = int.MaxValue, minZ = int.MaxValue, maxX = -1, maxZ = -1;
+            for (int c = 0; c < m_cells.Length; c++)
+            {
+                m_cells[c] = label[c] == best;
+                if (!m_cells[c]) continue;
+                int x = c % m_gw, z = c / m_gw;
+                minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x);
+                minZ = Mathf.Min(minZ, z); maxZ = Mathf.Max(maxZ, z);
+            }
+            var origin = m_gridMin;
+            m_gridMax = origin + new Vector2((maxX + 1) * CellSize, (maxZ + 1) * CellSize);
+            m_gridMin = origin + new Vector2(minX * CellSize, minZ * CellSize);
+            // Re-base indices so IsOnGround keeps working with the shrunken min corner.
+            int ox = minX, oz = minZ, nw = maxX - minX + 1, nh = maxZ - minZ + 1;
+            var cells = new bool[nw * nh];
+            for (int z = 0; z < nh; z++)
+                for (int x = 0; x < nw; x++)
+                    cells[z * nw + x] = m_cells[(z + oz) * m_gw + (x + ox)];
+            m_cells = cells;
+            m_gw = nw;
+            m_gh = nh;
+        }
+
+        /// <summary>True if there is visible ground under this point (always true when the map has no grid).</summary>
+        public bool IsOnGround(Vector3 p)
+        {
+            if (!m_hasGrid) return true;
+            int x = Mathf.FloorToInt((p.x - m_gridMin.x) / CellSize);
+            int z = Mathf.FloorToInt((p.z - m_gridMin.y) / CellSize);
+            if (x < 0 || z < 0 || x >= m_gw || z >= m_gh) return false;
+            return m_cells[z * m_gw + x];
+        }
+
+        void HideOffGroundEdibles()
+        {
+            if (!m_hasGrid) return;
+            int hidden = 0;
+            for (int i = Edibles.Count - 1; i >= 0; i--)
+            {
+                var e = Edibles[i];
+                var c = e.WorldBounds().center;
+                if (IsOnGround(c)) continue;
+                e.gameObject.SetActive(false);
+                Edibles.RemoveAt(i);
+                ByBody.Remove(e.Body);
+                TotalPoints -= e.Points;
+                hidden++;
+            }
+            if (hidden > 0) Debug.Log($"[MapRuntime] hid {hidden} objects floating outside the ground");
+        }
+
+        public Vector3 Clamp(Vector3 p, float margin)
+        {
+            var b = PlayBounds;
+            p.x = Mathf.Clamp(p.x, b.min.x + margin, b.max.x - margin);
+            p.z = Mathf.Clamp(p.z, b.min.z + margin, b.max.z - margin);
+            p.y = GroundY;
+            return p;
+        }
+    }
+}

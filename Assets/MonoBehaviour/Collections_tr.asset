@@ -1,0 +1,219 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Collections_tr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: tr
+  m_SharedData: {fileID: 11400000, guid: f62b9db6f71b5c843a2bfb64266efda8, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 742281216
+    m_Localized: HATIRA EŞYALARI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: Kazanmak için tamamla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: Tamamlandı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: KAPAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058435
+    m_Localized: Her seviyede Küre ye!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058436
+    m_Localized: Tüm bibloları topla!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058437
+    m_Localized: Büyük ödülü aç!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058438
+    m_Localized: New York
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058439
+    m_Localized: Mutlu Kemirgen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058440
+    m_Localized: Sevgi Tişörtü
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058441
+    m_Localized: Sarı Taksi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058442
+    m_Localized: Sosisli Arabası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058443
+    m_Localized: Para Boğası
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058444
+    m_Localized: Asma Köprü
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058445
+    m_Localized: Lağım Timsahı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058446
+    m_Localized: Özgürlük Heykeli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058447
+    m_Localized: Kong'un İmparatorluğu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058448
+    m_Localized: Bu sevimli metro sıçanı kocaman bir pizza dilimi taşıyor!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058449
+    m_Localized: Şehir fazla serinlediğinde giyilecek havalı bir tişört.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058450
+    m_Localized: '"Şu arabayı takip et!" diye bağırma şansın'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058451
+    m_Localized: Onaylı sıcak. Kesinlikle köpek değil.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058452
+    m_Localized: Yatırımcının totem hayvanı. Şans için sırtını ov!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058453
+    m_Localized: Hâlâ kablosuz güncellemeyi bekliyor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058454
+    m_Localized: Tuvaletten yüzen yeşil bir timsah!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058455
+    m_Localized: Dünyanın en büyük hoş geldin emojisi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058456
+    m_Localized: Çıldırmıyor. Sadece gezginlik yapıyor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058457
+    m_Localized: Gemi Atıştırması
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058458
+    m_Localized: Çöp Çıtırtısı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058459
+    m_Localized: Sokak Lokması
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058460
+    m_Localized: Ürkütücü Lokma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058461
+    m_Localized: Tropikal Lokma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058462
+    m_Localized: Okyanus Avcısı
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058463
+    m_Localized: Acılı Lokma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058464
+    m_Localized: Tik Tak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058465
+    m_Localized: Mega Kule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058466
+    m_Localized: Yenmeden önce kameraya gülümse!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058467
+    m_Localized: Kokuşmuş bir çöp kutusu. Canavarların da liflere ihtiyacı var!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058468
+    m_Localized: 'Bip bip! Sonraki durak: canavarın karnı!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058469
+    m_Localized: Son lokma öncesi sırıtan komik bir kafatası!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058470
+    m_Localized: Güzel bir ağaç. Gitmeden önce poz ver!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058471
+    m_Localized: Dişli bir köpekbalığı yeniyor! Ne ironik!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058472
+    m_Localized: Acılı bir yanardağ. İşte sıcak bir öğle yemeği!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058473
+    m_Localized: Tik tak! Canavar için atıştırma zamanı.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058474
+    m_Localized: Çatı düşmeden önce hızlıca bir selfie çek!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058475
+    m_Localized: HATIRA EŞYALARI TAMAMLANDI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058476
+    m_Localized: YENİ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058477
+    m_Localized: '{0} biblo aldın!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058478
+    m_Localized: TOPLA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741868947496960
+    m_Localized: Bu haftanın hediyelik eşyaları geldi! Büyük ödülü kazanmak için hepsini topla!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

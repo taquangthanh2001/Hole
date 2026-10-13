@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_vi
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: vi
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: Một cho Hố, Hố cho Một
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Trở thành sát thủ hàng loạt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Vượt ngục Sở thú
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Đạt hạng Bạc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Đạt hạng Vàng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Đạt hạng Kim Cương
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Đạt hạng Bạch Kim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Đạt hạng Cao Thủ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Đạt hạng Cuối Cùng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Chơi lại vào ngày mai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Chơi {X} ngày liên tiếp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Ghi {X} điểm ở chế độ cổ điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Ăn {X} người ở chế độ cổ điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Ăn {X} ô tô ở chế độ cổ điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Ăn {X} tòa nhà ở chế độ cổ điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Ăn {X} cảnh sát ở chế độ cổ điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Kết thúc một ván cổ điển ở vị trí số một
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Tiêu diệt {X} hố ở chế độ cổ điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Đạt kích thước tối đa {X} lần ở chế độ cổ điển
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: BẮT ĐẦU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Thời lượng:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Kết thúc sau:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Giải đấu này đã kết thúc!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: NHẬN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: TIẾP TỤC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Ma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Gà
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Nốt nhạc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Dưa hấu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: Đĩa bay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Vịt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Robot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: BẠN LÀ NGƯỜI CHIẾN THẮNG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Ăn {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Ăn nhiều {0} hơn người chơi khác!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} vừa vượt qua bạn!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: Sự kiện đã sẵn sàng! Tham gia ngay để nhận thưởng!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: Sự kiện đã kết thúc. Xem kết quả của bạn!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: Sự kiện sắp kết thúc. Bạn vẫn có thể chiến thắng!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: GIẢI ĐẤU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Nhận phần thưởng tuyệt vời!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Chạm để tiếp tục
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Chơi các màn để nuốt <color=#3285FF>{0}</color> và cạnh tranh với người chơi khác để nhận phần thưởng tuyệt vời!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Tham gia!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Hoàn thành
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'HẠNG: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Bắt đầu sau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: GIỜ MA QUÁI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: GÀ CHẠY TRỐN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: TOUR HÒA NHẠC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: LỄ HỘI DƯA HẤU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: NGƯỜI NGOÀI HÀNH TINH XÂM LƯỢC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: CUỘC TẤN CÔNG CẠP CẠP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: A.I. THÂU TÓM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: Hole Escape sắp kết thúc! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Nhanh lên và nhận phần thưởng lớn của bạn! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'Hole Escape sắp xong rồi! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Chơi thêm một màn nữa thôi! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Bắt đầu với {0} người chơi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Vượt qua {0} màn liên tiếp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Nhận phần thưởng chung của bạn!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: Cái hố sẽ nuốt bạn nếu bạn thua một màn. Vượt qua {0} màn liên tiếp để nhận phần thưởng lớn!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Đang tìm người chơi cùng cấp độ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Vượt qua <color=#2c5bd3>{0}</color> màn liên tiếp để nhận phần thưởng lớn!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Màn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Người chơi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Giải Đặc Biệt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Xin chúc mừng!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Bạn thắng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: Phần thưởng xu được chia cho {0} người thắng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Vượt qua <color=#2c5bd3>{0}</color> màn liên tiếp để nhận phần thưởng lớn!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Bạn đã bị cái hố nuốt chửng!<br>Thử thách tiếp theo sẽ bắt đầu sau:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: Thử thách đã kết thúc.<br>Chúc may mắn lần sau!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Đã kết thúc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Cấp {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Bắt đầu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Nhận
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: Còn {0} màn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Bạn đã thua thử thách.<br>Chúc may mắn lần sau!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'Sự kiện sẽ bắt đầu sau:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Tên lửa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: BÁO THÙ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: ĐỔI ĐỐI THỦ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: BÁO THÙ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "<b>Báo thù</b> bằng cách chơi \n<b>màn Tấn công</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Đối thủ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: '<b>{0}</b> trước'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: BÁO THÙ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: CHỌN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Đã tấn công bạn <b>{0}</b> lần
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Đã tấn công bạn \n<b>{0}</b> lần"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: TẤN CÔNG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Tăng lực Không Quảng cáo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: '<color=#00E5FF>Tăng lực Không Quảng cáo</color> mới!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Nhận <color=#00E5FF>Tăng lực Không Quảng cáo</color><br>bằng cách hoàn thành Hole Escape!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Nhận<br>Tăng lực Không Quảng cáo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Vượt qua <color=#2c5bd3>{0} màn</color> liên tiếp để nhận phần thưởng lớn và <color=#2c5bd3>Tăng lực Không Quảng cáo</color> {1} phút!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Nhận phần chia của bạn từ {0} và <color=#FDEE4C>Tăng lực Không Quảng cáo</color> {1} phút!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Khi Tăng lực Không Quảng cáo đang hoạt động, bạn có thể chơi mà không bị gián đoạn bởi quảng cáo!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

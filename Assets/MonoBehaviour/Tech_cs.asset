@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_cs
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: cs
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Pohybuj</b></color> svou dírou!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Sbírej</b></color> do své díry'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Posbírej</b></color> všechny tyto předměty a dokonči úroveň'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Sbírej</b></color> předměty a postup na vyšší úroveň!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: VEDEŠ SI SKVĚLE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Řekni nám, jak moc tě hra baví:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: TEĎ NE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Děkujeme!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: UNAVENÍ Z REKLAM?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: VÝCHOZÍ<br>PROHLÍŽEČ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: REKLAMY<br>ODSTRANĚNY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Stáhni Chrome<br>2. Nastav jako výchozí prohlížeč<br>3. <color=#FFA500>Už nikdy žádné reklamní pauzy!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: STÁHNOUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: UŽ TO SKORO JE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Získej Bez reklam,<br>pokud byl Chrome nastaven<br>jako výchozí '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: OVĚŘIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: JEJDA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Zdá se, že Google Chrome nebyl<br>správně nastaven jako<br><color=#FFA500>výchozí prohlížeč</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: ZKUSIT ZNOVU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: GRATULUJEME!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Teď můžeš pohltit svět<br>bez přerušení reklamami!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: JDEME NA TO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Žádost o podporu Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Sem napiš svůj problém:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Abychom ti mohli poskytnout lepší podporu, neodstraňuj prosím následující řádky --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Poslední dokončená úroveň: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'ID hráče: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'Bez reklam: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: žádné
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Vydání: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Zkusit znovu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Pokračovat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Stahování
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Hra potřebuje stáhnout obsah. Zkontroluj prosím internet a zkus to znovu!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: JEJDA!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,172 @@
+using System;
+using UnityEngine;
+
+namespace HoleGame
+{
+    /// <summary>
+    /// A hole (player or bot). Moves on the ground plane, grabs edibles that fit, grows with points.
+    /// Movement input comes from a controller (PlayerController / BotBrain) via MoveInput.
+    /// </summary>
+    [RequireComponent(typeof(Rigidbody))]
+    public class Hole : MonoBehaviour
+    {
+        public string DisplayName = "Hole";
+        public Color Color = new Color(0.2f, 0.55f, 1f);
+        public bool IsPlayer;
+
+        /// <summary>Desired move direction on XZ, magnitude 0..1.</summary>
+        [NonSerialized] public Vector2 MoveInput;
+        [NonSerialized] public float SpeedMultiplier = 1f;
+
+        public int Score { get; private set; }
+        public int Xp { get; private set; }
+        public int SizeLevel { get; private set; } = 1;
+        public float Radius { get; private set; }
+        public int Kills { get; private set; }
+        public bool Alive { get; private set; } = true;
+        public float SizeProgress => Mathf.InverseLerp(XpForLevel(SizeLevel), XpForLevel(SizeLevel + 1), Xp);
+        /// <summary>Largest edible footprint this hole can swallow.</summary>
+        public float Capacity => Radius * 2f * 0.95f;
+        public Vector3 Position => transform.position;
+
+        public event Action<Hole, int, Vector3> OnAte;        // hole, points, world pos
+        public event Action<Hole, int> OnSizeUp;              // hole, new level
+        public event Action<Hole, Hole> OnKilled;             // killer, victim
+
+        MapRuntime m_map;
+        HoleVisual m_visual;
+        Rigidbody m_body;
+        float m_targetRadius;
+        readonly Collider[] m_overlap = new Collider[256];
+
+        public static int XpForLevel(int level) => Mathf.RoundToInt(1.2f * (level - 1) * (level - 1) + 3.5f * (level - 1));
+        public static float RadiusForLevel(int level) => 0.9f + 0.31f * (level - 1);
+
+        public void Init(MapRuntime map, HoleVisual visual, Vector3 position, int startLevel)
+        {
+            m_map = map;
+            m_visual = visual;
+            m_body = GetComponent<Rigidbody>();
+            m_body.isKinematic = true;
+            m_body.interpolation = RigidbodyInterpolation.Interpolate;
+            transform.position = map.Clamp(position, 2f);
+            SizeLevel = Mathf.Max(1, startLevel);
+            Xp = XpForLevel(SizeLevel);
+            Radius = m_targetRadius = RadiusForLevel(SizeLevel);
+            m_visual.SetRadius(Radius, map.GroundY);
+        }
+
+        public float MoveSpeed => (5.8f + Radius * 0.75f) * SpeedMultiplier;
+
+        void FixedUpdate()
+        {
+            if (m_map == null || !Alive) return;
+
+            var input = Vector2.ClampMagnitude(MoveInput, 1f);
+            var cur = m_body.position;
+            var step = new Vector3(input.x, 0, input.y) * MoveSpeed * Time.fixedDeltaTime;
+            var pos = m_map.Clamp(cur + step, Radius * 0.6f);
+            // Stay over real ground: slide along the edge instead of driving into the void.
+            if (!m_map.IsOnGround(pos))
+            {
+                var px = m_map.Clamp(cur + new Vector3(step.x, 0, 0), Radius * 0.6f);
+                var pz = m_map.Clamp(cur + new Vector3(0, 0, step.z), Radius * 0.6f);
+                pos = m_map.IsOnGround(px) ? px : m_map.IsOnGround(pz) ? pz : m_map.IsOnGround(cur) ? cur : pos;
+            }
+            m_body.MovePosition(pos);
+
+            GrabEdibles(pos);
+        }
+
+        void Update()
+        {
+            if (m_map == null) return;
+            if (!Mathf.Approximately(Radius, m_targetRadius))
+            {
+                Radius = Mathf.MoveTowards(Radius, m_targetRadius, Time.deltaTime * (0.6f + m_targetRadius * 0.5f));
+                m_visual.SetRadius(Radius, m_map.GroundY);
+            }
+        }
+
+        void GrabEdibles(Vector3 center)
+        {
+            int n = Physics.OverlapSphereNonAlloc(center, Radius + 2.5f, m_overlap, GameLayers.EdibleMask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+            {
+                var rb = m_overlap[i].attachedRigidbody;
+                if (!rb || !m_map.ByBody.TryGetValue(rb, out var e)) continue;
+                if (e.Current == Edible.State.Falling || e.Current == Edible.State.Eaten) continue;
+                if (e.Metric > Capacity) continue;
+
+                var b = e.WorldBounds();
+                if (b.min.y > m_map.GroundY + 1.5f && e.Current == Edible.State.Idle) continue; // floating upper floors wait for support
+                float dx = b.center.x - center.x, dz = b.center.z - center.z;
+                float dist = Mathf.Sqrt(dx * dx + dz * dz);
+                float allowed = Radius - Mathf.Min(e.Metric, Radius) * 0.3f;
+                if (dist < allowed) e.StartFalling(this);
+            }
+        }
+
+        /// <summary>Called by the HoleManager when an edible owned by this hole has fully dropped.</summary>
+        public void Consume(Edible e)
+        {
+            var p = e.WorldBounds().center;
+            AddPoints(e.Points);
+            OnAte?.Invoke(this, e.Points, new Vector3(p.x, m_map.GroundY, p.z));
+        }
+
+        public void AddPoints(int points)
+        {
+            Score += points;
+            Xp += points;
+            int before = SizeLevel;
+            while (Xp >= XpForLevel(SizeLevel + 1)) SizeLevel++;
+            if (SizeLevel != before)
+            {
+                m_targetRadius = RadiusForLevel(SizeLevel);
+                OnSizeUp?.Invoke(this, SizeLevel);
+            }
+        }
+
+        public void RegisterKill(Hole victim)
+        {
+            Kills++;
+            int reward = 10 + victim.Score / 5;
+            AddPoints(reward);
+            OnKilled?.Invoke(this, victim);
+            OnAte?.Invoke(this, reward, victim.Position);
+        }
+
+        public void Die()
+        {
+            Alive = false;
+            MoveInput = Vector2.zero;
+            m_visual.SetVisible(false);
+        }
+
+        public void Respawn(Vector3 position)
+        {
+            // Lose part of the growth, keep the score.
+            Xp = Mathf.Max(0, Xp / 3);
+            SizeLevel = 1;
+            while (Xp >= XpForLevel(SizeLevel + 1)) SizeLevel++;
+            Xp = Mathf.Max(Xp, XpForLevel(SizeLevel));
+            Radius = m_targetRadius = RadiusForLevel(SizeLevel);
+            transform.position = m_map.Clamp(position, 2f);
+            m_body.position = transform.position;
+            m_visual.SetRadius(Radius, m_map.GroundY);
+            m_visual.SetVisible(true);
+            Alive = true;
+        }
+
+        /// <summary>Instant growth used by the end-of-level tower phase.</summary>
+        public void ForceLevel(int level)
+        {
+            if (level <= SizeLevel) return;
+            SizeLevel = level;
+            Xp = Mathf.Max(Xp, XpForLevel(level));
+            m_targetRadius = RadiusForLevel(level);
+            OnSizeUp?.Invoke(this, SizeLevel);
+        }
+    }
+}

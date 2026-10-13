@@ -1,0 +1,631 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Metagame_sv
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: sv
+  m_SharedData: {fileID: 11400000, guid: 418d45ce4fdee1b40bd7e8addc799bca, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3228368019279872
+    m_Localized: HÅL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611520
+    m_Localized: Klassiska hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611521
+    m_Localized: Upplåsta hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611522
+    m_Localized: Specialhål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 767447040
+    m_Localized: Nytt skin upplåst!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611523
+    m_Localized: Utomjording
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611524
+    m_Localized: Among
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611525
+    m_Localized: Boll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611526
+    m_Localized: Fladdermus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611527
+    m_Localized: ManBat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611528
+    m_Localized: Svart hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611529
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611530
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611531
+    m_Localized: Röd katt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611532
+    m_Localized: Grå katt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611533
+    m_Localized: Kittel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611534
+    m_Localized: Clown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611535
+    m_Localized: Klassiskt hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611536
+    m_Localized: Diablo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611537
+    m_Localized: Hund
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611538
+    m_Localized: Drake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611539
+    m_Localized: Alf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611540
+    m_Localized: Emoji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611541
+    m_Localized: Frankenstein
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611542
+    m_Localized: Herr Padda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611543
+    m_Localized: Spöke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611544
+    m_Localized: Pepparkaka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368069611545
+    m_Localized: Godzilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805824
+    m_Localized: Grinder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805825
+    m_Localized: Hjärta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805826
+    m_Localized: Igelkott
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805827
+    m_Localized: Kawai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805828
+    m_Localized: Kissen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805829
+    m_Localized: Mullvad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805830
+    m_Localized: Mickey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805831
+    m_Localized: Eddie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805832
+    m_Localized: Panda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805833
+    m_Localized: Herr Nasse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805834
+    m_Localized: Pirat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805835
+    m_Localized: Isbjörn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805836
+    m_Localized: Bajs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805837
+    m_Localized: Mops
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805838
+    m_Localized: Tvättbjörn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805839
+    m_Localized: Regnbåge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805840
+    m_Localized: Eldring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805841
+    m_Localized: Rudolf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805842
+    m_Localized: Sandmask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805843
+    m_Localized: Tomten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805844
+    m_Localized: Ripley
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805845
+    m_Localized: Dödskalle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805846
+    m_Localized: Snöflinga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805847
+    m_Localized: Snögubbe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805848
+    m_Localized: Spindel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805849
+    m_Localized: Spinner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805850
+    m_Localized: Spiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805851
+    m_Localized: Kappa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805852
+    m_Localized: Åska
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805853
+    m_Localized: Tornado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805854
+    m_Localized: Vampyr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805855
+    m_Localized: Moby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805856
+    m_Localized: Vit tiger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805857
+    m_Localized: Brottare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3228368073805858
+    m_Localized: Earl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919232
+    m_Localized: Björn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919233
+    m_Localized: Katt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919234
+    m_Localized: Ko
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919235
+    m_Localized: Hjort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919236
+    m_Localized: Elefant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919237
+    m_Localized: Giraff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919238
+    m_Localized: Häst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919239
+    m_Localized: Pingvin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919240
+    m_Localized: Kanin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919241
+    m_Localized: Orm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919242
+    m_Localized: Spindel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1597919243
+    m_Localized: Varg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2394836992
+    m_Localized: Ny karta upplåst!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423104
+    m_Localized: BUTIK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423105
+    m_Localized: HÅL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3141423106
+    m_Localized: nivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786432
+    m_Localized: Klara nivåer för att öppna en kista!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3904786433
+    m_Localized: Nivåkistbelöning!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980736
+    m_Localized: Klara <color=#{1}>{0} nivåer</color> före andra för att vinna fantastiska belöningar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980737
+    m_Localized: Vinn fantastiska belöningar!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980738
+    m_Localized: Spela nivåer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980739
+    m_Localized: Du vann <color={1}><size=78>{0}:e </size></color>plats!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980740
+    m_Localized: Stadsloppet slutar snart! 🏁
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980741
+    m_Localized: Du är {0} nivåer från att klara loppet och få en 🎁!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980742
+    m_Localized: Nivå {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980743
+    m_Localized: Avslutat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980744
+    m_Localized: Stadslopp 🏁 🚨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980745
+    m_Localized: Skynda dig! {0} är på väg att komma ikapp i nivåloppet! 😱
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980746
+    m_Localized: '{0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980747
+    m_Localized: Nivå {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980748
+    m_Localized: Attackera andra spelare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980749
+    m_Localized: Starta attacken mot en slumpmässig spelare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980750
+    m_Localized: Attackera deras karta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980751
+    m_Localized: Ta deras byte!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980752
+    m_Localized: '{0}s karta'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980753
+    m_Localized: Du stal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980754
+    m_Localized: Bra!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980755
+    m_Localized: Utmärkt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980756
+    m_Localized: Perfekt!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980757
+    m_Localized: Klara nivån <color=#ffc107>så snabbt som möjligt</color> för att få {0} stjärnor!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980758
+    m_Localized: Dina belöningar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980759
+    m_Localized: Magisk låda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980760
+    m_Localized: Lås upp på nivå {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980761
+    m_Localized: Klara nivåerna på första försöket för att få power-ups i början av nästa nivå!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980762
+    m_Localized: Nivå {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980763
+    m_Localized: Lås upp vid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980764
+    m_Localized: Fullt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980765
+    m_Localized: Slut på liv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980766
+    m_Localized: Tid till nästa liv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980767
+    m_Localized: Fyll på
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980768
+    m_Localized: Skaffa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980769
+    m_Localized: SPELA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980770
+    m_Localized: ATTACKERA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980771
+    m_Localized: NÄSTA KARTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980772
+    m_Localized: "NY KARTA \nUPPLÅST!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980773
+    m_Localized: NIVÅ {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980774
+    m_Localized: Halvvägs!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980775
+    m_Localized: Nästan där!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980776
+    m_Localized: Lås upp en <color=#5cc300>ny karta</color> genom att vinna nivåer!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980777
+    m_Localized: Besök den i nästa nivå!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980778
+    m_Localized: Stad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980779
+    m_Localized: Pirater
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980780
+    m_Localized: Dinosaurier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980781
+    m_Localized: Mars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980782
+    m_Localized: Vinter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980783
+    m_Localized: Sci-Fi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3908980784
+    m_Localized: Mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468500660224
+    m_Localized: Nivå klarad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631744
+    m_Localized: Bra jobbat!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631745
+    m_Localized: Nivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631746
+    m_Localized: Klarad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631747
+    m_Localized: Tidsbegränsat event
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631748
+    m_Localized: Specialnivå
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631749
+    m_Localized: Dags för enkät
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631750
+    m_Localized: Hjälp oss göra spelet bättre. Delta i en kort anonym enkät
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631751
+    m_Localized: VILL DU VERKLIGEN AVSLUTA SPELET?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631752
+    m_Localized: Du måste låsa upp den här först!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631753
+    m_Localized: 'BELÖNING:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631754
+    m_Localized: '<size=155%>SPEL</size> \n BELÖNINGAR'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593468521631755
+    m_Localized: Nivå klarad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3600516234862592
+    m_Localized: '{0}s karta'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916110077952
+    m_Localized: Hem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243776
+    m_Localized: Butik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 26151916135243777
+    m_Localized: Hål
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045437775872
+    m_Localized: Lås upp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 28927045513273344
+    m_Localized: Slumpmässig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767790129152
+    m_Localized: Klassiker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 32474767857238016
+    m_Localized: Specialare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 37727702906560512
+    m_Localized: Vald!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

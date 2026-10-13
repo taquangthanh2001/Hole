@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: Un pour tous, le trou pour un
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Sois un tueur en série
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Évasion du zoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Atteins le rang Argent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Atteins le rang Or
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Atteins le rang Diamant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Atteins le rang Platine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Atteins le rang Maître
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Atteins le dernier rang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Rejoue demain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Joue {X} jours consécutifs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Marque {X} points en mode classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Mange {X} personnes en mode classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Mange {X} voitures en mode classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Mange {X} bâtiments en mode classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Mange {X} policiers en mode classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: Termine une partie classique en première place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Élimine {X} trous en mode classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Atteins la taille maximale {X} fois en mode classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: COMMENCER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Durée :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Se termine dans :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: Ce tournoi est terminé !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: RÉCUPÉRER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: CONTINUER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Fantômes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Poulets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Notes de musique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Pastèques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: OVNIs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Canards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Robots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: TU ES LE GAGNANT !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Mange {0} !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Obtiens plus de {0} que les autres joueurs !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} vient de te dépasser !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: L'événement est disponible ! Rejoins-le maintenant pour gagner des prix !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: L'événement est terminé. Découvre tes résultats !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: L'événement se termine bientôt. Tu peux encore gagner !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TOURNOIS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Gagne des récompenses incroyables !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Touche pour continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Joue des niveaux pour manger <color=#3285FF>{0}</color> et affronte d'autres joueurs pour de super récompenses !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Rejoindre !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Terminé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'RANG : {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Commence dans
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: MOMENT EFFRAYANT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: ÉVASION DU POULET DE LABO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: TOURNÉE DE CONCERTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: FÊTE DE LA PASTÈQUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: INVASION ALIEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: ATTAQUE DE CANARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: PRISE DE POUVOIR DE L'IA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: L'Évasion du trou se termine bientôt ! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Vite, obtiens ton gros prix ! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'L''Évasion du trou est presque arrivé! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Joue un niveau de plus ! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Commence avec {0} joueurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Termine {0} niveaux d'affilée
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Gagne ta récompense partagée !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: Le Trou te mangera si tu échoues un niveau. Termine {0} niveaux d'affilée pour obtenir le gros prix !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Recherche d'un joueur de ton niveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Termine <color=#2c5bd3>{0}</color> niveaux d'affilée pour obtenir un gros prix !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Niveaux
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Joueurs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Grand prix !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Félicitations !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: Tu gagnes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: La récompense en pièces est répartie entre {0} gagnants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Termine <color=#2c5bd3>{0}</color> niveaux d'affilée pour obtenir un gros prix !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'Tu as été mangé par le trou !<br>Le prochain défi commence dans :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: Le défi est terminé.<br>Bonne chance la prochaine fois !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Terminé
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Niveau {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Commencer !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Récupérer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: '{0} niveaux restants'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: Tu as perdu le défi.<br>Bonne chance la prochaine fois !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'L''événement commence dans :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Fusées
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: CHANGER D'ADVERSAIRE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: REVANCHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Prends ta <b>revanche</b> en jouant des \n<b>niveaux d'attaque</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Adversaire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: il y a <b>{0}</b>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: REVANCHE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: T'a attaqué <b>{0}</b> fois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "T'a attaqué \n<b>{0}</b> fois"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ATTAQUER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Boost sans pub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: Nouveaux <color=#00E5FF>Boosts sans pub</color> !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Gagne un <color=#00E5FF>Boost sans pub</color><br>en terminant l'Évasion du trou !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Obtiens un<br>Boost sans pub !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Termine <color=#2c5bd3>{0} niveaux</color> d'affilée pour obtenir un gros prix et un <color=#2c5bd3>Boost sans pub</color> de {1} minutes !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Gagne ta part de {0} et un <color=#FDEE4C>Boost sans pub</color> de {1} minutes !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: Pendant que le Boost sans pub est actif, tu peux jouer sans pauses publicitaires !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: VENGEANCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: SÉLECTIONNER
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

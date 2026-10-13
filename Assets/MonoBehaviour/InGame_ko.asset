@@ -1,0 +1,647 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: InGame_ko
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: ko
+  m_SharedData: {fileID: 11400000, guid: 0e4373f471b7b7f42a4373abfb0c3d87, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3593454638485504
+    m_Localized: 크기 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185193783296
+    m_Localized: 계속 플레이하려면 추가 시간을 더하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13095185252503552
+    m_Localized: 부활해서 계속 플레이하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734400
+    m_Localized: 먹힘!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13096571205734401
+    m_Localized: 시간 초과!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35117133700280320
+    m_Localized: '목표:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124227952504832
+    m_Localized: '목표:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 754864128
+    m_Localized: 클래식
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641344
+    m_Localized: 배틀
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641345
+    m_Localized: 솔로 런
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641346
+    m_Localized: 2분 안에 최고 점수를 달성하세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641347
+    m_Localized: 마지막까지 살아남는 구멍이 되세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641348
+    m_Localized: '{0} 안에 맵의 100%를 먹어 치우세요'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 771641349
+    m_Localized: 참가
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835648
+    m_Localized: 구멍은 더 작은 구멍을 먹을 수 있어요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835649
+    m_Localized: 큰 물체일수록 더 많은 점수를 줘요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835650
+    m_Localized: 구멍보다 친구가 먼저죠
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835651
+    m_Localized: 충분히 크면 뭐든지 먹을 수 있어요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835652
+    m_Localized: 안 들어가면 시간 낭비하지 말고 넘어가세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835653
+    m_Localized: 시야를 넓혀 보세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835654
+    m_Localized: 클수록 더 커질 수 있어요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835655
+    m_Localized: 여기선 "네 엄마는 너무 뚱뚱해" 같은 농담은 안 돼요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835656
+    m_Localized: 작게 시작하면 구멍이 조금씩 커져요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835657
+    m_Localized: 영광을 위해 싸우세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835658
+    m_Localized: 모든 걸 먹어 치우세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835659
+    m_Localized: Battle Royale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835660
+    m_Localized: "물체를 먹고,\n구멍을 키우고,\n모든 적을 삼키세요"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835661
+    m_Localized: 솔로 런
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835662
+    m_Localized: 2분 안에 최대한 많이 먹어 치우세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835663
+    m_Localized: 2분
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835664
+    m_Localized: 1등이 되기 위해
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835665
+    m_Localized: 손가락을 드래그해 구멍을 움직이세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835666
+    m_Localized: GO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835667
+    m_Localized: 최대 크기!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835668
+    m_Localized: 크기 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835669
+    m_Localized: '플레이어: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835670
+    m_Localized: 시간 종료!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835671
+    m_Localized: 먹혔습니다
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835672
+    m_Localized: 승리
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835673
+    m_Localized: '{0}점'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835674
+    m_Localized: '{0}점'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835675
+    m_Localized: 계속하기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835676
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835677
+    m_Localized: 남음
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835678
+    m_Localized: "{0}에게\n먹혔습니다"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835679
+    m_Localized: 보상
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835680
+    m_Localized: 순위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835681
+    m_Localized: 점수
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835682
+    m_Localized: 최고 기록
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835683
+    m_Localized: 1위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835684
+    m_Localized: 2위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835685
+    m_Localized: 3위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835686
+    m_Localized: 4위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835687
+    m_Localized: 5위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835688
+    m_Localized: 6위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835689
+    m_Localized: 7위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835690
+    m_Localized: 8위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835691
+    m_Localized: 9위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835692
+    m_Localized: 10위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835693
+    m_Localized: 11위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835694
+    m_Localized: 12위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835695
+    m_Localized: 13위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835696
+    m_Localized: 14위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835697
+    m_Localized: 15위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835698
+    m_Localized: 16위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835699
+    m_Localized: 17위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835700
+    m_Localized: 18위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835701
+    m_Localized: 19위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835702
+    m_Localized: 20위
+    m_Metadata:
+      m_Items: []
+  - m_Id: 775835703
+    m_Localized: 초
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977536
+    m_Localized: 보물 찾기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977537
+    m_Localized: 모든 보물 상자를 찾으세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977538
+    m_Localized: 보물 찾기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977539
+    m_Localized: 상대보다 먼저 모든 보물 상자를 찾으세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977540
+    m_Localized: 아니요, 괜찮아요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977541
+    m_Localized: 휴식 시간까지
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3174977542
+    m_Localized: 아니요, 괜찮아요.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563648
+    m_Localized: "탭하여\n시작\n하기"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563649
+    m_Localized: 탭하여 계속하기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563650
+    m_Localized: 공격
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563651
+    m_Localized: 레벨 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563652
+    m_Localized: 조심하세요! 이 레벨은 <br> 조금 <color=#FF705D>어려워요!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563653
+    m_Localized: 어려움
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563654
+    m_Localized: 매우 어려움
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563655
+    m_Localized: 무료
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563656
+    m_Localized: 시간 종료!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563657
+    m_Localized: 계속 플레이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563658
+    m_Localized: 추가 {0}초를 얻어 레벨을 계속 플레이하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563659
+    m_Localized: 먹혔습니다!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563660
+    m_Localized: 부활
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563661
+    m_Localized: 부활해서 돌아와 게임을 계속 플레이하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563662
+    m_Localized: 무료!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563663
+    m_Localized: 포기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563664
+    m_Localized: 계속하기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3921563665
+    m_Localized: '잃게 될 항목:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926976
+    m_Localized: Lv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926977
+    m_Localized: 부스터를 선택해 유리하게 시작하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926978
+    m_Localized: x{0} 무료 받기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926979
+    m_Localized: 게임 모드
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926980
+    m_Localized: '<color=#FFC60B>먹어서</color> <color=#FFC60B>성장하세요!</color>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4684926981
+    m_Localized: '<color=#FFC60B>모두 먹어서</color> 점수를 얻고 승리하세요'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121280
+    m_Localized: 목표
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121281
+    m_Localized: "목표 \n달성!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121282
+    m_Localized: "타워\n먹기"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121283
+    m_Localized: 보너스 타임
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121284
+    m_Localized: 계속 플레이 <color=#FFC60B><size=150%>+{0}초</size></color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121285
+    m_Localized: 레벨 실패
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121286
+    m_Localized: 다시 시도
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121287
+    m_Localized: 킬!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121288
+    m_Localized: 더블 킬!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121289
+    m_Localized: 트리플 킬!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121290
+    m_Localized: 멀티 킬!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121291
+    m_Localized: 메가 킬!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121292
+    m_Localized: 울트라 킬!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121293
+    m_Localized: 몬스터 킬!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121294
+    m_Localized: 연속 킬!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121295
+    m_Localized: 폭주!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121296
+    m_Localized: 완전 제압!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121297
+    m_Localized: 멈출 수 없어!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121298
+    m_Localized: 훌륭해요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121299
+    m_Localized: '보상:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121300
+    m_Localized: 받기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121301
+    m_Localized: 보상 2배!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121302
+    m_Localized: 훔친 대상
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121303
+    m_Localized: '<color=#0DE91B>{0}점</color>을 얻을 때까지 <color=#0DE91B>모두 먹으세요</color>!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121304
+    m_Localized: 이 아이템들을 <color=yellow>먹어서</color> 레벨을 클리어하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121305
+    m_Localized: '<color=#0DE91B>모두 먹어서</color> 레벨을 클리어하세요!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121306
+    m_Localized: '<color=yellow>크고 반짝이는 타워</color>를 찾아 먹어치우세요!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121307
+    m_Localized: 탭하여 건너뛰기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121308
+    m_Localized: '<color=yellow>크기 {0}</color>까지 성장하세요!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121309
+    m_Localized: '<color=yellow>크기 {0}</color>까지 성장한 뒤 큰 타워를 먹어치우세요!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121310
+    m_Localized: Skip'Its 팩
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121311
+    m_Localized: 광고를 건너뛰세요.<br>즉시 계속하기!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4689121312
+    m_Localized: 드래그하여 이동, 먹기 & <color=#FDEE4C>성장</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469133819904
+    m_Localized: 레벨 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511680
+    m_Localized: 종료
+    m_Metadata:
+      m_Items: []
+  - m_Id: 11145469213511681
+    m_Localized: 계속하기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236581801984
+    m_Localized: 어려운 레벨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16305236602773504
+    m_Localized: 매우 어려운 레벨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485162729472
+    m_Localized: '목표:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700992
+    m_Localized: '<color=#E65C00>{0}</color>점을 획득하세요!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17698485183700993
+    m_Localized: 모든 것을 먹어치우세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19838323172282368
+    m_Localized: 화면을 탭하고 드래그하여 <br> 이동하세요
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589124378624
+    m_Localized: 모든 것을 먹어치워 레벨을 클리어하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589141155840
+    m_Localized: 모든 <color=#E65C00>목표</color>를 먹어치우세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19956589145350144
+    m_Localized: 최대한 많이 먹어 <color=#E65C00>{0}</color>점을 획득하고 레벨을 클리어하세요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031438483456
+    m_Localized: 레벨 {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649280
+    m_Localized: 어려운 레벨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649281
+    m_Localized: 매우 어려운 레벨
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649282
+    m_Localized: 탭하여 계속하기
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20603031463649283
+    m_Localized: 플레이
+    m_Metadata:
+      m_Items: []
+  - m_Id: 20926728009273344
+    m_Localized: '부스터 선택:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734092468224
+    m_Localized: 크기 증가
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24865734193131520
+    m_Localized: 추가 시간
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861392871424
+    m_Localized: 잘했어요!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 36275861439008768
+    m_Localized: 계속할까요?
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,359 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: General_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 10926ce76602b824c9726bd83316f99d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3162394624
+    m_Localized: JOGAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3980283904
+    m_Localized: Restaurar Compra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3984478208
+    m_Localized: Sim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3984478209
+    m_Localized: Não
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4764618752
+    m_Localized: Definições
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7163760640
+    m_Localized: "começa\nmaior"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346752
+    m_Localized: ARRASTA PARA MOVER, COMER E CRESCER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346753
+    m_Localized: Sem Tempo de Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346754
+    m_Localized: Jogar Offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346755
+    m_Localized: início
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6366842880
+    m_Localized: Política de Privacidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710080
+    m_Localized: Som
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710081
+    m_Localized: Vibração
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710082
+    m_Localized: Precisas de ajuda?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616649355264
+    m_Localized: cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326784
+    m_Localized: terminar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616674521088
+    m_Localized: A carregar...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2146096075517952
+    m_Localized: Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346756
+    m_Localized: ano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326785
+    m_Localized: anos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326786
+    m_Localized: ano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326787
+    m_Localized: anos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326788
+    m_Localized: a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346757
+    m_Localized: mês
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326789
+    m_Localized: meses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326790
+    m_Localized: mês
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326791
+    m_Localized: meses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326792
+    m_Localized: mês
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346758
+    m_Localized: semana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326793
+    m_Localized: semanas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326794
+    m_Localized: sem.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326795
+    m_Localized: sems.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326796
+    m_Localized: s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346759
+    m_Localized: dia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326797
+    m_Localized: dias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326798
+    m_Localized: dia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326799
+    m_Localized: dias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326800
+    m_Localized: d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346760
+    m_Localized: hora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326801
+    m_Localized: horas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326802
+    m_Localized: h
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326803
+    m_Localized: horas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326804
+    m_Localized: h
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346761
+    m_Localized: minuto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326805
+    m_Localized: minutos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326806
+    m_Localized: min
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326807
+    m_Localized: mins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326808
+    m_Localized: m
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7910346762
+    m_Localized: segundo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2146096075517953
+    m_Localized: segundos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326809
+    m_Localized: seg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326810
+    m_Localized: segs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140616670326811
+    m_Localized: s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710083
+    m_Localized: Escolhe um nome entre 4 e 12 caracteres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8673710084
+    m_Localized: Salvar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904384
+    m_Localized: Perfil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904385
+    m_Localized: Alterações de perfil guardadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904386
+    m_Localized: Alterações de perfil NÃO guardadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904387
+    m_Localized: Sem alterações de perfil incluídas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904388
+    m_Localized: Sem Internet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904389
+    m_Localized: Não foi encontrada nenhuma ligação à internet. Liga-te e tenta novamente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904390
+    m_Localized: Tentar novamente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904391
+    m_Localized: Ir à loja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904392
+    m_Localized: em {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904393
+    m_Localized: Desbloqueia no nível {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904394
+    m_Localized: Anúncio a chegar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904395
+    m_Localized: Vamos fazer uma pausa!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8677904396
+    m_Localized: '{0} {1} Grátis'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9441267712
+    m_Localized: LOJA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9441267713
+    m_Localized: JOGAR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3247041987629056
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256754389274624
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256754393468928
+    m_Localized: Expirado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 15175061698662400
+    m_Localized: Português
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18091569138622464
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 24989629911392256
+    m_Localized: Desbloqueia no nível {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663872
+    m_Localized: Difícil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663873
+    m_Localized: Muito difícil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383385315663874
+    m_Localized: Grátis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374319114444800
+    m_Localized: Obtém-o agora!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374319114444801
+    m_Localized: Ajuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33744444498792448
+    m_Localized: Copiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33771683738279936
+    m_Localized: Copiado!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35124213041754112
+    m_Localized: Desbloqueia no nível {0}
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

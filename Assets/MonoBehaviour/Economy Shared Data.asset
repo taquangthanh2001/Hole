@@ -1,0 +1,296 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Economy Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: Economy
+  m_TableCollectionNameGuidString: 4ae3865e139950d49a917ba556aa1e43
+  m_Entries:
+  - m_Id: 775835648
+    m_Key: TXT_IAP_BUY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Key: TXT_DOUBLE_REWARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Key: TXT_REWARDS_PRESENTATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Key: TXT_PREMIUM_NO_ADS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Key: TXT_PREMIUM_NO_ADS_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Key: TXT_CLAIM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Key: TXT_BOOSTER_BUY_MORE_HEADER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Key: TXT_BOOSTER_BIGGER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Key: TXT_BOOSTER_BIGGER_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Key: TXT_BOOSTER_SANDGLASS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Key: TXT_BOOSTER_SANDGLASS_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Key: TXT_IAP_ERROR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Key: TXT_IAP_SUCCESS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Key: TXT_IAP_RESTORED_SUCCESS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Key: TXT_IAP_RESTORED_ERROR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Key: TXT_BOOSTER_BIGGER_TOOLTIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Key: TXT_BOOSTER_SANDGLASS_TOOLTIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Key: TXT_FREE_SKIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Key: TXT_REWARDS_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Key: TXT_STORE_TAG_BEST_VALUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Key: TXT_SKIPITS_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Key: TXT_STORE_TAG_MOST_POPULAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Key: TXT_STORE_TAG_UNIQUE_OFFER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Key: TXT_SKIPITS_OFFER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Key: TXT_SKIPITS_OFFER_AMOUNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Key: TXT_ENERGY_OUT_OF_ENERGY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Key: TXT_ENERGY_TIME_TO_NEXT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Key: TXT_ENERGY_REFILL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Key: TXT_ENERGY_GET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Key: TXT_RESOURCES_BOOSTER_BIGGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Key: TXT_RESOURCES_BOOSTER_SANDGLASS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Key: TXT_RESOURCES_COINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Key: TXT_RESOURCES_ENERGY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Key: TXT_RESOURCES_GEMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Key: TXT_RESOURCES_LIVES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Key: TXT_RESOURCES_SKIPITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Key: TXT_PREMIUM_ITEM_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Key: TXT_PREMIUM_ITEM_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Key: TXT_PREMIUM_ITEM_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Key: TXT_PAYMENT_TIMER_UNSUCCESS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Key: TXT_PAYMENT_CURRENCY_UNSUCCESS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Key: TXT_FREE_SKIN_INDIVIDUAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Key: TXT_PREMIUM_OFFER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Key: TXT_ECONOMY_ADJUST_SCREEN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Key: TXT_ECONOMY_ADJUST_SCREEN_DESC_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Key: TXT_ECONOMY_ADJUST_SCREEN_DESC_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Key: TXT_ECONOMY_ADJUST_SCREEN_SUBMIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Key: TXT_NO_ADS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Key: TXT_REWARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Key: TXT_CRAZY_PACK_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Key: TXT_CRAZY_PACK_MAP_HEADER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Key: TXT_CRAZY_PACK_SKIN_HEADER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Key: TXT_CRAZY_PACK_NO_ADS_HEADER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Key: TXT_STORE_CATEGORY_DEALS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Key: TXT_STORE_CATEGORY_SKIPITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Key: TXT_STORE_CATEGORY_GEM_PACKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Key: TXT_STORE_CATEGORY_COIN_PACKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Key: TXT_STORE_PURCHASED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Key: TXT_SKINS_RESTORED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Key: TXT_BOOSTER_SIZE_UP_TOOLTIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Key: TXT_BOOSTER_EXTRA_TIME_TOOLTIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Key: TXT_STORE_PREMIUM_OFFER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Key: TXT_STORE_SKIPITS_OFFER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Key: TXT_STORE_TAG_BEST_OFFER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Key: TXT_PREMIUM_OFFER_ITEM_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Key: TXT_SKIPIT_OFFER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Key: TXT_SKIPIT_OFFER_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2804809453882310815
+  references:
+    version: 2
+    RefIds:
+    - rid: 2804809453882310815
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781614873023

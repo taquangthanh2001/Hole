@@ -1,0 +1,519 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UnusedObsolete_pt
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: da8448f671da03f46b0c135354a5a71a, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 780029952
+    m_Localized: CORES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029954
+    m_Localized: Promovido!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029955
+    m_Localized: MÁX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029956
+    m_Localized: Ótimo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029957
+    m_Localized: Assistir um vídeo para começar maior?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029958
+    m_Localized: Escolher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029959
+    m_Localized: Modos de jogo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976192
+    m_Localized: Tempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976193
+    m_Localized: Amigos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170503
+    m_Localized: PRONTO?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170504
+    m_Localized: Maior!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170505
+    m_Localized: Te peguei!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170506
+    m_Localized: Double Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170507
+    m_Localized: Triple Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170508
+    m_Localized: Quadra Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170509
+    m_Localized: Penta Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170510
+    m_Localized: Hexa Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170511
+    m_Localized: Assassino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170512
+    m_Localized: 'Mortes: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170513
+    m_Localized: Ressucite em
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170514
+    m_Localized: TOTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170515
+    m_Localized: SKINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170516
+    m_Localized: Qualidade Gráfica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170517
+    m_Localized: Baixa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170518
+    m_Localized: Alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394625
+    m_Localized: '{0}min'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394626
+    m_Localized: '{0}min{1}s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394627
+    m_Localized: '{0}s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394628
+    m_Localized: Carregando...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312384
+    m_Localized: Experimentar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312385
+    m_Localized: Desbloqueie AGORA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312391
+    m_Localized: BÔNUS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312394
+    m_Localized: VOCÊ VENCEU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312395
+    m_Localized: COLETAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312396
+    m_Localized: RECOMPENSA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312397
+    m_Localized: Novidades
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312399
+    m_Localized: QUER TEMPO EXTRA?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312400
+    m_Localized: "Vingue-se!\nFique Maior!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312401
+    m_Localized: VOLTE AINDA MAIOR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312402
+    m_Localized: CLIQUE PARA CONTINUAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312403
+    m_Localized: FICAR MAIOR!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312404
+    m_Localized: Não mostrar novamente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312405
+    m_Localized: TENHA UMA EXPERIÊNCIA SEM ANÚNCIOS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312406
+    m_Localized: RESGATAR RECOMPENSA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312407
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312408
+    m_Localized: INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312411
+    m_Localized: Oferta resgatada com sucesso!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312412
+    m_Localized: Entre para pegar sua recompensa!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898496
+    m_Localized: COMA OBJETOS PARA CRESCER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898497
+    m_Localized: Desistir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898498
+    m_Localized: TEMPO ESGOTADO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898499
+    m_Localized: +{0}s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898500
+    m_Localized: Continuar jogando!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898501
+    m_Localized: ARENA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898502
+    m_Localized: OBJETIVO DA FASE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898503
+    m_Localized: Onde a diversão nunca acaba e você pode comer para SEMPRE!!!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898504
+    m_Localized: MODO BURACO INFINITO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898505
+    m_Localized: REMOVER INTERVALO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898506
+    m_Localized: INTERVALO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898507
+    m_Localized: GANHE BÔNUS EXTRA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898508
+    m_Localized: Gemas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898509
+    m_Localized: BEM VINDO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898510
+    m_Localized: "Voce se ausentou por {0}.\nAqui está sua produção:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898511
+    m_Localized: 'Produção offline máxima: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898512
+    m_Localized: UNIDADES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898513
+    m_Localized: OURO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898514
+    m_Localized: OFERTA ÚNICA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898515
+    m_Localized: Assista um anúncio e experimente jogar com essa skin!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898516
+    m_Localized: TESTAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898517
+    m_Localized: adesivos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898518
+    m_Localized: Começa em {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898519
+    m_Localized: poderes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898520
+    m_Localized: atacar com vantagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898521
+    m_Localized: mudar de time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898522
+    m_Localized: ver recompensas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898524
+    m_Localized: entendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898525
+    m_Localized: testar agora!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898527
+    m_Localized: evoluir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898528
+    m_Localized: enviar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898530
+    m_Localized: '{0} Gemas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898531
+    m_Localized: Jogue fases para comer {0} e dispute com outros jogadores para ganhar prêmios incríveis!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898532
+    m_Localized: YOU ARE THE WINNER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898533
+    m_Localized: "TORNEIO DAS <allcaps>{0}</allcaps>\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898534
+    m_Localized: Torneio das {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898535
+    m_Localized: TORNEIO <allcaps>{0}</allcaps>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898536
+    m_Localized: Assista um anúncio e experimente jogar com essa skin!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898537
+    m_Localized: Experimente jogar com essa skin de GRAÇA!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898538
+    m_Localized: TESTAR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898539
+    m_Localized: NEW BOOSTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898540
+    m_Localized: Magnet Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898541
+    m_Localized: Magnet Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898542
+    m_Localized: Magnet Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898543
+    m_Localized: Magnet Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898544
+    m_Localized: Coffee Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898545
+    m_Localized: Coffee Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898546
+    m_Localized: Coffee Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898547
+    m_Localized: Coffee Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898548
+    m_Localized: Shrink Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898549
+    m_Localized: Shrink Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898550
+    m_Localized: Shrink Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898551
+    m_Localized: Shrink Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898552
+    m_Localized: Freeze Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898553
+    m_Localized: Freeze Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898554
+    m_Localized: Freeze Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898555
+    m_Localized: Freeze Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898556
+    m_Localized: Bigger Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898557
+    m_Localized: Bigger Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898558
+    m_Localized: Bigger Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898559
+    m_Localized: Bigger Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898560
+    m_Localized: Sandglass Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898561
+    m_Localized: Sandglass Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898562
+    m_Localized: Sandglass Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898563
+    m_Localized: Sandglass Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898564
+    m_Localized: MAGNET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898565
+    m_Localized: Magnet attracts items to you for {0} seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898566
+    m_Localized: COFFEE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898567
+    m_Localized: Coffee increases your speed for {0} seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898568
+    m_Localized: SHRINK SPELL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898569
+    m_Localized: Shrink items around you <br> for {0} seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898570
+    m_Localized: FREEZE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898571
+    m_Localized: Stops the timer and others for 10 seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898572
+    m_Localized: '<color=green>Magnet</color> attracts items to you for {0} seconds'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898573
+    m_Localized: '<color=green>Coffee</color> increases your speed for {0} seconds'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898574
+    m_Localized: '<color=green>Shrink</color> items around you for {0} seconds'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

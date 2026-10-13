@@ -1,0 +1,447 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Live_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: e89285a80cdea684eadae83c1161dc1e, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 788418560
+    m_Localized: One for Hole, Hole for One
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Localized: Be a serial killer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Localized: Zoo Escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Localized: Reach the Silver Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Localized: Reach the Gold Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Localized: Reach the Diamond Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Localized: Reach the Platinum Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Localized: Reach the Master Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Localized: Reach the Last Rank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Localized: Play again tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Localized: Play {X} consecutive days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Localized: Score {X} points in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Localized: Eat {X} people in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Localized: Eat {X} cars in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Localized: Eat {X} buildings in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Localized: Eat {X} cops in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Localized: End a classic game in first place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Localized: Kill {X} holes in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Localized: Reach the max size {X} times in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Localized: START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Localized: 'Duration:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Localized: 'Ends In:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Localized: This tournament has ended!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Localized: COLLECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Localized: CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Localized: Ghosts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Localized: Chickens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Localized: Music Notes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Localized: Watermelons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Localized: UFOs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Localized: Ducks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Localized: Robots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Localized: YOU ARE THE WINNER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Localized: Eat {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Localized: Get more {0} than other players!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Localized: '{0} has just passed you!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Localized: Event is available! Join now to get prizes!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Localized: Event has finished. Check your results!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Localized: Event will end soon. You can still win it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Localized: TOURNAMENTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Localized: Win Amazing Rewards!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Localized: Tap to Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Localized: Play levels to eat <color=#3285FF>{0}</color> and compete with other players for amazing rewards!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Localized: Join!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Localized: Finished
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Localized: 'RANK: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Localized: Starts in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Localized: SPOOKY TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Localized: LAB CHICKEN RUN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Localized: CONCERT TOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Localized: WATERMELON FEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Localized: ALIEN INVASION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Localized: QUACK ATTACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Localized: A.I. TAKEOVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Localized: Hole Escape ends soon! ⏳
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Localized: Hurry and get your big prize! 💰
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Localized: 'Hole Escape is almost done! 💰🏃‍♀️ '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Localized: 'Play one more level! 🙌 '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Localized: Start with {0} players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Localized: Beat {0} levels in a row
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Localized: Win your shared reward!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Localized: The Hole will eat you if you fail a level. Beat {0} levels in a row to get the big prize!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Localized: Finding player on your level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Localized: Beat <color=#2c5bd3>{0}</color> levels in a row to get a big prize!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Localized: Levels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Localized: Players
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Localized: Grand Prize!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Localized: Congratulations!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Localized: You win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Localized: The coins reward is divided into {0} winners
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Localized: Beat <color=#2c5bd3>{0}</color> levels in a row to get a big prize!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Localized: 'You have been eaten by the hole!<br>Next challenge will start in:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Localized: The challenge has ended.<br>Good luck next time!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Localized: Ended
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Localized: Start!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Localized: Claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Localized: '{0} levels left'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Localized: You have lost the challenge.<br>Better luck next time!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Localized: 'Event will start in:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Localized: Rockets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Localized: REVENGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Localized: CHANGE OPPONENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Localized: REVENGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Localized: "Get <b>Revenge</b> playing \n<b>Attack levels</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Localized: Opponent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Localized: '<b>{0}</b> ago'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Localized: REVENGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Localized: SELECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Localized: Attacked you <b>{0}</b> times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Localized: "Attacked you \n<b>{0}</b> times"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Localized: ATTACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Localized: Ad-Free Boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Localized: New <color=#00E5FF>Ad-Free Boosts</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Localized: Win an <color=#00E5FF>Ad-Free Boost</color><br>by completing Hole Escape!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Localized: Earn an<br>Ad-Free Boost!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Localized: Beat <color=#2c5bd3>{0} levels</color> in a row to get a big prize and a {1} minute <color=#2c5bd3>Ad-Free Boost!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Localized: Win your share of {0} and a {1} minute <color=#FDEE4C>Ad-Free Boost</color>!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Localized: While the Ad-Free Boost is active, you can play without ad breaks!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838506168320
+    m_Localized: SPOOKY TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499968
+    m_Localized: LAB CHICKEN RUN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499969
+    m_Localized: CONCERT TOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499970
+    m_Localized: WATERMELON FEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499971
+    m_Localized: ALIEN INVASION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499972
+    m_Localized: QUACK ATTACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499973
+    m_Localized: A.I. TAKEOVER
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

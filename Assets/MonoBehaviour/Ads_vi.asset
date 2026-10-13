@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Ads_vi
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: vi
+  m_SharedData: {fileID: 11400000, guid: 546127842ef86ea4abd9f143aaec7d79, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 54928646144
+    m_Localized: Quảng cáo sắp tới!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617664
+    m_Localized: NGHỈ NGẮN HAY CHƠI KHÔNG NGỪNG?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617665
+    m_Localized: Quảng cáo giúp game miễn phí cho tất cả mọi người\nNÂNG CẤP ĐỂ KHÔNG QUẢNG CÁO MÃI MÃI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617666
+    m_Localized: Banner & quảng cáo xen kẽ khi chơi.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617667
+    m_Localized: Quảng cáo sau mỗi vòng.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617668
+    m_Localized: Yêu cầu kết nối mạng.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617669
+    m_Localized: Chơi có Quảng cáo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617670
+    m_Localized: Không có banner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617671
+    m_Localized: Không bị gián đoạn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617672
+    m_Localized: Chơi offline bất cứ lúc nào!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617673
+    m_Localized: Video nhận thưởng tùy chọn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617674
+    m_Localized: Không Quảng cáo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617675
+    m_Localized: Gói Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617676
+    m_Localized: Không Quảng cáo, mãi mãi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617677
+    m_Localized: Chơi Offline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617678
+    m_Localized: Tiếp tục với Quảng cáo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617679
+    m_Localized: Giới thiệu Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617680
+    m_Localized: Cho phép bỏ qua TẤT CẢ quảng cáo trong một màn<br>hoặc bỏ qua video để nhận thưởng.<br>Cái đầu tiên do chúng tôi tặng!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617681
+    m_Localized: Chơi <color=#ffe817>Không Quảng cáo</color> bằng cách dùng Skip'It!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 54949617683
+    m_Localized: Màn không quảng cáo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484346687488
+    m_Localized: 30 ngày
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1286484376047616
+    m_Localized: 30 ng
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345934528512
+    m_Localized: Tận hưởng {0} không bị gián đoạn bởi quảng cáo!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1726345955500032
+    m_Localized: Xóa toàn bộ quảng cáo bắt buộc trong <color=#FFE017>30 ngày</color> và nhận thêm đặc quyền!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

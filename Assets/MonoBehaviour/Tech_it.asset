@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Tech_it
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: it
+  m_SharedData: {fileID: 11400000, guid: 3aa4f565bee7fe1468e7d710f815b95c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 738086912
+    m_Localized: '<color=#FFC60B><b>Muovi</b></color> il tuo buco!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058432
+    m_Localized: '<color=#FFC60B><b>Raccogli</b></color> nel tuo buco'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058433
+    m_Localized: '<color=#FFC60B><b>Raccogli</b></color> tutti questi oggetti per completare il livello'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759058434
+    m_Localized: '<color=#FFC60B><b>Raccogli</b></color> oggetti per salire di livello!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252752
+    m_Localized: STAI ANDANDO ALLA GRANDE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252753
+    m_Localized: 'Dicci quanto ti piace giocare:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252754
+    m_Localized: NON ORA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763252755
+    m_Localized: Grazie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616064
+    m_Localized: STUFO DELLE PUBBLICITÀ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616065
+    m_Localized: BROWSER<br>PREDEFINITO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616066
+    m_Localized: PUBBLICITÀ<br>RIMOSSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616067
+    m_Localized: 1. Scarica Chrome<br>2. Impostalo come browser predefinito<br>3. <color=#FFA500>Niente più pause pubblicitarie!</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616068
+    m_Localized: SCARICA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616069
+    m_Localized: CI SEI QUASI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616070
+    m_Localized: 'Ottieni la rimozione delle pubblicità<br>se Chrome è stato impostato<br>come predefinito '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616071
+    m_Localized: VALIDA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616072
+    m_Localized: OPS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616073
+    m_Localized: Sembra che Google Chrome<br>non sia stato impostato correttamente come<br><color=#FFA500>browser predefinito</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616074
+    m_Localized: RIPROVA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616075
+    m_Localized: CONGRATULAZIONI!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616076
+    m_Localized: Ora puoi mangiare il mondo<br>senza interruzioni pubblicitarie!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1526616077
+    m_Localized: ANDIAMO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133767340032
+    m_Localized: Richiesta di assistenza Hole.io
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894464
+    m_Localized: 'Scrivi il tuo problema qui:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894465
+    m_Localized: -- Per fornirti un supporto migliore, ti preghiamo di non rimuovere le righe seguenti --
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894466
+    m_Localized: 'Last completed level: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894467
+    m_Localized: 'Player ID: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894468
+    m_Localized: 'No-ads: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894469
+    m_Localized: 'Co: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894470
+    m_Localized: none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894472
+    m_Localized: Il gioco ha richiesto il download del contenuto. Verifica la tua connessione Internet e riprova!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894473
+    m_Localized: 'Versione: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894474
+    m_Localized: Riprova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894475
+    m_Localized: Continua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1168133800894476
+    m_Localized: Download in corso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4741896822841344
+    m_Localized: OPS!
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mat_trail_04_ab
+  m_Shader: {fileID: 4800000, guid: 008c4e04da2dc1b449db8feec84fd681, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _USE_MASK_ON
+  - _USE_THIRDTEX_ON
+  - _ZWRITE_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _DistortTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 2800000, guid: 1ae8252aa03c16f41bdff88ace607938, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _MaskTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _SecondTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _AlphaClip: 0
+      _AlphaCutoff: 0.5
+      _BillboardCylindrical: 0
+      _BillboardOn: 0
+      _BlackAlphaOn: 0
+      _Blend: 0
+      _Blendmode: 10
+      _BumpScale: 1
+      _ChannelTintOn: 0
+      _ClearCoatMask: 0
+      _ClearCoatSmoothness: 0
+      _Cull: 2
+      _CullMode: 0
+      _Cutoff: 0.5
+      _DetailAlbedoMapScale: 1
+      _DetailNormalMapScale: 1
+      _DissolveAmount: 1
+      _DissolveOn: 0
+      _DissolveRedChannel: 0
+      _DissolveSmoothness: 0.05
+      _Dissolve_Count: 1
+      _DistortOn: 0
+      _DstBlend: 10
+      _EdgeFadeContrast: 1
+      _EdgeFadePower: 2
+      _EnvironmentReflections: 1
+      _FresnelOn: 0
+      _FresnelPower: 2
+      _GlossMapScale: 0
+      _Glossiness: 0
+      _GlossyReflections: 0
+      _Intensity: 1
+      _MaskOn: 0
+      _Metallic: 0
+      _NoiseAmount: 0
+      _Noise_Amount: 0
+      _OcclusionStrength: 1
+      _Parallax: 0.005
+      _QueueOffset: 0
+      _ReceiveShadows: 1
+      _Smoothness: 0.5
+      _SmoothnessTextureChannel: 0
+      _SpecularHighlights: 1
+      _SrcBlend: 5
+      _Surface: 0
+      _TintAlphaMode: 0
+      _TintNormalize: 0
+      _UseCustom: 0
+      _Use_BlackAlpha: 0
+      _Use_Custom: 0
+      _Use_Mask: 1
+      _Use_SecondColor: 0
+      _Use_SecondTex: 0
+      _Use_ThirdTex: 1
+      _WRFadeHeight: 0.85
+      _WRWaveAmplitude: 0.05
+      _WRWaveFrequency: 3
+      _WRWaveSpeed: 1
+      _WallRingOn: 0
+      _WorkflowMode: 1
+      _ZTest: 4
+      _ZWrite: 0
+      _dp: 0
+      _sp: 0
+    m_Colors:
+      _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _Dissolve_smooth_minmax: {r: 0, g: 1, b: 0, a: 0}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _FresnelColor: {r: 1, g: 1, b: 1, a: 0}
+      _MainPanning: {r: 0, g: 0, b: 0, a: 0}
+      _MainSecond_Panning: {r: -2, g: 0, b: 0, a: 0}
+      _Main_Color: {r: 1, g: 1, b: 1, a: 1}
+      _SecondPanning: {r: 0, g: 0, b: 0, a: 0}
+      _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+      _ThirdPanning: {r: 0, g: 0, b: 0, a: 0}
+      _Third_Panning: {r: 0, g: 0, b: 0, a: 0}
+      _Tint: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorA: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorB: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorG: {r: 1, g: 1, b: 1, a: 1}
+      _TintColorR: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

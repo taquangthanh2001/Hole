@@ -1,0 +1,452 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Live Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: Live
+  m_TableCollectionNameGuidString: 2f45525b460da4b46b12ed6b69d4e267
+  m_Entries:
+  - m_Id: 788418560
+    m_Key: TXT_ACHIEVEMENT_ONE_FOR_HOLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390080
+    m_Key: TXT_ACHIEVEMENT_SERIAL_KILLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390081
+    m_Key: TXT_ACHIEVEMENT_ZOO_ESCAPE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390082
+    m_Key: TXT_ACHIEVEMENT_SILVER_RANK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390083
+    m_Key: TXT_ACHIEVEMENT_GOLD_RANK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390084
+    m_Key: TXT_ACHIEVEMENT_DIAMOND_RANK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390085
+    m_Key: TXT_ACHIEVEMENT_PLATINUM_RANK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390086
+    m_Key: TXT_ACHIEVEMENT_MASTER_RANK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390087
+    m_Key: TXT_ACHIEVEMENT_LAST_RANK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390088
+    m_Key: TXT_ACHIEVEMENT_RETENTION_D1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390089
+    m_Key: TXT_ACHIEVEMENT_RETENTION_DX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390090
+    m_Key: TXT_ACHIEVEMENT_SCORE_POINTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390091
+    m_Key: TXT_ACHIEVEMENT_EAT_PEOPLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390092
+    m_Key: TXT_ACHIEVEMENT_EAT_CARS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390093
+    m_Key: TXT_ACHIEVEMENT_EAT_BUILDINGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390094
+    m_Key: TXT_ACHIEVEMENT_EAT_COPS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390095
+    m_Key: TXT_ACHIEVEMENT_FIRST_PLACE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390096
+    m_Key: TXT_ACHIEVEMENT_KILLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 809390097
+    m_Key: TXT_ACHIEVEMENT_MAX_SIZE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893952
+    m_Key: TXT_LIVE_OPS_INTRO_JOIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893953
+    m_Key: TXT_LIVE_OPS_INTRO_TIMER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893954
+    m_Key: TXT_LIVE_OPS_IN_PROGRESS_TIMER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893955
+    m_Key: TXT_LIVE_OPS_LOSER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893956
+    m_Key: TXT_LIVE_OPS_WINNER_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893957
+    m_Key: TXT_LIVE_OPS_LOSER_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893958
+    m_Key: TXT_LIVE_OPS_GHOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893959
+    m_Key: TXT_LIVE_OPS_CHICKEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893960
+    m_Key: TXT_LIVE_OPS_MUSIC_NOTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893961
+    m_Key: TXT_LIVE_OPS_WATERMELON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893962
+    m_Key: TXT_LIVE_OPS_UFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893963
+    m_Key: TXT_LIVE_OPS_DUCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893964
+    m_Key: TXT_LIVE_OPS_ROBOT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893965
+    m_Key: TXT_LIVE_OPS_WINNER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893966
+    m_Key: TXT_LIVE_OPS_TUTORIAL_STEP_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893967
+    m_Key: TXT_LIVE_OPS_TUTORIAL_STEP_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893968
+    m_Key: TXT_LIVE_OPS_TEASING_NOTIFICATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893969
+    m_Key: TXT_LIVE_OPS_READY_NOTIFICATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893970
+    m_Key: TXT_LIVE_OPS_FINISHED_NOTIFICATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893971
+    m_Key: TXT_LIVE_OPS_ENDING_NOTIFICATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893972
+    m_Key: TXT_LIVE_OPS_TUTORIAL_HEADER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893973
+    m_Key: TXT_LIVE_OPS_TUTORIAL_STEP_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893974
+    m_Key: TXT_LIVE_OPS_TUTORIAL_CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893975
+    m_Key: TXT_LIVE_OPS_COLLECT_DESCRIPTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893976
+    m_Key: TXT_LIVE_OPS_WIDGET_JOIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893977
+    m_Key: TXT_LIVE_OPS_WIDGET_FINISHED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893978
+    m_Key: TXT_LIVE_OPS_WIDGET_RANK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893979
+    m_Key: TXT_LIVE_OPS_WIDGET_STARTS_IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893980
+    m_Key: TXT_LIVE_OPS_GHOST_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893981
+    m_Key: TXT_LIVE_OPS_CHICKEN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893982
+    m_Key: TXT_LIVE_OPS_MUSIC_NOTE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893983
+    m_Key: TXT_LIVE_OPS_WATERMELON_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893984
+    m_Key: TXT_LIVE_OPS_UFO_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893985
+    m_Key: TXT_LIVE_OPS_DUCK_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2352893986
+    m_Key: TXT_LIVE_OPS_ROBOT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451584
+    m_Key: TXT_HOLE_ESCAPE_NOTIFICATION_1H_LEFT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451585
+    m_Key: TXT_HOLE_ESCAPE_NOTIFICATION_1H_LEFT_BODY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451586
+    m_Key: TXT_HOLE_ESCAPE_NOTIFICATION_LAST_STAGE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451587
+    m_Key: TXT_HOLE_ESCAPE_NOTIFICATION_LAST_STAGE_BODY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451588
+    m_Key: TXT_HOLE_ESCAPE_TUTORIAL_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451589
+    m_Key: TXT_HOLE_ESCAPE_TUTORIAL_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451590
+    m_Key: TXT_HOLE_ESCAPE_TUTORIAL_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451591
+    m_Key: TXT_HOLE_ESCAPE_TUTORIAL_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451592
+    m_Key: TXT_HOLE_ESCAPE_MATCHMAKING_FINDING_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451593
+    m_Key: TXT_HOLE_ESCAPE_LOBBY_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451594
+    m_Key: TXT_HOLE_ESCAPE_LEVELS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451595
+    m_Key: TXT_HOLE_ESCAPE_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451596
+    m_Key: TXT_HOLE_ESCAPE_GRAND_PRIZE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451597
+    m_Key: TXT_HOLE_ESCAPE_REWARDS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451598
+    m_Key: TXT_HOLE_ESCAPE_REWARDS_SUBTITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451599
+    m_Key: TXT_HOLE_ESCAPE_REWARDS_BODY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451600
+    m_Key: TXT_HOLE_ESCAPE_JOIN_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451601
+    m_Key: TXT_HOLE_ESCAPE_COOLDOWN_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451602
+    m_Key: TXT_HOLE_ESCAPE_ENDED_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451603
+    m_Key: TXT_LIVE_OPS_WIDGET_ENDED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451604
+    m_Key: TXT_LIVE_OPS_WIDGET_UNLOCK_LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451605
+    m_Key: TXT_LIVE_OPS_WIDGET_START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451606
+    m_Key: TXT_LIVE_OPS_WIDGET_CLAIM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451607
+    m_Key: TXT_HOLE_ESCAPE_LEVELS_LEFT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451608
+    m_Key: TXT_HOLE_ESCAPE_LOBBY_INFO_LOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451609
+    m_Key: TXT_HOLE_ESCAPE_ANNOUNCED_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451610
+    m_Key: TXT_LIVE_OPS_ROCKETS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451611
+    m_Key: TXT_REVENGE_SWITCH_POPUP_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451612
+    m_Key: TXT_REVENGE_SWITCH_POPUP_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451613
+    m_Key: TXT_REVENGE_LABEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451614
+    m_Key: TXT_REVENGE_ATTACKED_POPUP_DESC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451615
+    m_Key: TXT_REVENGE_PLAYER_ATTACK_SWITCH_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451616
+    m_Key: TXT_REVENGE_ATTACK_TIME_AGO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451617
+    m_Key: TXT_REVENGE_SWITCH_POPUP_REVENGE_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451618
+    m_Key: TXT_REVENGE_SWITCH_POPUP_SELECT_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451619
+    m_Key: TXT_REVENGE_ATTACKED_TIMES_SWITCH_POPUP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451620
+    m_Key: TXT_REVENGE_ATTACKED_TIMES_ATTACKED_POPUP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451621
+    m_Key: TXT_REVENGE_SWITCH_POPUP_ATTACK_BUTTON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451622
+    m_Key: TXT_TIMED_NO_ADS_PERK_RESOURCE_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451623
+    m_Key: TXT_TIMED_NO_ADS_PERK_TUTORIAL_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451624
+    m_Key: TXT_TIMED_NO_ADS_PERK_TUTORIAL_MESSAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451625
+    m_Key: TXT_TIMED_NO_ADS_PERK_HOLE_ESCAPE_WIDGET_BUBBLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451626
+    m_Key: TXT_TIMED_NO_ADS_PERK_HOLE_ESCAPE_JOIN_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451627
+    m_Key: TXT_TIMED_NO_ADS_PERK_HOLE_ESCAPE_TUTORIAL_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3120451628
+    m_Key: TXT_TIMED_NO_ADS_PERK_WIDGET_TOAST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838506168320
+    m_Key: TXT_LIVE_OPS_GHOST_NOTIFICATION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499968
+    m_Key: TXT_LIVE_OPS_CHICKEN_NOTIFICATION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499969
+    m_Key: TXT_LIVE_OPS_MUSIC_NOTE_NOTIFICATION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499970
+    m_Key: TXT_LIVE_OPS_WATERMELON_NOTIFICATION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499971
+    m_Key: TXT_LIVE_OPS_UFO_NOTIFICATION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499972
+    m_Key: TXT_LIVE_OPS_DUCK_NOTIFICATION_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40446838556499973
+    m_Key: TXT_LIVE_OPS_ROBOT_NOTIFICATION_TITLE
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2804809453882310814
+  references:
+    version: 2
+    RefIds:
+    - rid: 2804809453882310814
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1781614872830

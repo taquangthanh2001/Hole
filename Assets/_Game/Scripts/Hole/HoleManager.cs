@@ -1,0 +1,243 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace HoleGame
+{
+    /// <summary>
+    /// Owns all holes in a match: spawning, falling-object resolution, hole-eats-hole and respawns.
+    /// </summary>
+    public class HoleManager : MonoBehaviour
+    {
+        [SerializeField] Shader m_maskShader;
+        [SerializeField] Shader m_interiorShader;
+        [SerializeField] Shader m_rimShader;
+
+        public readonly List<Hole> Holes = new List<Hole>();
+        public Hole Player { get; private set; }
+        public MapRuntime Map { get; private set; }
+        public bool Running { get; set; }
+
+        public event Action<Hole, Hole> OnHoleKilled; // killer, victim
+
+        readonly List<Edible> m_falling = new List<Edible>();
+        readonly Dictionary<Hole, float> m_respawnAt = new Dictionary<Hole, float>();
+
+        public static readonly Color PlayerColor = new Color(0.16f, 0.55f, 1f);
+        static readonly Color[] BotColors =
+        {
+            new Color(1f, 0.78f, 0.1f), new Color(0.62f, 0.3f, 1f), new Color(0.15f, 0.85f, 0.45f),
+            new Color(1f, 0.45f, 0.15f), new Color(1f, 0.3f, 0.65f), new Color(0.1f, 0.85f, 0.9f),
+            new Color(0.95f, 0.2f, 0.25f), new Color(0.6f, 0.9f, 0.2f),
+        };
+        static readonly string[] BotNames =
+        {
+            "Gravthid", "Kalar", "Solaris", "Hell_Forge", "Vortex", "Nebula", "Abyss", "Zorro", "Mochi", "Pixel",
+            "Blackout", "Tornado", "Kraken", "Gobbler", "Munchie", "Shadow", "Echo", "Titan",
+        };
+
+        public void Setup(MapRuntime map)
+        {
+            Map = map;
+            GameLayers.ConfigureCollisionMatrix();
+        }
+
+        public Hole SpawnHole(bool isPlayer, int index, int startLevel)
+        {
+            var go = new GameObject(isPlayer ? "PlayerHole" : "BotHole_" + index);
+            go.transform.SetParent(transform, false);
+            var rb = go.AddComponent<Rigidbody>();
+            rb.isKinematic = true;
+            var hole = go.AddComponent<Hole>();
+            hole.IsPlayer = isPlayer;
+            hole.Color = isPlayer ? PlayerColor : BotColors[index % BotColors.Length];
+            hole.DisplayName = isPlayer ? "You" : BotNames[(index + UnityEngine.Random.Range(0, BotNames.Length)) % BotNames.Length];
+            var visual = go.AddComponent<HoleVisual>();
+            visual.Build(hole.Color, m_maskShader, m_interiorShader, m_rimShader);
+            hole.Init(Map, visual, PickSpawnPoint(), startLevel);
+            Holes.Add(hole);
+            if (isPlayer) Player = hole;
+            return hole;
+        }
+
+        public void Clear()
+        {
+            foreach (var h in Holes) if (h) Destroy(h.gameObject);
+            Holes.Clear();
+            m_falling.Clear();
+            m_fallingSet.Clear();
+            m_respawnAt.Clear();
+            Player = null;
+            Map = null;
+        }
+
+        public Vector3 PickSpawnPoint()
+        {
+            // Prefer spots next to small, still-available food and far from other holes.
+            Vector3 best = Map.RandomPointInBounds();
+            float bestScore = float.MinValue;
+            var edibles = Map.Edibles;
+            for (int i = 0; i < 24; i++)
+            {
+                Vector3 p;
+                if (edibles.Count > 0 && i < 18)
+                {
+                    var e = edibles[UnityEngine.Random.Range(0, edibles.Count)];
+                    if (e.Current == Edible.State.Eaten || e.Metric > 2.5f) continue;
+                    var c = e.WorldBounds().center;
+                    p = Map.Clamp(c + new Vector3(UnityEngine.Random.Range(-2f, 2f), 0, UnityEngine.Random.Range(-2f, 2f)), 3f);
+                }
+                else p = Map.SpawnPoints.Count > 0 ? Map.SpawnPoints[UnityEngine.Random.Range(0, Map.SpawnPoints.Count)] : Map.RandomPointInBounds();
+                if (!Map.IsOnGround(p)) continue;
+
+                float nearest = 60f;
+                foreach (var h in Holes)
+                    if (h.Alive) nearest = Mathf.Min(nearest, Vector3.Distance(h.Position, p) - h.Radius);
+                float score = Mathf.Min(nearest, 25f) + UnityEngine.Random.Range(0f, 3f);
+                if (nearest < 8f) score -= 50f;
+                if (score > bestScore) { bestScore = score; best = p; }
+            }
+            return best;
+        }
+
+        void FixedUpdate()
+        {
+            if (Map == null) return;
+            ResolveFalling();
+            if (Running) ResolveHoleVsHole();
+        }
+
+        void Update()
+        {
+            if (Map == null || m_respawnAt.Count == 0) return;
+            var ready = ListPool.Get();
+            foreach (var kv in m_respawnAt) if (Time.time >= kv.Value) ready.Add(kv.Key);
+            foreach (var h in ready)
+            {
+                m_respawnAt.Remove(h);
+                if (h) h.Respawn(PickSpawnPoint());
+            }
+            ListPool.Release(ready);
+        }
+
+        void OnEnable() => Edible.FallingStarted += Track;
+        void OnDisable() => Edible.FallingStarted -= Track;
+
+        void Track(Edible e)
+        {
+            if (m_fallingSet.Add(e)) m_falling.Add(e);
+        }
+
+        readonly HashSet<Edible> m_fallingSet = new HashSet<Edible>();
+
+        void ResolveFalling()
+        {
+            float g = Map.GroundY;
+            for (int i = m_falling.Count - 1; i >= 0; i--)
+            {
+                var e = m_falling[i];
+                if (e.Current != Edible.State.Falling)
+                {
+                    m_falling.RemoveAt(i);
+                    m_fallingSet.Remove(e);
+                    continue;
+                }
+                var owner = e.Owner;
+                var b = e.WorldBounds();
+                bool deep = b.max.y < g - 0.4f || b.min.y < g - 9f;
+                bool timeout = Time.time - e.FallStartTime > 7f && b.max.y < g + 0.5f;
+
+                if (deep || timeout || !owner)
+                {
+                    if (!owner) owner = NearestHole(b.center);
+                    if (owner) owner.Consume(e);
+                    e.MarkEaten();
+                    m_falling.RemoveAt(i);
+                    m_fallingSet.Remove(e);
+                    continue;
+                }
+
+                var to = owner.Position - b.center;
+                to.y = 0;
+                float dist = to.magnitude;
+                if (!owner.Alive || (dist > owner.Radius + e.Metric * 0.5f && b.min.y > g - 0.3f))
+                {
+                    // Hole moved away before it dropped: put it back on the ground (or hand it to another hole).
+                    var other = HoleContaining(b.center, e.Metric);
+                    if (other) e.TransferOwner(other);
+                    else
+                    {
+                        e.StopFalling();
+                        m_falling.RemoveAt(i);
+                        m_fallingSet.Remove(e);
+                    }
+                    continue;
+                }
+
+                // Pull towards the middle and down so it tips over the rim convincingly.
+                var rb = e.Body;
+                if (b.min.y > g - 1.5f && dist > 0.05f)
+                    rb.AddForce(to / dist * Mathf.Min(dist * 7f, 14f), ForceMode.Acceleration);
+                rb.AddForce(Vector3.down * 12f, ForceMode.Acceleration);
+            }
+        }
+
+        Hole NearestHole(Vector3 p)
+        {
+            Hole best = null;
+            float bd = float.MaxValue;
+            foreach (var h in Holes)
+            {
+                if (!h.Alive) continue;
+                float d = (h.Position - p).sqrMagnitude;
+                if (d < bd) { bd = d; best = h; }
+            }
+            return best;
+        }
+
+        Hole HoleContaining(Vector3 p, float metric)
+        {
+            foreach (var h in Holes)
+            {
+                if (!h.Alive || metric > h.Capacity) continue;
+                var d = h.Position - p;
+                d.y = 0;
+                if (d.magnitude < h.Radius) return h;
+            }
+            return null;
+        }
+
+        void ResolveHoleVsHole()
+        {
+            for (int i = 0; i < Holes.Count; i++)
+            {
+                var a = Holes[i];
+                if (!a.Alive) continue;
+                for (int j = 0; j < Holes.Count; j++)
+                {
+                    var b = Holes[j];
+                    if (i == j || !b.Alive || a.SizeLevel <= b.SizeLevel) continue;
+                    if (a.Radius < b.Radius * 1.08f) continue;
+                    var d = a.Position - b.Position;
+                    d.y = 0;
+                    if (d.magnitude < a.Radius - b.Radius * 0.35f)
+                    {
+                        b.Die();
+                        a.RegisterKill(b);
+                        m_respawnAt[b] = Time.time + 3f;
+                        OnHoleKilled?.Invoke(a, b);
+                    }
+                }
+            }
+        }
+
+        public float RespawnTimeLeft(Hole h) => m_respawnAt.TryGetValue(h, out var t) ? Mathf.Max(0, t - Time.time) : 0f;
+
+        static class ListPool
+        {
+            static readonly Stack<List<Hole>> s_pool = new Stack<List<Hole>>();
+            public static List<Hole> Get() => s_pool.Count > 0 ? s_pool.Pop() : new List<Hole>();
+            public static void Release(List<Hole> l) { l.Clear(); s_pool.Push(l); }
+        }
+    }
+}

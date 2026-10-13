@@ -1,0 +1,166 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace HoleGame
+{
+    /// <summary>
+    /// An object a hole can swallow. Starts kinematic (cheap, static); wakes into physics when a hole
+    /// grabs it or when something under it was eaten.
+    /// </summary>
+    public class Edible : MonoBehaviour
+    {
+        public enum State { Idle, Loose, Falling, Eaten }
+
+        public Rigidbody Body { get; private set; }
+        public State Current { get; private set; } = State.Idle;
+        /// <summary>Footprint size used to decide which hole sizes can swallow it.</summary>
+        public float Metric { get; private set; }
+        public int Points { get; private set; }
+        public Hole Owner { get; private set; }
+        public float FallStartTime { get; private set; }
+        public EdibleGroup Group { get; set; }
+
+        public static event System.Action<Edible> FallingStarted;
+
+        Collider[] m_colliders;
+        Bounds m_cachedBounds;
+        bool m_boundsValid;
+
+        public void Init(Rigidbody rb)
+        {
+            Body = rb;
+            m_colliders = System.Array.FindAll(GetComponentsInChildren<Collider>(true), c => c.attachedRigidbody == rb || c.GetComponentInParent<Rigidbody>() == rb);
+            if (m_colliders.Length == 0)
+            {
+                var b = RendererBoundsLocal();
+                var box = gameObject.AddComponent<BoxCollider>();
+                box.center = b.center;
+                box.size = Vector3.Max(b.size, Vector3.one * 0.2f);
+                m_colliders = new Collider[] { box };
+            }
+            foreach (var c in m_colliders) c.isTrigger = false;
+
+            rb.isKinematic = true;
+            rb.interpolation = RigidbodyInterpolation.None;
+            rb.collisionDetectionMode = CollisionDetectionMode.Discrete;
+            rb.maxDepenetrationVelocity = 3f;
+            GameLayers.SetLayerRecursive(gameObject, GameLayers.OnGround);
+
+            var wb = WorldBounds();
+            float a = wb.size.x, c2 = wb.size.z;
+            Metric = (Mathf.Max(a, c2) + Mathf.Min(a, c2)) * 0.5f;
+            Points = Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Metric, 1.6f) * 0.8f));
+            m_cachedBounds = wb;
+            m_boundsValid = true;
+        }
+
+        /// <summary>Call after moving an idle edible by script (e.g. traffic).</summary>
+        public void InvalidateBounds() => m_boundsValid = false;
+
+        public Bounds WorldBounds()
+        {
+            if (Current == State.Idle && m_boundsValid) return m_cachedBounds;
+            Bounds b = default;
+            bool init = false;
+            foreach (var c in m_colliders)
+            {
+                if (!c || !c.enabled) continue;
+                if (!init) { b = c.bounds; init = true; }
+                else b.Encapsulate(c.bounds);
+            }
+            if (!init) b = new Bounds(transform.position, Vector3.one * 0.5f);
+            if (Current == State.Idle) { m_cachedBounds = b; m_boundsValid = true; }
+            return b;
+        }
+
+        Bounds RendererBoundsLocal()
+        {
+            var rends = GetComponentsInChildren<Renderer>(true);
+            if (rends.Length == 0) return new Bounds(Vector3.zero, Vector3.one * 0.5f);
+            Bounds wb = rends[0].bounds;
+            foreach (var r in rends) wb.Encapsulate(r.bounds);
+            var center = transform.InverseTransformPoint(wb.center);
+            var s = transform.lossyScale;
+            var size = new Vector3(wb.size.x / Mathf.Max(0.0001f, Mathf.Abs(s.x)), wb.size.y / Mathf.Max(0.0001f, Mathf.Abs(s.y)), wb.size.z / Mathf.Max(0.0001f, Mathf.Abs(s.z)));
+            return new Bounds(center, size);
+        }
+
+        public void MakeLoose()
+        {
+            if (Current != State.Idle) return;
+            Current = State.Loose;
+            Body.isKinematic = false;
+            Body.WakeUp();
+            m_restTime = 0f;
+            enabled = true;
+        }
+
+        float m_restTime;
+
+        void Awake() => enabled = false;
+
+        void FixedUpdate()
+        {
+            // Once a loose piece has landed and stopped, freeze it again: holes too small to eat it
+            // (and things falling past it) must not push it around.
+            if (Current != State.Loose) { enabled = false; return; }
+            bool still = Body.linearVelocity.sqrMagnitude < 0.04f && Body.angularVelocity.sqrMagnitude < 0.04f;
+            m_restTime = still ? m_restTime + Time.fixedDeltaTime : 0f;
+            if (m_restTime > 0.5f)
+            {
+                Body.isKinematic = true;
+                Current = State.Idle;
+                m_boundsValid = false;
+                enabled = false;
+            }
+        }
+
+        public void StartFalling(Hole hole)
+        {
+            if (Current == State.Falling || Current == State.Eaten) return;
+            bool wasIdle = Current == State.Idle;
+            Current = State.Falling;
+            Owner = hole;
+            FallStartTime = Time.time;
+            GameLayers.SetLayerRecursive(gameObject, GameLayers.InHole);
+            Body.isKinematic = false;
+            Body.WakeUp();
+            if (wasIdle && Group != null) Group.WakeAll();
+            FallingStarted?.Invoke(this);
+        }
+
+        public void StopFalling()
+        {
+            if (Current != State.Falling) return;
+            Current = State.Loose;
+            Owner = null;
+            GameLayers.SetLayerRecursive(gameObject, GameLayers.OnGround);
+            m_restTime = 0f;
+            enabled = true;
+        }
+
+        public void TransferOwner(Hole hole) => Owner = hole;
+
+        public void MarkEaten()
+        {
+            Current = State.Eaten;
+            Owner = null;
+            Body.isKinematic = true;
+            gameObject.SetActive(false);
+        }
+    }
+
+    /// <summary>Pieces of one building/stack: when one starts falling, the rest gets physics so it collapses.</summary>
+    public class EdibleGroup
+    {
+        public readonly List<Edible> Members = new List<Edible>();
+        bool m_woken;
+
+        public void WakeAll()
+        {
+            if (m_woken) return;
+            m_woken = true;
+            foreach (var e in Members) e.MakeLoose();
+        }
+    }
+}

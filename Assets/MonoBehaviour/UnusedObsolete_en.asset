@@ -1,0 +1,927 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UnusedObsolete_en
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: da8448f671da03f46b0c135354a5a71a, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 780029952
+    m_Localized: COLORS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029953
+    m_Localized: Pseudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029954
+    m_Localized: Rank Up!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029955
+    m_Localized: MAX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029956
+    m_Localized: Great!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029957
+    m_Localized: Watch a video to start BIGGER?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029958
+    m_Localized: Select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 780029959
+    m_Localized: GAME MODES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976192
+    m_Localized: Timer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976193
+    m_Localized: Friends
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976194
+    m_Localized: Local multiplayer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976195
+    m_Localized: Local multiplayer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976196
+    m_Localized: Create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976197
+    m_Localized: New room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1555976198
+    m_Localized: Existing Room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170496
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170497
+    m_Localized: Ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170498
+    m_Localized: Not Ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170499
+    m_Localized: '{0} remaining slot'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170500
+    m_Localized: '{0} remaining slots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170502
+    m_Localized: Tips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170503
+    m_Localized: READY?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170504
+    m_Localized: Size Up!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170505
+    m_Localized: Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170506
+    m_Localized: Double Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170507
+    m_Localized: Triple Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170508
+    m_Localized: Quadra Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170509
+    m_Localized: Penta Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170510
+    m_Localized: Sexta Kill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170511
+    m_Localized: Serial Killer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170512
+    m_Localized: 'Kills: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170513
+    m_Localized: "Resurrection\nin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170514
+    m_Localized: TOTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170515
+    m_Localized: SKINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170516
+    m_Localized: Graphic Quality
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170517
+    m_Localized: Low
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1560170518
+    m_Localized: High
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394624
+    m_Localized: '{0} captured!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394625
+    m_Localized: '{0}mn'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394626
+    m_Localized: '{0}mn{1}s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394627
+    m_Localized: '{0}s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3162394628
+    m_Localized: Loading...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312384
+    m_Localized: Try
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312385
+    m_Localized: Unlock NOW!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312386
+    m_Localized: Eat {X} zombies in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312387
+    m_Localized: Eat {X} ghosts in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312388
+    m_Localized: Eat {X} tombstones in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312389
+    m_Localized: Eat {X} pumpkins in classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312390
+    m_Localized: "HALLOWEEN\nEVENT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312391
+    m_Localized: BONUS!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312392
+    m_Localized: WHEEL OF REWARDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312393
+    m_Localized: SPINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312394
+    m_Localized: YOU WON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312395
+    m_Localized: COLLECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312396
+    m_Localized: REWARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312397
+    m_Localized: News
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312398
+    m_Localized: 'Spins: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312399
+    m_Localized: WANT EXTRA TIME?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312400
+    m_Localized: "Get Revenge!\nGet Bigger!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312401
+    m_Localized: COME BACK BIGGER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312402
+    m_Localized: CLICK TO CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312403
+    m_Localized: GET BIGGER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312404
+    m_Localized: Don't show again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312405
+    m_Localized: GET AN AD-FREE EXPERIENCE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312406
+    m_Localized: CLAIM REWARD!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312407
+    m_Localized: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312408
+    m_Localized: INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312409
+    m_Localized: Amazon Account not prime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312410
+    m_Localized: Sorry, it appears your account is not Amazon Prime. Get great benefits with your prime account today on www.amazon.com/prime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312411
+    m_Localized: Offer successfully redeemed!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312412
+    m_Localized: Log in now to claim your reward!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3959312413
+    m_Localized: 0.99$
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898496
+    m_Localized: EAT OBJECTS TO GROW!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898497
+    m_Localized: Give up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898498
+    m_Localized: TIME'S UP!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898499
+    m_Localized: +{0}s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898500
+    m_Localized: Play on!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898501
+    m_Localized: ARENA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898502
+    m_Localized: LEVEL OBJECTIVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898503
+    m_Localized: Where the fun never ends and you can eat stuff FOREVER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898504
+    m_Localized: ENDLESS HOLE MODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898505
+    m_Localized: REMOVE BREAK TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898506
+    m_Localized: BREAK TIME!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898507
+    m_Localized: ENJOY EXTRA BONUSES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898508
+    m_Localized: Gems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898509
+    m_Localized: WELCOME BACK!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898510
+    m_Localized: "You were away for {0}.\nHere is your production:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898511
+    m_Localized: 'Max offline production: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898512
+    m_Localized: UNITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898513
+    m_Localized: GOLD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898514
+    m_Localized: ONE TIME OFFER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898515
+    m_Localized: Watch a short video to try on this cool skin!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898516
+    m_Localized: TRY NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898517
+    m_Localized: stickers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898518
+    m_Localized: Starts in {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898519
+    m_Localized: power ups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898520
+    m_Localized: attack with boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898521
+    m_Localized: change team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898522
+    m_Localized: see rewards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898524
+    m_Localized: got it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898525
+    m_Localized: try now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898527
+    m_Localized: upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898528
+    m_Localized: deploy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898530
+    m_Localized: '{0} Gems'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898531
+    m_Localized: Play levels to eat {0} and compete with other players for amazing rewards!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898532
+    m_Localized: YOU ARE THE WINNER!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898533
+    m_Localized: "<allcaps>{0}</allcaps>\nTOURNAMENT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898534
+    m_Localized: '{0} Tournament'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898535
+    m_Localized: "<allcaps>{0}</allcaps>\nTOURNAMENT"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898536
+    m_Localized: Watch a short video to try on this cool skin!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898537
+    m_Localized: Try on this cool skin for FREE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898538
+    m_Localized: TRY NOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898539
+    m_Localized: NEW BOOSTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898540
+    m_Localized: Magnet Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898541
+    m_Localized: Magnet Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898542
+    m_Localized: Magnet Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898543
+    m_Localized: Magnet Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898544
+    m_Localized: Coffee Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898545
+    m_Localized: Coffee Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898546
+    m_Localized: Coffee Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898547
+    m_Localized: Coffee Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898548
+    m_Localized: Shrink Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898549
+    m_Localized: Shrink Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898550
+    m_Localized: Shrink Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898551
+    m_Localized: Shrink Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898552
+    m_Localized: Freeze Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898553
+    m_Localized: Freeze Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898554
+    m_Localized: Freeze Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898555
+    m_Localized: Freeze Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898556
+    m_Localized: Bigger Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898557
+    m_Localized: Bigger Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898558
+    m_Localized: Bigger Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898559
+    m_Localized: Bigger Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898560
+    m_Localized: Sandglass Unlock Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898561
+    m_Localized: Sandglass Unlock Desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898562
+    m_Localized: Sandglass Buy More Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898563
+    m_Localized: Sandglass Hint Text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898564
+    m_Localized: MAGNET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898565
+    m_Localized: Magnet attracts items to you for {0} seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898566
+    m_Localized: COFFEE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898567
+    m_Localized: Coffee increases your speed for {0} seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898568
+    m_Localized: SHRINK SPELL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898569
+    m_Localized: Shrink items around you <br> for {0} seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898570
+    m_Localized: FREEZE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898571
+    m_Localized: Stops the timer and others for 10 seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898572
+    m_Localized: '<color=green>Magnet</color> attracts items to you for {0} seconds'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898573
+    m_Localized: '<color=green>Coffee</color> increases your speed for {0} seconds'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898574
+    m_Localized: '<color=green>Shrink</color> items around you for {0} seconds'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898575
+    m_Localized: 'Select boosters:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4705898576
+    m_Localized: Thank you for your purchase. Your Gems were successfully added!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261824
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261825
+    m_Localized: '<color=yellow>Get Bigger</color> to eat it!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261826
+    m_Localized: "Use <color=yellow>Joystick</color>\nto <color=yellow>Move</color>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261827
+    m_Localized: New map!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261828
+    m_Localized: 'Your Name: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261829
+    m_Localized: Change Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261830
+    m_Localized: Change Your Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261831
+    m_Localized: Choose Your Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261832
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261833
+    m_Localized: Skip'Its Offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261834
+    m_Localized: 'Tile was occupied!<br>You get:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5469261835
+    m_Localized: '{0} units are returning from the attack'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456128
+    m_Localized: You won the battle!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456129
+    m_Localized: Enemy defeated!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456130
+    m_Localized: Territory conquered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456131
+    m_Localized: Enemy defeated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456132
+    m_Localized: Expedition<br>Successful!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456133
+    m_Localized: 'Expedition completed!<br>You get:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456134
+    m_Localized: Expedition<br>Failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456135
+    m_Localized: 'Expedition failed!<br>You lost:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456136
+    m_Localized: Expedition!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456137
+    m_Localized: you will likely succeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456138
+    m_Localized: you will likely fail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456139
+    m_Localized: the outcome is not certain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456140
+    m_Localized: Your Units
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456141
+    m_Localized: Target
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456142
+    m_Localized: Speed Up!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456143
+    m_Localized: Ongoing Expedition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456144
+    m_Localized: Confirmation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456145
+    m_Localized: You are trying to start the expedition with a disadvantage, are you sure?<br><br>You will lose your units and receive no rewards.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456146
+    m_Localized: Occupation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456147
+    m_Localized: Deploying {0} units every {1} seconds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456148
+    m_Localized: Help your units by playing a game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456149
+    m_Localized: Play with boost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456150
+    m_Localized: YOUR TOWN Lvl. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456151
+    m_Localized: Half of new units produced will be sent to new territories being occupied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456152
+    m_Localized: Production
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456153
+    m_Localized: Upgrade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456154
+    m_Localized: Upgrading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456155
+    m_Localized: Tap here to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456156
+    m_Localized: End Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456157
+    m_Localized: Finish in the top 3 before opponents
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456158
+    m_Localized: Tap here to go to the <color=yellow>Next Level</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456159
+    m_Localized: USE IT!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456160
+    m_Localized: POWER-UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456161
+    m_Localized: HALF TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456162
+    m_Localized: '{0}/{1} levels'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456163
+    m_Localized: YOU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456164
+    m_Localized: Choose Your Name and Avatar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456165
+    m_Localized: SURVEY TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456166
+    m_Localized: BONUS LEVEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456167
+    m_Localized: "FEVER \nTIME! "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456168
+    m_Localized: Coffee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456169
+    m_Localized: Freeze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456170
+    m_Localized: Magnet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456171
+    m_Localized: Shrink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456172
+    m_Localized: Bricks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456173
+    m_Localized: Battery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456174
+    m_Localized: Units
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456175
+    m_Localized: '{0} Gems Free'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456176
+    m_Localized: Choose a different player to attack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456177
+    m_Localized: YOU HAVE BEEN ATTACKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456178
+    m_Localized: Last 7 Days
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456179
+    m_Localized: Attacked you <b>{0}</b> times
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456180
+    m_Localized: Break Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456181
+    m_Localized: Farewell to Arenas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456182
+    m_Localized: "Arenas is retiring to bring\nyou fresh experiences."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456183
+    m_Localized: "Thank you for being part\nof the journey!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456184
+    m_Localized: SKIP REWARDING ADS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456185
+    m_Localized: '{0} Coins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456200
+    m_Localized: Mission completed!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5473456201
+    m_Localized: Finish the mission above!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6236819456
+    m_Localized: New York City
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6236819457
+    m_Localized: Selfie time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6236819458
+    m_Localized: RESULTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6236819459
+    m_Localized: Selfie time
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

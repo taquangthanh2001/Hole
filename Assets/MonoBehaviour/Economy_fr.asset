@@ -1,0 +1,291 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Economy_fr
+  m_EditorClassIdentifier:
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: 6809f2c46c8486f4c936bedca5df36ba, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 775835648
+    m_Localized: Acheter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 796807168
+    m_Localized: RÉCOMPENSE DOUBLE !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393280
+    m_Localized: 'Récompenses :'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393281
+    m_Localized: Hole.io Premium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393282
+    m_Localized: Supprime toutes les pubs forcées et obtiens des avantages supplémentaires !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393283
+    m_Localized: récupérer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393284
+    m_Localized: ACHETER UN BOOSTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393285
+    m_Localized: TROU PLUS GROS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393286
+    m_Localized: Commence le niveau avec <br> un Trou Plus Gros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393287
+    m_Localized: SABLIER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393288
+    m_Localized: Le sablier ajoute {0} secondes supplémentaires à ton chrono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393289
+    m_Localized: Une erreur s'est produite ! Réessaie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393290
+    m_Localized: Merci pour ton achat !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393291
+    m_Localized: Les achats ont été restaurés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1543393292
+    m_Localized: La restauration a échoué
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756608
+    m_Localized: Commençons le niveau avec un <color=green>Trou Plus Gros</color> !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756609
+    m_Localized: Commençons le niveau avec le <color=green>Sablier</color> pour obtenir <br> <color=green>{0} secondes supplémentaires</color> !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756610
+    m_Localized: GRATUIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756611
+    m_Localized: Récompenses obtenues !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756612
+    m_Localized: Meilleure offre !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756613
+    m_Localized: Avec les Skip'It, tu peux obtenir les récompenses sans regarder les pubs vidéo !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756614
+    m_Localized: Le plus populaire !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756615
+    m_Localized: Offre unique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756616
+    m_Localized: Avec les Skip'It, tu peux obtenir les récompenses sans regarder les pubs vidéo !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2306756617
+    m_Localized: Obtiens {0} Skip'It !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950912
+    m_Localized: Plus d'énergie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950913
+    m_Localized: Temps avant la prochaine énergie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950914
+    m_Localized: Recharger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950915
+    m_Localized: Obtenir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950916
+    m_Localized: Plus gros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950917
+    m_Localized: Sablier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950918
+    m_Localized: Pièces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950919
+    m_Localized: Énergie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950920
+    m_Localized: Gemmes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950921
+    m_Localized: Vies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950922
+    m_Localized: Skip'It
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950923
+    m_Localized: Supprimer les pubs forcées
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950924
+    m_Localized: Supprimer les pauses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950925
+    m_Localized: Jouer hors ligne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950926
+    m_Localized: Reviens plus tard !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950927
+    m_Localized: Pas assez de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950928
+    m_Localized: OBTIENS-LE !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950934
+    m_Localized: "<size=+6>supprime les pubs forcées\net les pauses</size>\n+ joue hors ligne + {0} <sprite={1}> !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950935
+    m_Localized: Les Gemmes deviennent des Pièces !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950936
+    m_Localized: Les achats avec des Gemmes, comme les Boosters, utiliseront désormais des Pièces.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950937
+    m_Localized: Tes {0} Gemmes sont devenues {1} Pièces - rien n'a été perdu !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2310950938
+    m_Localized: Récupérer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603475046400
+    m_Localized: Sans pub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2140603512795136
+    m_Localized: récompenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740912975872
+    m_Localized: Pack de folie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336000
+    m_Localized: Nouvelle carte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336001
+    m_Localized: Nouveau skin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3256740942336002
+    m_Localized: Sans pub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633687572480
+    m_Localized: Offres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766784
+    m_Localized: Skip'Its
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766785
+    m_Localized: Packs de gemmes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3269633691766786
+    m_Localized: Packs de pièces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3593439132143616
+    m_Localized: Acheté !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10452060992491520
+    m_Localized: Skins restaurés
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366642622464
+    m_Localized: Commençons le niveau avec un <color=#CC4800>trou plus gros</color> !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 25383366676176896
+    m_Localized: Commençons le niveau avec le <color=#CC4800>sablier</color> pour obtenir <color=#CC4800>{0} secondes supplémentaires</color> !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764733034496
+    m_Localized: Supprimer les publicités forcées <br> Jouer hors ligne <br> <sprite={1}> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006016
+    m_Localized: Passe la pub vidéo et récupère la récompense !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 30893764754006017
+    m_Localized: Meilleure offre !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301733249024
+    m_Localized: Jouer sans publicités, pour toujours
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220544
+    m_Localized: Offre Skip'it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33374301754220545
+    m_Localized: Utilise les <color=#FFDF48>Skip'its</color> pour obtenir les récompenses sans regarder les <color=#FFDF48>publicités vidéo</color> !
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
