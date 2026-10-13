@@ -66,11 +66,19 @@ namespace HoleGame.EditorTools
             if (!p) return;
             var sb = new StringBuilder();
             var pos = p.Position;
+            float range = 6f;
+            if (File.Exists("Temp/dev_point.txt"))
+            {
+                var v = File.ReadAllText("Temp/dev_point.txt").Trim().Split(' ');
+                var ci = System.Globalization.CultureInfo.InvariantCulture;
+                pos = new Vector3(float.Parse(v[0], ci), 0, float.Parse(v[1], ci));
+                range = v.Length > 2 ? float.Parse(v[2], ci) : 1.5f;
+            }
             foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 var b = r.bounds;
                 var d = new Vector2(Mathf.Max(0, Mathf.Abs(b.center.x - pos.x) - b.extents.x), Mathf.Max(0, Mathf.Abs(b.center.z - pos.z) - b.extents.z)).magnitude;
-                if (d > 6f) continue;
+                if (d > range) continue;
                 var t = r.transform; var full = t.name; for (int i = 0; i < 5 && t.parent; i++) { t = t.parent; full = t.name + "/" + full; }
                 var e = r.GetComponentInParent<Edible>(true);
                 sb.AppendLine($"{full} active={r.gameObject.activeInHierarchy} en={r.enabled} L={LayerMask.LayerToName(r.gameObject.layer)} b={b.center}/{b.size} edible={(e ? e.Current.ToString() + " m=" + e.Metric.ToString("F1") : "-")}");
@@ -132,11 +140,99 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_grass.txt", sb.ToString());
         }
 
+        [MenuItem("Tools/Hole Dev/Calibration Goal On")]
+        static void CalibOn() => GameManager.DebugGoalOverride = 99999;
+        [MenuItem("Tools/Hole Dev/Calibration Goal Off")]
+        static void CalibOff() => GameManager.DebugGoalOverride = null;
+
         [MenuItem("Tools/Hole Dev/Time Scale 3x")]
         static void Fast() => Time.timeScale = 3f;
 
         [MenuItem("Tools/Hole Dev/Time Scale 1x")]
         static void Normal() => Time.timeScale = 1f;
+
+        [MenuItem("Tools/Hole Dev/Dump Characters")]
+        static void DumpCharacters()
+        {
+            var sb = new StringBuilder();
+            var skinned = Object.FindObjectsByType<SkinnedMeshRenderer>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            sb.AppendLine($"skinned={skinned.Length}");
+            foreach (var g in skinned.GroupBy(r =>
+            {
+                var an = r.GetComponentInParent<Animator>();
+                var anim = r.GetComponentInParent<Animation>();
+                return $"{(r.sharedMesh ? r.sharedMesh.name : "-")} mat={(r.sharedMaterial ? r.sharedMaterial.name : "-")} animator={(an ? (an.runtimeAnimatorController ? an.runtimeAnimatorController.name : "NO_CONTROLLER") + " en=" + an.enabled + " avatar=" + (an.avatar ? an.avatar.name : "-") : "none")} legacy={(anim ? (anim.clip ? anim.clip.name : "noclip") : "none")}";
+            }).OrderByDescending(g => g.Count()))
+                sb.AppendLine($"{g.Count(),4}  {g.Key}  sample={GetPath(g.First().transform)}");
+            File.WriteAllText("Temp/dev_chars.txt", sb.ToString());
+        }
+
+        static string GetPath(Transform t) { var s = t.name; for (int i = 0; i < 4 && t.parent; i++) { t = t.parent; s = t.name + "/" + s; } return s; }
+
+        [MenuItem("Tools/Hole Dev/Dump Vehicle Axes")]
+        static void DumpVehicleAxes()
+        {
+            var sb = new StringBuilder();
+            foreach (var path in AssetDatabase.FindAssets("City_Vehicles t:Prefab", new[] { "Assets/GameObject" }).Select(AssetDatabase.GUIDToAssetPath))
+            {
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+                go.transform.position = Vector3.zero;
+                var rs = go.GetComponentsInChildren<Renderer>();
+                if (rs.Length == 0) { Object.DestroyImmediate(go); continue; }
+                var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+                // Where is the heavier/taller end? Wheels/cabin heuristics are unreliable; just report the long axis and root rotation.
+                sb.AppendLine($"{prefab.name}: rootRot={prefab.transform.rotation.eulerAngles} size={b.size} center={b.center}");
+                Object.DestroyImmediate(go);
+            }
+            File.WriteAllText("Temp/dev_vehicles.txt", sb.ToString());
+        }
+
+        [MenuItem("Tools/Hole Dev/Dump Placed")]
+        static void DumpPlaced()
+        {
+            var sb = new StringBuilder();
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                {
+                    if (t.parent == null || t.parent.name != "Placed") continue;
+                    var rs = t.GetComponentsInChildren<Renderer>();
+                    var b = rs.Length > 0 ? rs[0].bounds : new Bounds(t.position, Vector3.zero);
+                    foreach (var r in rs) b.Encapsulate(r.bounds);
+                    var src = PrefabUtility.GetCorrespondingObjectFromSource(t.gameObject);
+                    sb.AppendLine($"{t.name} prefab={(src ? src.name : "-")} pos={t.position} yaw={t.eulerAngles.y:F0} centre={b.center} size={b.size}");
+                }
+            File.WriteAllText("Temp/dev_placed.txt", sb.ToString());
+        }
+
+        [MenuItem("Tools/Hole Dev/Dump Floating")]
+        static void DumpFloating()
+        {
+            var gm = GameManager.Instance;
+            var sb = new StringBuilder();
+            var m = gm ? gm.DebugHoles.Map : null;
+            if (m == null) sb.AppendLine("no map");
+            else
+            {
+                int count = 0;
+                int mask = (1 << GameLayers.OnGround) | (1 << GameLayers.Ground);
+                foreach (var e in m.Edibles)
+                {
+                    if (e.Current != Edible.State.Idle || !e.gameObject.activeInHierarchy) continue;
+                    var b = e.WorldBounds();
+                    if (b.min.y < m.GroundY + 1f) continue;
+                    // Supported if anything (another piece or ground) is right under its bottom face.
+                    var probe = new Vector3(b.center.x, b.min.y - 0.3f, b.center.z);
+                    var hits = Physics.OverlapBox(probe, new Vector3(b.extents.x * 0.6f, 0.3f, b.extents.z * 0.6f), Quaternion.identity, mask, QueryTriggerInteraction.Ignore);
+                    if (hits.Any(c => c.attachedRigidbody != e.Body)) continue;
+                    count++;
+                    if (count <= 300) sb.AppendLine($"  {e.name} minY={b.min.y:F2} c={b.center}");
+                }
+                sb.Insert(0, $"floating={count}\n");
+            }
+            File.WriteAllText("Temp/dev_floating.txt", sb.ToString());
+        }
 
         [MenuItem("Tools/Hole Dev/Dump Play State")]
         static void Dump()

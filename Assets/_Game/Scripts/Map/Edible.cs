@@ -15,12 +15,27 @@ namespace HoleGame
         public State Current { get; private set; } = State.Idle;
         /// <summary>Footprint size used to decide which hole sizes can swallow it.</summary>
         public float Metric { get; private set; }
+        /// <summary>True for building pieces (floors, roofs, towers): they need one hole size more than their footprint.</summary>
+        public bool IsBuilding { get; private set; }
+        /// <summary>What the hole's capacity is compared with to decide if it can swallow this.</summary>
+        public float SwallowSize => IsBuilding ? Metric + BuildingExtraSize : Metric;
+
+        /// <summary>Extra capacity a building needs: one hole size step (2 × 0.31 radius / 0.95 capacity factor).</summary>
+        public static float BuildingExtraSize = 0.65f;
+        static readonly string[] s_buildingWords =
+            { "building", "appartment", "apartment", "house", "tower", "skyscraper", "store", "shop", "office", "hotel", "hospital", "school", "church", "station" };
+        /// <summary>Growth XP: bigger objects make the hole grow faster.</summary>
         public int Points { get; private set; }
+        /// <summary>Score shown as "+N" and counted towards the level goal (reference video: almost everything is +1).</summary>
+        public int Score { get; private set; }
         public Hole Owner { get; private set; }
         public float FallStartTime { get; private set; }
         public EdibleGroup Group { get; set; }
 
         public static event System.Action<Edible> FallingStarted;
+
+        /// <summary>Footprint below which an object scores +1, and below which it scores +2 (otherwise +3).</summary>
+        public static float SmallScoreMetric = 4f, LargeScoreMetric = 9f;
 
         Collider[] m_colliders;
         Bounds m_cachedBounds;
@@ -49,9 +64,21 @@ namespace HoleGame
             var wb = WorldBounds();
             float a = wb.size.x, c2 = wb.size.z;
             Metric = (Mathf.Max(a, c2) + Mathf.Min(a, c2)) * 0.5f;
+            IsBuilding = LooksLikeBuilding(transform);
             Points = Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Metric, 1.6f) * 0.8f));
+            Score = Metric < SmallScoreMetric ? 1 : Metric < LargeScoreMetric ? 2 : 3;
             m_cachedBounds = wb;
             m_boundsValid = true;
+        }
+
+        static bool LooksLikeBuilding(Transform t)
+        {
+            for (int depth = 0; t && depth < 6; depth++, t = t.parent)
+            {
+                var n = t.name.ToLowerInvariant();
+                foreach (var w in s_buildingWords) if (n.Contains(w)) return true;
+            }
+            return false;
         }
 
         /// <summary>Call after moving an idle edible by script (e.g. traffic).</summary>
@@ -122,10 +149,17 @@ namespace HoleGame
             Current = State.Falling;
             Owner = hole;
             FallStartTime = Time.time;
+            m_sinkSpeed = 0f;
+            m_sinking = false;
             GameLayers.SetLayerRecursive(gameObject, GameLayers.InHole);
             Body.isKinematic = false;
             Body.WakeUp();
             if (wasIdle && Group != null) Group.WakeAll();
+            // People flail while they drop.
+            var set = CharacterAnimationSet.Current;
+            if (set)
+                foreach (var a in GetComponentsInChildren<Animator>())
+                    if (a.runtimeAnimatorController && a.isHuman) CharacterAnimationSet.Apply(a, CharacterAnimationSet.Pick(set.Fall));
             FallingStarted?.Invoke(this);
         }
 
@@ -134,12 +168,50 @@ namespace HoleGame
             if (Current != State.Falling) return;
             Current = State.Loose;
             Owner = null;
+            m_sinking = false;
+            Body.isKinematic = false;
             GameLayers.SetLayerRecursive(gameObject, GameLayers.OnGround);
             m_restTime = 0f;
             enabled = true;
         }
 
         public void TransferOwner(Hole hole) => Owner = hole;
+
+        float m_sinkSpeed;
+        bool m_sinking;
+
+        /// <summary>True once the object is being dragged straight down the hole (no more physics).</summary>
+        public bool Sinking => m_sinking;
+
+        /// <summary>
+        /// Scripted drop: slides to the hole centre, tips over and accelerates downward so it is swallowed whole
+        /// instead of wedging against the rim or the hole walls.
+        /// </summary>
+        public void SinkStep(Vector3 holeCenter, float dt)
+        {
+            if (!m_sinking)
+            {
+                m_sinking = true;
+                Body.isKinematic = true;
+            }
+            m_sinkSpeed += SinkAcceleration * dt;
+            var pos = Body.position;
+            var b = WorldBounds();
+            var toCenter = holeCenter - b.center;
+            toCenter.y = 0f;
+            pos += toCenter * Mathf.Min(1f, SinkCentering * dt);
+            pos.y -= m_sinkSpeed * dt;
+            Body.MovePosition(pos);
+
+            // Tip over towards the middle of the hole like it fell off the rim.
+            if (toCenter.sqrMagnitude > 0.01f && Vector3.Angle(transform.up, Vector3.up) < 70f)
+            {
+                var axis = Vector3.Cross(Vector3.up, toCenter.normalized);
+                Body.MoveRotation(Quaternion.AngleAxis(SinkTipSpeed * dt, axis) * Body.rotation);
+            }
+        }
+
+        public static float SinkAcceleration = 45f, SinkCentering = 6f, SinkTipSpeed = 160f;
 
         public void MarkEaten()
         {

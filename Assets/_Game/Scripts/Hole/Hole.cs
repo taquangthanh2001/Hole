@@ -29,7 +29,7 @@ namespace HoleGame
         public float Capacity => Radius * 2f * 0.95f;
         public Vector3 Position => transform.position;
 
-        public event Action<Hole, int, Vector3> OnAte;        // hole, points, world pos
+        public event Action<Hole, int, Vector3> OnAte;        // hole, score gained, world pos
         public event Action<Hole, int> OnSizeUp;              // hole, new level
         public event Action<Hole, Hole> OnKilled;             // killer, victim
 
@@ -38,6 +38,10 @@ namespace HoleGame
         Rigidbody m_body;
         float m_targetRadius;
         readonly Collider[] m_overlap = new Collider[256];
+
+        public const int BigKillSize = 8;
+
+        public void FlashGrowth() => m_visual.Flash();
 
         public static int XpForLevel(int level) => Mathf.RoundToInt(1.2f * (level - 1) * (level - 1) + 3.5f * (level - 1));
         public static float RadiusForLevel(int level) => 0.9f + 0.31f * (level - 1);
@@ -96,7 +100,7 @@ namespace HoleGame
                 var rb = m_overlap[i].attachedRigidbody;
                 if (!rb || !m_map.ByBody.TryGetValue(rb, out var e)) continue;
                 if (e.Current == Edible.State.Falling || e.Current == Edible.State.Eaten) continue;
-                if (e.Metric > Capacity) continue;
+                if (e.SwallowSize > Capacity) continue;
 
                 var b = e.WorldBounds();
                 if (b.min.y > m_map.GroundY + 1.5f && e.Current == Edible.State.Idle) continue; // floating upper floors wait for support
@@ -111,14 +115,17 @@ namespace HoleGame
         public void Consume(Edible e)
         {
             var p = e.WorldBounds().center;
-            AddPoints(e.Points);
-            OnAte?.Invoke(this, e.Points, new Vector3(p.x, m_map.GroundY, p.z));
+            AddScore(e.Score, e.Points);
+            OnAte?.Invoke(this, e.Score, new Vector3(p.x, m_map.GroundY, p.z));
         }
 
-        public void AddPoints(int points)
+        public void AddPoints(int points) => AddScore(points, points);
+
+        /// <summary>Score counts towards the level goal; xp drives growth.</summary>
+        public void AddScore(int score, int xp)
         {
-            Score += points;
-            Xp += points;
+            Score += score;
+            Xp += xp;
             int before = SizeLevel;
             while (Xp >= XpForLevel(SizeLevel + 1)) SizeLevel++;
             if (SizeLevel != before)
@@ -131,8 +138,9 @@ namespace HoleGame
         public void RegisterKill(Hole victim)
         {
             Kills++;
-            int reward = 10 + victim.Score / 5;
-            AddPoints(reward);
+            // Reference video: +10 for small holes, +20 for big ones.
+            int reward = victim.SizeLevel >= BigKillSize ? 20 : 10;
+            AddScore(reward, 10 + victim.Xp / 4);
             OnKilled?.Invoke(this, victim);
             OnAte?.Invoke(this, reward, victim.Position);
         }

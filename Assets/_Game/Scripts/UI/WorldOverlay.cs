@@ -17,11 +17,14 @@ namespace HoleGame
 
         class Label { public RectTransform Root; public TMP_Text Name, Size; public Image Fill; public Hole Hole; }
         class PopupItem { public TMP_Text Text; public Vector3 World; public float Start; public float Life; }
+        class IconItem { public Image Image; public Vector3 World; public float Start; public float Life; public float Size; }
 
         readonly List<Label> m_labels = new List<Label>();
         readonly List<RectTransform> m_arrows = new List<RectTransform>();
         readonly List<PopupItem> m_popups = new List<PopupItem>();
         readonly Stack<TMP_Text> m_popupPool = new Stack<TMP_Text>();
+        readonly List<IconItem> m_icons = new List<IconItem>();
+        readonly Stack<Image> m_iconPool = new Stack<Image>();
         RectTransform m_rect;
         Camera m_cam;
         HoleManager m_manager;
@@ -70,6 +73,8 @@ namespace HoleGame
             foreach (var l in m_labels) if (l.Root) Destroy(l.Root.gameObject);
             foreach (var a in m_arrows) if (a) Destroy(a.gameObject);
             foreach (var p in m_popups) { p.Text.gameObject.SetActive(false); m_popupPool.Push(p.Text); }
+            foreach (var ic in m_icons) { ic.Image.gameObject.SetActive(false); m_iconPool.Push(ic.Image); }
+            m_icons.Clear();
             m_labels.Clear();
             m_arrows.Clear();
             m_popups.Clear();
@@ -83,6 +88,28 @@ namespace HoleGame
             t.color = color;
             t.transform.localScale = Vector3.one * scale;
             m_popups.Add(new PopupItem { Text = t, World = world, Start = Time.time, Life = 0.9f });
+        }
+
+        /// <summary>A sprite that pops in at a world point and fades (e.g. the skull inside a hole after a kill).</summary>
+        public void IconPopup(Vector3 world, Sprite sprite, Color color, float size, float life = 1.2f)
+        {
+            if (!sprite) return;
+            Image img;
+            if (m_iconPool.Count > 0) img = m_iconPool.Pop();
+            else
+            {
+                var go = new GameObject("IconPopup", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(m_rect, false);
+                img = go.GetComponent<Image>();
+                img.raycastTarget = false;
+                img.preserveAspect = true;
+            }
+            img.sprite = sprite;
+            img.color = color;
+            img.rectTransform.sizeDelta = Vector2.one * size;
+            img.gameObject.SetActive(true);
+            img.transform.SetAsLastSibling();
+            m_icons.Add(new IconItem { Image = img, World = world, Start = Time.time, Life = life, Size = size });
         }
 
         void LateUpdate()
@@ -122,6 +149,25 @@ namespace HoleGame
                     float s = Mathf.Lerp(1.1f, 0.6f, Mathf.InverseLerp(10f, 80f, dir3.magnitude)) * (h.SizeLevel > (m_manager.Player ? m_manager.Player.SizeLevel : 0) ? 1.25f : 1f);
                     arrow.localScale = Vector3.one * s;
                 }
+            }
+
+            for (int i = m_icons.Count - 1; i >= 0; i--)
+            {
+                var ic = m_icons[i];
+                float t = (Time.time - ic.Start) / ic.Life;
+                if (t >= 1f)
+                {
+                    ic.Image.gameObject.SetActive(false);
+                    m_iconPool.Push(ic.Image);
+                    m_icons.RemoveAt(i);
+                    continue;
+                }
+                ic.Image.rectTransform.anchoredPosition = ScreenToLocal(m_cam.WorldToScreenPoint(ic.World));
+                float s = t < 0.15f ? Mathf.Lerp(0.3f, 1.2f, t / 0.15f) : t < 0.25f ? Mathf.Lerp(1.2f, 1f, (t - 0.15f) / 0.1f) : 1f;
+                ic.Image.transform.localScale = Vector3.one * s;
+                var c = ic.Image.color;
+                c.a = t < 0.7f ? 1f : 1f - (t - 0.7f) / 0.3f;
+                ic.Image.color = c;
             }
 
             for (int i = m_popups.Count - 1; i >= 0; i--)

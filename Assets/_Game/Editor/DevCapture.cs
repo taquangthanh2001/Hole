@@ -77,11 +77,11 @@ public static class DevCapture
         var go = new GameObject("__DevCam");
         var cam = go.AddComponent<Camera>();
         cam.orthographic = true;
-        cam.orthographicSize = 75;
+        cam.orthographicSize = File.Exists("Temp/dev_topsize.txt") ? float.Parse(File.ReadAllText("Temp/dev_topsize.txt").Trim(), System.Globalization.CultureInfo.InvariantCulture) : 75f;
         cam.clearFlags = CameraClearFlags.SolidColor;
         cam.backgroundColor = Color.magenta;
         cam.farClipPlane = 500;
-        go.transform.position = new Vector3(-10, 200, 10);
+        go.transform.position = File.Exists("Temp/dev_topsize.txt") ? new Vector3(0, 200, 0) : new Vector3(-10, 200, 10);
         go.transform.rotation = Quaternion.Euler(90, 0, 0);
         Render(cam, "Temp/cap.png");
         Object.DestroyImmediate(go);

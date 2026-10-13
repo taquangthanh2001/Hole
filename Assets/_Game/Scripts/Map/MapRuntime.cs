@@ -19,6 +19,7 @@ namespace HoleGame
         public readonly List<Edible> Edibles = new List<Edible>();
         public readonly Dictionary<Rigidbody, Edible> ByBody = new Dictionary<Rigidbody, Edible>();
         public int TotalPoints { get; private set; }
+        public int TotalScore { get; private set; }
         public readonly List<List<Vector3>> CarPaths = new List<List<Vector3>>();
         public readonly List<List<Vector3>> CharacterPaths = new List<List<Vector3>>();
 
@@ -65,8 +66,12 @@ namespace HoleGame
             if (matched + frozen > 0) Debug.Log($"[MapRuntime] VAT characters: animated={matched} static={frozen}");
         }
 
+        /// <summary>Hand-made level (Level Designer, Assets/_Game/Levels): keep exactly what the designer placed.</summary>
+        public bool IsCustomLevel { get; private set; }
+
         void Setup(Scene scene)
         {
+            IsCustomLevel = scene.path.Contains("/_Game/Levels/");
             var roots = scene.GetRootGameObjects();
             Arena = roots.Select(r => r.name == "Arena" ? r.transform : r.transform.Find("Arena")).FirstOrDefault(a => a);
             if (!Arena)
@@ -172,7 +177,7 @@ namespace HoleGame
                     e.Init(rb);
                     Edibles.Add(e);
                     ByBody[rb] = e;
-                    TotalPoints += e.Points;
+                    TotalPoints += e.Points; TotalScore += e.Score;
                 }
                 if (falling) BuildGroups(falling);
             }
@@ -199,7 +204,7 @@ namespace HoleGame
                 if (max.x - min.x > 10f && max.z - min.z > 10f) pb.SetMinMax(min, max);
             }
             // Where the content actually is: keep the play area around the edibles.
-            if (Edibles.Count > 20)
+            if (Edibles.Count > 20 && !IsCustomLevel)
             {
                 var xs = Edibles.Select(e => e.WorldBounds().center.x).OrderBy(v => v).ToList();
                 var zs = Edibles.Select(e => e.WorldBounds().center.z).OrderBy(v => v).ToList();
@@ -234,7 +239,16 @@ namespace HoleGame
 
             SetupTraffic();
 
-            Debug.Log($"[MapRuntime] {scene.name}: edibles={Edibles.Count} points={TotalPoints} groundY={GroundY:F2} bounds={PlayBounds.size} spawns={SpawnPoints.Count} carPaths={CarPaths.Count} charPaths={CharacterPaths.Count} movers={m_movers}");
+            // 8) More food: fill empty ground with small clusters cloned from the map's own props/people/cars.
+            FillEmptyGround();
+
+            // 9) People: the ripped Animators lost their controllers (T-pose). Give them idle / dance / walk anims.
+            AnimateCharacters();
+
+            // 10) Pieces hanging in the air with nothing under them (decks whose supports are not in the map).
+            HideUnsupported();
+
+            Debug.Log($"[MapRuntime] {scene.name}: edibles={Edibles.Count} buildings={Edibles.Count(e => e.IsBuilding)} points={TotalPoints} score={TotalScore} groundY={GroundY:F2} bounds={PlayBounds.size} spawns={SpawnPoints.Count} carPaths={CarPaths.Count} charPaths={CharacterPaths.Count} movers={m_movers}");
         }
 
         /// <summary>
@@ -344,7 +358,7 @@ namespace HoleGame
                     e.Init(rb);
                     Edibles.Add(e);
                     ByBody[rb] = e;
-                    TotalPoints += e.Points;
+                    TotalPoints += e.Points; TotalScore += e.Score;
                     added++;
                 }
             }
@@ -381,14 +395,17 @@ namespace HoleGame
                 {
                     var template = templates[Random.Range(0, templates.Count)];
                     var start = path[(k * path.Count / count) % path.Count];
-                    var clone = Object.Instantiate(template.gameObject, new Vector3(start.x, template.transform.position.y, start.z), template.transform.rotation, template.transform.parent);
+                    var tb = template.WorldBounds();
+                    float floorY = start.y < GroundY + 0.5f ? GroundY : start.y;
+                    float y = floorY + (template.transform.position.y - tb.min.y);
+                    var clone = Object.Instantiate(template.gameObject, new Vector3(start.x, y, start.z), template.transform.rotation, template.transform.parent);
                     clone.name = template.name + "_Moving";
                     var rb = clone.GetComponent<Rigidbody>();
                     var e = clone.GetComponent<Edible>();
                     e.Init(rb);
                     Edibles.Add(e);
                     ByBody[rb] = e;
-                    TotalPoints += e.Points;
+                    TotalPoints += e.Points; TotalScore += e.Score;
                     var mover = clone.AddComponent<PathMover>();
                     mover.Init(e, path, speed * Random.Range(0.85f, 1.15f), (k * path.Count / count) % path.Count, ForwardYawOffset(clone.transform));
                     m_movers++;
@@ -417,6 +434,164 @@ namespace HoleGame
         }
 
         static string GetPath(Transform t) => t.parent ? GetPath(t.parent) + "/" + t.name : t.name;
+
+        void HideUnsupported()
+        {
+            Physics.SyncTransforms();
+            int mask = (1 << GameLayers.OnGround) | (1 << GameLayers.Ground);
+            var hits = new Collider[16];
+            int hidden = 0;
+            // Repeat: hiding a floating deck can leave things that stood on it unsupported.
+            for (int pass = 0; pass < 4; pass++)
+            {
+                int before = hidden;
+                for (int i = Edibles.Count - 1; i >= 0; i--)
+                {
+                    var e = Edibles[i];
+                    if (e.Current != Edible.State.Idle || e.GetComponent<PathMover>()) continue;
+                    var b = e.WorldBounds();
+                    if (b.min.y < GroundY + 3f) continue;
+                    var probe = new Vector3(b.center.x, b.min.y - 0.3f, b.center.z);
+                    int n = Physics.OverlapBoxNonAlloc(probe, new Vector3(b.extents.x * 0.8f, 0.4f, b.extents.z * 0.8f), hits, Quaternion.identity, mask, QueryTriggerInteraction.Ignore);
+                    bool supported = false;
+                    for (int k = 0; k < n && !supported; k++) supported = hits[k].attachedRigidbody != e.Body && hits[k].gameObject.activeInHierarchy;
+                    if (supported) continue;
+                    e.gameObject.SetActive(false);
+                    Edibles.RemoveAt(i);
+                    ByBody.Remove(e.Body);
+                    TotalPoints -= e.Points; TotalScore -= e.Score;
+                    hidden++;
+                }
+                if (hidden == before) break;
+                Physics.SyncTransforms();
+            }
+            if (hidden > 0) Debug.Log($"[MapRuntime] hid {hidden} objects hanging in the air");
+        }
+
+        // ------------------------------------------------------------------ character animation
+
+        void AnimateCharacters()
+        {
+            var set = CharacterAnimationSet.Current;
+            if (!set) { Debug.LogWarning("[MapRuntime] no CharacterAnimationSet in Resources: characters stay in T-pose"); return; }
+            int idle = 0, dance = 0, walk = 0;
+            foreach (var animator in Arena.GetComponentsInChildren<Animator>(true))
+            {
+                if (animator.runtimeAnimatorController || !animator.GetComponentInChildren<SkinnedMeshRenderer>(true)) continue;
+                RuntimeAnimatorController c;
+                if (animator.GetComponentInParent<PathMover>())
+                {
+                    c = CharacterAnimationSet.Pick(Random.value < set.WalkerRunChance ? set.Run : set.Walk);
+                    walk++;
+                }
+                else if (IsUnderMatching(animator.transform, "Danc") || Random.value < set.IdleDanceChance)
+                {
+                    c = CharacterAnimationSet.Pick(set.Dance);
+                    dance++;
+                }
+                else
+                {
+                    c = CharacterAnimationSet.Pick(set.Idle);
+                    idle++;
+                }
+                CharacterAnimationSet.Apply(animator, c);
+            }
+            if (idle + dance + walk > 0) Debug.Log($"[MapRuntime] animated characters: idle={idle} dance={dance} walk={walk}");
+        }
+
+        static bool IsUnderMatching(Transform t, string part)
+        {
+            for (var p = t; p; p = p.parent)
+                if (p.name.IndexOf(part, System.StringComparison.OrdinalIgnoreCase) >= 0) return true;
+            return false;
+        }
+
+        // ------------------------------------------------------------------ extra items
+
+        /// <summary>Extra clusters per square metre of free ground (0 = off). Tuned for a dense, "always something to eat" feel.</summary>
+        public static float ExtraItemDensity = 0.025f;
+        int m_extra;
+
+        void FillEmptyGround()
+        {
+            if (!m_hasGrid || ExtraItemDensity <= 0f || IsCustomLevel) return;
+            // Templates: loose things standing on the ground that a small/medium hole can eat.
+            var templates = Edibles.Where(e => e.gameObject.activeInHierarchy && e.Group == null && !e.GetComponent<PathMover>()
+                                               && e.Metric > 0.3f && e.Metric < 4.5f)
+                .Where(e => { var b = e.WorldBounds(); return b.min.y < GroundY + 0.3f && b.size.y < 4.5f; })
+                .ToList();
+            if (templates.Count == 0) return;
+
+            // Occupancy: every cell under anything standing (edibles and any other visible scenery).
+            var occupied = new bool[m_cells.Length];
+            void Mark(Bounds b, float pad)
+            {
+                int x0 = Mathf.FloorToInt((b.min.x - pad - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x + pad - m_gridMin.x) / CellSize);
+                int z0 = Mathf.FloorToInt((b.min.z - pad - m_gridMin.y) / CellSize), z1 = Mathf.FloorToInt((b.max.z + pad - m_gridMin.y) / CellSize);
+                for (int z = Mathf.Max(0, z0); z <= Mathf.Min(m_gh - 1, z1); z++)
+                    for (int x = Mathf.Max(0, x0); x <= Mathf.Min(m_gw - 1, x1); x++)
+                        occupied[z * m_gw + x] = true;
+            }
+            foreach (var r in Arena.GetComponentsInChildren<Renderer>())
+            {
+                if (r.gameObject.layer == GameLayers.Ground || r is SpriteRenderer || r is ParticleSystemRenderer) continue;
+                var b = r.bounds;
+                if (b.max.y < GroundY + 0.2f || b.size.x > 200f || b.size.z > 200f) continue;
+                Mark(b, 0.5f);
+            }
+            bool Free(Bounds b)
+            {
+                int x0 = Mathf.FloorToInt((b.min.x - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x - m_gridMin.x) / CellSize);
+                int z0 = Mathf.FloorToInt((b.min.z - m_gridMin.y) / CellSize), z1 = Mathf.FloorToInt((b.max.z - m_gridMin.y) / CellSize);
+                if (x0 < 0 || z0 < 0 || x1 >= m_gw || z1 >= m_gh) return false;
+                for (int z = z0; z <= z1; z++)
+                    for (int x = x0; x <= x1; x++)
+                        if (!m_cells[z * m_gw + x] || occupied[z * m_gw + x]) return false;
+                return PlayBounds.Contains(new Vector3(b.center.x, GroundY, b.center.z));
+            }
+
+            int freeCells = 0;
+            for (int i = 0; i < m_cells.Length; i++) if (m_cells[i] && !occupied[i]) freeCells++;
+            int clusters = Mathf.RoundToInt(freeCells * CellSize * CellSize * ExtraItemDensity);
+            var parent = new GameObject("ExtraItems").transform;
+            parent.SetParent(Arena, false);
+            for (int c = 0, tries = 0; c < clusters && tries < clusters * 6; tries++)
+            {
+                var template = templates[Random.Range(0, templates.Count)];
+                var tb = template.WorldBounds();
+                var center = RandomPointInBounds();
+                float yaw = Random.Range(0, 4) * 90f;
+                var rot = Quaternion.Euler(0, yaw, 0) * template.transform.rotation;
+                // Footprint after the yaw step (90° steps keep the AABB exact enough).
+                bool swap = Mathf.RoundToInt(yaw / 90f) % 2 == 1;
+                var size = swap ? new Vector3(tb.size.z, tb.size.y, tb.size.x) : tb.size;
+                float stepX = size.x + 0.5f, stepZ = size.z + 0.5f;
+                int count = Random.Range(4, 10), cols = Mathf.Min(count, Random.Range(2, 5));
+                int placed = 0;
+                for (int k = 0; k < count; k++)
+                {
+                    var pos = center + new Vector3((k % cols - (cols - 1) * 0.5f) * stepX, 0, (k / cols) * stepZ);
+                    var footprint = new Bounds(new Vector3(pos.x, GroundY + size.y * 0.5f, pos.z), size);
+                    if (!Free(footprint)) continue;
+                    // Keep the template's pivot-to-bottom offset so it stands on the ground.
+                    var pivotOffset = template.transform.position - new Vector3(tb.center.x, tb.min.y, tb.center.z);
+                    pivotOffset = Quaternion.Euler(0, yaw, 0) * pivotOffset;
+                    var go = Object.Instantiate(template.gameObject, new Vector3(pos.x, GroundY, pos.z) + pivotOffset, rot, parent);
+                    go.name = template.name + "_Extra";
+                    go.SetActive(true);
+                    var rb = go.GetComponent<Rigidbody>();
+                    var e = go.GetComponent<Edible>();
+                    e.Init(rb);
+                    Edibles.Add(e);
+                    ByBody[rb] = e;
+                    TotalPoints += e.Points; TotalScore += e.Score;
+                    Mark(e.WorldBounds(), 0.3f);
+                    placed++;
+                }
+                if (placed > 0) { c++; m_extra += placed; }
+            }
+            if (m_extra > 0) Debug.Log($"[MapRuntime] added {m_extra} extra items in {clusters} clusters");
+        }
 
         public Vector3 RandomPointInBounds()
         {
@@ -541,7 +716,7 @@ namespace HoleGame
                 e.gameObject.SetActive(false);
                 Edibles.RemoveAt(i);
                 ByBody.Remove(e.Body);
-                TotalPoints -= e.Points;
+                TotalPoints -= e.Points; TotalScore -= e.Score;
                 hidden++;
             }
             if (hidden > 0) Debug.Log($"[MapRuntime] hid {hidden} objects floating outside the ground");

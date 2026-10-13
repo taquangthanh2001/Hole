@@ -20,6 +20,10 @@ namespace HoleGame
         Transform m_wallRoot;
         BoxCollider[] m_walls;
         float m_builtRadius = -1;
+        Transform m_rim;
+        Color m_color;
+        float m_flash; // 1 -> 0 while the growth flash plays
+        const float FlashDuration = 0.6f;
 
         public void Build(Color color, Shader maskShader, Shader interiorShader, Shader rimShader)
         {
@@ -37,8 +41,10 @@ namespace HoleGame
 
             m_rimMat = new Material(rimShader);
             m_rimMat.SetColor("_Color", color);
+            m_color = color;
             var rim = CreatePart("Rim", s_ring, m_rimMat);
             rim.transform.localPosition = new Vector3(0, 0.16f, 0);
+            m_rim = rim.transform;
 
             // Wall colliders: separate unscaled root so box sizes stay sane.
             m_wallRoot = new GameObject("Walls").transform;
@@ -93,8 +99,28 @@ namespace HoleGame
             m_wallRoot.gameObject.SetActive(visible);
         }
 
+        /// <summary>Size-up feedback: the rim pulses outwards and flashes white (reference video 112s/140s/246s).</summary>
+        public void Flash()
+        {
+            m_flash = 1f;
+            enabled = true;
+        }
+
+        void Awake() => enabled = false;
+
+        void Update()
+        {
+            m_flash = Mathf.Max(0f, m_flash - Time.deltaTime / FlashDuration);
+            float t = 1f - m_flash;                       // 0..1
+            float pulse = Mathf.Sin(t * Mathf.PI);        // 0 -> 1 -> 0
+            if (m_rim) m_rim.localScale = Vector3.one * (1f + 0.35f * pulse);
+            m_rimMat.SetColor("_Color", Color.Lerp(m_color, Color.white, pulse * 0.85f));
+            if (m_flash <= 0f) enabled = false;
+        }
+
         public void SetColor(Color color)
         {
+            m_color = color;
             m_rimMat.SetColor("_Color", color);
             m_interiorMat.SetColor("_TopColor", Color.Lerp(color, Color.black, 0.75f));
         }

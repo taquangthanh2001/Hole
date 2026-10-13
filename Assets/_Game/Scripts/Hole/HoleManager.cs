@@ -126,9 +126,51 @@ namespace HoleGame
         void Track(Edible e)
         {
             if (m_fallingSet.Add(e)) m_falling.Add(e);
+            ReleaseStackAbove(e);
+        }
+
+        readonly Collider[] m_stackHits = new Collider[64];
+        readonly Queue<Edible> m_stackQueue = new Queue<Edible>();
+        readonly HashSet<Edible> m_stackSeen = new HashSet<Edible>();
+
+        /// <summary>
+        /// Whatever rests on a piece that starts falling (upper floors, roof, props on top) loses its support:
+        /// make it a physics body so it drops instead of floating. Works for any map hierarchy.
+        /// </summary>
+        void ReleaseStackAbove(Edible start)
+        {
+            if (Map == null) return;
+            m_stackQueue.Clear();
+            m_stackSeen.Clear();
+            m_stackQueue.Enqueue(start);
+            m_stackSeen.Add(start);
+            int guard = 0;
+            while (m_stackQueue.Count > 0 && guard++ < 128)
+            {
+                var below = m_stackQueue.Dequeue();
+                var b = below.WorldBounds();
+                // Thin slab around the top face of the supporting piece.
+                var center = new Vector3(b.center.x, b.max.y, b.center.z);
+                var half = new Vector3(b.extents.x * 0.9f, 0.35f, b.extents.z * 0.9f);
+                int n = Physics.OverlapBoxNonAlloc(center, half, m_stackHits, Quaternion.identity, 1 << GameLayers.OnGround, QueryTriggerInteraction.Ignore);
+                for (int i = 0; i < n; i++)
+                {
+                    var rb = m_stackHits[i].attachedRigidbody;
+                    if (!rb || !Map.ByBody.TryGetValue(rb, out var above) || !m_stackSeen.Add(above)) continue;
+                    if (above.Current != Edible.State.Idle) continue;
+                    var ab = above.WorldBounds();
+                    // On top (pieces of ripped stacks often overlap the one below): starts clearly higher. Neighbours standing beside it start at the same height.
+                    if (ab.min.y < b.min.y + 0.3f || ab.center.y < b.center.y + 0.3f) continue;
+                    above.MakeLoose();
+                    m_stackQueue.Enqueue(above);
+                }
+            }
         }
 
         readonly HashSet<Edible> m_fallingSet = new HashSet<Edible>();
+
+        /// <summary>Seconds of free physics (tipping over the rim) before the scripted drop takes over.</summary>
+        const float TipTime = 0.3f;
 
         void ResolveFalling()
         {
@@ -144,8 +186,9 @@ namespace HoleGame
                 }
                 var owner = e.Owner;
                 var b = e.WorldBounds();
+                float age = Time.time - e.FallStartTime;
                 bool deep = b.max.y < g - 0.4f || b.min.y < g - 9f;
-                bool timeout = Time.time - e.FallStartTime > 7f && b.max.y < g + 0.5f;
+                bool timeout = age > 3f;
 
                 if (deep || timeout || !owner)
                 {
@@ -160,10 +203,18 @@ namespace HoleGame
                 var to = owner.Position - b.center;
                 to.y = 0;
                 float dist = to.magnitude;
+
+                // After a short tip-over on the rim, drag it straight down: swallowed whole, never stuck.
+                if (e.Sinking || (age > TipTime && owner.Alive))
+                {
+                    e.SinkStep(owner.Position, Time.fixedDeltaTime);
+                    continue;
+                }
+
                 if (!owner.Alive || (dist > owner.Radius + e.Metric * 0.5f && b.min.y > g - 0.3f))
                 {
                     // Hole moved away before it dropped: put it back on the ground (or hand it to another hole).
-                    var other = HoleContaining(b.center, e.Metric);
+                    var other = HoleContaining(b.center, e.SwallowSize);
                     if (other) e.TransferOwner(other);
                     else
                     {

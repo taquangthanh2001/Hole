@@ -30,6 +30,8 @@ namespace HoleGame
 
         const string KeyUnlocked = "hole.unlocked";
         const string KeyCoins = "hole.coins";
+        /// <summary>Test mode: no timer, reaching the goal does not end the match (toggled from Tools/Hole Game).</summary>
+        public const string KeyEndless = "hole.endless";
 
         State m_state = State.Boot;
         int m_selected;
@@ -41,9 +43,8 @@ namespace HoleGame
         LevelDef m_def;
         int m_goal;
         float m_timeLeft;
-        bool m_almostShown;
-        int m_streak;
-        float m_lastKillTime;
+        bool m_almostShown, m_halfwayShown;
+        bool m_endless, m_goalShown;
         float m_orbitAngle;
 
         public static GameManager Instance { get; private set; }
@@ -88,6 +89,21 @@ namespace HoleGame
             m_hudRoot.SetActive(false);
             m_result.Hide();
             m_home.Hide();
+#if UNITY_EDITOR
+            // Level Designer "Play This Level": jump straight into that map.
+            var devScene = PlayerPrefs.GetString("hole.dev.playScene", "");
+            if (!string.IsNullOrEmpty(devScene))
+            {
+                PlayerPrefs.DeleteKey("hole.dev.playScene");
+                int idx = m_levels.Levels.FindIndex(l => l.SceneName == devScene);
+                if (idx >= 0)
+                {
+                    m_selected = idx;
+                    yield return PlayRoutine(idx);
+                    yield break;
+                }
+            }
+#endif
             yield return HomeRoutine();
         }
 
@@ -122,16 +138,17 @@ namespace HoleGame
                 yield return LoadLevelMap(index);
 
             m_def = m_levels.Levels[index];
-            m_goal = Mathf.Max(30, Mathf.Min(m_def.Goal, Mathf.RoundToInt(m_map.TotalPoints * 0.7f / 10f) * 10));
+            m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.Min(m_def.Goal, Mathf.RoundToInt(m_map.TotalScore * 0.7f / 10f) * 10));
             m_timeLeft = m_def.TimeLimit;
-            m_almostShown = false;
-            m_streak = 0;
+            m_almostShown = m_halfwayShown = m_goalShown = false;
+            m_endless = PlayerPrefs.GetInt(KeyEndless, 0) == 1;
 
             var player = m_holes.SpawnHole(true, 0, 1);
             player.OnAte += OnPlayerAte;
             player.OnSizeUp += (h, lvl) =>
             {
-                m_overlay.Popup(h.Position, $"SIZE {lvl}!", new Color(1f, 0.85f, 0.25f), 1.3f);
+                m_overlay.Popup(h.Position + Vector3.forward * h.Radius, $"Size {lvl}", new Color(1f, 0.8f, 0.3f), 1.5f);
+                h.FlashGrowth();
                 Sfx?.SizeUp();
             };
             for (int i = 0; i < m_def.Bots; i++)
@@ -146,8 +163,8 @@ namespace HoleGame
             m_overlay.Bind(m_holes, m_camera.GetComponent<Camera>());
             m_hudRoot.SetActive(true);
             m_joystick.ResetStick();
-            m_hud.Begin(m_def.DisplayName, m_goal);
-            m_hud.SetTime(m_timeLeft);
+            m_hud.Begin($"LEVEL {index + 1}", m_goal);
+            if (m_endless) m_hud.SetTimeText("--:--"); else m_hud.SetTime(m_timeLeft);
             m_hud.SetKills(0);
 
             yield return Fade(0f);
@@ -256,6 +273,8 @@ namespace HoleGame
         public int DebugGoal => m_goal;
         public float DebugTimeLeft => m_timeLeft;
         public Vector2? DebugInputOverride { get; set; }
+        /// <summary>Calibration runs: replaces the level goal so a match always lasts the full timer.</summary>
+        public static int? DebugGoalOverride { get; set; }
 
         public void DebugSetAutopilot(bool on)
         {
@@ -307,10 +326,13 @@ namespace HoleGame
             if (!player.GetComponent<BotBrain>())
                 player.MoveInput = player.Alive ? input : Vector2.zero;
 
-            int before = Mathf.CeilToInt(m_timeLeft);
-            m_timeLeft -= Time.deltaTime;
-            if (m_timeLeft <= 10f && Mathf.CeilToInt(m_timeLeft) != before && m_timeLeft > 0f) Sfx?.Tick();
-            m_hud.SetTime(m_timeLeft);
+            if (!m_endless)
+            {
+                int before = Mathf.CeilToInt(m_timeLeft);
+                m_timeLeft -= Time.deltaTime;
+                if (m_timeLeft <= 10f && Mathf.CeilToInt(m_timeLeft) != before && m_timeLeft > 0f) Sfx?.Tick();
+                m_hud.SetTime(m_timeLeft);
+            }
             m_hud.SetScore(player.Score, m_goal);
 
             if (!player.Alive)
@@ -318,13 +340,27 @@ namespace HoleGame
             else
                 m_hud.SetRespawn(null);
 
-            if (!m_almostShown && player.Score >= m_goal * 0.85f)
+            if (!m_halfwayShown && player.Score >= m_goal * HalfwayFraction)
+            {
+                m_halfwayShown = true;
+                m_hud.ShowStreak("Halfway there!", null);
+            }
+            if (!m_almostShown && player.Score >= m_goal * AlmostFraction)
             {
                 m_almostShown = true;
                 m_hud.ShowStreak("Almost there!", null);
             }
 
-            if (player.Score >= m_goal) StartCoroutine(EndRoutine(true));
+            if (m_endless)
+            {
+                if (!m_goalShown && player.Score >= m_goal)
+                {
+                    m_goalShown = true;
+                    m_hud.ShowBanner("GOAL! KEEP EATING!", 1.6f);
+                    Sfx?.Win();
+                }
+            }
+            else if (player.Score >= m_goal) StartCoroutine(EndRoutine(true));
             else if (m_timeLeft <= 0f) StartCoroutine(EndRoutine(false));
         }
 
@@ -334,17 +370,23 @@ namespace HoleGame
             Sfx?.Swallow(points);
         }
 
-        static readonly string[] StreakNames = { "KILL!", "DOUBLE KILL!", "MEGA KILL!", "ULTRA KILL!", "MONSTER KILL!" };
+        const float HalfwayFraction = 0.5f, AlmostFraction = 0.85f;
+
+        /// <summary>Kill announcement by the player's total kills this match (reference video 64s-252s).</summary>
+        static readonly string[] KillNames =
+        {
+            "KILL!", "DOUBLE KILL!", "TRIPLE KILL!", "MULTI KILL!", "MEGA KILL!",
+            "MONSTER KILL!", "MONSTER KILL!", "RAMPAGE!", "RAMPAGE!", "DOMINATION!", "UNSTOPPABLE!",
+        };
 
         void HandleKill(Hole killer, Hole victim)
         {
             if (m_state != State.Playing) return;
             if (killer.IsPlayer)
             {
-                m_streak = Time.time - m_lastKillTime < 6f ? m_streak + 1 : 1;
-                m_lastKillTime = Time.time;
-                m_hud.ShowStreak(StreakNames[Mathf.Clamp(m_streak - 1, 0, StreakNames.Length - 1)], $"You ate {victim.DisplayName}");
+                m_hud.ShowKillStreak(KillNames[Mathf.Clamp(killer.Kills - 1, 0, KillNames.Length - 1)], killer.Kills);
                 m_hud.SetKills(killer.Kills);
+                m_overlay.IconPopup(victim.Position, m_hud.SkullSprite, Color.white, 90f + victim.Radius * 25f, 1.3f);
                 Sfx?.Kill();
             }
             else if (victim.IsPlayer)

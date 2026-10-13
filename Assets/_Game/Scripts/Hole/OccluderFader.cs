@@ -45,7 +45,7 @@ namespace HoleGame
                     var rb = m_hits[i].collider.attachedRigidbody;
                     if (!rb || !Map.ByBody.TryGetValue(rb, out var e) || e.Current == Edible.State.Eaten) continue;
                     // Only things still too big to swallow get in the way; edible ones stay solid.
-                    if (e.Metric <= Target.Capacity) continue;
+                    if (e.SwallowSize <= Target.Capacity) continue;
                     foreach (var member in ClusterOf(e))
                     {
                         if (!member || member.Current == Edible.State.Eaten) continue;

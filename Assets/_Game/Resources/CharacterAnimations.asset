@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38deecc2794772841a540cd56474df77, type: 3}
+  m_Name: CharacterAnimations
+  m_EditorClassIdentifier: Assembly-CSharp::HoleGame.CharacterAnimationSet
+  Idle:
+  - {fileID: 9100000, guid: 41a62b0e68e0f37439dbed2b1cb8cc1d, type: 2}
+  - {fileID: 9100000, guid: 941e7c9f81db3194a91a27fad582b6c2, type: 2}
+  - {fileID: 9100000, guid: df47711f93ad17841a10c7a6d7348620, type: 2}
+  - {fileID: 9100000, guid: 848c1247c84da9149b0c695a4ce46169, type: 2}
+  - {fileID: 9100000, guid: cf372f97c36d3cb41a0b20b44cadfdb0, type: 2}
+  - {fileID: 9100000, guid: 84ee4d92128e55a4a9e2c503d4f3f2fe, type: 2}
+  Dance:
+  - {fileID: 9100000, guid: c0870b741b76cc1458e50f8700a3595a, type: 2}
+  - {fileID: 9100000, guid: b6759f03eb5cfdd45844cfaaf1f776bc, type: 2}
+  - {fileID: 9100000, guid: 525e6b789173ad045aaafcce793ae017, type: 2}
+  - {fileID: 9100000, guid: 6a4ba3d8c8430f246914a8eb4f49f706, type: 2}
+  - {fileID: 9100000, guid: 19f0142ba2bc01e4ebe165b115712e57, type: 2}
+  - {fileID: 9100000, guid: b2e93d3ae3a32ab40943a2dd2655fa97, type: 2}
+  - {fileID: 9100000, guid: 3d1395bf7efda8a4bbc18250d16cb5a1, type: 2}
+  - {fileID: 9100000, guid: 8eac05836b22db74bae21b534add9b3a, type: 2}
+  - {fileID: 9100000, guid: affe03f33229427409ab54124ef34e52, type: 2}
+  - {fileID: 9100000, guid: a2da3609bf847704f9b6581cab7a8824, type: 2}
+  Walk:
+  - {fileID: 9100000, guid: 003ecaaa0c163bc48b12967cefabb39a, type: 2}
+  - {fileID: 9100000, guid: c80d170630098ea478eedcf4cbd4e50d, type: 2}
+  Run:
+  - {fileID: 9100000, guid: 456495bbe63838a499a3bf8d5ed03853, type: 2}
+  - {fileID: 9100000, guid: 9c7f57ba072f8b943a40d805b99a2e46, type: 2}
+  - {fileID: 9100000, guid: f7f2430ae011bb74699a50a928ace41e, type: 2}
+  Fall:
+  - {fileID: 9100000, guid: 83f22cd0158ec864f8ec13df0d1c0d72, type: 2}
+  - {fileID: 9100000, guid: cc5c4d1b398ac4249a4897f721b3fa71, type: 2}
+  - {fileID: 9100000, guid: 1526141c9fa123643a875b2f439e7631, type: 2}
+  IdleDanceChance: 0.3
+  WalkerRunChance: 0.25

@@ -29,10 +29,36 @@ namespace HoleGame.EditorTools
             SetupLayers();
             SetupPipeline();
             var levels = SetupLevels(true);
+            SetupCharacterAnimations();
             BuildScene(levels);
             SetupBuildSettings(levels);
             AssetDatabase.SaveAssets();
             Debug.Log("[GameSetup] Done. Open Assets/_Game/Scenes/Game.unity and press Play.");
+        }
+
+        [MenuItem("Tools/Hole Game/Setup Character Animations")]
+        public static void SetupCharacterAnimations()
+        {
+            EnsureFolder(Root + "/Resources");
+            var path = Root + "/Resources/" + CharacterAnimationSet.ResourcePath + ".asset";
+            var set = AssetDatabase.LoadAssetAtPath<CharacterAnimationSet>(path);
+            if (!set)
+            {
+                set = ScriptableObject.CreateInstance<CharacterAnimationSet>();
+                AssetDatabase.CreateAsset(set, path);
+            }
+            RuntimeAnimatorController[] Load(params string[] names) => names
+                .Select(n => AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>($"Assets/AnimatorController/{n}.controller"))
+                .Where(c => c).ToArray();
+            set.Idle = Load("Idle_Happy_00", "Idle_Happy_01", "Idle_Stand", "Idle_Cry", "Idle_Meditate_00", "Idle_Meditate_01");
+            set.Dance = Load("Dance_01", "Dance_02", "Dance_Belly", "Dance_Flair", "Dance_HipHop_00", "Dance_HipHop_01", "Dance_HipHop_02",
+                "Dance_Jump_01", "Dance_Jump_02", "Dance_Samba");
+            set.Walk = Load("Walk_Normal", "Walk_Sad");
+            set.Run = Load("Run_Happy", "Run_Jogging", "Run_Sprint");
+            set.Fall = Load("Falling_00", "Falling_01", "Falling_02");
+            EditorUtility.SetDirty(set);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[GameSetup] character animations: idle={set.Idle.Length} dance={set.Dance.Length} walk={set.Walk.Length} run={set.Run.Length} fall={set.Fall.Length}");
         }
 
         [MenuItem("Tools/Hole Game/Reset Player Progress")]
@@ -42,6 +68,24 @@ namespace HoleGame.EditorTools
             PlayerPrefs.DeleteKey("hole.coins");
             PlayerPrefs.Save();
             Debug.Log("[GameSetup] Progress reset: back to level 1, 0 coins.");
+        }
+
+        const string EndlessMenu = "Tools/Hole Game/Test Mode (No Timer, Never Ends)";
+
+        [MenuItem(EndlessMenu)]
+        static void ToggleEndless()
+        {
+            bool on = PlayerPrefs.GetInt(GameManager.KeyEndless, 0) != 1;
+            PlayerPrefs.SetInt(GameManager.KeyEndless, on ? 1 : 0);
+            PlayerPrefs.Save();
+            Debug.Log($"[Hole Game] Test mode {(on ? "ON: no timer, the match never ends" : "OFF")} (applies from the next match)");
+        }
+
+        [MenuItem(EndlessMenu, true)]
+        static bool ToggleEndlessValidate()
+        {
+            Menu.SetChecked(EndlessMenu, PlayerPrefs.GetInt(GameManager.KeyEndless, 0) == 1);
+            return true;
         }
 
         [MenuItem("Tools/Hole Game/Unlock All Levels")]
@@ -171,28 +215,28 @@ namespace HoleGame.EditorTools
 
         static readonly L[] DefaultLevels =
         {
-            //     scene                       name              goal  time bots skill botLvl coins
-            new L("S_Diego_City001",          "Downtown",        200, 100, 2, 0.25f, 1,  40),
-            new L("S_Adria_Alley3",           "Back Alley",      200, 100, 3, 0.30f, 1,  50),
-            new L("S_Nacho_Restaurant",       "Taco Town",       210, 110, 3, 0.35f, 1,  50),
-            new L("S_Aleksandr_UFO_NEW",      "UFO Square",      240, 110, 3, 0.40f, 1,  60),
-            new L("S_Adria_Casual",           "Riverside",       250, 120, 4, 0.40f, 1,  60),
-            new L("M_FTUE_01",                "Main Street",     260, 120, 4, 0.45f, 1,  70),
-            new L("City_Rebalanced_01",       "Restaurant Row",  330, 130, 4, 0.45f, 1,  70),
-            new L("M_DemoDay",                "Demo Day",        300, 130, 5, 0.50f, 2,  80),
-            new L("M_VroomService",           "Vroom Service",   380, 140, 5, 0.50f, 2,  80),
-            new L("M_LittleVenice",           "Little Venice",   250, 140, 5, 0.55f, 2,  90),
-            new L("M_BeachPlease",            "Beach Please",    500, 150, 5, 0.55f, 2,  90),
-            new L("M_Eduardo_Medium01",       "The Archives",    380, 150, 5, 0.60f, 2, 100),
-            new L("M_Aleksandr_City",         "Traffic Jam",     450, 150, 6, 0.60f, 2, 100),
-            new L("M_Lawn&Order",             "Lawn & Order",    330, 160, 6, 0.65f, 2, 110),
-            new L("Residental_Area",          "Suburbs",         320, 160, 6, 0.65f, 3, 110),
-            new L("S_Sandwiched",             "Sandwiched",      450, 160, 6, 0.70f, 3, 120),
-            new L("M_Diego_City",             "Big Downtown",    550, 170, 6, 0.70f, 3, 120),
-            new L("S_PyramidScheme",          "Pyramid Scheme",  470, 170, 7, 0.75f, 3, 130),
-            new L("L_Aleksandr_City_Islands", "City Islands",    600, 180, 7, 0.75f, 3, 130),
-            new L("L_Adria_Kaiju",            "Kaiju Attack",    560, 180, 7, 0.80f, 3, 150),
-            new L("City_Rebalanced_02",       "Metropolis",      400, 150, 7, 0.90f, 4, 200),
+            //     scene                       name              goal  time bots skill botLvl coins   (goal = score: +1..3 per object, +10/+20 per kill)
+            new L("S_Diego_City001",          "Downtown",        180, 200, 2, 0.25f, 1,  40),
+            new L("S_Adria_Alley3",           "Back Alley",       160, 200, 3, 0.30f, 1,  50),
+            new L("S_Nacho_Restaurant",       "Taco Town",        160, 220, 3, 0.35f, 1,  50),
+            new L("S_Aleksandr_UFO_NEW",      "UFO Square",      200, 220, 3, 0.40f, 1,  60),
+            new L("S_Adria_Casual",           "Riverside",       200, 240, 4, 0.40f, 1,  60),
+            new L("M_FTUE_01",                "Main Street",     250, 240, 4, 0.45f, 1,  70),
+            new L("City_Rebalanced_01",       "Restaurant Row",   130, 260, 4, 0.45f, 1,  70),
+            new L("M_DemoDay",                "Demo Day",        180, 260, 5, 0.50f, 2,  80),
+            new L("M_VroomService",           "Vroom Service",   270, 280, 5, 0.50f, 2,  80),
+            new L("M_LittleVenice",           "Little Venice",   220, 280, 5, 0.55f, 2,  90),
+            new L("M_BeachPlease",            "Beach Please",    430, 300, 5, 0.55f, 2,  90),
+            new L("M_Eduardo_Medium01",       "The Archives",    230, 300, 5, 0.60f, 2, 100),
+            new L("M_Aleksandr_City",         "Traffic Jam",     310, 300, 6, 0.60f, 2, 100),
+            new L("M_Lawn&Order",             "Lawn & Order",    470, 320, 6, 0.65f, 2, 110),
+            new L("Residental_Area",          "Suburbs",          140, 320, 6, 0.65f, 3, 110),
+            new L("S_Sandwiched",             "Sandwiched",      500, 320, 6, 0.70f, 3, 120),
+            new L("M_Diego_City",             "Big Downtown",     200, 340, 6, 0.70f, 3, 120),
+            new L("S_PyramidScheme",          "Pyramid Scheme",  270, 340, 7, 0.75f, 3, 130),
+            new L("L_Aleksandr_City_Islands", "City Islands",    180, 360, 7, 0.75f, 3, 130),
+            new L("L_Adria_Kaiju",            "Kaiju Attack",    400, 360, 7, 0.80f, 3, 150),
+            new L("City_Rebalanced_02",       "Metropolis",        140, 300, 7, 0.90f, 4, 200),
         };
 
         [MenuItem("Tools/Hole Game/Reset Level Database")]
@@ -210,19 +254,26 @@ namespace HoleGame.EditorTools
             }
             if (overwrite)
             {
+                // Levels made with the Level Designer are not in the table: keep them (appended at the end).
+                var custom = (db.Levels ?? new List<LevelDef>()).Where(l => DefaultLevels.All(d => d.Scene != l.SceneName) && FindScene(l.SceneName) != null).ToList();
                 db.Levels = DefaultLevels.Where(l => FindScene(l.Scene) != null).Select(l => new LevelDef
                 {
                     SceneName = l.Scene, DisplayName = l.Name, Goal = l.Goal, TimeLimit = l.Time,
                     Bots = l.Bots, BotSkill = l.Skill, BotStartLevel = l.BotLevel, CoinReward = l.Coins,
                 }).ToList();
+                db.Levels.AddRange(custom);
                 EditorUtility.SetDirty(db);
             }
             return db;
         }
 
+        public static string FindScenePath(string name) => FindScene(name);
+
+        public static void SyncBuildSettings(LevelDatabase db) => SetupBuildSettings(db);
+
         static string FindScene(string name)
         {
-            return AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes" })
+            return AssetDatabase.FindAssets("t:Scene", new[] { "Assets/Scenes", Root + "/Levels" }.Where(AssetDatabase.IsValidFolder).ToArray())
                 .Select(AssetDatabase.GUIDToAssetPath)
                 .FirstOrDefault(p => System.IO.Path.GetFileNameWithoutExtension(p) == name);
         }
