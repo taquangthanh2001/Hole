@@ -1,12 +1,13 @@
-// Glowing rim around the hole. uv.x runs 0 (inner edge) -> 1 (outer edge of the glow).
-// The solid band sits at the inner edge; the rest is a soft additive-looking halo.
+// Thick glossy rim around the hole (reference video: solid blue torus, dark outline both edges,
+// bright highlight on the upper half). uv.x runs 0 (inner edge) -> 1 (outer edge of the glow),
+// uv.y runs 0..1 around the ring.
 Shader "HoleGame/HoleRim"
 {
     Properties
     {
         _Color ("Color", Color) = (0.2, 0.55, 1, 1)
-        _SolidWidth ("Solid Width (0-1)", Range(0, 1)) = 0.35
-        _GlowStrength ("Glow Strength", Range(0, 2)) = 0.8
+        _SolidWidth ("Solid Width (0-1)", Range(0, 1)) = 0.55
+        _GlowStrength ("Glow Strength", Range(0, 2)) = 0.7
     }
     SubShader
     {
@@ -32,15 +33,26 @@ Shader "HoleGame/HoleRim"
             half4 frag(V i) : SV_Target
             {
                 float x = i.uv.x;
-                // Solid band with a bright inner line.
+                half3 base = _Color.rgb;
+                half3 dark = base * 0.30;                  // outline
                 if (x < _SolidWidth)
                 {
-                    float b = x / _SolidWidth;
-                    half3 c = lerp(_Color.rgb * 1.35 + 0.25, _Color.rgb, smoothstep(0.0, 0.6, b));
-                    return half4(c, 1);
+                    float b = x / _SolidWidth;             // 0 inner -> 1 outer across the band
+                    // Round cross-section: bright crest in the middle, shading to the edges.
+                    float dome = sin(saturate(b) * 3.14159);
+                    half3 c = lerp(base * 0.62, base * 1.12, dome);
+                    // Specular streak slightly towards the inner side.
+                    c += (base * 0.5 + 0.35) * pow(saturate(1 - abs(b - 0.34) * 4.0), 2.0) * 0.9;
+                    // Light from the top of the screen: uv.y 0.25 is the far side of the ring.
+                    float lit = 0.5 + 0.5 * cos((i.uv.y - 0.25) * 6.28318);
+                    c *= lerp(0.84, 1.1, lit);
+                    // Dark outline on both edges.
+                    float edge = min(smoothstep(0.0, 0.10, b), smoothstep(1.0, 0.90, b));
+                    c = lerp(dark, c, edge);
+                    return half4(saturate(c), 1);
                 }
                 float g = 1 - (x - _SolidWidth) / (1 - _SolidWidth);
-                return half4(_Color.rgb * 1.2, g * g * 0.55 * _GlowStrength);
+                return half4(base * 1.25, g * g * 0.45 * _GlowStrength);
             }
             ENDHLSL
         }

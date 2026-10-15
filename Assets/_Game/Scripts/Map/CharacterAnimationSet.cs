@@ -23,6 +23,30 @@ namespace HoleGame
         static CharacterAnimationSet s_current;
         public static CharacterAnimationSet Current => s_current ? s_current : s_current = Resources.Load<CharacterAnimationSet>(ResourcePath);
 
+        /// <summary>Controller for a designer-chosen style; null for Random (caller decides).</summary>
+        public RuntimeAnimatorController ForStyle(CharacterStyle style)
+        {
+            RuntimeAnimatorController Named(RuntimeAnimatorController[] list, string part)
+            {
+                var hits = System.Array.FindAll(list ?? new RuntimeAnimatorController[0], c => c && c.name.IndexOf(part, System.StringComparison.OrdinalIgnoreCase) >= 0);
+                return hits.Length > 0 ? hits[Random.Range(0, hits.Length)] : Pick(list);
+            }
+            switch (style)
+            {
+                case CharacterStyle.Idle: return Named(Idle, "Stand");
+                case CharacterStyle.Happy: return Named(Idle, "Happy");
+                case CharacterStyle.Cry: return Named(Idle, "Cry");
+                case CharacterStyle.Meditate: return Named(Idle, "Meditate");
+                case CharacterStyle.Dance: return Pick(Dance);
+                case CharacterStyle.Samba: return Named(Dance, "Samba");
+                case CharacterStyle.HipHop: return Named(Dance, "HipHop");
+                case CharacterStyle.Belly: return Named(Dance, "Belly");
+                case CharacterStyle.Flair: return Named(Dance, "Flair");
+                case CharacterStyle.Jump: return Named(Dance, "Jump");
+                default: return null;
+            }
+        }
+
         public static RuntimeAnimatorController Pick(RuntimeAnimatorController[] list) =>
             list == null || list.Length == 0 ? null : list[Random.Range(0, list.Length)];
 

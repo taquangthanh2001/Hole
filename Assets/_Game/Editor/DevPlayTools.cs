@@ -206,6 +206,26 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_placed.txt", sb.ToString());
         }
 
+        [MenuItem("Tools/Hole Dev/Dump Ground Tiles")]
+        static void DumpGroundTiles()
+        {
+            var sb = new StringBuilder();
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            foreach (var root in scene.GetRootGameObjects())
+            {
+                var arena = root.name == "Arena" ? root.transform : root.transform.Find("Arena");
+                var ground = arena ? arena.Find("Ground") : null;
+                if (!ground) continue;
+                foreach (var r in ground.GetComponentsInChildren<Renderer>(true))
+                {
+                    var b = r.bounds;
+                    var t = r.transform; var path = t.name; for (int i = 0; i < 3 && t.parent && t.parent != ground; i++) { t = t.parent; path = t.name + "/" + path; }
+                    sb.AppendLine($"{path} c=({b.center.x:F2},{b.center.y:F2},{b.center.z:F2}) s=({b.size.x:F2},{b.size.y:F2},{b.size.z:F2})");
+                }
+            }
+            File.WriteAllText("Temp/dev_tiles.txt", sb.ToString());
+        }
+
         [MenuItem("Tools/Hole Dev/Dump Floating")]
         static void DumpFloating()
         {

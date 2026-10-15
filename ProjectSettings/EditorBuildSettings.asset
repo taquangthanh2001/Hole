@@ -73,7 +73,7 @@ EditorBuildSettings:
     guid: 86730148260294745b1b7e36c62b046a
   - enabled: 1
     path: Assets/_Game/Levels/MyLevel.unity
-    guid: 82c7bbc0e5fb8a34e9ca257b880ec48a
+    guid: 7a4ebc4041c157c4790cea4e1677c564
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 0bb0021bc40f67a4488b81c6f8a17dc9, type: 2}
   m_UseUCBPForAssetBundles: 0

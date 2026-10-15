@@ -129,7 +129,8 @@ namespace HoleGame
                 {
                     l.Root.anchoredPosition = ScreenToLocal(sp);
                     l.Size.text = $"Size {h.SizeLevel}";
-                    l.Fill.fillAmount = h.SizeProgress;
+                    l.Fill.rectTransform.anchorMax = new Vector2(Mathf.Max(0.04f, h.SizeProgress), 1f);
+                    l.Fill.rectTransform.offsetMax = new Vector2(-4f, -4f);
                 }
 
                 var arrow = m_arrows[i];
@@ -145,7 +146,8 @@ namespace HoleGame
                     var half = new Vector2(rect.width * 0.5f - 40f, rect.height * 0.5f - 60f);
                     float k = Mathf.Min(half.x / Mathf.Max(0.001f, Mathf.Abs(dir.x)), half.y / Mathf.Max(0.001f, Mathf.Abs(dir.y)));
                     arrow.anchoredPosition = dir * k;
-                    arrow.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f);
+                    // hole_arrow artwork points down; rotate it towards the target direction.
+                    arrow.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg + 90f);
                     float s = Mathf.Lerp(1.1f, 0.6f, Mathf.InverseLerp(10f, 80f, dir3.magnitude)) * (h.SizeLevel > (m_manager.Player ? m_manager.Player.SizeLevel : 0) ? 1.25f : 1f);
                     arrow.localScale = Vector3.one * s;
                 }

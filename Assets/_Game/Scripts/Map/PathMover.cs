@@ -17,21 +17,81 @@ namespace HoleGame
         Rigidbody m_body;
         float m_yawOffset;
         float m_height;
+        float m_current;   // current speed (eases to 0 while braking)
+        bool m_brake;
+        float m_blockedFor;
+        static readonly RaycastHit[] s_hits = new RaycastHit[16];
 
-        public void Init(Edible edible, List<Vector3> points, float speed, int startIndex, float yawOffset)
+        /// <summary>
+        /// Something solid right in front (building, prop, another car or person)? Movers never drive through things.
+        /// </summary>
+        bool Blocked(Vector3 dir, out bool byMover)
+        {
+            byMover = false;
+            var b = m_edible.WorldBounds();
+            float width = Mathf.Min(b.size.x, b.size.z);
+            float r = Mathf.Max(0.2f, width * 0.35f);
+            float half = Mathf.Max(b.extents.x, b.extents.z);
+            var origin = new Vector3(b.center.x, b.min.y + Mathf.Min(1f, b.size.y * 0.5f), b.center.z);
+            float dist = Mathf.Max(0.1f, half - r + 0.4f + m_speed * 0.2f);
+            int n = Physics.SphereCastNonAlloc(origin, r, dir, s_hits, dist, 1 << GameLayers.OnGround, QueryTriggerInteraction.Ignore);
+            bool blocked = false;
+            for (int i = 0; i < n; i++)
+            {
+                var hit = s_hits[i];
+                var rb = hit.collider.attachedRigidbody;
+                if (rb == m_body) continue;
+                if (hit.distance <= 0f && hit.point == Vector3.zero) continue; // already overlapping at start: ignore
+                blocked = true;
+                if (rb && rb.GetComponent<PathMover>()) byMover = true;
+            }
+            return blocked;
+        }
+
+        /// <summary>
+        /// loop: null = guess from the shape (ends close together). start: a point on the segment that ends at
+        /// startIndex + 1 (default: exactly on point startIndex). brake: stop for holes that could eat it.
+        /// </summary>
+        public void Init(Edible edible, List<Vector3> points, float speed, int startIndex, float yawOffset,
+                         bool? loop = null, Vector3? start = null, bool brake = false)
         {
             m_edible = edible;
             m_body = edible.Body;
             m_points = points;
-            m_speed = speed;
-            m_loop = Vector3.Distance(points[0], points[points.Count - 1]) < 8f;
+            m_speed = m_current = speed;
+            m_loop = loop ?? Vector3.Distance(points[0], points[points.Count - 1]) < 8f;
             m_index = Mathf.Clamp(startIndex, 0, points.Count - 1);
             m_yawOffset = yawOffset;
+            m_brake = brake;
             m_height = transform.position.y;
-            var p = points[m_index];
+            var p = start ?? points[m_index];
             transform.position = new Vector3(p.x, m_height, p.z);
             m_body.position = transform.position;
             Advance();
+            // Face the first target straight away.
+            var to = m_points[m_index] - transform.position;
+            to.y = 0;
+            if (to.sqrMagnitude > 0.001f)
+            {
+                transform.rotation = Quaternion.LookRotation(to.normalized) * Quaternion.Euler(0, m_yawOffset, 0);
+                m_body.rotation = transform.rotation;
+            }
+        }
+
+        /// <summary>A hole close in front that can swallow this mover.</summary>
+        bool HoleAhead(Vector3 pos, Vector3 heading)
+        {
+            var hm = HoleManager.Active;
+            if (!hm) return false;
+            foreach (var h in hm.Holes)
+            {
+                if (!h || !h.Alive || h.Capacity < m_edible.SwallowSize) continue;
+                var d = h.Position - pos;
+                d.y = 0;
+                float dist = d.magnitude;
+                if (dist < h.Radius + 6f && dist > 0.01f && Vector3.Dot(d / dist, heading) > 0.35f) return true;
+            }
+            return false;
         }
 
         void Advance()
@@ -61,7 +121,28 @@ namespace HoleGame
             var pos = m_body.position;
             var to = target - pos;
             to.y = 0;
-            float step = m_speed * Time.fixedDeltaTime;
+            bool hasDir = to.sqrMagnitude > 0.001f;
+            bool obstacle = false, byMover = false;
+            if (hasDir) obstacle = Blocked(to.normalized, out byMover);
+            if (obstacle)
+            {
+                m_current = 0f;
+                m_blockedFor += Time.fixedDeltaTime;
+                // Face to face on a back-and-forth route: turn around instead of waiting forever.
+                if (byMover && !m_loop && m_blockedFor > 2.5f)
+                {
+                    m_dir = -m_dir;
+                    m_index = Mathf.Clamp(m_index + m_dir, 0, m_points.Count - 1);
+                    m_blockedFor = 0f;
+                }
+            }
+            else
+            {
+                m_blockedFor = 0f;
+                bool stop = m_brake && hasDir && HoleAhead(pos, to.normalized);
+                m_current = Mathf.MoveTowards(m_current, stop ? 0f : m_speed, m_speed * 2f * Time.fixedDeltaTime);
+            }
+            float step = m_current * Time.fixedDeltaTime;
             if (to.magnitude <= step)
             {
                 pos = target;

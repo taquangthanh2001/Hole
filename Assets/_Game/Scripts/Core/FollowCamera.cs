@@ -8,12 +8,12 @@ namespace HoleGame
     public class FollowCamera : MonoBehaviour
     {
         public float Pitch = 52f;
-        public float BaseDistance = 28f;
-        public float DistancePerRadius = 8f;
+        public float BaseDistance = 23f;
+        public float DistancePerRadius = 6.5f;
         public float FollowSharpness = 8f;
         public float ZoomSharpness = 2.5f;
         [Tooltip("Shift the look point forward so the hole sits a bit below screen centre.")]
-        public float LookAhead = 1.5f;
+        public float LookAhead = 1.1f;
 
         public Hole Target { get; set; }
         float m_distance;

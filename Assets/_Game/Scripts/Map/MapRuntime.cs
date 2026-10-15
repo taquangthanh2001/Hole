@@ -109,9 +109,23 @@ namespace HoleGame
                 groundCols.Add(box);
             }
 
+            // Hand-made levels: the ground the designer painted is the whole play area. A huge ground collider
+            // supports loose objects anywhere; the walk grid (painted tiles) decides where holes can go.
+            if (IsCustomLevel)
+            {
+                var go = new GameObject("GroundCollider(CustomLevel)");
+                go.transform.SetParent(Arena, false);
+                go.layer = GameLayers.Ground;
+                var box = go.AddComponent<BoxCollider>();
+                box.center = new Vector3(0, GroundY - 0.5f, 0);
+                box.size = new Vector3(4000, 1, 4000);
+                groundCols.Add(box);
+                gb = box.bounds;
+            }
+
             // Playable area: the original marks it with a SpriteMask (bright area) or a WarningTrigger box.
             Bounds? area = null;
-            var mapBoundsRoot = Arena.Find("MapBounds");
+            var mapBoundsRoot = IsCustomLevel ? null : Arena.Find("MapBounds");
             if (mapBoundsRoot)
             {
                 var mask = mapBoundsRoot.GetComponentsInChildren<SpriteMask>(true).FirstOrDefault();
@@ -244,6 +258,7 @@ namespace HoleGame
 
             // 9) People: the ripped Animators lost their controllers (T-pose). Give them idle / dance / walk anims.
             AnimateCharacters();
+            SetupPanic();
 
             // 10) Pieces hanging in the air with nothing under them (decks whose supports are not in the map).
             HideUnsupported();
@@ -302,6 +317,7 @@ namespace HoleGame
             if (!root) return;
             foreach (Transform spline in root)
             {
+                if (spline.GetComponent<RouteSettings>()) continue; // designed routes spawn their own movers
                 var pts = spline.Cast<Transform>().Where(c => c.name.StartsWith("CP")).OrderBy(c => c.name).Select(c => c.position).ToList();
                 if (pts.Count >= 2) into.Add(pts);
             }
@@ -381,6 +397,79 @@ namespace HoleGame
             var people = Edibles.Where(e => IsUnder(e.transform, "Characters") && e.Group == null && e.Metric < 1.5f).ToList();
             SpawnMovers(CarPaths, vehicles, 22f, 5.5f, 4);
             SpawnMovers(CharacterPaths, people, 9f, 1.4f, 5);
+            SpawnDesignedRoutes(vehicles, people);
+        }
+
+        /// <summary>Routes drawn in the Level Designer: evenly spread movers with the route's own settings.</summary>
+        void SpawnDesignedRoutes(List<Edible> vehicles, List<Edible> people)
+        {
+            var routes = Arena.GetComponentsInChildren<RouteSettings>(true);
+            if (routes.Length == 0) return;
+            var parent = new GameObject("RouteMovers").transform;
+            parent.SetParent(Arena, false);
+            int spawned = 0;
+            foreach (var route in routes)
+            {
+                var pts = route.Points();
+                if (pts.Count < 2) continue;
+                bool cars = route.Kind == RouteSettings.RouteKind.Cars;
+                var fallback = cars ? vehicles : people;
+                var prefabs = route.Prefabs.Where(x => x).ToList();
+                if (prefabs.Count == 0 && fallback.Count == 0) continue;
+
+                // Segment lengths so movers start evenly along the whole route.
+                int segs = route.Loop ? pts.Count : pts.Count - 1;
+                var lengths = new float[segs];
+                float total = 0f;
+                for (int i = 0; i < segs; i++) total += lengths[i] = Vector3.Distance(pts[i], pts[(i + 1) % pts.Count]);
+                for (int k = 0; k < route.Count; k++)
+                {
+                    float d = total * k / route.Count;
+                    int seg = 0;
+                    while (seg < segs - 1 && d > lengths[seg]) { d -= lengths[seg]; seg++; }
+                    var a = pts[seg];
+                    var b = pts[(seg + 1) % pts.Count];
+                    var start = Vector3.Lerp(a, b, lengths[seg] > 0.01f ? Mathf.Clamp01(d / lengths[seg]) : 0f);
+
+                    GameObject go;
+                    if (prefabs.Count > 0) go = Object.Instantiate(prefabs[Random.Range(0, prefabs.Count)], parent);
+                    else
+                    {
+                        var template = fallback[Random.Range(0, fallback.Count)];
+                        go = Object.Instantiate(template.gameObject, parent);
+                    }
+                    go.name = (prefabs.Count > 0 ? go.name.Replace("(Clone)", "") : go.name) + "_Route";
+                    go.SetActive(true);
+                    var e = MakeMoverEdible(go);
+                    if (!e) { Object.Destroy(go); continue; }
+                    // Stand on the ground at the start point.
+                    var bounds = e.WorldBounds();
+                    float y = GroundY + (go.transform.position.y - bounds.min.y);
+                    go.transform.position = new Vector3(start.x, y, start.z);
+                    e.Body.position = go.transform.position;
+                    e.InvalidateBounds();
+                    var mover = go.AddComponent<PathMover>();
+                    mover.Init(e, pts, route.Speed * Random.Range(0.9f, 1.1f), seg,
+                        ForwardYawOffset(go.transform), route.Loop, start, cars && route.BrakeForHoles);
+                    spawned++;
+                    m_movers++;
+                }
+            }
+            if (spawned > 0) Debug.Log($"[MapRuntime] designed routes: {routes.Length} routes, {spawned} movers");
+        }
+
+        /// <summary>Kinematic body + Edible for an object spawned at runtime (prefab instances have neither).</summary>
+        Edible MakeMoverEdible(GameObject go)
+        {
+            if (!go.TryGetComponent<Rigidbody>(out var rb)) rb = go.AddComponent<Rigidbody>();
+            rb.isKinematic = true;
+            foreach (var c in go.GetComponentsInChildren<Collider>(true)) { c.enabled = true; c.isTrigger = false; }
+            if (!go.TryGetComponent<Edible>(out var e)) e = go.AddComponent<Edible>();
+            e.Init(rb);
+            Edibles.Add(e);
+            ByBody[rb] = e;
+            TotalPoints += e.Points; TotalScore += e.Score;
+            return e;
         }
 
         void SpawnMovers(List<List<Vector3>> paths, List<Edible> templates, float spacing, float speed, int maxPerPath)
@@ -484,6 +573,12 @@ namespace HoleGame
                     c = CharacterAnimationSet.Pick(Random.value < set.WalkerRunChance ? set.Run : set.Walk);
                     walk++;
                 }
+                else if (animator.GetComponentInParent<CharacterBehaviour>() is CharacterBehaviour cb && cb.Style != CharacterStyle.Random
+                         && set.ForStyle(cb.Style) is RuntimeAnimatorController chosen)
+                {
+                    c = chosen;
+                    if (cb.Style >= CharacterStyle.Dance) dance++; else idle++;
+                }
                 else if (IsUnderMatching(animator.transform, "Danc") || Random.value < set.IdleDanceChance)
                 {
                     c = CharacterAnimationSet.Pick(set.Dance);
@@ -497,6 +592,24 @@ namespace HoleGame
                 CharacterAnimationSet.Apply(animator, c);
             }
             if (idle + dance + walk > 0) Debug.Log($"[MapRuntime] animated characters: idle={idle} dance={dance} walk={walk}");
+        }
+
+        /// <summary>Standing people run away from holes that could eat them (designer can switch it off per person).</summary>
+        void SetupPanic()
+        {
+            if (!PanicFlee.Enabled) return;
+            int count = 0;
+            foreach (var e in Edibles)
+            {
+                if (!e || !e.gameObject.activeInHierarchy || e.GetComponent<PathMover>() || e.GetComponent<PanicFlee>()) continue;
+                var animator = e.GetComponentInChildren<Animator>();
+                if (!animator || !animator.isHuman) continue;
+                var cb = e.GetComponentInChildren<CharacterBehaviour>() ?? e.GetComponentInParent<CharacterBehaviour>();
+                if (cb && !cb.PanicWhenHoleNear) continue;
+                e.gameObject.AddComponent<PanicFlee>().Init(e, this);
+                count++;
+            }
+            if (count > 0) Debug.Log($"[MapRuntime] {count} people will flee from holes");
         }
 
         static bool IsUnderMatching(Transform t, string part)
@@ -539,6 +652,21 @@ namespace HoleGame
                 if (b.max.y < GroundY + 0.2f || b.size.x > 200f || b.size.z > 200f) continue;
                 Mark(b, 0.5f);
             }
+            // Keep roads and walkways clear: traffic must never be blocked by extra props.
+            void MarkPath(List<Vector3> pts, float pad)
+            {
+                for (int i = 0; i + 1 < pts.Count; i++)
+                {
+                    float len = Vector3.Distance(pts[i], pts[i + 1]);
+                    for (float d = 0; d <= len; d += 1f)
+                        Mark(new Bounds(Vector3.Lerp(pts[i], pts[i + 1], len > 0 ? d / len : 0), Vector3.zero), pad);
+                }
+            }
+            foreach (var path in CarPaths) MarkPath(path, 2.5f);
+            foreach (var path in CharacterPaths) MarkPath(path, 1.2f);
+            foreach (var route in Arena.GetComponentsInChildren<RouteSettings>(true))
+                MarkPath(route.Points(), route.Kind == RouteSettings.RouteKind.Cars ? 2.5f : 1.2f);
+
             bool Free(Bounds b)
             {
                 int x0 = Mathf.FloorToInt((b.min.x - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x - m_gridMin.x) / CellSize);

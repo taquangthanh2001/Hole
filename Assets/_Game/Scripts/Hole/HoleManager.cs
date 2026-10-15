@@ -17,6 +17,8 @@ namespace HoleGame
         public Hole Player { get; private set; }
         public MapRuntime Map { get; private set; }
         public bool Running { get; set; }
+        /// <summary>The manager of the current match (movers and panicking people look up holes through it).</summary>
+        public static HoleManager Active { get; private set; }
 
         public event Action<Hole, Hole> OnHoleKilled; // killer, victim
 
@@ -39,6 +41,7 @@ namespace HoleGame
         public void Setup(MapRuntime map)
         {
             Map = map;
+            Active = this;
             GameLayers.ConfigureCollisionMatrix();
         }
 

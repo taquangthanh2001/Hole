@@ -20,6 +20,7 @@ namespace HoleGame
         [SerializeField] TMP_Text m_bannerText;
         [SerializeField] TMP_Text m_respawnText;
         [SerializeField] Image m_timerIcon;
+        [SerializeField] RectTransform m_scoreReflection;
         [Header("Goal hint (reference video: big in the middle first, then docked under the score bar)")]
         [SerializeField] float m_hintIntroSeconds = 8f;
         [SerializeField] float m_hintIntroDrop = 330f;
@@ -29,6 +30,7 @@ namespace HoleGame
         [SerializeField] float m_skullSize = 40f;
 
         float m_displayScore;
+        float m_matchSeconds = 1f;
         Coroutine m_streakRoutine, m_bannerRoutine, m_hintRoutine;
         Vector2 m_hintDocked;
         bool m_hintDockedKnown;
@@ -50,6 +52,7 @@ namespace HoleGame
         {
             m_levelText.text = levelName.ToUpperInvariant();
             m_displayScore = 0;
+            m_matchSeconds = 1f;
             SetScore(0, goal, true);
             m_killsText.text = "0";
             m_streakText.gameObject.SetActive(false);
@@ -93,10 +96,15 @@ namespace HoleGame
         public void SetTime(float seconds)
         {
             int s = Mathf.CeilToInt(Mathf.Max(0, seconds));
+            m_matchSeconds = Mathf.Max(m_matchSeconds, seconds);
             m_timerText.text = $"{s / 60:00}:{s % 60:00}";
             var c = s <= 10 ? new Color(1f, 0.35f, 0.3f) : Color.white;
             m_timerText.color = c;
-            if (m_timerIcon) m_timerIcon.color = s <= 10 ? c : new Color(0.3f, 0.9f, 0.3f);
+            if (m_timerIcon)
+            {
+                m_timerIcon.color = s <= 10 ? c : new Color(0.3f, 0.95f, 0.15f);
+                m_timerIcon.fillAmount = Mathf.Clamp01(seconds / m_matchSeconds);
+            }
         }
 
         public void SetTimeText(string text)
@@ -111,7 +119,16 @@ namespace HoleGame
         {
             m_displayScore = instant ? score : Mathf.Lerp(m_displayScore, score, Time.deltaTime * 8f);
             if (Mathf.Abs(m_displayScore - score) < 0.5f) m_displayScore = score;
-            m_scoreFill.fillAmount = Mathf.Clamp01(m_displayScore / Mathf.Max(1, goal));
+            float progress = Mathf.Clamp01(m_displayScore / Mathf.Max(1, goal));
+            m_scoreFill.rectTransform.anchorMax = new Vector2(progress, 1f);
+            m_scoreFill.rectTransform.offsetMax = new Vector2(-5f, -5f);
+            m_scoreFill.gameObject.SetActive(progress > 0.005f);
+            if (m_scoreReflection)
+            {
+                m_scoreReflection.gameObject.SetActive(progress > 0.02f);
+                m_scoreReflection.anchorMax = new Vector2(progress, 1f);
+                m_scoreReflection.offsetMax = new Vector2(-7f, -7f);
+            }
             m_scoreText.text = $"{Mathf.RoundToInt(m_displayScore)}/{goal}";
         }
 

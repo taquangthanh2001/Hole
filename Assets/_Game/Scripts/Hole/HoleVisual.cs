@@ -8,10 +8,10 @@ namespace HoleGame
     /// </summary>
     public class HoleVisual : MonoBehaviour
     {
-        const int Segments = 48;
+        const int Segments = 64;
         const int WallCount = 20;
-        const float Depth = 6f;     // interior tube depth at unit radius
-        const float RimWidth = 0.16f; // rim+glow width relative to radius
+        const float Depth = 6f;       // interior tube depth at unit radius
+        const float RimWidth = 0.22f; // thick glossy band + restrained outer glow
 
         static Mesh s_disc, s_tube, s_ring;
 
@@ -35,12 +35,14 @@ namespace HoleGame
             mask.transform.localPosition = new Vector3(0, 0.14f, 0);
 
             m_interiorMat = new Material(interiorShader);
-            m_interiorMat.SetColor("_TopColor", Color.Lerp(color, Color.black, 0.75f));
-            m_interiorMat.SetColor("_BottomColor", Color.black);
+            m_interiorMat.SetColor("_TopColor", Color.Lerp(color, new Color(0.005f, 0.015f, 0.025f), 0.88f));
+            m_interiorMat.SetColor("_BottomColor", new Color(0.002f, 0.004f, 0.008f));
             CreatePart("Interior", s_tube, m_interiorMat);
 
             m_rimMat = new Material(rimShader);
             m_rimMat.SetColor("_Color", color);
+            m_rimMat.SetFloat("_SolidWidth", 0.68f);
+            m_rimMat.SetFloat("_GlowStrength", 0.55f);
             m_color = color;
             var rim = CreatePart("Rim", s_ring, m_rimMat);
             rim.transform.localPosition = new Vector3(0, 0.16f, 0);
@@ -122,7 +124,7 @@ namespace HoleGame
         {
             m_color = color;
             m_rimMat.SetColor("_Color", color);
-            m_interiorMat.SetColor("_TopColor", Color.Lerp(color, Color.black, 0.75f));
+            m_interiorMat.SetColor("_TopColor", Color.Lerp(color, new Color(0.005f, 0.015f, 0.025f), 0.88f));
         }
 
         static void EnsureMeshes()

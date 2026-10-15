@@ -404,8 +404,10 @@ namespace HoleGame.EditorTools
             var area = Stretch("JoystickArea", root);
             var areaImg = area.gameObject.AddComponent<Image>();
             areaImg.color = new Color(0, 0, 0, 0);
-            var baseRt = ImageRect("Base", area, s_circle, new Color(1, 1, 1, 0.22f), new Vector2(0, -620), new Vector2(250, 250));
-            var knob = ImageRect("Knob", baseRt, s_circle, new Color(1, 1, 1, 0.9f), Vector2.zero, new Vector2(110, 110));
+            var stickBase = LoadSprite("Assets/Sprite/joystick_base_CoreAndFeel.asset") ?? s_circle;
+            var stickKnob = LoadSprite("Assets/Sprite/joystick_CoreAndFeel.asset") ?? s_circle;
+            var baseRt = ImageRect("Base", area, stickBase, new Color(1, 1, 1, 0.52f), new Vector2(0, -620), new Vector2(270, 270));
+            var knob = ImageRect("Knob", baseRt, stickKnob, Color.white, Vector2.zero, new Vector2(138, 138));
             var joystick = area.gameObject.AddComponent<FloatingJoystick>();
             SetRef(joystick, "m_base", baseRt);
             SetRef(joystick, "m_knob", knob);
@@ -415,67 +417,111 @@ namespace HoleGame.EditorTools
             var overlay = overlayRt.gameObject.AddComponent<WorldOverlay>();
             var label = new GameObject("LabelTemplate", typeof(RectTransform)).GetComponent<RectTransform>();
             label.SetParent(overlayRt, false);
-            label.sizeDelta = new Vector2(220, 90);
-            var name = Text("Name", label, "Bot", 30, Color.white, new Vector2(0, 24), new Vector2(300, 40));
-            name.outlineWidth = 0.2f;
-            var bar = ImageRect("Bar", label, s_rounded, new Color(0, 0, 0, 0.45f), new Vector2(0, -8), new Vector2(130, 16));
+            label.sizeDelta = new Vector2(260, 112);
+            var name = Text("Name", label, "Bot", 30, Color.white, new Vector2(0, 31), new Vector2(320, 40));
+            name.fontStyle = FontStyles.Bold;
+            name.outlineWidth = 0.27f;
+            name.outlineColor = new Color32(32, 23, 55, 255);
+            var barBack = LoadSprite("Assets/Sprite/bar_transparent_back_9s.asset") ?? s_rounded;
+            var bar = ImageRect("Bar", label, barBack, Color.white, new Vector2(0, -7), new Vector2(218, 29));
             bar.GetComponent<Image>().type = Image.Type.Sliced;
-            var fill = ImageRect("Fill", bar, s_rounded, new Color(1f, 0.75f, 0.15f), Vector2.zero, Vector2.zero);
-            Fill(fill);
-            MakeFilled(fill.GetComponent<Image>());
-            var size = Text("Size", label, "Size 1", 26, Color.white, new Vector2(0, -36), new Vector2(200, 34));
-            size.outlineWidth = 0.2f;
-            var popup = Text("PopupTemplate", overlayRt, "+1", 44, Color.white, Vector2.zero, new Vector2(200, 60));
+            var fillSprite = LoadSprite("Assets/Sprite/player_name_bg.asset") ?? s_rounded;
+            var fill = ImageRect("Fill", bar, fillSprite, Color.white, Vector2.zero, Vector2.zero);
+            Fill(fill, 4);
+            fill.GetComponent<Image>().type = Image.Type.Sliced;
+            var size = Text("Size", label, "Size 1", 29, Color.white, new Vector2(0, -48), new Vector2(230, 38));
+            size.fontStyle = FontStyles.Bold;
+            size.outlineWidth = 0.27f;
+            size.outlineColor = new Color32(32, 23, 55, 255);
+            var popup = Text("PopupTemplate", overlayRt, "+1", 48, Color.white, Vector2.zero, new Vector2(200, 66));
             popup.fontStyle = FontStyles.Bold;
-            popup.outlineWidth = 0.25f;
-            var arrowSprite = LoadSprite("Assets/Sprite/Icon_Arrow.asset") ?? s_circle;
-            var arrow = ImageRect("ArrowTemplate", overlayRt, arrowSprite, Color.white, Vector2.zero, new Vector2(58, 58));
+            popup.outlineWidth = 0.3f;
+            popup.outlineColor = new Color32(34, 25, 58, 255);
+            var arrowSprite = LoadSprite("Assets/Sprite/hole_arrow.asset") ?? s_circle;
+            var arrow = ImageRect("ArrowTemplate", overlayRt, arrowSprite, Color.white, Vector2.zero, new Vector2(70, 40));
             SetRef(overlay, "m_labelTemplate", label);
             SetRef(overlay, "m_popupTemplate", popup);
             SetRef(overlay, "m_arrowTemplate", arrow);
             foreach (var g in overlayRt.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
 
-            // Top bar
-            var top = Anchored("TopBar", root, new Vector2(0.5f, 1f), new Vector2(0, -150), new Vector2(1040, 250));
-            var lvlBadge = ImageRect("LevelBadge", top, s_rounded, new Color(0.1f, 0.12f, 0.25f, 0.75f), new Vector2(-400, 85), new Vector2(200, 62));
+            // Top bar: use the glossy sprites shipped with the original game.
+            var top = Anchored("TopBar", root, new Vector2(0.5f, 1f), new Vector2(0, -145), new Vector2(1040, 260));
+            var pillSprite = LoadSprite("Assets/Sprite/panel_hud_element_9s.asset") ?? s_rounded;
+            var lvlBadge = ImageRect("LevelBadge", top, pillSprite, Color.white, new Vector2(-400, 87), new Vector2(205, 68));
             lvlBadge.GetComponent<Image>().type = Image.Type.Sliced;
-            var levelText = Text("Text", lvlBadge, "LEVEL 1", 30, Color.white, Vector2.zero, new Vector2(190, 60));
+            var levelText = Text("Text", lvlBadge, "LEVEL 1", 31, Color.white, Vector2.zero, new Vector2(195, 64));
             levelText.fontStyle = FontStyles.Bold;
+            levelText.outlineWidth = 0.22f;
+            levelText.outlineColor = new Color32(24, 16, 47, 255);
 
-            var clockSprite = LoadSprite("Assets/Sprite/Icon_Clock.asset") ?? s_circle;
-            var clock = ImageRect("ClockIcon", top, clockSprite, new Color(0.3f, 0.9f, 0.3f), new Vector2(-70, 85), new Vector2(54, 54));
-            var timer = Text("Timer", top, "02:00", 48, Color.white, new Vector2(40, 85), new Vector2(170, 64));
+            var timerPill = ImageRect("TimerPill", top, pillSprite, Color.white, new Vector2(18, 87), new Vector2(244, 68));
+            timerPill.GetComponent<Image>().type = Image.Type.Sliced;
+            var timerBgSprite = LoadSprite("Assets/Sprite/game_hud_timer_bg.asset") ?? s_circle;
+            var timerTrackSprite = LoadSprite("Assets/Sprite/gane_hud_timer_track.asset") ?? s_circle;
+            var timerFillSprite = LoadSprite("Assets/Sprite/game_hud_timer_fill.asset") ?? s_circle;
+            ImageRect("TimerBg", top, timerBgSprite, Color.white, new Vector2(-106, 87), new Vector2(76, 76));
+            ImageRect("TimerTrack", top, timerTrackSprite, Color.white, new Vector2(-106, 87), new Vector2(58, 58));
+            var clock = ImageRect("ClockIcon", top, timerFillSprite, new Color(0.3f, 0.95f, 0.15f), new Vector2(-106, 87), new Vector2(58, 58));
+            var clockImage = clock.GetComponent<Image>();
+            clockImage.type = Image.Type.Filled;
+            clockImage.fillMethod = Image.FillMethod.Radial360;
+            clockImage.fillOrigin = (int)Image.Origin360.Top;
+            clockImage.fillClockwise = false;
+            clockImage.fillAmount = 1f;
+            var timer = Text("Timer", timerPill, "02:00", 45, Color.white, new Vector2(22, 0), new Vector2(185, 64));
             timer.fontStyle = FontStyles.Bold;
-            timer.outlineWidth = 0.2f;
+            timer.outlineWidth = 0.24f;
+            timer.outlineColor = new Color32(24, 16, 47, 255);
 
             var skullSprite = LoadSprite("Assets/Sprite/Skull.asset") ?? s_circle;
-            ImageRect("SkullIcon", top, skullSprite, Color.white, new Vector2(330, 85), new Vector2(54, 54));
-            var kills = Text("Kills", top, "0", 44, Color.white, new Vector2(400, 85), new Vector2(90, 64));
+            ImageRect("SkullIcon", top, skullSprite, Color.white, new Vector2(340, 87), new Vector2(67, 67));
+            var kills = Text("Kills", top, "0", 43, Color.white, new Vector2(403, 78), new Vector2(90, 64));
             kills.alignment = TextAlignmentOptions.MidlineLeft;
-            kills.outlineWidth = 0.2f;
+            kills.fontStyle = FontStyles.Bold;
+            kills.outlineWidth = 0.28f;
+            kills.outlineColor = new Color32(24, 16, 47, 255);
 
-            var scoreLabel = Text("ScoreLabel", top, "SCORE", 34, Color.white, new Vector2(0, 22), new Vector2(300, 44));
+            var scoreLabel = Text("ScoreLabel", top, "SCORE", 37, Color.white, new Vector2(0, 22), new Vector2(300, 46));
             scoreLabel.fontStyle = FontStyles.Bold;
-            scoreLabel.outlineWidth = 0.2f;
-            var scoreBg = ImageRect("ScoreBar", top, s_rounded, new Color(0.08f, 0.1f, 0.2f, 0.8f), new Vector2(0, -32), new Vector2(980, 50));
+            scoreLabel.outlineWidth = 0.25f;
+            scoreLabel.outlineColor = new Color32(24, 16, 47, 255);
+            var scoreBackSprite = LoadSprite("Assets/Sprite/bar_dark_rounded_back_9s_CoreAndFeel.asset") ?? s_rounded;
+            var scoreBg = ImageRect("ScoreBar", top, scoreBackSprite, Color.white, new Vector2(0, -37), new Vector2(1000, 55));
             scoreBg.GetComponent<Image>().type = Image.Type.Sliced;
-            var scoreFill = ImageRect("Fill", scoreBg, s_rounded, new Color(0.45f, 0.95f, 0.25f), Vector2.zero, Vector2.zero);
-            Fill(scoreFill, 5);
-            MakeFilled(scoreFill.GetComponent<Image>());
-            var scoreText = Text("ScoreText", scoreBg, "0/500", 32, Color.white, new Vector2(-20, 0), new Vector2(940, 50));
+            var scoreFillSprite = LoadSprite("Assets/Sprite/bar_fill_green_9s.asset") ?? s_rounded;
+            var scoreFill = ImageRect("Fill", scoreBg, scoreFillSprite, Color.white, Vector2.zero, Vector2.zero);
+            scoreFill.anchorMin = Vector2.zero;
+            scoreFill.anchorMax = new Vector2(0.5f, 1f);
+            scoreFill.pivot = new Vector2(0f, 0.5f);
+            scoreFill.offsetMin = new Vector2(5f, 5f);
+            scoreFill.offsetMax = new Vector2(-5f, -5f);
+            scoreFill.GetComponent<Image>().type = Image.Type.Sliced;
+            RectTransform reflection = null;
+            var reflectionSprite = LoadSprite("Assets/Sprite/bar_reflection_9s.asset");
+            if (reflectionSprite)
+            {
+                reflection = ImageRect("Reflection", scoreBg, reflectionSprite, new Color(1, 1, 1, 0.55f), Vector2.zero, Vector2.zero);
+                Fill(reflection, 7);
+                reflection.offsetMin += new Vector2(0, 19);
+                reflection.GetComponent<Image>().type = Image.Type.Sliced;
+            }
+            var scoreText = Text("ScoreText", scoreBg, "0/500", 34, Color.white, new Vector2(-18, 0), new Vector2(960, 52));
             scoreText.alignment = TextAlignmentOptions.MidlineRight;
             scoreText.fontStyle = FontStyles.Bold;
-            scoreText.outlineWidth = 0.25f;
+            scoreText.outlineWidth = 0.28f;
+            scoreText.outlineColor = new Color32(24, 16, 47, 255);
 
             // Hint
-            var hint = Anchored("Hint", root, new Vector2(0.5f, 1f), new Vector2(0, -330), new Vector2(1000, 90));
+            var hint = Anchored("Hint", root, new Vector2(0.5f, 1f), new Vector2(0, -338), new Vector2(900, 84));
             var hintBg = hint.gameObject.AddComponent<Image>();
-            hintBg.sprite = s_rounded;
+            hintBg.sprite = pillSprite;
             hintBg.type = Image.Type.Sliced;
-            hintBg.color = new Color(0, 0, 0, 0.55f);
+            hintBg.color = new Color(1, 1, 1, 0.92f);
             var hintGroup = hint.gameObject.AddComponent<CanvasGroup>();
-            var hintText = Text("Text", hint, "Eat everything!", 36, Color.white, Vector2.zero, new Vector2(960, 86));
+            var hintText = Text("Text", hint, "Eat everything!", 36, Color.white, Vector2.zero, new Vector2(864, 80));
             hintText.fontStyle = FontStyles.Bold;
+            hintText.outlineWidth = 0.25f;
+            hintText.outlineColor = new Color32(20, 13, 39, 255);
 
             // Center messages
             var streak = Text("Streak", root, "DOUBLE KILL!", 96, Color.white, new Vector2(0, 360), new Vector2(1000, 130));
@@ -506,6 +552,7 @@ namespace HoleGame.EditorTools
             SetRef(hud, "m_bannerText", banner);
             SetRef(hud, "m_respawnText", respawn);
             SetRef(hud, "m_timerIcon", clock.GetComponent<Image>());
+            SetRef(hud, "m_scoreReflection", reflection);
 
             root.gameObject.SetActive(false);
             return (root.gameObject, hud, overlay, joystick);
@@ -516,27 +563,13 @@ namespace HoleGame.EditorTools
             var root = Stretch("Home", parent);
             var home = root.gameObject.AddComponent<HomeScreen>();
 
-            // Soft gradient-ish dim at top and bottom for readability.
-            var topShade = Anchored("TopShade", root, new Vector2(0.5f, 1f), new Vector2(0, 0), new Vector2(1080, 700));
-            topShade.pivot = new Vector2(0.5f, 1f);
-            topShade.anchoredPosition = Vector2.zero;
-            var ts = topShade.gameObject.AddComponent<Image>();
-            ts.color = new Color(0.1f, 0.05f, 0.3f, 0.35f);
-            ts.raycastTarget = false;
-
-            var title = Text("Title", root, "HOLE.IO", 190, Color.white, Vector2.zero, new Vector2(1000, 230));
-            Anchor(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, -260));
-            title.fontStyle = FontStyles.Bold | FontStyles.Italic;
-            title.outlineWidth = 0.28f;
-            title.outlineColor = new Color32(40, 60, 200, 255);
-            var tagline = Text("Tagline", root, "EAT THE WHOLE CITY", 46, new Color(1f, 0.88f, 0.3f), Vector2.zero, new Vector2(1000, 70));
-            Anchor(tagline.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, -400));
-            tagline.outlineWidth = 0.25f;
+            // Keep the level itself visible, as in the original level-select screen.
 
             // Coins
             var coinsPanel = Anchored("Coins", root, new Vector2(0f, 1f), new Vector2(170, -80), new Vector2(260, 76));
             var cp = coinsPanel.gameObject.AddComponent<Image>();
-            cp.sprite = s_rounded; cp.type = Image.Type.Sliced; cp.color = new Color(0.1f, 0.1f, 0.25f, 0.7f);
+            cp.sprite = LoadSprite("Assets/Sprite/panel_hud_element_9s.asset") ?? s_rounded;
+            cp.type = Image.Type.Sliced; cp.color = Color.white;
             ImageRect("Icon", coinsPanel, LoadSprite("Assets/Sprite/Currency_Icon_Coins.asset") ?? s_circle, Color.white, new Vector2(-88, 0), new Vector2(64, 64));
             var coins = Text("Text", coinsPanel, "0", 40, Color.white, new Vector2(30, 0), new Vector2(170, 70));
             coins.alignment = TextAlignmentOptions.MidlineLeft;
@@ -565,7 +598,7 @@ namespace HoleGame.EditorTools
             var next = Button("Next", root, ">", new Color(0.25f, 0.3f, 0.55f), new Vector2(0.5f, 0f), new Vector2(430, 600), new Vector2(110, 110), 60);
 
             var sound = Button("Sound", root, "SOUND\nON", new Color(0.25f, 0.3f, 0.55f), new Vector2(1f, 1f), new Vector2(-100, -90), new Vector2(150, 110), 30);
-            var play = Button("Play", root, "PLAY", new Color(0.33f, 0.82f, 0.2f), new Vector2(0.5f, 0f), new Vector2(0, 330), new Vector2(620, 190), 96);
+            var play = SpriteButton("Play", root, "PLAY", LoadSprite("Assets/Sprite/button_green.asset"), new Vector2(0.5f, 0f), new Vector2(0, 330), new Vector2(620, 190), 96);
 
             SetRef(home, "m_levelText", lvl);
             SetRef(home, "m_mapText", map);
@@ -599,12 +632,13 @@ namespace HoleGame.EditorTools
 
             var reward = Anchored("Reward", root, new Vector2(0.5f, 0.5f), new Vector2(0, 110), new Vector2(420, 150));
             var rb = reward.gameObject.AddComponent<Image>();
-            rb.sprite = s_rounded; rb.type = Image.Type.Sliced; rb.color = new Color(0.15f, 0.12f, 0.35f, 0.9f);
+            rb.sprite = LoadSprite("Assets/Sprite/panel_hud_element_9s.asset") ?? s_rounded;
+            rb.type = Image.Type.Sliced; rb.color = Color.white;
             ImageRect("Icon", reward, LoadSprite("Assets/Sprite/Currency_Icon_Coins_Big.asset") ?? LoadSprite("Assets/Sprite/Currency_Icon_Coins.asset") ?? s_circle, Color.white, new Vector2(-110, 0), new Vector2(120, 120));
             var rewardText = Text("Text", reward, "+50", 80, Color.white, new Vector2(60, 0), new Vector2(240, 120));
             rewardText.fontStyle = FontStyles.Bold;
 
-            var primary = Button("Primary", root, "NEXT", new Color(0.33f, 0.82f, 0.2f), new Vector2(0.5f, 0.5f), new Vector2(0, -220), new Vector2(600, 180), 90);
+            var primary = SpriteButton("Primary", root, "NEXT", LoadSprite("Assets/Sprite/button_green.asset"), new Vector2(0.5f, 0.5f), new Vector2(0, -220), new Vector2(600, 180), 90);
             var homeBtn = Button("HomeBtn", root, "HOME", new Color(0.35f, 0.4f, 0.65f), new Vector2(0.5f, 0.5f), new Vector2(0, -430), new Vector2(380, 130), 60);
 
             SetRef(result, "m_title", title);
@@ -623,14 +657,12 @@ namespace HoleGame.EditorTools
         {
             var root = Stretch("Loading", parent);
             var bg = root.gameObject.AddComponent<Image>();
-            bg.color = new Color(0.16f, 0.36f, 0.9f);
+            bg.color = new Color(0.02f, 0.34f, 0.93f);
             var group = root.gameObject.AddComponent<CanvasGroup>();
             group.alpha = 1;
-            var title = Text("Title", root, "HOLE.IO", 170, Color.white, new Vector2(0, 160), new Vector2(1000, 220));
-            title.fontStyle = FontStyles.Bold | FontStyles.Italic;
-            title.outlineWidth = 0.28f;
-            title.outlineColor = new Color32(20, 30, 120, 255);
-            ImageRect("HoleIcon", root, s_circle, new Color(0.02f, 0.03f, 0.1f), new Vector2(0, -120), new Vector2(260, 110));
+            ImageRect("Artwork", root, LoadSprite("Assets/Sprite/loading_main_icon.asset") ?? s_circle, Color.white, new Vector2(0, 110), new Vector2(530, 620));
+            var ringBase = ImageRect("SpinnerBase", root, LoadSprite("Assets/Sprite/splash_loading_base.asset") ?? s_circle, Color.white, new Vector2(0, -315), new Vector2(130, 130));
+            ImageRect("Spinner", ringBase, LoadSprite("Assets/Sprite/splash_loading_ring.asset") ?? s_circle, Color.white, Vector2.zero, new Vector2(126, 126));
             var text = Text("Text", root, "Loading...", 60, Color.white, Vector2.zero, new Vector2(800, 90));
             Anchor(text.rectTransform, new Vector2(0.5f, 0f), new Vector2(0, 260));
             text.fontStyle = FontStyles.Bold;
@@ -684,9 +716,9 @@ namespace HoleGame.EditorTools
             rt.offsetMax = new Vector2(-inset, -inset);
         }
 
-        static void MakeFilled(Image img)
+        static void MakeFilled(Image img, Sprite sprite = null)
         {
-            img.sprite = s_bg;
+            img.sprite = sprite ? sprite : s_bg;
             img.type = Image.Type.Filled;
             img.fillMethod = Image.FillMethod.Horizontal;
             img.fillOrigin = 0;
@@ -707,6 +739,26 @@ namespace HoleGame.EditorTools
             t.overflowMode = TextOverflowModes.Overflow;
             t.raycastTarget = false;
             return t;
+        }
+
+        static Button SpriteButton(string name, Transform parent, string label, Sprite sprite, Vector2 anchor, Vector2 pos, Vector2 size, float fontSize)
+        {
+            if (!sprite) return Button(name, parent, label, new Color(0.33f, 0.82f, 0.2f), anchor, pos, size, fontSize);
+            var rt = Anchored(name, parent, anchor, pos, size);
+            var img = rt.gameObject.AddComponent<Image>();
+            img.sprite = sprite;
+            img.type = Image.Type.Sliced;
+            img.color = Color.white;
+            var btn = rt.gameObject.AddComponent<UnityEngine.UI.Button>();
+            var colors = btn.colors;
+            colors.pressedColor = new Color(0.82f, 0.82f, 0.82f);
+            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.5f);
+            btn.colors = colors;
+            var t = Text("Label", rt, label, fontSize, Color.white, new Vector2(0, 8), size);
+            t.fontStyle = FontStyles.Bold;
+            t.outlineWidth = 0.25f;
+            t.outlineColor = new Color32(0, 0, 0, 180);
+            return btn;
         }
 
         static Button Button(string name, Transform parent, string label, Color color, Vector2 anchor, Vector2 pos, Vector2 size, float fontSize)
