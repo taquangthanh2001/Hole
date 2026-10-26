@@ -1,6 +1,7 @@
 Shader "Hole/Master Shader" {
 	// Rewritten for the new game: the original source was not recoverable from the APK.
 	// Property block and _MS_* keywords match the original materials so existing assets keep working.
+	// Casts and receives main-light shadows (toon style: shadowed areas are tinted, never black).
 	Properties {
 		_MainTex ("Main Texture", 2D) = "white" {}
 		_Matcap ("Matcap Texture", 2D) = "white" {}
@@ -32,6 +33,46 @@ Shader "Hole/Master Shader" {
 	}
 	SubShader {
 		Tags { "RenderType"="Opaque" "Queue"="Geometry" "RenderPipeline"="UniversalPipeline" "IgnoreProjector"="True" }
+
+		HLSLINCLUDE
+			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+			TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
+			TEXTURE2D(_Matcap); SAMPLER(sampler_Matcap);
+			TEXTURE2D(_VATPosTex); SAMPLER(sampler_VATPosTex);
+
+			CBUFFER_START(UnityPerMaterial)
+				float4 _MainTex_ST;
+				float4 _Color;
+				float4 _VATPosTex_TexelSize;
+				float _VATVertexCount, _VATAtlasHeight, _VATFrameStart, _VATFrameCount, _VATSpeed, _VATTimeOffset;
+				float4 _VATPosMin, _VATPosMax;
+				float _MinTransparency, _MaxTransparency;
+			CBUFFER_END
+
+			// Object-space position, animated by the vertex-animation texture when _MS_USE_VAT is on.
+			float3 AnimatedPosition(float3 p, uint vid)
+			{
+				#if defined(_MS_USE_VAT)
+				if (_VATVertexCount > 0 && _VATFrameCount > 0)
+				{
+					float width = max(_VATPosTex_TexelSize.z, 1);
+					float height = max(_VATAtlasHeight, max(_VATPosTex_TexelSize.w, 1));
+					float rowsPerFrame = ceil(_VATVertexCount / width);
+					float frame = floor(fmod(_Time.y * _VATSpeed + _VATTimeOffset, _VATFrameCount));
+					float id = vid;
+					float row = (_VATFrameStart + frame) * rowsPerFrame + floor(id / width);
+					float col = fmod(id, width);
+					float2 uv = float2((col + 0.5) / width, (row + 0.5) / height);
+					float3 s = SAMPLE_TEXTURE2D_LOD(_VATPosTex, sampler_VATPosTex, uv, 0).rgb;
+					float3 vp = lerp(_VATPosMin.xyz, _VATPosMax.xyz, s);
+					p = p + vp; // atlas stores offsets from the rest pose
+				}
+				#endif
+				return p;
+			}
+		ENDHLSL
+
 		Pass {
 			Tags { "LightMode"="UniversalForward" }
 			Cull Back
@@ -48,21 +89,9 @@ Shader "Hole/Master Shader" {
 			#pragma shader_feature_local _MS_FORCE_UNLIT
 			#pragma shader_feature_local _MS_USE_VAT
 			#pragma shader_feature_local _MS_IS_TRANSPARENT
-			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+			#pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+			#pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
 			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-
-			TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
-			TEXTURE2D(_Matcap); SAMPLER(sampler_Matcap);
-			TEXTURE2D(_VATPosTex); SAMPLER(sampler_VATPosTex);
-
-			CBUFFER_START(UnityPerMaterial)
-				float4 _MainTex_ST;
-				float4 _Color;
-				float4 _VATPosTex_TexelSize;
-				float _VATVertexCount, _VATAtlasHeight, _VATFrameStart, _VATFrameCount, _VATSpeed, _VATTimeOffset;
-				float4 _VATPosMin, _VATPosMax;
-				float _MinTransparency, _MaxTransparency;
-			CBUFFER_END
 
 			struct A {
 				float4 pos : POSITION; float2 uv : TEXCOORD0; float4 color : COLOR; float3 normal : NORMAL;
@@ -70,29 +99,14 @@ Shader "Hole/Master Shader" {
 			};
 			struct V {
 				float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float4 color : COLOR;
-				float3 normalWS : TEXCOORD1; float3 normalVS : TEXCOORD2;
+				float3 normalWS : TEXCOORD1; float3 normalVS : TEXCOORD2; float3 posWS : TEXCOORD3;
 			};
 
 			V vert(A v) {
 				V o;
-				float3 p = v.pos.xyz;
-				#if defined(_MS_USE_VAT)
-				if (_VATVertexCount > 0 && _VATFrameCount > 0)
-				{
-					float width = max(_VATPosTex_TexelSize.z, 1);
-					float height = max(_VATAtlasHeight, max(_VATPosTex_TexelSize.w, 1));
-					float rowsPerFrame = ceil(_VATVertexCount / width);
-					float frame = floor(fmod(_Time.y * _VATSpeed + _VATTimeOffset, _VATFrameCount));
-					float id = v.vid;
-					float row = (_VATFrameStart + frame) * rowsPerFrame + floor(id / width);
-					float col = fmod(id, width);
-					float2 uv = float2((col + 0.5) / width, (row + 0.5) / height);
-					float3 s = SAMPLE_TEXTURE2D_LOD(_VATPosTex, sampler_VATPosTex, uv, 0).rgb;
-					float3 vp = lerp(_VATPosMin.xyz, _VATPosMax.xyz, s);
-					p = v.pos.xyz + vp; // atlas stores offsets from the rest pose
-				}
-				#endif
-				o.pos = TransformObjectToHClip(p);
+				float3 p = AnimatedPosition(v.pos.xyz, v.vid);
+				o.posWS = TransformObjectToWorld(p);
+				o.pos = TransformWorldToHClip(o.posWS);
 				o.uv = TRANSFORM_TEX(v.uv, _MainTex);
 				o.color = v.color;
 				o.normalWS = TransformObjectToWorldNormal(v.normal);
@@ -121,6 +135,14 @@ Shader "Hole/Master Shader" {
 					half shade = lerp(0.66, 1.0, saturate(ndl * 0.7 + up * 0.5));
 					c.rgb *= shade;
 				#endif
+				{
+					// Cast shadows from the main light, tinted cool instead of black. Applies to every variant:
+					// the ground and most props use the unlit "glow" variant.
+					// Realtime shadow faded out towards the shadow distance (outside the map it would sample garbage).
+					half atten = MainLightRealtimeShadow(TransformWorldToShadowCoord(i.posWS));
+					atten = lerp(atten, 1.0, GetMainLightShadowFade(i.posWS));
+					c.rgb *= lerp(half3(0.62, 0.64, 0.76), half3(1, 1, 1), atten);
+				}
 				#if defined(_MS_IS_TRANSPARENT)
 					c.a = saturate(c.a);
 				#else
@@ -128,6 +150,51 @@ Shader "Hole/Master Shader" {
 				#endif
 				return c;
 			}
+			ENDHLSL
+		}
+
+		Pass {
+			Name "ShadowCaster"
+			Tags { "LightMode"="ShadowCaster" }
+			ZWrite On
+			ZTest LEqual
+			ColorMask 0
+			Cull Back
+			HLSLPROGRAM
+			#pragma vertex shadowVert
+			#pragma fragment shadowFrag
+			#pragma target 3.5
+			#pragma shader_feature_local _MS_USE_VAT
+			#pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
+			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+
+			float3 _LightDirection;
+			float3 _LightPosition;
+
+			struct A { float4 pos : POSITION; float3 normal : NORMAL; uint vid : SV_VertexID; };
+			struct V { float4 pos : SV_POSITION; };
+
+			V shadowVert(A v) {
+				V o;
+				float3 posWS = TransformObjectToWorld(AnimatedPosition(v.pos.xyz, v.vid));
+				float3 normalWS = TransformObjectToWorldNormal(v.normal);
+				#if defined(_CASTING_PUNCTUAL_LIGHT_SHADOW)
+					float3 lightDir = normalize(_LightPosition - posWS);
+				#else
+					float3 lightDir = _LightDirection;
+				#endif
+				float4 cs = TransformWorldToHClip(ApplyShadowBias(posWS, normalWS, lightDir));
+				#if UNITY_REVERSED_Z
+					cs.z = min(cs.z, UNITY_NEAR_CLIP_VALUE);
+				#else
+					cs.z = max(cs.z, UNITY_NEAR_CLIP_VALUE);
+				#endif
+				o.pos = cs;
+				return o;
+			}
+
+			half4 shadowFrag(V i) : SV_Target { return 0; }
 			ENDHLSL
 		}
 	}

@@ -14,169 +14,190 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.LevelDatabase
   Levels:
   - DisplayName: Downtown
+    Mode: 0
     SceneName: S_Diego_City001
-    Goal: 180
-    TimeLimit: 200
+    Goal: 210
+    TimeLimit: 160
     Bots: 2
     BotSkill: 0.25
     BotStartLevel: 1
     CoinReward: 40
   - DisplayName: Back Alley
+    Mode: 0
     SceneName: S_Adria_Alley3
-    Goal: 160
-    TimeLimit: 200
+    Goal: 180
+    TimeLimit: 160
     Bots: 3
     BotSkill: 0.3
     BotStartLevel: 1
     CoinReward: 50
   - DisplayName: Taco Town
+    Mode: 2
     SceneName: S_Nacho_Restaurant
-    Goal: 160
-    TimeLimit: 220
+    Goal: 180
+    TimeLimit: 180
     Bots: 3
     BotSkill: 0.35
     BotStartLevel: 1
     CoinReward: 50
   - DisplayName: UFO Square
+    Mode: 0
     SceneName: S_Aleksandr_UFO_NEW
-    Goal: 200
-    TimeLimit: 220
+    Goal: 230
+    TimeLimit: 180
     Bots: 3
     BotSkill: 0.4
     BotStartLevel: 1
     CoinReward: 60
   - DisplayName: Riverside
+    Mode: 1
     SceneName: S_Adria_Casual
-    Goal: 200
-    TimeLimit: 240
+    Goal: 230
+    TimeLimit: 190
     Bots: 4
     BotSkill: 0.4
     BotStartLevel: 1
     CoinReward: 60
   - DisplayName: Main Street
+    Mode: 0
     SceneName: M_FTUE_01
-    Goal: 250
-    TimeLimit: 240
+    Goal: 290
+    TimeLimit: 190
     Bots: 4
     BotSkill: 0.45
     BotStartLevel: 1
     CoinReward: 70
   - DisplayName: Restaurant Row
+    Mode: 0
     SceneName: City_Rebalanced_01
-    Goal: 130
-    TimeLimit: 260
+    Goal: 150
+    TimeLimit: 210
     Bots: 4
     BotSkill: 0.45
     BotStartLevel: 1
     CoinReward: 70
   - DisplayName: Demo Day
+    Mode: 2
     SceneName: M_DemoDay
-    Goal: 180
-    TimeLimit: 260
+    Goal: 210
+    TimeLimit: 210
     Bots: 5
     BotSkill: 0.5
     BotStartLevel: 2
     CoinReward: 80
   - DisplayName: Vroom Service
+    Mode: 0
     SceneName: M_VroomService
-    Goal: 270
-    TimeLimit: 280
+    Goal: 310
+    TimeLimit: 220
     Bots: 5
     BotSkill: 0.5
     BotStartLevel: 2
     CoinReward: 80
   - DisplayName: Little Venice
+    Mode: 1
     SceneName: M_LittleVenice
-    Goal: 220
-    TimeLimit: 280
+    Goal: 250
+    TimeLimit: 220
     Bots: 5
     BotSkill: 0.55
     BotStartLevel: 2
     CoinReward: 90
   - DisplayName: Beach Please
+    Mode: 0
     SceneName: M_BeachPlease
-    Goal: 430
-    TimeLimit: 300
+    Goal: 490
+    TimeLimit: 240
     Bots: 5
     BotSkill: 0.55
     BotStartLevel: 2
     CoinReward: 90
   - DisplayName: The Archives
+    Mode: 0
     SceneName: M_Eduardo_Medium01
-    Goal: 230
-    TimeLimit: 300
+    Goal: 260
+    TimeLimit: 240
     Bots: 5
     BotSkill: 0.6
     BotStartLevel: 2
     CoinReward: 100
   - DisplayName: Traffic Jam
+    Mode: 2
     SceneName: M_Aleksandr_City
-    Goal: 310
-    TimeLimit: 300
+    Goal: 360
+    TimeLimit: 240
     Bots: 6
     BotSkill: 0.6
     BotStartLevel: 2
     CoinReward: 100
   - DisplayName: Lawn & Order
+    Mode: 0
     SceneName: M_Lawn&Order
-    Goal: 470
-    TimeLimit: 320
+    Goal: 540
+    TimeLimit: 260
     Bots: 6
     BotSkill: 0.65
     BotStartLevel: 2
     CoinReward: 110
   - DisplayName: Suburbs
+    Mode: 1
     SceneName: Residental_Area
-    Goal: 140
-    TimeLimit: 320
+    Goal: 160
+    TimeLimit: 260
     Bots: 6
     BotSkill: 0.65
     BotStartLevel: 3
     CoinReward: 110
   - DisplayName: Sandwiched
+    Mode: 0
     SceneName: S_Sandwiched
-    Goal: 500
-    TimeLimit: 320
+    Goal: 580
+    TimeLimit: 260
     Bots: 6
     BotSkill: 0.7
     BotStartLevel: 3
     CoinReward: 120
   - DisplayName: Big Downtown
+    Mode: 0
     SceneName: M_Diego_City
-    Goal: 200
-    TimeLimit: 340
+    Goal: 230
+    TimeLimit: 270
     Bots: 6
     BotSkill: 0.7
     BotStartLevel: 3
     CoinReward: 120
   - DisplayName: Pyramid Scheme
+    Mode: 2
     SceneName: S_PyramidScheme
-    Goal: 270
-    TimeLimit: 340
+    Goal: 310
+    TimeLimit: 270
     Bots: 7
     BotSkill: 0.75
     BotStartLevel: 3
     CoinReward: 130
   - DisplayName: City Islands
+    Mode: 0
     SceneName: L_Aleksandr_City_Islands
-    Goal: 180
-    TimeLimit: 360
+    Goal: 210
+    TimeLimit: 290
     Bots: 7
     BotSkill: 0.75
     BotStartLevel: 3
     CoinReward: 130
   - DisplayName: Kaiju Attack
+    Mode: 1
     SceneName: L_Adria_Kaiju
-    Goal: 400
-    TimeLimit: 360
+    Goal: 460
+    TimeLimit: 290
     Bots: 7
     BotSkill: 0.8
     BotStartLevel: 3
     CoinReward: 150
   - DisplayName: Metropolis
+    Mode: 0
     SceneName: City_Rebalanced_02
-    Goal: 140
-    TimeLimit: 300
+    Goal: 160
+    TimeLimit: 240
     Bots: 7
     BotSkill: 0.9
     BotStartLevel: 4

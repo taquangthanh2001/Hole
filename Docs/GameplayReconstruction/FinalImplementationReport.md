@@ -33,3 +33,21 @@ See ValidationChecklist.md: compile, Level 1/2 play with autopilot and captures,
 1. Open `Assets/_Game/Scenes/Game.unity`, press Play.
 2. Pick a level on the Home screen, press PLAY. Drag anywhere to move (WASD/arrows also work in the Editor).
 3. Dev tools: `Tools/Hole Dev/*` (autopilot, 3x time, captures), `Tools/Hole Game/Unlock All Levels`.
+
+## Upgrade pass (2026-10-26): fun, juice, looks, meta, modes
+
+### Done
+- Balance: goals = original x1.15, time limits = original x0.8 (a full-time autopilot run on Back Alley ate 309/313 objects: the map, not the clock, was the limit, so the doubled timer only made wins come early). Stars (1-3) reward finishing with time left.
+- Modes (`LevelDef.Mode`, default rotation `LevelDef.DefaultModeFor`): every 5th level is **Battle** (be #1 when time runs out), the 3rd of each block is **Solo** (no bots, eat 60% of the city).
+- Live leaderboard in the HUD (top 4 + your rank), "30 SECONDS LEFT!", timer throb in the last 10 s, goal banner fades after 4 s.
+- Juice: haptics (`Haptics`, Android VibrationEffect, toggle on Home), camera shake (big swallows, kills, being eaten), particle bursts/rings (`Fx`), combo bonus (+5 per 10 chained swallows).
+- Power-ups (`PowerUps`): Speed, Magnet, Size Up, +10 s, respawning on the map; ~5% of small props are golden (x5 score, sparkles).
+- Looks: main-light shadows in `Hole/Master Shader` (ShadowCaster pass + toon-tinted receive; map renderers get casting turned on at load), animated swirl inside holes and a glint running around the rim, camera 13% further out.
+- Meta (`Meta`): coin shop with 11 rim skins (Rainbow cycles) and 3 upgrades (Start Size, Speed, Extra Time), daily reward (7-day streak), result screen with stars, coin count-up and rays.
+- Runtime UI is built in code (`UIKit`) from `Resources/GameArt` (Tools/Hole Game/Setup Game Art), so the Game scene did not need rebuilding.
+
+### Tested (Editor, autopilot)
+Home + daily reward + shop (both tabs), Classic L2 (loss 128/240 before the rebalance), Battle L5 (finished #2), Solo L3 (3-star win), shadows visible on props/cars/people. No console errors.
+
+### Not verified
+Haptics on a real device, performance of 2048 shadow map on low-end phones, the new goals across all 21 levels (only L2/L3/L5 played).

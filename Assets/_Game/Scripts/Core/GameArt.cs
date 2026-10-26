@@ -1,0 +1,58 @@
+using TMPro;
+using UnityEngine;
+
+namespace HoleGame
+{
+    /// <summary>
+    /// Art used by UI and effects that are built at runtime (shop, leaderboard, power-ups, result stars).
+    /// Lives in Resources/GameArt; filled by Tools/Hole Game/Setup Game Art.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Hole Game/Game Art")]
+    public class GameArt : ScriptableObject
+    {
+        public TMP_FontAsset Font;
+        [Header("Panels & buttons")]
+        public Sprite Pill;          // dark rounded 9-slice (HUD element)
+        public Sprite Panel;         // blue panel
+        public Sprite ButtonGreen;
+        public Sprite ButtonBlue;
+        public Sprite ButtonRed;
+        public Sprite Circle;
+        [Header("Icons")]
+        public Sprite Coin;
+        public Sprite CoinBig;
+        public Sprite Star;
+        public Sprite StarEmpty;
+        public Sprite Shop;
+        public Sprite Lock;
+        public Sprite Close;
+        public Sprite Check;
+        public Sprite Gift;
+        public Sprite[] Medals = new Sprite[3]; // gold, silver, bronze
+        [Header("Power-ups")]
+        public Sprite PowerSpeed;
+        public Sprite PowerGrow;
+        public Sprite PowerMagnet;
+        public Sprite PowerTime;
+        [Header("Effects")]
+        public Sprite Glow;
+        public Sprite GlowRays;
+        public Sprite RingGlow;
+        public Material ParticleMaterial;
+
+        static GameArt s_instance;
+        public static GameArt I
+        {
+            get
+            {
+                if (!s_instance) s_instance = Resources.Load<GameArt>("GameArt");
+                if (!s_instance)
+                {
+                    Debug.LogWarning("[GameArt] Resources/GameArt missing - run Tools/Hole Game/Setup Game Art");
+                    s_instance = CreateInstance<GameArt>();
+                }
+                return s_instance;
+            }
+        }
+    }
+}

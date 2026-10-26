@@ -25,7 +25,6 @@ namespace HoleGame
         readonly List<Edible> m_falling = new List<Edible>();
         readonly Dictionary<Hole, float> m_respawnAt = new Dictionary<Hole, float>();
 
-        public static readonly Color PlayerColor = new Color(0.16f, 0.55f, 1f);
         static readonly Color[] BotColors =
         {
             new Color(1f, 0.78f, 0.1f), new Color(0.62f, 0.3f, 1f), new Color(0.15f, 0.85f, 0.45f),
@@ -53,7 +52,8 @@ namespace HoleGame
             rb.isKinematic = true;
             var hole = go.AddComponent<Hole>();
             hole.IsPlayer = isPlayer;
-            hole.Color = isPlayer ? PlayerColor : BotColors[index % BotColors.Length];
+            // The player's rim is the equipped shop skin.
+            hole.Color = isPlayer ? Meta.SkinColor(Meta.SelectedSkin, Time.time) : BotColors[index % BotColors.Length];
             hole.DisplayName = isPlayer ? "You" : BotNames[(index + UnityEngine.Random.Range(0, BotNames.Length)) % BotNames.Length];
             var visual = go.AddComponent<HoleVisual>();
             visual.Build(hole.Color, m_maskShader, m_interiorShader, m_rimShader);

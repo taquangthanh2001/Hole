@@ -30,6 +30,7 @@ namespace HoleGame.EditorTools
             SetupPipeline();
             var levels = SetupLevels(true);
             SetupCharacterAnimations();
+            SetupGameArt();
             BuildScene(levels);
             SetupBuildSettings(levels);
             AssetDatabase.SaveAssets();
@@ -61,13 +62,79 @@ namespace HoleGame.EditorTools
             Debug.Log($"[GameSetup] character animations: idle={set.Idle.Length} dance={set.Dance.Length} walk={set.Walk.Length} run={set.Run.Length} fall={set.Fall.Length}");
         }
 
+        /// <summary>Resources/GameArt: sprites, font and particle material for the UI and effects built at runtime.</summary>
+        [MenuItem("Tools/Hole Game/Setup Game Art")]
+        public static void SetupGameArt()
+        {
+            const string path = Root + "/Resources/GameArt.asset";
+            const string matPath = Root + "/Resources/FxParticle.mat";
+            EnsureFolder(Root + "/Resources");
+            var art = AssetDatabase.LoadAssetAtPath<GameArt>(path);
+            if (!art)
+            {
+                art = ScriptableObject.CreateInstance<GameArt>();
+                AssetDatabase.CreateAsset(art, path);
+            }
+            art.Font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset") ?? TMP_Settings.defaultFontAsset;
+            art.Pill = LoadSprite("Assets/Sprite/panel_hud_element_9s.asset");
+            art.Panel = LoadSprite("Assets/Sprite/Panel.asset");
+            art.ButtonGreen = LoadSprite("Assets/Sprite/button_rectangle_thick_green.asset") ?? LoadSprite("Assets/Sprite/button_green.asset");
+            art.ButtonBlue = LoadSprite("Assets/Sprite/button_blue_small_9s.asset");
+            art.ButtonRed = LoadSprite("Assets/Sprite/button_rectangle_thick_red.asset");
+            art.Circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+            art.Coin = LoadSprite("Assets/Sprite/Currency_Icon_Coins.asset");
+            art.CoinBig = LoadSprite("Assets/Sprite/Currency_Icon_Coins_Big.asset") ?? art.Coin;
+            art.Star = LoadSprite("Assets/Sprite/star.asset");
+            art.StarEmpty = LoadSprite("Assets/Sprite/star_empty.asset");
+            art.Shop = LoadSprite("Assets/Sprite/Icon_Store.asset");
+            art.Lock = LoadSprite("Assets/Sprite/Icon_Lock.asset");
+            art.Close = LoadSprite("Assets/Sprite/close_button_red.asset") ?? LoadSprite("Assets/Sprite/Icon_Close.asset");
+            art.Check = LoadSprite("Assets/Sprite/Check.asset");
+            art.Gift = LoadSprite("Assets/Sprite/Gift_Box_256x256.asset");
+            art.Medals = new[] { LoadSprite("Assets/Sprite/Icon_Medal_Gold.asset"), LoadSprite("Assets/Sprite/Icon_Medal_silver.asset"), LoadSprite("Assets/Sprite/Icon_Medal_Bronze.asset") };
+            art.PowerSpeed = LoadSprite("Assets/Sprite/Icon_PowerUps_Cheats.asset");
+            art.PowerGrow = LoadSprite("Assets/Sprite/tutorial_arrow_cf.asset");
+            art.PowerMagnet = LoadSprite("Assets/Sprite/daily_mission_icon_size.asset");
+            art.PowerTime = LoadSprite("Assets/Sprite/Icon_Clock.asset");
+            art.Glow = LoadSprite("Assets/Sprite/Glow.asset");
+            art.GlowRays = LoadSprite("Assets/Sprite/GlowRays.asset");
+            art.RingGlow = LoadSprite("Assets/Sprite/Hole_CircleGlow.asset");
+
+            // Additive soft star for every particle burst.
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
+            if (!mat)
+            {
+                mat = new Material(Shader.Find("Universal Render Pipeline/Particles/Unlit"));
+                AssetDatabase.CreateAsset(mat, matPath);
+            }
+            var star = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Texture2D/fx_star_white.png");
+            mat.SetTexture("_BaseMap", star);
+            mat.SetColor("_BaseColor", Color.white);
+            mat.SetFloat("_Surface", 1f);   // transparent
+            mat.SetFloat("_Blend", 2f);     // additive
+            mat.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            mat.SetFloat("_DstBlend", (float)BlendMode.One);
+            mat.SetFloat("_ZWrite", 0f);
+            mat.SetFloat("_ColorMode", 0f);
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            mat.EnableKeyword("_BLENDMODE_ADD");
+            mat.renderQueue = (int)RenderQueue.Transparent;
+            art.ParticleMaterial = mat;
+
+            EditorUtility.SetDirty(mat);
+            EditorUtility.SetDirty(art);
+            AssetDatabase.SaveAssets();
+            Debug.Log("[GameSetup] GameArt ready: " + path);
+        }
+
         [MenuItem("Tools/Hole Game/Reset Player Progress")]
         static void ResetProgress()
         {
-            PlayerPrefs.DeleteKey("hole.unlocked");
-            PlayerPrefs.DeleteKey("hole.coins");
+            foreach (var key in new[] { "hole.unlocked", "hole.coins", "hole.skin", "hole.skins.owned", "hole.daily.last", "hole.daily.streak" })
+                PlayerPrefs.DeleteKey(key);
+            foreach (Meta.Upgrade u in System.Enum.GetValues(typeof(Meta.Upgrade))) PlayerPrefs.DeleteKey("hole.upgrade." + u);
             PlayerPrefs.Save();
-            Debug.Log("[GameSetup] Progress reset: back to level 1, 0 coins.");
+            Debug.Log("[GameSetup] Progress reset: back to level 1, 0 coins, no skins/upgrades, daily reward available.");
         }
 
         const string EndlessMenu = "Tools/Hole Game/Test Mode (No Timer, Never Ends)";
@@ -152,11 +219,16 @@ namespace HoleGame.EditorTools
             pipeline.supportsHDR = false;
             pipeline.msaaSampleCount = 2;
             pipeline.renderScale = 1f;
-            pipeline.shadowDistance = 40f;
+            pipeline.shadowDistance = 60f; // FollowCamera retunes it to the zoom at runtime
+            pipeline.shadowCascadeCount = 1;
             pipeline.supportsCameraDepthTexture = false;
             pipeline.supportsCameraOpaqueTexture = false;
             var so = new SerializedObject(pipeline);
-            so.FindProperty("m_MainLightShadowsSupported").boolValue = false;
+            // Main light shadows: the map shader casts/receives them (toon tinted), one cascade, soft low.
+            so.FindProperty("m_MainLightShadowsSupported").boolValue = true;
+            so.FindProperty("m_MainLightShadowmapResolution").intValue = 2048;
+            so.FindProperty("m_SoftShadowsSupported").boolValue = true;
+            so.FindProperty("m_SoftShadowQuality").intValue = 1;
             so.FindProperty("m_AdditionalLightsRenderingMode").intValue = 0;
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(pipeline);
@@ -216,27 +288,27 @@ namespace HoleGame.EditorTools
         static readonly L[] DefaultLevels =
         {
             //     scene                       name              goal  time bots skill botLvl coins   (goal = score: +1..3 per object, +10/+20 per kill)
-            new L("S_Diego_City001",          "Downtown",        180, 200, 2, 0.25f, 1,  40),
-            new L("S_Adria_Alley3",           "Back Alley",       160, 200, 3, 0.30f, 1,  50),
-            new L("S_Nacho_Restaurant",       "Taco Town",        160, 220, 3, 0.35f, 1,  50),
-            new L("S_Aleksandr_UFO_NEW",      "UFO Square",      200, 220, 3, 0.40f, 1,  60),
-            new L("S_Adria_Casual",           "Riverside",       200, 240, 4, 0.40f, 1,  60),
-            new L("M_FTUE_01",                "Main Street",     250, 240, 4, 0.45f, 1,  70),
-            new L("City_Rebalanced_01",       "Restaurant Row",   130, 260, 4, 0.45f, 1,  70),
-            new L("M_DemoDay",                "Demo Day",        180, 260, 5, 0.50f, 2,  80),
-            new L("M_VroomService",           "Vroom Service",   270, 280, 5, 0.50f, 2,  80),
-            new L("M_LittleVenice",           "Little Venice",   220, 280, 5, 0.55f, 2,  90),
-            new L("M_BeachPlease",            "Beach Please",    430, 300, 5, 0.55f, 2,  90),
-            new L("M_Eduardo_Medium01",       "The Archives",    230, 300, 5, 0.60f, 2, 100),
-            new L("M_Aleksandr_City",         "Traffic Jam",     310, 300, 6, 0.60f, 2, 100),
-            new L("M_Lawn&Order",             "Lawn & Order",    470, 320, 6, 0.65f, 2, 110),
-            new L("Residental_Area",          "Suburbs",          140, 320, 6, 0.65f, 3, 110),
-            new L("S_Sandwiched",             "Sandwiched",      500, 320, 6, 0.70f, 3, 120),
-            new L("M_Diego_City",             "Big Downtown",     200, 340, 6, 0.70f, 3, 120),
-            new L("S_PyramidScheme",          "Pyramid Scheme",  270, 340, 7, 0.75f, 3, 130),
-            new L("L_Aleksandr_City_Islands", "City Islands",    180, 360, 7, 0.75f, 3, 130),
-            new L("L_Adria_Kaiju",            "Kaiju Attack",    400, 360, 7, 0.80f, 3, 150),
-            new L("City_Rebalanced_02",       "Metropolis",        140, 300, 7, 0.90f, 4, 200),
+            new L("S_Diego_City001",          "Downtown",          210, 160, 2, 0.25f, 1,  40),
+            new L("S_Adria_Alley3",           "Back Alley",         180, 160, 3, 0.30f, 1,  50),
+            new L("S_Nacho_Restaurant",       "Taco Town",          180, 180, 3, 0.35f, 1,  50),
+            new L("S_Aleksandr_UFO_NEW",      "UFO Square",        230, 180, 3, 0.40f, 1,  60),
+            new L("S_Adria_Casual",           "Riverside",         230, 190, 4, 0.40f, 1,  60),
+            new L("M_FTUE_01",                "Main Street",       290, 190, 4, 0.45f, 1,  70),
+            new L("City_Rebalanced_01",       "Restaurant Row",     150, 210, 4, 0.45f, 1,  70),
+            new L("M_DemoDay",                "Demo Day",          210, 210, 5, 0.50f, 2,  80),
+            new L("M_VroomService",           "Vroom Service",     310, 220, 5, 0.50f, 2,  80),
+            new L("M_LittleVenice",           "Little Venice",     250, 220, 5, 0.55f, 2,  90),
+            new L("M_BeachPlease",            "Beach Please",      490, 240, 5, 0.55f, 2,  90),
+            new L("M_Eduardo_Medium01",       "The Archives",      260, 240, 5, 0.60f, 2, 100),
+            new L("M_Aleksandr_City",         "Traffic Jam",       360, 240, 6, 0.60f, 2, 100),
+            new L("M_Lawn&Order",             "Lawn & Order",      540, 260, 6, 0.65f, 2, 110),
+            new L("Residental_Area",          "Suburbs",            160, 260, 6, 0.65f, 3, 110),
+            new L("S_Sandwiched",             "Sandwiched",        580, 260, 6, 0.70f, 3, 120),
+            new L("M_Diego_City",             "Big Downtown",       230, 270, 6, 0.70f, 3, 120),
+            new L("S_PyramidScheme",          "Pyramid Scheme",    310, 270, 7, 0.75f, 3, 130),
+            new L("L_Aleksandr_City_Islands", "City Islands",      210, 290, 7, 0.75f, 3, 130),
+            new L("L_Adria_Kaiju",            "Kaiju Attack",      460, 290, 7, 0.80f, 3, 150),
+            new L("City_Rebalanced_02",       "Metropolis",          160, 240, 7, 0.90f, 4, 200),
         };
 
         [MenuItem("Tools/Hole Game/Reset Level Database")]
@@ -256,9 +328,9 @@ namespace HoleGame.EditorTools
             {
                 // Levels made with the Level Designer are not in the table: keep them (appended at the end).
                 var custom = (db.Levels ?? new List<LevelDef>()).Where(l => DefaultLevels.All(d => d.Scene != l.SceneName) && FindScene(l.SceneName) != null).ToList();
-                db.Levels = DefaultLevels.Where(l => FindScene(l.Scene) != null).Select(l => new LevelDef
+                db.Levels = DefaultLevels.Where(l => FindScene(l.Scene) != null).Select((l, i) => new LevelDef
                 {
-                    SceneName = l.Scene, DisplayName = l.Name, Goal = l.Goal, TimeLimit = l.Time,
+                    SceneName = l.Scene, DisplayName = l.Name, Mode = LevelDef.DefaultModeFor(i), Goal = l.Goal, TimeLimit = l.Time,
                     Bots = l.Bots, BotSkill = l.Skill, BotStartLevel = l.BotLevel, CoinReward = l.Coins,
                 }).ToList();
                 db.Levels.AddRange(custom);

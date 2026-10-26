@@ -21,8 +21,8 @@ namespace HoleGame
         [SerializeField] TMP_Text m_respawnText;
         [SerializeField] Image m_timerIcon;
         [SerializeField] RectTransform m_scoreReflection;
-        [Header("Goal hint (reference video: big in the middle first, then docked under the score bar)")]
-        [SerializeField] float m_hintIntroSeconds = 8f;
+        [Header("Goal hint: big in the middle first, then fades so it does not cover the play area")]
+        [SerializeField] float m_hintIntroSeconds = 4f;
         [SerializeField] float m_hintIntroDrop = 330f;
         [SerializeField] float m_hintIntroScale = 1.05f;
         [Header("Kill streak skull row")]
@@ -48,7 +48,7 @@ namespace HoleGame
             }
         }
 
-        public void Begin(string levelName, int goal)
+        public void Begin(string levelName, int goal, string goalHint = null)
         {
             m_levelText.text = levelName.ToUpperInvariant();
             m_displayScore = 0;
@@ -60,10 +60,11 @@ namespace HoleGame
             m_bannerText.gameObject.SetActive(false);
             m_respawnText.gameObject.SetActive(false);
             if (m_skullRow) m_skullRow.gameObject.SetActive(false);
-            ShowGoalHint($"<color=#7CFF4F>Eat everything</color> until you get <color=#7CFF4F>{goal} points</color>!");
+            ClearBoosts();
+            ShowGoalHint(goalHint ?? $"<color=#7CFF4F>Eat everything</color> until you get <color=#7CFF4F>{goal} points</color>!");
         }
 
-        /// <summary>Goal reminder: shown big for a few seconds, then stays docked under the score bar all match.</summary>
+        /// <summary>Goal reminder: shown big for a few seconds, then fades out (the score bar keeps showing the goal).</summary>
         public void ShowGoalHint(string text)
         {
             m_hintText.text = text;
@@ -81,16 +82,19 @@ namespace HoleGame
             rt.anchoredPosition = intro;
             rt.localScale = Vector3.one * m_hintIntroScale;
             yield return new WaitForSeconds(m_hintIntroSeconds);
-            const float move = 0.35f;
+            // Fly up into the score bar while fading: the bar itself shows the goal from then on.
+            const float move = 0.45f;
             for (float t = 0; t < move; t += Time.deltaTime)
             {
                 float k = Mathf.SmoothStep(0f, 1f, t / move);
-                rt.anchoredPosition = Vector2.Lerp(intro, m_hintDocked, k);
-                rt.localScale = Vector3.one * Mathf.Lerp(m_hintIntroScale, 0.85f, k);
+                rt.anchoredPosition = Vector2.Lerp(intro, m_hintDocked + Vector2.up * 120f, k);
+                rt.localScale = Vector3.one * Mathf.Lerp(m_hintIntroScale, 0.5f, k);
+                m_hint.alpha = 1f - k;
                 yield return null;
             }
+            m_hint.gameObject.SetActive(false);
             rt.anchoredPosition = m_hintDocked;
-            rt.localScale = Vector3.one * 0.85f;
+            rt.localScale = Vector3.one;
         }
 
         public void SetTime(float seconds)
@@ -100,6 +104,9 @@ namespace HoleGame
             m_timerText.text = $"{s / 60:00}:{s % 60:00}";
             var c = s <= 10 ? new Color(1f, 0.35f, 0.3f) : Color.white;
             m_timerText.color = c;
+            // Last 10 seconds: the timer throbs once per second.
+            float beat = s <= 10 && seconds > 0f ? Mathf.Pow(Mathf.Repeat(seconds, 1f), 4f) : 0f;
+            m_timerText.transform.localScale = Vector3.one * (1f + beat * 0.3f);
             if (m_timerIcon)
             {
                 m_timerIcon.color = s <= 10 ? c : new Color(0.3f, 0.95f, 0.15f);
@@ -119,7 +126,21 @@ namespace HoleGame
         {
             m_displayScore = instant ? score : Mathf.Lerp(m_displayScore, score, Time.deltaTime * 8f);
             if (Mathf.Abs(m_displayScore - score) < 0.5f) m_displayScore = score;
-            float progress = Mathf.Clamp01(m_displayScore / Mathf.Max(1, goal));
+            SetProgress(m_displayScore / Mathf.Max(1, goal), $"{Mathf.RoundToInt(m_displayScore)}/{goal}");
+        }
+
+        /// <summary>Battle mode: the bar shows the player's score against the leader (or the runner-up when leading).</summary>
+        public void SetBattle(int rank, int score, int rivalScore)
+        {
+            m_displayScore = Mathf.Lerp(m_displayScore, score, Time.deltaTime * 8f);
+            float progress = rank == 1 ? 1f : m_displayScore / Mathf.Max(1f, rivalScore);
+            string color = rank == 1 ? "#FFD84A" : "#FFFFFF";
+            SetProgress(progress, $"<color={color}>#{rank}</color>  {Mathf.RoundToInt(m_displayScore)}");
+        }
+
+        public void SetProgress(float progress, string text)
+        {
+            progress = Mathf.Clamp01(progress);
             m_scoreFill.rectTransform.anchorMax = new Vector2(progress, 1f);
             m_scoreFill.rectTransform.offsetMax = new Vector2(-5f, -5f);
             m_scoreFill.gameObject.SetActive(progress > 0.005f);
@@ -129,7 +150,52 @@ namespace HoleGame
                 m_scoreReflection.anchorMax = new Vector2(progress, 1f);
                 m_scoreReflection.offsetMax = new Vector2(-7f, -7f);
             }
-            m_scoreText.text = $"{Mathf.RoundToInt(m_displayScore)}/{goal}";
+            m_scoreText.text = text;
+        }
+
+        // ---------------------------------------------------------------- active boosts (icons with a draining ring)
+
+        class BoostIcon { public GameObject Root; public Image Ring; }
+        readonly Dictionary<PowerType, BoostIcon> m_boosts = new Dictionary<PowerType, BoostIcon>();
+        RectTransform m_boostRow;
+
+        public void SetBoost(PowerType type, float remaining01)
+        {
+            if (!m_boosts.TryGetValue(type, out var b))
+            {
+                if (!m_boostRow)
+                {
+                    m_boostRow = UIKit.Rect("Boosts", transform, new Vector2(0f, 1f), new Vector2(70f, -300f), new Vector2(100f, 100f));
+                    m_boostRow.pivot = new Vector2(0.5f, 1f);
+                }
+                var root = UIKit.Rect(type.ToString(), m_boostRow, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(92f, 92f));
+                UIKit.Image("Bg", root, GameArt.I.Circle, new Color(0.1f, 0.07f, 0.22f, 0.85f), Vector2.zero, new Vector2(92f, 92f));
+                var ring = UIKit.Image("Ring", root, GameArt.I.Circle, PowerUps.TypeColors[(int)type], Vector2.zero, new Vector2(92f, 92f));
+                ring.type = Image.Type.Filled;
+                ring.fillMethod = Image.FillMethod.Radial360;
+                ring.fillOrigin = (int)Image.Origin360.Top;
+                UIKit.Image("Inner", root, GameArt.I.Circle, new Color(0.1f, 0.07f, 0.22f, 1f), Vector2.zero, new Vector2(74f, 74f));
+                UIKit.Image("Icon", root, PowerUps.IconFor(type), Color.white, Vector2.zero, new Vector2(56f, 56f));
+                b = new BoostIcon { Root = root.gameObject, Ring = ring };
+                m_boosts[type] = b;
+            }
+            bool on = remaining01 > 0f;
+            b.Root.SetActive(on);
+            if (!on) return;
+            b.Ring.fillAmount = remaining01;
+            // Stack the active icons vertically.
+            float y = 0f;
+            foreach (var kv in m_boosts)
+            {
+                if (!kv.Value.Root.activeSelf) continue;
+                ((RectTransform)kv.Value.Root.transform).anchoredPosition = new Vector2(0f, -y - 46f);
+                y += 100f;
+            }
+        }
+
+        void ClearBoosts()
+        {
+            foreach (var kv in m_boosts) kv.Value.Root.SetActive(false);
         }
 
         public void ShowHint(string text, float duration)

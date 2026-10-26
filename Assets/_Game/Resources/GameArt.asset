@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0604996f325777e4ab81f0df2c9b536a, type: 3}
+  m_Name: GameArt
+  m_EditorClassIdentifier: Assembly-CSharp::HoleGame.GameArt
+  Font: {fileID: 11400000, guid: 30f4507f508081f4682600ffa7d060d4, type: 2}
+  Pill: {fileID: 21300000, guid: ed407724cbb635c4d981e23a477cebc3, type: 2}
+  Panel: {fileID: 21300000, guid: 2a6ca76ba929e67429bbcb89a8600b59, type: 2}
+  ButtonGreen: {fileID: 21300000, guid: 6c72b45b81e5c5242873e6ea765904bd, type: 2}
+  ButtonBlue: {fileID: 21300000, guid: 8fbf7ba6e3fc59649bd9fe7953ca1f36, type: 2}
+  ButtonRed: {fileID: 21300000, guid: 2ed88c10d6dbbde4d833c59c991fabbd, type: 2}
+  Circle: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  Coin: {fileID: 21300000, guid: e8b4740038256bd489563c59d2cdfeab, type: 2}
+  CoinBig: {fileID: 21300000, guid: d64f033dec5bcb5499d3e23ce9cda673, type: 2}
+  Star: {fileID: 21300000, guid: d813acf4ff570a04c9bc5334dcde1c90, type: 2}
+  StarEmpty: {fileID: 21300000, guid: 21d4790ca80a07245a6521448a2d22d1, type: 2}
+  Shop: {fileID: 21300000, guid: 213c18b24df175c4498f9399e66e6a2b, type: 2}
+  Lock: {fileID: 21300000, guid: 4852469c04f4e4c42a591b957113db3b, type: 2}
+  Close: {fileID: 21300000, guid: 25b235ea6025df04ab436cf328dac3ee, type: 2}
+  Check: {fileID: 21300000, guid: 73b27a018023205478b22838d233349b, type: 2}
+  Gift: {fileID: 21300000, guid: 3db57f982ce3ab24ab4424dced2bdbc4, type: 2}
+  Medals:
+  - {fileID: 21300000, guid: 27ebdcf2a733f604db7c005633a31d77, type: 2}
+  - {fileID: 21300000, guid: 06c1fc22c5a429a4d9e6d90d4f69b05f, type: 2}
+  - {fileID: 21300000, guid: ca0da03261ec0994ab58b9b22eb28ea3, type: 2}
+  PowerSpeed: {fileID: 21300000, guid: e2392415cec357e45a222e0b2a6cda8f, type: 2}
+  PowerGrow: {fileID: 21300000, guid: 0bfe1354303edbb48aee64721e192c90, type: 2}
+  PowerMagnet: {fileID: 21300000, guid: cc87a62e80c745e4ea094b8e00436554, type: 2}
+  PowerTime: {fileID: 21300000, guid: 9ff2f44c8edb62541b266c00fb37e629, type: 2}
+  Glow: {fileID: 21300000, guid: b64adeecfa8ac1a458ef36fc9ffcbfa9, type: 2}
+  GlowRays: {fileID: 21300000, guid: 56ef50b3b574e3d48852e654f4e136e8, type: 2}
+  RingGlow: {fileID: 21300000, guid: 2235eaf6ccc4fb2489a66ef02ff2e259, type: 2}
+  ParticleMaterial: {fileID: 2100000, guid: 092b4efc6b33c8343926b45f19cebc50, type: 2}

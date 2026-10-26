@@ -29,14 +29,12 @@ namespace HoleGame
         [SerializeField] Material[] m_vatMaterials;
 
         const string KeyUnlocked = "hole.unlocked";
-        const string KeyCoins = "hole.coins";
         /// <summary>Test mode: no timer, reaching the goal does not end the match (toggled from Tools/Hole Game).</summary>
         public const string KeyEndless = "hole.endless";
 
         State m_state = State.Boot;
         int m_selected;
         int m_unlocked;
-        int m_coins;
         int m_loadedLevel = -1;
         Scene m_mapScene;
         MapRuntime m_map;
@@ -45,7 +43,18 @@ namespace HoleGame
         float m_timeLeft;
         bool m_almostShown, m_halfwayShown;
         bool m_endless, m_goalShown;
+        bool m_warn30Shown;
         float m_orbitAngle;
+        LevelMode m_mode;
+        float m_matchTime;
+        // Combo: swallows chained within ComboWindow seconds of each other.
+        int m_combo;
+        float m_lastSwallowTime;
+        const float ComboWindow = 0.75f;
+        const int ComboStep = 10, ComboBonus = 5;
+
+        LiveLeaderboard m_leaderboard;
+        PowerUps m_powerUps;
 
         public static GameManager Instance { get; private set; }
         static AudioManager Sfx => AudioManager.Instance;
@@ -68,8 +77,14 @@ namespace HoleGame
             Input.multiTouchEnabled = false;
             GameLayers.ConfigureCollisionMatrix();
             m_unlocked = Mathf.Clamp(PlayerPrefs.GetInt(KeyUnlocked, 0), 0, m_levels.Levels.Count - 1);
-            m_coins = PlayerPrefs.GetInt(KeyCoins, 0);
             m_selected = m_unlocked;
+
+            // Runtime-built additions: live ranking in the HUD, power-ups, shop / daily reward on Home.
+            m_leaderboard = LiveLeaderboard.Create(m_hudRoot.transform);
+            m_powerUps = new GameObject("PowerUps").AddComponent<PowerUps>();
+            m_powerUps.Collected += OnPowerUp;
+            HomeExtras.Attach(m_home, m_home.transform.parent);
+            Meta.Changed += () => { if (m_state == State.Home) RefreshHome(); };
 
             m_home.OnPlay += () => { Sfx?.Click(); StartCoroutine(PlayRoutine(m_selected)); };
             m_home.OnSound += () => { if (Sfx) { Sfx.Muted = !Sfx.Muted; Sfx.Click(); } RefreshHome(); };
@@ -125,8 +140,15 @@ namespace HoleGame
         void RefreshHome()
         {
             var def = m_levels.Levels[m_selected];
-            m_home.Show(m_selected, m_unlocked, m_levels.Levels.Count, def.DisplayName, m_coins, !(Sfx && Sfx.Muted));
+            m_home.Show(m_selected, m_unlocked, m_levels.Levels.Count, ModeLabel(def.Mode) + def.DisplayName, Meta.Coins, !(Sfx && Sfx.Muted));
         }
+
+        static string ModeLabel(LevelMode mode) => mode switch
+        {
+            LevelMode.Battle => "<color=#FF6B6B>BATTLE</color>  ",
+            LevelMode.Solo => "<color=#7CFF4F>SOLO</color>  ",
+            _ => "",
+        };
 
         IEnumerator PlayRoutine(int index)
         {
@@ -138,20 +160,43 @@ namespace HoleGame
                 yield return LoadLevelMap(index);
 
             m_def = m_levels.Levels[index];
-            m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.Min(m_def.Goal, Mathf.RoundToInt(m_map.TotalScore * 0.7f / 10f) * 10));
-            m_timeLeft = m_def.TimeLimit;
-            m_almostShown = m_halfwayShown = m_goalShown = false;
+            m_mode = m_def.Mode;
+            string hint = null;
+            switch (m_mode)
+            {
+                case LevelMode.Solo:
+                    // No rivals: eat a share of the whole city.
+                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.RoundToInt(m_map.TotalScore * SoloShare / 10f) * 10);
+                    hint = $"<color=#7CFF4F>Solo!</color> Eat <color=#7CFF4F>{Mathf.RoundToInt(SoloShare * 100)}%</color> of the city!";
+                    break;
+                case LevelMode.Battle:
+                    m_goal = 0;
+                    hint = "<color=#FF6B6B>Battle!</color> Be <color=#FFD84A>#1</color> when time runs out!";
+                    break;
+                default:
+                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.Min(m_def.Goal, Mathf.RoundToInt(m_map.TotalScore * 0.7f / 10f) * 10));
+                    break;
+            }
+            m_timeLeft = m_matchTime = m_def.TimeLimit + Meta.TimeBonus;
+            m_almostShown = m_halfwayShown = m_goalShown = m_warn30Shown = false;
+            m_combo = 0;
             m_endless = PlayerPrefs.GetInt(KeyEndless, 0) == 1;
 
-            var player = m_holes.SpawnHole(true, 0, 1);
+            var player = m_holes.SpawnHole(true, 0, 1 + Meta.StartSizeBonus);
+            player.SpeedMultiplier = Meta.SpeedBonus;
             player.OnAte += OnPlayerAte;
+            player.OnSwallowed += OnPlayerSwallowed;
             player.OnSizeUp += (h, lvl) =>
             {
+                if (m_state != State.Playing) return;
                 m_overlay.Popup(h.Position + Vector3.forward * h.Radius, $"Size {lvl}", new Color(1f, 0.8f, 0.3f), 1.5f);
                 h.FlashGrowth();
+                Fx.I.Ring(h.Position, h.Color, h.Radius, 32, 7f + h.Radius);
+                Haptics.Play(Haptics.Strength.Medium);
                 Sfx?.SizeUp();
             };
-            for (int i = 0; i < m_def.Bots; i++)
+            int bots = m_mode == LevelMode.Solo ? 0 : m_def.Bots;
+            for (int i = 0; i < bots; i++)
             {
                 var bot = m_holes.SpawnHole(false, i, Mathf.Max(1, m_def.BotStartLevel + Random.Range(-1, 1)));
                 bot.gameObject.AddComponent<BotBrain>().Init(bot, m_holes, Mathf.Clamp01(m_def.BotSkill + Random.Range(-0.15f, 0.15f)));
@@ -163,9 +208,11 @@ namespace HoleGame
             m_overlay.Bind(m_holes, m_camera.GetComponent<Camera>());
             m_hudRoot.SetActive(true);
             m_joystick.ResetStick();
-            m_hud.Begin($"LEVEL {index + 1}", m_goal);
+            m_hud.Begin($"LEVEL {index + 1}", m_goal, hint);
             if (m_endless) m_hud.SetTimeText("--:--"); else m_hud.SetTime(m_timeLeft);
             m_hud.SetKills(0);
+            m_leaderboard.Bind(m_mode == LevelMode.Solo ? null : m_holes);
+            m_powerUps.Begin(m_holes, m_camera.GetComponent<Camera>(), !m_endless);
 
             yield return Fade(0f);
             Sfx?.PlayMusic(true);
@@ -177,6 +224,8 @@ namespace HoleGame
         {
             yield return Fade(1f, "Loading...");
             m_overlay.Clear();
+            m_powerUps.Clear();
+            Fx.I.Clear();
             Fader.ResetAll();
             Fader.Target = null;
             m_holes.Clear();
@@ -198,9 +247,48 @@ namespace HoleGame
             SceneManager.SetActiveScene(m_mapScene);
             m_map = MapRuntime.Build(m_mapScene, m_vatMaterials);
             m_holes.Setup(m_map);
+            EnsureSunShadows();
             m_loadedLevel = index;
             yield return Resources.UnloadUnusedAssets();
             System.GC.Collect();
+        }
+
+        /// <summary>
+        /// The ripped maps ship without shadow settings: make sure one directional light casts soft shadows
+        /// (the map shader tints them, so full strength still looks soft). Creates a sun if the map has none.
+        /// </summary>
+        void EnsureSunShadows()
+        {
+            Light sun = RenderSettings.sun;
+            if (!sun)
+                foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None))
+                    if (l.type == LightType.Directional && l.isActiveAndEnabled) { sun = l; break; }
+            if (!sun)
+            {
+                var go = new GameObject("Sun");
+                SceneManager.MoveGameObjectToScene(go, m_mapScene);
+                go.transform.rotation = Quaternion.Euler(55f, -35f, 0f);
+                sun = go.AddComponent<Light>();
+                sun.type = LightType.Directional;
+                sun.intensity = 1f;
+            }
+            // The lowest quality level has shadows off; shadows are part of the look, so force them on.
+            if (QualitySettings.shadows == ShadowQuality.Disable) QualitySettings.shadows = ShadowQuality.All;
+            sun.shadows = LightShadows.Soft;
+            sun.shadowStrength = 1f;
+            sun.shadowBias = 0.6f;
+            sun.shadowNormalBias = 0.6f;
+            RenderSettings.sun = sun;
+
+            // Most ripped renderers come with casting off: props and buildings cast, flat ground pieces don't.
+            foreach (var root in m_mapScene.GetRootGameObjects())
+                foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (!(r is MeshRenderer || r is SkinnedMeshRenderer)) continue;
+                    bool flat = r.bounds.size.y < 0.25f || r.gameObject.layer == GameLayers.Ground;
+                    r.shadowCastingMode = flat ? UnityEngine.Rendering.ShadowCastingMode.Off : UnityEngine.Rendering.ShadowCastingMode.On;
+                    r.receiveShadows = true;
+                }
         }
 
         IEnumerator Fade(float target, string text = null)
@@ -233,18 +321,22 @@ namespace HoleGame
             m_joystick.ResetStick();
             var player = m_holes.Player;
             if (player) player.MoveInput = Vector2.zero;
+            int rank = m_leaderboard.PlayerRank;
+            int stars = win ? StarsFor(player) : 0;
 
             if (win) Sfx?.Win(); else Sfx?.Lose();
+            Haptics.Play(win ? Haptics.Strength.Heavy : Haptics.Strength.Medium);
             if (win)
             {
-                m_hud.ShowBanner("LEVEL COMPLETE!", 1.4f);
+                m_hud.ShowBanner(m_mode == LevelMode.Battle ? "VICTORY!" : "LEVEL COMPLETE!", 1.4f);
+                if (player) Fx.I.Ring(player.Position, player.Color, player.Radius, 48, 12f + player.Radius);
                 Time.timeScale = 0.4f;
                 yield return new WaitForSecondsRealtime(1.2f);
                 Time.timeScale = 1f;
             }
             else
             {
-                m_hud.ShowBanner("TIME'S UP!", 1.2f);
+                m_hud.ShowBanner(m_mode == LevelMode.Battle ? $"YOU FINISHED #{rank}" : "TIME'S UP!", 1.2f);
                 yield return new WaitForSecondsRealtime(1.2f);
             }
 
@@ -252,18 +344,34 @@ namespace HoleGame
             int reward = 0;
             if (win)
             {
-                reward = m_def.CoinReward + (player ? player.Kills * 10 : 0);
-                m_coins += reward;
+                // Base reward scaled by stars (1 star = 60%, 3 stars = 140%) plus kills.
+                reward = Mathf.RoundToInt(m_def.CoinReward * (0.2f + 0.4f * stars)) + (player ? player.Kills * 10 : 0);
+                Meta.Coins += reward;
                 if (m_selected == m_unlocked && m_unlocked < m_levels.Levels.Count - 1) m_unlocked++;
                 PlayerPrefs.SetInt(KeyUnlocked, m_unlocked);
-                PlayerPrefs.SetInt(KeyCoins, m_coins);
                 PlayerPrefs.Save();
             }
             m_hudRoot.SetActive(false);
+            int score = player ? player.Score : 0;
             string sub = win
-                ? $"Score {player.Score}  •  Size {player.SizeLevel}  •  Kills {player.Kills}"
-                : $"You reached {(player ? player.Score : 0)}/{m_goal} points";
-            m_result.Show(win, sub, reward);
+                ? $"Score {score}  •  Size {player.SizeLevel}  •  Kills {player.Kills}"
+                : m_mode == LevelMode.Battle ? $"You finished #{rank} with {score} points"
+                : $"You reached {score}/{m_goal} points";
+            string title = m_mode != LevelMode.Battle ? null : win ? "Victory!" : rank == 2 ? "So Close!" : $"#{rank} Place";
+            m_result.Show(win, sub, reward, stars, title);
+        }
+
+        /// <summary>1-3 stars: time left when the goal was reached, or the lead over the runner-up in a battle.</summary>
+        int StarsFor(Hole player)
+        {
+            if (m_mode == LevelMode.Battle)
+            {
+                var rival = m_leaderboard.RunnerUp;
+                float lead = player.Score / Mathf.Max(1f, rival ? rival.Score : 0f);
+                return lead >= 1.5f ? 3 : lead >= 1.2f ? 2 : 1;
+            }
+            float left = m_timeLeft / Mathf.Max(1f, m_matchTime);
+            return left >= 0.35f ? 3 : left >= 0.15f ? 2 : 1;
         }
 
         // ---------------------------------------------------------------- debug hooks (used by editor dev tools)
@@ -283,7 +391,7 @@ namespace HoleGame
             var brain = p.GetComponent<BotBrain>();
             if (on && !brain) p.gameObject.AddComponent<BotBrain>().Init(p, m_holes, 1f);
             if (!on && brain) Destroy(brain);
-            if (!on) p.SpeedMultiplier = 1f;
+            if (!on) p.SpeedMultiplier = Meta.SpeedBonus;
         }
 
         public void DebugPlay(int index)
@@ -330,15 +438,41 @@ namespace HoleGame
             {
                 int before = Mathf.CeilToInt(m_timeLeft);
                 m_timeLeft -= Time.deltaTime;
-                if (m_timeLeft <= 10f && Mathf.CeilToInt(m_timeLeft) != before && m_timeLeft > 0f) Sfx?.Tick();
+                if (m_timeLeft <= 10f && Mathf.CeilToInt(m_timeLeft) != before && m_timeLeft > 0f)
+                {
+                    Sfx?.Tick();
+                    Haptics.Play(Haptics.Strength.Light);
+                }
+                if (!m_warn30Shown && m_timeLeft <= 30f && m_matchTime > 45f)
+                {
+                    m_warn30Shown = true;
+                    m_hud.ShowBanner("30 SECONDS LEFT!", 1.4f);
+                }
                 m_hud.SetTime(m_timeLeft);
             }
-            m_hud.SetScore(player.Score, m_goal);
+            if (m_mode == LevelMode.Battle)
+            {
+                var rival = m_leaderboard.PlayerRank == 1 ? m_leaderboard.RunnerUp : m_leaderboard.Leader;
+                m_hud.SetBattle(m_leaderboard.PlayerRank, player.Score, rival ? rival.Score : 0);
+            }
+            else m_hud.SetScore(player.Score, m_goal);
+
+            // Active power-ups and the rainbow skin.
+            m_hud.SetBoost(PowerType.Speed, Mathf.Max(0f, player.SpeedBoostUntil - Time.time) / PowerUps.SpeedDuration);
+            m_hud.SetBoost(PowerType.Magnet, Mathf.Max(0f, player.MagnetUntil - Time.time) / PowerUps.MagnetDuration);
+            if (Meta.Skins[Meta.SelectedSkin].Rainbow) player.SetColor(Meta.SkinColor(Meta.SelectedSkin, Time.time));
+            if (m_combo > 0 && Time.time - m_lastSwallowTime > ComboWindow) m_combo = 0;
 
             if (!player.Alive)
                 m_hud.SetRespawn($"Respawning in {Mathf.CeilToInt(m_holes.RespawnTimeLeft(player))}...");
             else
                 m_hud.SetRespawn(null);
+
+            if (m_mode == LevelMode.Battle)
+            {
+                if (!m_endless && m_timeLeft <= 0f) StartCoroutine(EndRoutine(m_leaderboard.PlayerRank == 1));
+                return;
+            }
 
             if (!m_halfwayShown && player.Score >= m_goal * HalfwayFraction)
             {
@@ -370,6 +504,55 @@ namespace HoleGame
             Sfx?.Swallow(points);
         }
 
+        /// <summary>Juice for every object the player swallows: sparkles, haptics, shake for big ones, golden popups, combos.</summary>
+        void OnPlayerSwallowed(Hole h, Edible e)
+        {
+            if (m_state != State.Playing) return;
+            float size = e.Metric;
+            bool big = size >= h.Radius * 1.1f || e.IsBuilding && size > 3f;
+            var at = new Vector3(h.Position.x, m_holes.Map.GroundY + 0.3f, h.Position.z);
+            Fx.I.Burst(at, e.IsGolden ? Edible.GoldColor : h.Color, big ? 18 : 5, big ? 9f : 5f, big ? 0.9f : 0.5f);
+            if (big)
+            {
+                m_camera.Shake(0.25f + Mathf.Min(size, 12f) * 0.03f, 0.3f);
+                Haptics.Play(Haptics.Strength.Medium);
+            }
+            else Haptics.Play(Haptics.Strength.Light);
+            if (e.IsGolden)
+            {
+                m_overlay.Popup(at + Vector3.forward * h.Radius, "GOLD x" + Edible.GoldenMultiplier, Edible.GoldColor, 1.4f);
+                Sfx?.Coin();
+            }
+
+            m_combo = Time.time - m_lastSwallowTime <= ComboWindow ? m_combo + 1 : 1;
+            m_lastSwallowTime = Time.time;
+            if (m_combo >= ComboStep && m_combo % ComboStep == 0)
+            {
+                int bonus = ComboBonus * (m_combo / ComboStep);
+                h.AddScore(bonus, 0);
+                m_overlay.Popup(at + Vector3.forward * (h.Radius + 1.5f), $"COMBO x{m_combo}  +{bonus}", new Color(1f, 0.55f, 0.2f), 1.5f);
+                Haptics.Play(Haptics.Strength.Medium);
+            }
+        }
+
+        void OnPowerUp(PowerType type, Vector3 pos)
+        {
+            var player = m_holes.Player;
+            if (!player || m_state != State.Playing) return;
+            switch (type)
+            {
+                case PowerType.Speed: player.SpeedBoostUntil = Time.time + PowerUps.SpeedDuration; break;
+                case PowerType.Magnet: player.MagnetUntil = Time.time + PowerUps.MagnetDuration; break;
+                case PowerType.Grow: player.ForceLevel(player.SizeLevel + 1); break;
+                case PowerType.Time: m_timeLeft += PowerUps.TimeBonus; m_matchTime += PowerUps.TimeBonus; break;
+            }
+            m_overlay.Popup(pos + Vector3.up * 2f, PowerUps.TypeNames[(int)type], PowerUps.TypeColors[(int)type], 1.6f);
+            Sfx?.SizeUp();
+            Haptics.Play(Haptics.Strength.Medium);
+        }
+
+        const float SoloShare = 0.6f;
+
         const float HalfwayFraction = 0.5f, AlmostFraction = 0.85f;
 
         /// <summary>Kill announcement by the player's total kills this match (reference video 64s-252s).</summary>
@@ -387,10 +570,16 @@ namespace HoleGame
                 m_hud.ShowKillStreak(KillNames[Mathf.Clamp(killer.Kills - 1, 0, KillNames.Length - 1)], killer.Kills);
                 m_hud.SetKills(killer.Kills);
                 m_overlay.IconPopup(victim.Position, m_hud.SkullSprite, Color.white, 90f + victim.Radius * 25f, 1.3f);
+                Fx.I.Ring(victim.Position, victim.Color, victim.Radius + 0.5f, 36, 10f);
+                Fx.I.Burst(victim.Position + Vector3.up * 0.3f, victim.Color, 30, 10f, 1f);
+                m_camera.Shake(0.7f, 0.4f);
+                Haptics.Play(Haptics.Strength.Heavy);
                 Sfx?.Kill();
             }
             else if (victim.IsPlayer)
             {
+                m_camera.Shake(1f, 0.5f);
+                Haptics.Play(Haptics.Strength.Heavy);
                 Sfx?.Eaten();
                 m_hud.ShowBanner($"Eaten by {killer.DisplayName}!", 1.8f);
             }

@@ -34,6 +34,20 @@ namespace HoleGame.EditorTools
             gm.DebugInputOverride = new Vector2(float.Parse(p[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(p[1], System.Globalization.CultureInfo.InvariantCulture));
         }
 
+        /// <summary>Temp/dev_click.txt -> name (or path suffix) of an active UI Button to press, e.g. "Claim" or "Shop/Panel/TabUpgrades".</summary>
+        [MenuItem("Tools/Hole Dev/Click Button From File")]
+        static void ClickButton()
+        {
+            var name = File.Exists("Temp/dev_click.txt") ? File.ReadAllText("Temp/dev_click.txt").Trim() : "";
+            var btn = Object.FindObjectsByType<UnityEngine.UI.Button>(FindObjectsSortMode.None)
+                .FirstOrDefault(b => b.isActiveAndEnabled && (b.name == name || PathOf(b.transform).EndsWith("/" + name)));
+            if (!btn) { Debug.LogWarning("[Dev] no active button " + name); return; }
+            btn.onClick.Invoke();
+            Debug.Log("[Dev] clicked " + PathOf(btn.transform));
+        }
+
+        static string PathOf(Transform t) => t.parent ? PathOf(t.parent) + "/" + t.name : t.name;
+
         [MenuItem("Tools/Hole Dev/Autopilot On")]
         static void AutoOn() { if (GameManager.Instance) GameManager.Instance.DebugSetAutopilot(true); }
 
@@ -273,6 +287,31 @@ namespace HoleGame.EditorTools
                     sb.AppendLine($"  {h.DisplayName} alive={h.Alive} pos={h.Position} size={h.SizeLevel} r={h.Radius:F2} score={h.Score} kills={h.Kills}");
             }
             File.WriteAllText("Temp/dev_state.txt", sb.ToString());
+        }
+
+        [MenuItem("Tools/Hole Dev/Dump Rendering")]
+        static void DumpRendering()
+        {
+            var sb = new StringBuilder();
+            var rp = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset;
+            sb.AppendLine($"pipeline={(rp ? rp.name : "null")} mainShadows={(rp ? rp.supportsMainLightShadows : false)} dist={(rp ? rp.shadowDistance : 0)} res={(rp ? rp.mainLightShadowmapResolution : 0)} cascades={(rp ? rp.shadowCascadeCount : 0)}");
+            sb.AppendLine($"quality={QualitySettings.GetQualityLevel()} {QualitySettings.names[QualitySettings.GetQualityLevel()]} qShadows={QualitySettings.shadows} qRP={(QualitySettings.renderPipeline ? QualitySettings.renderPipeline.name : "null")}");
+            sb.AppendLine($"sun={(RenderSettings.sun ? RenderSettings.sun.name : "null")} activeScene={UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}");
+            foreach (var l in Object.FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                sb.AppendLine($"  light {l.name} type={l.type} enabled={l.isActiveAndEnabled} int={l.intensity} shadows={l.shadows} str={l.shadowStrength} bake={l.bakingOutput.lightmapBakeType} mask={l.cullingMask} scene={l.gameObject.scene.name}");
+            var cam = Camera.main;
+            if (cam) sb.AppendLine($"camera {cam.name} renderShadows={cam.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>()?.renderShadows}");
+            var mr = Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).FirstOrDefault(r => r.sharedMaterial && r.sharedMaterial.shader.name == "Hole/Master Shader");
+            if (mr)
+            {
+                var sh = mr.sharedMaterial.shader;
+                sb.AppendLine($"sample {mr.name} cast={mr.shadowCastingMode} recv={mr.receiveShadows} passes={mr.sharedMaterial.passCount} shader={AssetDatabase.GetAssetPath(sh)} supported={sh.isSupported} hasError={ShaderUtil.ShaderHasError(sh)} keywords={string.Join(",", mr.sharedMaterial.shaderKeywords)}");
+                foreach (var msg in ShaderUtil.GetShaderMessages(sh)) sb.AppendLine($"  shader msg [{msg.severity}] {msg.message} line {msg.line} {msg.platform}");
+            }
+            var all = Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None);
+            sb.AppendLine($"renderers={all.Length} casting={all.Count(r => r.shadowCastingMode != UnityEngine.Rendering.ShadowCastingMode.Off)}");
+            sb.AppendLine($"globalKeywords: {string.Join(",", Shader.enabledGlobalKeywords.Select(k => k.name).Where(n => n.Contains("SHADOW")))}");
+            File.WriteAllText("Temp/dev_render.txt", sb.ToString());
         }
 
         [MenuItem("Tools/Hole Dev/Dump Map Shaders")]

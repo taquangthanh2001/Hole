@@ -37,6 +37,7 @@ namespace HoleGame
             m_interiorMat = new Material(interiorShader);
             m_interiorMat.SetColor("_TopColor", Color.Lerp(color, new Color(0.005f, 0.015f, 0.025f), 0.88f));
             m_interiorMat.SetColor("_BottomColor", new Color(0.002f, 0.004f, 0.008f));
+            m_interiorMat.SetColor("_SwirlColor", color);
             CreatePart("Interior", s_tube, m_interiorMat);
 
             m_rimMat = new Material(rimShader);
@@ -125,6 +126,7 @@ namespace HoleGame
             m_color = color;
             m_rimMat.SetColor("_Color", color);
             m_interiorMat.SetColor("_TopColor", Color.Lerp(color, new Color(0.005f, 0.015f, 0.025f), 0.88f));
+            m_interiorMat.SetColor("_SwirlColor", color);
         }
 
         static void EnsureMeshes()

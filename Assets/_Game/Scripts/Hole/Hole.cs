@@ -17,6 +17,11 @@ namespace HoleGame
         /// <summary>Desired move direction on XZ, magnitude 0..1.</summary>
         [NonSerialized] public Vector2 MoveInput;
         [NonSerialized] public float SpeedMultiplier = 1f;
+        /// <summary>Power-up timers (Time.time until which the boost is active).</summary>
+        [NonSerialized] public float SpeedBoostUntil, MagnetUntil;
+        public bool SpeedBoosted => Time.time < SpeedBoostUntil;
+        public bool Magnetic => Time.time < MagnetUntil;
+        public const float SpeedBoostFactor = 1.45f, MagnetReach = 1.6f;
 
         public int Score { get; private set; }
         public int Xp { get; private set; }
@@ -32,6 +37,7 @@ namespace HoleGame
         public event Action<Hole, int, Vector3> OnAte;        // hole, score gained, world pos
         public event Action<Hole, int> OnSizeUp;              // hole, new level
         public event Action<Hole, Hole> OnKilled;             // killer, victim
+        public event Action<Hole, Edible> OnSwallowed;        // hole, edible that just dropped in
 
         MapRuntime m_map;
         HoleVisual m_visual;
@@ -42,6 +48,12 @@ namespace HoleGame
         public const int BigKillSize = 8;
 
         public void FlashGrowth() => m_visual.Flash();
+
+        public void SetColor(Color c)
+        {
+            Color = c;
+            m_visual.SetColor(c);
+        }
 
         public static int XpForLevel(int level) => Mathf.RoundToInt(1.2f * (level - 1) * (level - 1) + 3.5f * (level - 1));
         public static float RadiusForLevel(int level) => 0.9f + 0.31f * (level - 1);
@@ -60,7 +72,7 @@ namespace HoleGame
             m_visual.SetRadius(Radius, map.GroundY);
         }
 
-        public float MoveSpeed => (5.8f + Radius * 0.75f) * SpeedMultiplier;
+        public float MoveSpeed => (5.8f + Radius * 0.75f) * SpeedMultiplier * (SpeedBoosted ? SpeedBoostFactor : 1f);
 
         void FixedUpdate()
         {
@@ -88,7 +100,9 @@ namespace HoleGame
 
         void GrabEdibles(Vector3 center)
         {
-            int n = Physics.OverlapSphereNonAlloc(center, Radius + 2.5f, m_overlap, GameLayers.EdibleMask, QueryTriggerInteraction.Ignore);
+            // Magnet power-up: things that fit get pulled in from further away.
+            float reach = Magnetic ? MagnetReach : 1f;
+            int n = Physics.OverlapSphereNonAlloc(center, Radius * reach + 2.5f, m_overlap, GameLayers.EdibleMask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++)
             {
                 var rb = m_overlap[i].attachedRigidbody;
@@ -100,7 +114,7 @@ namespace HoleGame
                 if (b.min.y > m_map.GroundY + 1.5f && e.Current == Edible.State.Idle) continue; // floating upper floors wait for support
                 float dx = b.center.x - center.x, dz = b.center.z - center.z;
                 float dist = Mathf.Sqrt(dx * dx + dz * dz);
-                float allowed = Radius - Mathf.Min(e.Metric, Radius) * 0.3f;
+                float allowed = Radius * reach - Mathf.Min(e.Metric, Radius) * 0.3f;
                 if (dist < allowed) e.StartFalling(this);
             }
         }
@@ -111,6 +125,7 @@ namespace HoleGame
             var p = e.WorldBounds().center;
             AddScore(e.Score, e.Points);
             OnAte?.Invoke(this, e.Score, new Vector3(p.x, m_map.GroundY, p.z));
+            OnSwallowed?.Invoke(this, e);
         }
 
         public void AddPoints(int points) => AddScore(points, points);
@@ -143,6 +158,7 @@ namespace HoleGame
         {
             Alive = false;
             MoveInput = Vector2.zero;
+            SpeedBoostUntil = MagnetUntil = 0f;
             m_visual.SetVisible(false);
         }
 

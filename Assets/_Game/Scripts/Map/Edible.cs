@@ -81,6 +81,27 @@ namespace HoleGame
             return false;
         }
 
+        /// <summary>Golden bonus item: worth GoldenMultiplier times the score, tinted gold.</summary>
+        public bool IsGolden { get; private set; }
+        public const int GoldenMultiplier = 5;
+        public static readonly Color GoldColor = new Color(1f, 0.78f, 0.15f);
+
+        public void MakeGolden()
+        {
+            if (IsGolden) return;
+            IsGolden = true;
+            Score *= GoldenMultiplier;
+            var block = new MaterialPropertyBlock();
+            foreach (var r in GetComponentsInChildren<Renderer>(true))
+            {
+                if (r is ParticleSystemRenderer) continue;
+                r.GetPropertyBlock(block);
+                block.SetColor("_Color", new Color(1.25f, 0.95f, 0.3f));
+                block.SetColor("_BaseColor", new Color(1.25f, 0.95f, 0.3f));
+                r.SetPropertyBlock(block);
+            }
+        }
+
         /// <summary>Call after moving an idle edible by script (e.g. traffic).</summary>
         public void InvalidateBounds() => m_boundsValid = false;
 

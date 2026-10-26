@@ -46,13 +46,17 @@ Shader "HoleGame/HoleRim"
                     // Light from the top of the screen: uv.y 0.25 is the far side of the ring.
                     float lit = 0.5 + 0.5 * cos((i.uv.y - 0.25) * 6.28318);
                     c *= lerp(0.84, 1.1, lit);
+                    // A glint that runs around the ring every few seconds.
+                    float sweep = pow(saturate(cos((i.uv.y - _Time.y * 0.3) * 6.28318)), 40.0);
+                    c += (base * 0.4 + 0.6) * sweep * dome * 0.55;
                     // Dark outline on both edges.
                     float edge = min(smoothstep(0.0, 0.10, b), smoothstep(1.0, 0.90, b));
                     c = lerp(dark, c, edge);
                     return half4(saturate(c), 1);
                 }
                 float g = 1 - (x - _SolidWidth) / (1 - _SolidWidth);
-                return half4(base * 1.25, g * g * 0.45 * _GlowStrength);
+                float breathe = 0.85 + 0.15 * sin(_Time.y * 3.0);
+                return half4(base * 1.25, g * g * 0.45 * _GlowStrength * breathe);
             }
             ENDHLSL
         }
