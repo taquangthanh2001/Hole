@@ -123,7 +123,8 @@ namespace HoleGame
                 var h = l.Hole;
                 bool alive = h && h.Alive;
                 var sp = alive ? m_cam.WorldToScreenPoint(h.Position + Vector3.back * (h.Radius + 0.4f)) : Vector3.zero;
-                bool onScreen = alive && sp.z > 0 && sp.x > 0 && sp.x < Screen.width && sp.y > 0 && sp.y < Screen.height;
+                // The top fifth holds the HUD and leaderboard: hide name tags there instead of drawing over them.
+                bool onScreen = alive && sp.z > 0 && sp.x > 0 && sp.x < Screen.width && sp.y > 0 && sp.y < Screen.height * 0.8f;
                 l.Root.gameObject.SetActive(onScreen);
                 if (onScreen)
                 {

@@ -12,7 +12,8 @@ namespace HoleGame
     {
         public float Pitch = 52f;
         public float BaseDistance = 26f;
-        public float DistancePerRadius = 6.5f;
+        [Tooltip("Zoom-out per metre of hole radius: keeps a grown hole at roughly a third of the screen width.")]
+        public float DistancePerRadius = 14f;
         public float FollowSharpness = 8f;
         public float ZoomSharpness = 2.5f;
         [Tooltip("Shift the look point forward so the hole sits a bit below screen centre.")]
@@ -81,7 +82,7 @@ namespace HoleGame
                 pos += rot * offset * (m_shake * k * k * (1f + m_distance * 0.02f));
             }
             transform.SetPositionAndRotation(pos, rot);
-            if (m_pipeline) m_pipeline.shadowDistance = Mathf.Max(40f, m_distance * ShadowDistanceFactor);
+            if (m_pipeline) m_pipeline.shadowDistance = Mathf.Clamp(m_distance * ShadowDistanceFactor, 40f, 220f);
         }
 
         /// <summary>Orbit for the home screen.</summary>

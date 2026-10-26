@@ -92,6 +92,10 @@ namespace HoleGame.EditorTools
             art.Check = LoadSprite("Assets/Sprite/Check.asset");
             art.Gift = LoadSprite("Assets/Sprite/Gift_Box_256x256.asset");
             art.Medals = new[] { LoadSprite("Assets/Sprite/Icon_Medal_Gold.asset"), LoadSprite("Assets/Sprite/Icon_Medal_silver.asset"), LoadSprite("Assets/Sprite/Icon_Medal_Bronze.asset") };
+            art.SoundOn = GeneratedSprite("btn_sound_on");
+            art.SoundOff = GeneratedSprite("btn_sound_off");
+            art.VibrateOn = GeneratedSprite("btn_vibrate_on");
+            art.VibrateOff = GeneratedSprite("btn_vibrate_off");
             art.PowerSpeed = LoadSprite("Assets/Sprite/Icon_PowerUps_Cheats.asset");
             art.PowerGrow = LoadSprite("Assets/Sprite/tutorial_arrow_cf.asset");
             art.PowerMagnet = LoadSprite("Assets/Sprite/daily_mission_icon_size.asset");
@@ -125,6 +129,21 @@ namespace HoleGame.EditorTools
             EditorUtility.SetDirty(art);
             AssetDatabase.SaveAssets();
             Debug.Log("[GameSetup] GameArt ready: " + path);
+        }
+
+        /// <summary>A PNG made with the image generator (Assets/Art/Generated), imported as a UI sprite.</summary>
+        static Sprite GeneratedSprite(string name)
+        {
+            string path = $"Assets/Art/Generated/{name}.png";
+            if (AssetImporter.GetAtPath(path) is TextureImporter ti && (ti.textureType != TextureImporterType.Sprite || ti.mipmapEnabled))
+            {
+                ti.textureType = TextureImporterType.Sprite;
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.mipmapEnabled = false;
+                ti.alphaIsTransparency = true;
+                ti.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         [MenuItem("Tools/Hole Game/Reset Player Progress")]
@@ -553,10 +572,6 @@ namespace HoleGame.EditorTools
             kills.outlineWidth = 0.28f;
             kills.outlineColor = new Color32(24, 16, 47, 255);
 
-            var scoreLabel = Text("ScoreLabel", top, "SCORE", 37, Color.white, new Vector2(0, 22), new Vector2(300, 46));
-            scoreLabel.fontStyle = FontStyles.Bold;
-            scoreLabel.outlineWidth = 0.25f;
-            scoreLabel.outlineColor = new Color32(24, 16, 47, 255);
             var scoreBackSprite = LoadSprite("Assets/Sprite/bar_dark_rounded_back_9s_CoreAndFeel.asset") ?? s_rounded;
             var scoreBg = ImageRect("ScoreBar", top, scoreBackSprite, Color.white, new Vector2(0, -37), new Vector2(1000, 55));
             scoreBg.GetComponent<Image>().type = Image.Type.Sliced;

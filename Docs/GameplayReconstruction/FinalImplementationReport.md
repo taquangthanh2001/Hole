@@ -51,3 +51,19 @@ Home + daily reward + shop (both tabs), Classic L2 (loss 128/240 before the reba
 
 ### Not verified
 Haptics on a real device, performance of 2048 shadow map on low-end phones, the new goals across all 21 levels (only L2/L3/L5 played).
+
+## Polish pass (2026-10-26, after a playtest review scored the game 6.5/10)
+
+### Done
+- Camera: `FollowCamera.DistancePerRadius` 6.5 -> 14 (scene value too). A size-25 hole used to fill ~85% of the screen width; it now stays around a third. Shadow distance is clamped to 40-220.
+- Difficulty: Classic goals ramp from x1 (L1) to x1.25 (L21), capped at 1.4x a fair share of the map's base score (`TotalScore / (bots + 1)`), because all holes eat from one pool. Stars: 3 if >= 50% of the time is left, 2 if >= 25%. A Classic win while a bot out-scores you is capped at 2 stars and titled "Goal Reached!".
+- Loss screen: animated "N% of the goal" bar; "So Close!" title at >= 85%. Result titles shrink to fit the panel.
+- HUD: bot name tags hide in the top fifth of the screen (they drew over the leaderboard); one centre message at a time (banner and streak cancel each other); the "SCORE" caption is gone (the bar already shows score/goal).
+- Bots no longer share names within a match.
+- Home: Sound and Vibrate are matching round icon buttons generated with Codex (`Assets/Art/Generated/btn_*.png`, wired through `GameArt`); the shop badge is a small hole in the skin colour instead of a lone dark dot.
+
+### Tested (Editor, autopilot)
+L1 win (3 stars, before the star change). L11 at goal 550: lost at 484 when the map ran out, which led to the fair-share cap. L11 at goal 480: won at 482 with 47 s left, #2 behind a bot, so 1 star and "Goal Reached!". Home buttons, shop badge, HUD without the caption. No console errors.
+
+### Not verified
+L11 at the final cap (~420). Other levels with the new goals. The "So Close!" title (needs a loss at >= 85%).

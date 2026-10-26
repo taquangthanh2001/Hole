@@ -130,7 +130,6 @@ namespace HoleGame
                 copy.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
                 copy.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
                 copy.SetFloat("_ZWrite", 0f);
-                copy.EnableKeyword("_MS_IS_TRANSPARENT");
                 var c = copy.HasProperty("_Color") ? copy.GetColor("_Color") : Color.white;
                 c.a = Alpha;
                 if (copy.HasProperty("_Color")) copy.SetColor("_Color", c);

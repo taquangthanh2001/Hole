@@ -24,6 +24,8 @@ namespace HoleGame
         readonly Image[] m_stars = new Image[3];
         RectTransform m_rays;
         Image m_backdrop;
+        RectTransform m_progressRoot, m_progressFill;
+        TMP_Text m_progressText;
         Coroutine m_routine;
 
         void Awake()
@@ -36,6 +38,12 @@ namespace HoleGame
         void BuildExtras()
         {
             var art = GameArt.I;
+            // Longer titles ("Goal Reached!", "#4 Place") shrink to fit the panel instead of spilling past it.
+            m_title.rectTransform.sizeDelta = new Vector2(860f, m_title.rectTransform.sizeDelta.y);
+            m_title.fontSizeMax = m_title.fontSize;
+            m_title.fontSizeMin = m_title.fontSize * 0.5f;
+            m_title.enableAutoSizing = true;
+            m_title.textWrappingMode = TextWrappingModes.NoWrap;
             // A solid panel behind the content so the 3D scene does not cut through the result.
             m_backdrop = UIKit.Image("Backdrop", transform, art.Panel, new Color(0.16f, 0.12f, 0.36f, 0.94f), new Vector2(0, 30), new Vector2(960, 1260), true);
             m_backdrop.transform.SetSiblingIndex(0); // behind everything, confetti included
@@ -50,6 +58,16 @@ namespace HoleGame
                 m_stars[i] = UIKit.Image("Star" + i, stars, art.Star, Color.white, new Vector2(x, y), new Vector2(s, s));
             }
 
+            // Loss: how close the run came to the goal (fills the empty middle of the panel).
+            m_progressRoot = UIKit.Rect("GoalProgress", transform, new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(720, 76));
+            UIKit.Image("Back", m_progressRoot, art.Pill, new Color(0.05f, 0.04f, 0.14f, 0.9f), Vector2.zero, new Vector2(720, 76), true);
+            m_progressFill = UIKit.Image("Fill", m_progressRoot, art.Pill, new Color(1f, 0.55f, 0.35f), Vector2.zero, Vector2.zero, true).rectTransform;
+            m_progressFill.anchorMin = Vector2.zero;
+            m_progressFill.pivot = new Vector2(0f, 0.5f);
+            m_progressFill.offsetMin = new Vector2(8f, 8f);
+            m_progressText = UIKit.Text("Percent", m_progressRoot, "0%", 40, Color.white, Vector2.zero, new Vector2(700, 70));
+            m_progressRoot.gameObject.SetActive(false);
+
             if (m_rewardRoot && art.GlowRays)
             {
                 var rays = UIKit.Image("Rays", m_rewardRoot.transform.parent, art.GlowRays, new Color(1f, 0.85f, 0.3f, 0.55f), Vector2.zero, new Vector2(620, 620));
@@ -61,10 +79,12 @@ namespace HoleGame
             }
         }
 
-        /// <summary>Show the result. stars: 0 on a loss, 1..3 on a win.</summary>
-        public void Show(bool win, string subtitle, int reward, int stars = 0, string titleOverride = null)
+        /// <summary>Show the result. stars: 0 on a loss, 1..3 on a win. goalProgress (0..1, loss only) draws a bar of how close it was.</summary>
+        public void Show(bool win, string subtitle, int reward, int stars = 0, string titleOverride = null, float goalProgress = -1f)
         {
             gameObject.SetActive(true);
+            m_progressRoot.gameObject.SetActive(!win && goalProgress >= 0f);
+            SetProgress(0f);
             m_title.text = titleOverride ?? (win ? "Well Done!" : "Time's Up!");
             m_title.color = win ? new Color(1f, 0.85f, 0.25f) : new Color(1f, 0.45f, 0.4f);
             m_subtitle.text = subtitle;
@@ -80,13 +100,30 @@ namespace HoleGame
             foreach (var s in m_stars) if (s) s.gameObject.SetActive(false);
             if (m_stars[0]) m_stars[0].transform.parent.gameObject.SetActive(win);
             if (m_routine != null) StopCoroutine(m_routine);
-            m_routine = StartCoroutine(Reveal(win, reward, stars));
+            m_routine = StartCoroutine(Reveal(win, reward, stars, goalProgress));
         }
 
-        IEnumerator Reveal(bool win, int reward, int stars)
+        void SetProgress(float p)
+        {
+            p = Mathf.Clamp01(p);
+            m_progressFill.anchorMax = new Vector2(p, 1f);
+            m_progressFill.offsetMax = new Vector2(p > 0.02f ? -8f : 0f, -8f);
+            m_progressText.text = Mathf.FloorToInt(p * 100f) + "% of the goal";
+        }
+
+        IEnumerator Reveal(bool win, int reward, int stars, float goalProgress)
         {
             m_primary.interactable = m_home.interactable = false;
             yield return Pop(m_title.transform, 0.35f);
+            if (!win && goalProgress >= 0f)
+            {
+                for (float t = 0; t < 0.7f; t += Time.unscaledDeltaTime)
+                {
+                    SetProgress(goalProgress * Mathf.SmoothStep(0, 1, t / 0.7f));
+                    yield return null;
+                }
+                SetProgress(goalProgress);
+            }
             if (win)
             {
                 for (int i = 0; i < Mathf.Clamp(stars, 0, 3); i++)

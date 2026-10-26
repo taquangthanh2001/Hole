@@ -51,6 +51,9 @@ namespace HoleGame
         public void Begin(string levelName, int goal, string goalHint = null)
         {
             m_levelText.text = levelName.ToUpperInvariant();
+            // The bar already reads "score/goal": the old SCORE caption only collided with it.
+            var scoreLabel = m_scoreFill ? m_scoreFill.transform.parent.parent.Find("ScoreLabel") : null;
+            if (scoreLabel) scoreLabel.gameObject.SetActive(false);
             m_displayScore = 0;
             m_matchSeconds = 1f;
             SetScore(0, goal, true);
@@ -220,6 +223,7 @@ namespace HoleGame
 
         public void ShowStreak(string main, string sub)
         {
+            StopBanner();
             if (m_skullRow) m_skullRow.gameObject.SetActive(false);
             if (m_streakRoutine != null) StopCoroutine(m_streakRoutine);
             m_streakRoutine = StartCoroutine(PopRoutine(m_streakText, main, m_subStreakText, sub, 1.4f));
@@ -229,6 +233,7 @@ namespace HoleGame
         public void ShowKillStreak(string main, int kills)
         {
             if (m_streakRoutine != null) StopCoroutine(m_streakRoutine);
+            StopBanner();
             m_subStreakText.gameObject.SetActive(false);
             BuildSkullRow(Mathf.Clamp(kills, 1, m_maxSkulls));
             m_streakRoutine = StartCoroutine(SkullStreakRoutine(main));
@@ -282,10 +287,21 @@ namespace HoleGame
             }
         }
 
+        /// <summary>Only one centre message at a time: a banner replaces a running streak and vice versa.</summary>
         public void ShowBanner(string text, float duration = 1.6f)
         {
+            if (m_streakRoutine != null) StopCoroutine(m_streakRoutine);
+            m_streakText.gameObject.SetActive(false);
+            m_subStreakText.gameObject.SetActive(false);
+            if (m_skullRow) m_skullRow.gameObject.SetActive(false);
             if (m_bannerRoutine != null) StopCoroutine(m_bannerRoutine);
             m_bannerRoutine = StartCoroutine(PopRoutine(m_bannerText, text, null, null, duration));
+        }
+
+        void StopBanner()
+        {
+            if (m_bannerRoutine != null) StopCoroutine(m_bannerRoutine);
+            m_bannerText.gameObject.SetActive(false);
         }
 
         public void SetRespawn(string text)

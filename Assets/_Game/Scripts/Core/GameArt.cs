@@ -29,6 +29,11 @@ namespace HoleGame
         public Sprite Check;
         public Sprite Gift;
         public Sprite[] Medals = new Sprite[3]; // gold, silver, bronze
+        [Header("Home toggles (Assets/Art/Generated)")]
+        public Sprite SoundOn;
+        public Sprite SoundOff;
+        public Sprite VibrateOn;
+        public Sprite VibrateOff;
         [Header("Power-ups")]
         public Sprite PowerSpeed;
         public Sprite PowerGrow;

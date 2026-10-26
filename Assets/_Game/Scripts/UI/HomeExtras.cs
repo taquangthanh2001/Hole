@@ -13,7 +13,7 @@ namespace HoleGame
     {
         ShopScreen m_shop;
         Image m_skinBadge;
-        TMP_Text m_hapticsLabel;
+        Image m_haptics;
         RectTransform m_daily;
         bool m_dailyChecked;
 
@@ -32,13 +32,14 @@ namespace HoleGame
             var shop = UIKit.Button("Shop", root, art.ButtonBlue, "", new Vector2(0f, 0f), new Vector2(120, 1060), new Vector2(180, 180), 0, OpenShop);
             UIKit.Image("Icon", shop.transform, art.Shop, Color.white, new Vector2(0, 14), new Vector2(130, 130));
             UIKit.Text("Label", shop.transform, "SHOP", 34, Color.white, new Vector2(0, -66), new Vector2(180, 44));
-            var badge = UIKit.Image("Skin", shop.transform, art.RingGlow, Color.white, new Vector2(70, 70), new Vector2(64, 64));
-            UIKit.Image("Hole", badge.transform, art.Circle, new Color(0.02f, 0.02f, 0.06f), Vector2.zero, new Vector2(40, 40));
+            // Equipped skin: a solid ring in the skin colour around a dark hole (the glow sprite read as a lone black dot).
+            UIKit.Image("SkinOutline", shop.transform, art.Circle, new Color(0.09f, 0.06f, 0.18f), new Vector2(66, 66), new Vector2(66, 66));
+            var badge = UIKit.Image("Skin", shop.transform, art.Circle, Color.white, new Vector2(66, 66), new Vector2(56, 56));
+            UIKit.Image("Hole", badge.transform, art.Circle, new Color(0.02f, 0.02f, 0.06f), Vector2.zero, new Vector2(32, 32));
             m_skinBadge = badge;
 
-            var haptics = UIKit.Button("Haptics", root, art.ButtonBlue, "", new Vector2(1f, 1f), new Vector2(-100, -220), new Vector2(150, 110), 0, ToggleHaptics);
-            m_hapticsLabel = UIKit.Text("Label", haptics.transform, "", 30, Color.white, new Vector2(0, 4), new Vector2(150, 110));
-            m_hapticsLabel.textWrappingMode = TextWrappingModes.Normal;
+            var haptics = UIKit.Button("Haptics", root, art.VibrateOn, "", new Vector2(1f, 1f), new Vector2(-90, -235), new Vector2(130, 130), 0, ToggleHaptics);
+            m_haptics = haptics.GetComponent<Image>();
             Refresh();
         }
 
@@ -54,7 +55,7 @@ namespace HoleGame
 
         void Refresh()
         {
-            if (m_hapticsLabel) m_hapticsLabel.text = Meta.HapticsOn ? "VIBRATE\nON" : "VIBRATE\nOFF";
+            if (m_haptics) m_haptics.sprite = Meta.HapticsOn ? GameArt.I.VibrateOn : GameArt.I.VibrateOff;
             if (m_skinBadge) m_skinBadge.color = Meta.SkinColor(Meta.SelectedSkin, Time.unscaledTime);
         }
 

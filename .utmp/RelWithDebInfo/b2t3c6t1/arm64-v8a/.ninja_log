@@ -1,0 +1,12 @@
+# ninja log v5
+129	749	8147056842970349	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	e7a4e4c508d70e68
+752	1163	8147056846594023	C:/Users/LC PC/Desktop/Project/Hole.io-Original-Hole-Game_2.55.4_apkcube_unity/UnityProject/ExportedProject/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/b2t3c6t1/obj/arm64-v8a/libswappywrapper.so	7b2992dd59c7f05c
+71	2808	8147056863459969	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	9d1a76fc39f2e962
+53	2821	8147056863540418	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	fff0198e1e1b240c
+28	2853	8147056863813912	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	5fc678f67c0b2d92
+92	3004	8147056865339793	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	ea8f700846ae2ffb
+1	3094	8147056866314327	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	1b03553299495d89
+112	3412	8147056869524412	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	d7140f82432fc6e2
+39	3573	8147056870974291	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	d2271e8618be0ec
+15	3999	8147056875346236	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	d577e98016006106
+3999	4115	8147056876618783	C:/Users/LC PC/Desktop/Project/Hole.io-Original-Hole-Game_2.55.4_apkcube_unity/UnityProject/ExportedProject/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/b2t3c6t1/obj/arm64-v8a/libgame.so	d61302a143c06f3d

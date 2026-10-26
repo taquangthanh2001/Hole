@@ -84,7 +84,7 @@ SubShader {
 		#pragma enable_d3d11_debug_symbols
 		#pragma vertex VertShader
 		#pragma fragment PixShader
-		#pragma shader_feature __ OUTLINE_ON
+		#pragma multi_compile_local __ OUTLINE_ON // runtime outline materials (UIKit, TMP outlineWidth): a shader_feature variant is stripped from builds
 		#pragma shader_feature __ UNDERLAY_ON UNDERLAY_INNER
 
 		#pragma multi_compile __ UNITY_UI_CLIP_RECT

@@ -88,7 +88,6 @@ Shader "Hole/Master Shader" {
 			#pragma shader_feature_local _MS_USE_GLOW
 			#pragma shader_feature_local _MS_FORCE_UNLIT
 			#pragma shader_feature_local _MS_USE_VAT
-			#pragma shader_feature_local _MS_IS_TRANSPARENT
 			#pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
 			#pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
 			#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -143,11 +142,10 @@ Shader "Hole/Master Shader" {
 					atten = lerp(atten, 1.0, GetMainLightShadowFade(i.posWS));
 					c.rgb *= lerp(half3(0.62, 0.64, 0.76), half3(1, 1, 1), atten);
 				}
-				#if defined(_MS_IS_TRANSPARENT)
-					c.a = saturate(c.a);
-				#else
-					c.a = 1;
-				#endif
+				// Alpha always comes from the colour: opaque materials blend One/Zero so it is ignored there,
+				// and the occluder fade (a runtime material) cannot rely on a shader_feature keyword,
+				// whose variant is stripped from player builds.
+				c.a = saturate(c.a);
 				return c;
 			}
 			ENDHLSL

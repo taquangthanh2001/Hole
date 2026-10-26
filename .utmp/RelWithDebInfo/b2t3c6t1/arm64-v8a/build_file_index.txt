@@ -1,0 +1,3 @@
+C:\Users\LC PC\Desktop\Project\Hole.io-Original-Hole-Game_2.55.4_apkcube_unity\UnityProject\ExportedProject\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Users\LC PC\Desktop\Project\Hole.io-Original-Hole-Game_2.55.4_apkcube_unity\UnityProject\ExportedProject\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\FramePacing\CMakeLists.txt
+C:\Users\LC PC\Desktop\Project\Hole.io-Original-Hole-Game_2.55.4_apkcube_unity\UnityProject\ExportedProject\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt

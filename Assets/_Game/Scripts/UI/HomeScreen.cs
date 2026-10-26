@@ -27,7 +27,20 @@ namespace HoleGame
             m_playButton.onClick.AddListener(() => OnPlay?.Invoke());
             m_prevButton.onClick.AddListener(() => OnBrowse?.Invoke(-1));
             m_nextButton.onClick.AddListener(() => OnBrowse?.Invoke(+1));
-            if (m_soundButton) m_soundButton.onClick.AddListener(() => OnSound?.Invoke());
+            if (m_soundButton)
+            {
+                m_soundButton.onClick.AddListener(() => OnSound?.Invoke());
+                // Round icon button (generated art) instead of the old "SOUND ON" text block.
+                if (GameArt.I.SoundOn)
+                {
+                    var rt = (RectTransform)m_soundButton.transform;
+                    rt.anchoredPosition = new Vector2(-90, -90);
+                    rt.sizeDelta = new Vector2(130, 130);
+                    if (m_soundLabel) m_soundLabel.gameObject.SetActive(false);
+                    var shadow = rt.Find("Shadow");
+                    if (shadow) shadow.gameObject.SetActive(false);
+                }
+            }
         }
 
         void Update()
@@ -40,6 +53,13 @@ namespace HoleGame
         public void Show(int selected, int unlocked, int total, string mapName, int coins, bool soundOn)
         {
             if (m_soundLabel) m_soundLabel.text = soundOn ? "SOUND\nON" : "SOUND\nOFF";
+            if (m_soundButton && GameArt.I.SoundOn)
+            {
+                var img = m_soundButton.GetComponent<Image>();
+                img.sprite = soundOn ? GameArt.I.SoundOn : GameArt.I.SoundOff;
+                img.type = Image.Type.Simple;
+                img.color = Color.white;
+            }
             gameObject.SetActive(true);
             m_levelText.text = $"LEVEL {selected + 1}";
             m_mapText.text = mapName;

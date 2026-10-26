@@ -174,7 +174,12 @@ namespace HoleGame
                     hint = "<color=#FF6B6B>Battle!</color> Be <color=#FFD84A>#1</color> when time runs out!";
                     break;
                 default:
-                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.Min(m_def.Goal, Mathf.RoundToInt(m_map.TotalScore * 0.7f / 10f) * 10));
+                    // Later levels ask for more: x1 on level 1 up to x1.25 from level 21 (playtests finished L11 with 73% of the time left),
+                    // but never more than 1.4x a fair share of the city's base score: every bot eats from the same pool
+                    // (kills, gold and combos add on top of it; L11 autopilot runs ended at 300-500 against 5 bots).
+                    float ramp = 1f + 0.0125f * Mathf.Min(index, 20);
+                    float cap = Mathf.Min(0.7f, 1.4f / (m_def.Bots + 1)) * m_map.TotalScore;
+                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.RoundToInt(Mathf.Min(m_def.Goal * ramp, cap) / 10f) * 10);
                     break;
             }
             m_timeLeft = m_matchTime = m_def.TimeLimit + Meta.TimeBonus;
@@ -357,8 +362,12 @@ namespace HoleGame
                 ? $"Score {score}  •  Size {player.SizeLevel}  •  Kills {player.Kills}"
                 : m_mode == LevelMode.Battle ? $"You finished #{rank} with {score} points"
                 : $"You reached {score}/{m_goal} points";
-            string title = m_mode != LevelMode.Battle ? null : win ? "Victory!" : rank == 2 ? "So Close!" : $"#{rank} Place";
-            m_result.Show(win, sub, reward, stars, title);
+            string title = m_mode == LevelMode.Battle ? (win ? "Victory!" : rank == 2 ? "So Close!" : $"#{rank} Place")
+                : win && m_mode == LevelMode.Classic && rank > 1 ? "Goal Reached!" : null;
+            if (win && m_mode == LevelMode.Classic && rank > 1) sub += $"\n<size=80%><color=#FFD84A>Finish #1 for 3 stars</color></size>";
+            float goalProgress = win || m_mode == LevelMode.Battle ? -1f : score / (float)Mathf.Max(1, m_goal);
+            if (!win && goalProgress >= 0.85f) title = "So Close!";
+            m_result.Show(win, sub, reward, stars, title, goalProgress);
         }
 
         /// <summary>1-3 stars: time left when the goal was reached, or the lead over the runner-up in a battle.</summary>
@@ -371,7 +380,10 @@ namespace HoleGame
                 return lead >= 1.5f ? 3 : lead >= 1.2f ? 2 : 1;
             }
             float left = m_timeLeft / Mathf.Max(1f, m_matchTime);
-            return left >= 0.35f ? 3 : left >= 0.15f ? 2 : 1;
+            int stars = left >= 0.5f ? 3 : left >= 0.25f ? 2 : 1;
+            // Reaching the goal while a rival out-scores you is a pass, not a perfect run.
+            if (m_mode == LevelMode.Classic && m_leaderboard.PlayerRank > 1) stars = Mathf.Min(stars, 2);
+            return stars;
         }
 
         // ---------------------------------------------------------------- debug hooks (used by editor dev tools)

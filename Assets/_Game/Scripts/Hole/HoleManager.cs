@@ -37,6 +37,8 @@ namespace HoleGame
             "Blackout", "Tornado", "Kraken", "Gobbler", "Munchie", "Shadow", "Echo", "Titan",
         };
 
+        int m_nameStart;
+
         public void Setup(MapRuntime map)
         {
             Map = map;
@@ -54,7 +56,9 @@ namespace HoleGame
             hole.IsPlayer = isPlayer;
             // The player's rim is the equipped shop skin.
             hole.Color = isPlayer ? Meta.SkinColor(Meta.SelectedSkin, Time.time) : BotColors[index % BotColors.Length];
-            hole.DisplayName = isPlayer ? "You" : BotNames[(index + UnityEngine.Random.Range(0, BotNames.Length)) % BotNames.Length];
+            // One random start per match, then consecutive names: bots never share a name.
+            if (!isPlayer && index == 0) m_nameStart = UnityEngine.Random.Range(0, BotNames.Length);
+            hole.DisplayName = isPlayer ? "You" : BotNames[(m_nameStart + index) % BotNames.Length];
             var visual = go.AddComponent<HoleVisual>();
             visual.Build(hole.Color, m_maskShader, m_interiorShader, m_rimShader);
             hole.Init(Map, visual, PickSpawnPoint(), startLevel);
