@@ -69,14 +69,8 @@ namespace HoleGame
             var input = Vector2.ClampMagnitude(MoveInput, 1f);
             var cur = m_body.position;
             var step = new Vector3(input.x, 0, input.y) * MoveSpeed * Time.fixedDeltaTime;
-            var pos = m_map.Clamp(cur + step, Radius * 0.6f);
-            // Stay over real ground: slide along the edge instead of driving into the void.
-            if (!m_map.IsOnGround(pos))
-            {
-                var px = m_map.Clamp(cur + new Vector3(step.x, 0, 0), Radius * 0.6f);
-                var pz = m_map.Clamp(cur + new Vector3(0, 0, step.z), Radius * 0.6f);
-                pos = m_map.IsOnGround(px) ? px : m_map.IsOnGround(pz) ? pz : m_map.IsOnGround(cur) ? cur : pos;
-            }
+            // ponytail: free roaming - only the map bounds limit movement, no walk-grid edge block.
+            var pos = m_map.Clamp(cur + step, 0f);
             m_body.MovePosition(pos);
 
             GrabEdibles(pos);

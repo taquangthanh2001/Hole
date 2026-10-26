@@ -210,26 +210,10 @@ namespace HoleGame
                 // Never larger than the physical ground.
                 pb.SetMinMax(Vector3.Max(pb.min, gb.min), Vector3.Min(pb.max, gb.max));
             }
-            // The play area is where real ground exists.
-            if (m_hasGrid)
-            {
-                var min = Vector3.Max(pb.min, new Vector3(m_gridMin.x, pb.min.y, m_gridMin.y));
-                var max = Vector3.Min(pb.max, new Vector3(m_gridMax.x, pb.max.y, m_gridMax.y));
-                if (max.x - min.x > 10f && max.z - min.z > 10f) pb.SetMinMax(min, max);
-            }
-            // Where the content actually is: keep the play area around the edibles.
-            if (Edibles.Count > 20 && !IsCustomLevel)
-            {
-                var xs = Edibles.Select(e => e.WorldBounds().center.x).OrderBy(v => v).ToList();
-                var zs = Edibles.Select(e => e.WorldBounds().center.z).OrderBy(v => v).ToList();
-                int lo = Mathf.FloorToInt(xs.Count * 0.015f), hi = Mathf.CeilToInt(xs.Count * 0.985f) - 1;
-                var cmin = new Vector3(xs[lo] - 2.5f, pb.min.y, zs[lo] - 2.5f);
-                var cmax = new Vector3(xs[hi] + 2.5f, pb.max.y, zs[hi] + 2.5f);
-                var min = Vector3.Max(pb.min, cmin);
-                var max = Vector3.Min(pb.max, cmax);
-                if (max.x - min.x > 20f && max.z - min.z > 20f) pb.SetMinMax(min, max);
-            }
-            var inset = 1.5f;
+            // ponytail: play area = the whole physical ground, no shrink to the walk grid or to
+            // where the edibles are - holes may roam the entire map. Add a shrink back only if
+            // holes start wandering into empty void areas that feel broken.
+            var inset = 0f;
             PlayBounds = new Bounds(new Vector3(pb.center.x, GroundY, pb.center.z),
                 new Vector3(Mathf.Max(4, pb.size.x - inset * 2), 0, Mathf.Max(4, pb.size.z - inset * 2)));
 
