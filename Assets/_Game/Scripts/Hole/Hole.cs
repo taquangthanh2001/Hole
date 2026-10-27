@@ -55,7 +55,9 @@ namespace HoleGame
             m_visual.SetColor(c);
         }
 
-        public static int XpForLevel(int level) => Mathf.RoundToInt(1.2f * (level - 1) * (level - 1) + 3.5f * (level - 1));
+        /// <summary>XP to reach a size. x1.5 since rounds run the whole timer: at x1 a good player outgrew the map and ate it all in ~80 s.</summary>
+        public static float GrowthCost = 1.5f;
+        public static int XpForLevel(int level) => Mathf.RoundToInt(GrowthCost * (1.2f * (level - 1) * (level - 1) + 3.5f * (level - 1)));
         public static float RadiusForLevel(int level) => 0.9f + 0.31f * (level - 1);
 
         public void Init(MapRuntime map, HoleVisual visual, Vector3 position, int startLevel)

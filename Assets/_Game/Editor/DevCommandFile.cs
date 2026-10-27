@@ -7,7 +7,7 @@ namespace HoleGame.EditorTools
     /// <summary>
     /// Automation fallback when the MCP bridge is down: polls Temp/dev_cmd.txt and runs one command per line,
     /// then deletes the file and appends results to Temp/dev_cmd_log.txt.
-    /// Commands: "play", "stop", "menu Tools/Hole Dev/Capture Game" (any menu path).
+    /// Commands: "play", "stop", "open Assets/.../Scene.unity", "menu Tools/Hole Dev/Capture Game" (any menu path).
     /// </summary>
     [InitializeOnLoad]
     static class DevCommandFile
@@ -33,6 +33,11 @@ namespace HoleGame.EditorTools
                 string result;
                 if (line == "play") { EditorApplication.isPlaying = true; result = "ok"; }
                 else if (line == "stop") { EditorApplication.isPlaying = false; result = "ok"; }
+                else if (line.StartsWith("open "))
+                {
+                    UnityEditor.SceneManagement.EditorSceneManager.OpenScene(line.Substring(5), UnityEditor.SceneManagement.OpenSceneMode.Single);
+                    result = "ok";
+                }
                 else if (line.StartsWith("menu ")) result = EditorApplication.ExecuteMenuItem(line.Substring(5)) ? "ok" : "menu not found";
                 else result = "unknown command";
                 File.AppendAllText(LogPath, $"{System.DateTime.Now:HH:mm:ss} {line} -> {result}\n");

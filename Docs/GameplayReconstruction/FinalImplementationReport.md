@@ -87,3 +87,11 @@ L11 at the final cap (~420). Other levels with the new goals. The "So Close!" ti
 ## Map / model / water changes (2026-10-27)
 
 See `Docs/README_MapChanges.md` (Level 1 now on the Neon copy, Neon pack import, ModelSwap tool, rewritten Hole/Water shader + WaterShore, how to restore).
+
+## Longer rounds (2026-10-27)
+
+- Classic / Solo rounds no longer stop at the goal: reaching it shows "GOAL! KEEP EATING!" (win secured) and play goes on until the timer runs out, or until 97% of the city is eaten. Endless mode unchanged.
+- Stars from final score / goal: 2 stars from x1.25, 3 stars from x1.6 (`GameManager.TwoStarGoal` / `ThreeStarGoal`); Classic still needs #1 for 3. The result screen says the score needed for 3 stars.
+- Goal floor `GameManager.MinGoal = 210` for Classic / Solo, unless the city is too small (then at most 1.6x a fair share, Solo at most 80% of the city).
+- Hole growth x1.5 slower (`Hole.GrowthCost`): at x1 an autopilot reached size 32 and ate the whole Level 1 map in ~80 s.
+- Autopilot, 3x speed: L1 goal 210 reached with ~35 s left, final 320 (2 stars), full 160 s played; L11 goal 380 reached with ~100 s left, final 564, #1 (best bot 433), full 240 s played.

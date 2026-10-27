@@ -488,6 +488,8 @@ namespace HoleGame
 
         static float ForwardYawOffset(Transform t)
         {
+            // Toy figures face +Z; their long axis is the arm span.
+            if (t.GetComponentInChildren<ToyRig>()) return 0f;
             // Models are authored either along local Z or local X; drive along the long axis.
             var r = t.GetComponentInChildren<MeshFilter>();
             if (!r || !r.sharedMesh) return 0f;
@@ -587,7 +589,8 @@ namespace HoleGame
             {
                 if (!e || !e.gameObject.activeInHierarchy || e.GetComponent<PathMover>() || e.GetComponent<PanicFlee>()) continue;
                 var animator = e.GetComponentInChildren<Animator>();
-                if (!animator || !animator.isHuman) continue;
+                // Rigged people, or static toy figures that hop by script (Neon set).
+                if ((!animator || !animator.isHuman) && !e.GetComponentInChildren<ToyRig>()) continue;
                 var cb = e.GetComponentInChildren<CharacterBehaviour>() ?? e.GetComponentInParent<CharacterBehaviour>();
                 if (cb && !cb.PanicWhenHoleNear) continue;
                 e.gameObject.AddComponent<PanicFlee>().Init(e, this);
@@ -735,18 +738,18 @@ namespace HoleGame
         void BuildWalkGrid()
         {
             var groundRoot = Arena.Find("Ground");
-            if (!groundRoot) return;
+            if (!groundRoot) { Debug.Log("[MapRuntime] walk grid: no Arena/Ground"); return; }
             var rects = groundRoot.GetComponentsInChildren<Renderer>(true)
                 .Where(r => r.enabled && r.gameObject.activeInHierarchy && !(r is SpriteRenderer))
                 .Select(r => r.bounds)
                 .Where(b => b.size.x < 300f && b.size.z < 300f && b.size.x * b.size.z > 0.5f && b.max.y > GroundY - 1.5f)
                 .ToList();
-            if (rects.Count == 0) return;
+            if (rects.Count == 0) { Debug.Log($"[MapRuntime] walk grid: no usable ground renderers ({groundRoot.GetComponentsInChildren<Renderer>(true).Length} under Ground)"); return; }
             m_gridMin = new Vector2(rects.Min(b => b.min.x), rects.Min(b => b.min.z));
             m_gridMax = new Vector2(rects.Max(b => b.max.x), rects.Max(b => b.max.z));
             m_gw = Mathf.CeilToInt((m_gridMax.x - m_gridMin.x) / CellSize) + 1;
             m_gh = Mathf.CeilToInt((m_gridMax.y - m_gridMin.y) / CellSize) + 1;
-            if ((long)m_gw * m_gh > 4_000_000) return;
+            if ((long)m_gw * m_gh > 4_000_000) { Debug.Log($"[MapRuntime] walk grid: too big {m_gw}x{m_gh} ({m_gridMin} .. {m_gridMax})"); return; }
             m_cells = new bool[m_gw * m_gh];
             foreach (var b in rects)
             {
@@ -843,6 +846,48 @@ namespace HoleGame
                 hidden++;
             }
             if (hidden > 0) Debug.Log($"[MapRuntime] hid {hidden} objects floating outside the ground");
+        }
+
+        /// <summary>
+        /// Free roam: on maps with a sea, the play area grows over the water, the dimmed out-of-bounds overlay is
+        /// switched off and the sea joins the Ground layer so holes cut through it too. Maps without water keep
+        /// their play area (past it there is only void).
+        /// </summary>
+        public void EnableFreeRoam()
+        {
+            if (!Arena) return;
+            Bounds? water = null;
+            foreach (var root in Arena.gameObject.scene.GetRootGameObjects())
+                foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (!r.sharedMaterial || r.sharedMaterial.shader.name != "Hole/Water") continue;
+                    r.gameObject.layer = GameLayers.Ground;
+                    if (water.HasValue) { var w = water.Value; w.Encapsulate(r.bounds); water = w; }
+                    else water = r.bounds;
+                }
+
+            if (!water.HasValue)
+            {
+                Debug.Log("[MapRuntime] free roam: no sea on this map, play area unchanged");
+                return;
+            }
+            var mapBounds = Arena.Find("MapBounds");
+            if (mapBounds)
+                foreach (var r in mapBounds.GetComponentsInChildren<Renderer>(true))
+                    // The sea plane lives under MapBounds too: only the dimming overlay goes.
+                    if (!r.sharedMaterial || r.sharedMaterial.shader.name != "Hole/Water") r.enabled = false;
+
+            var b = PlayBounds;
+            {
+                // Huge sea planes would let a hole sail off for minutes: keep it within 80 m of the land.
+                var w = water.Value;
+                var min = Vector3.Max(w.min, b.min - new Vector3(80f, 0f, 80f));
+                var max = Vector3.Min(w.max, b.max + new Vector3(80f, 0f, 80f));
+                // Never smaller than before (a pond inside the map must not shrink the play area).
+                b.SetMinMax(Vector3.Min(b.min, new Vector3(min.x + 3f, b.min.y, min.z + 3f)), Vector3.Max(b.max, new Vector3(max.x - 3f, b.max.y, max.z - 3f)));
+            }
+            PlayBounds = b;
+            Debug.Log($"[MapRuntime] free roam: play area {PlayBounds.size}");
         }
 
         public Vector3 Clamp(Vector3 p, float margin)

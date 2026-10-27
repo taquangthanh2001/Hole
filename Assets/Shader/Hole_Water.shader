@@ -84,7 +84,8 @@ Shader "Hole/Water" {
 				lines = smoothstep(0.35, 0.75, lines);
 
 				// Base colour: shallow near land, deep further out, with a slow brightness swell.
-				half depth = saturate(pow(saturate(d * 1.6), max(0.1, _DepthFalloff)));
+				// Shallow tint only in the first ~4 m: wider, it read as a glow around the coast.
+				half depth = saturate(pow(saturate(d * 3.0), max(0.1, _DepthFalloff)));
 				half3 shallow = _Color1.rgb, deep = _Color2.rgb, foamCol = _Color3.rgb;
 				half3 col = lerp(shallow, deep, depth);
 				col *= 0.94 + slow * 0.12;
@@ -92,11 +93,13 @@ Shader "Hole/Water" {
 
 				// Foam: a solid ragged rim on the shore plus bands rolling in towards it.
 				half s = d / max(0.01, _WaveReach);
-				half rim = 1 - smoothstep(0.1, 0.2, s + (fine - 0.5) * 0.18);
+				// Thin and ragged, lapping in and out a little over time (a thick even band read as a sticker outline).
+				half lap = sin(t * 1.3 + slow * 9.0) * 0.025;
+				half rim = 1 - smoothstep(0.04, 0.1, s + (fine - 0.5) * 0.22 + lap);
 				half phase = frac(s * 1.4 + t * 0.35);
 				half band = smoothstep(0.0, 0.06, phase) * (1 - smoothstep(_WaveThickness * 0.5, _WaveThickness * 0.5 + 0.06, phase));
 				band *= pow(saturate(1 - s), _WaveFalloff * 0.5) * smoothstep(0.35, 0.55, fine + slow * 0.4);
-				half foam = saturate(max(rim, band * 0.85)) * (_ShoreEnabled > 0.5 ? 1 : 0);
+				half foam = saturate(max(rim, band * 0.6)) * (_ShoreEnabled > 0.5 ? 1 : 0);
 				col = lerp(col, foamCol, foam);
 
 				// Small glints in open water.

@@ -3,34 +3,142 @@
 Ghi lại mọi thứ đã sửa liên quan đến map, model và nước, để khi quay lại biết bản mới khác bản cũ ở đâu và cách đưa về như cũ.
 Chưa commit tại thời điểm viết.
 
-## 1. Level 1 đang chạy bản copy dùng model Neon
+## 000. Viền đảo / bờ biển (cập nhật mới nhất)
+
+- **Vấn đề:**
+  - Mặt đất của map là những tấm phẳng, chỉ cao hơn mặt nước khoảng 0.3m. Map gốc che mép bằng tường biên, nhưng bản Neon đã xoá tường biên (riêng L19 là 132 cái), nên mép đảo mỏng như tờ giấy.
+  - Viền bọt và vùng nước nông rộng làm thành một quầng sáng đều quanh đảo.
+- **Bờ kè** (`WaterShore.BuildQuay`): mọi map có biển đều được dựng một bờ kè chạy dọc mọi mép đất giáp nước.
+  - Bờ kè tạo từ lưới mặt đất, gộp thành từng đoạn theo hàng và cột.
+  - Nhô cao 0.3m trên mặt đất, mặt trên rộng 0.5m, chìm 4m xuống nước.
+  - Màu: mép trên trắng nhạt `QuayLip`, thân tím pastel `QuayBody`, giống đế nhà Neon.
+  - Nằm ở layer Ground để hole khoét xuyên được. Không đổ bóng, không có collider.
+  - Dùng 2 material màu trơn chứ không dùng vertex color, vì keyword `_MS_USE_VERTEX_COLOR` có thể bị strip khỏi bản build.
+- **Bọt** (`Hole_Water.shader`): viền bọt mỏng còn khoảng một nửa, lượn theo noise và nhấp nhô theo thời gian. Sóng bọt phía ngoài nhạt đi (x0.6). Vùng nước nông chỉ rộng khoảng 4m (trước khoảng 7.5m).
+- **Debug:** `MapRuntime` ghi log lý do khi không dựng được lưới mặt đất (`walk grid: ...`). `WaterShore` ghi log số ô đất và có biển hay không.
+- **Tool:** menu `Tools/Hole Dev/Capture View From File` đọc `Temp/dev_view.txt` (`px py pz tx ty tz [fov]`) rồi xuất ảnh `Temp/view.png`. Không cần MCP.
+- **Kênh lệnh qua file** có thêm lệnh `open <scene>`. Sau khi sửa code, dùng `menu Assets/Refresh` để ép compile; đưa cửa sổ Unity lên trước không đủ để kích compile.
+
+## 00. Độ khó: chơi đủ giờ (cập nhật mới nhất)
+
+| | Bản cũ | Bản mới |
+|---|---|---|
+| Đạt goal | Trận kết thúc ngay | Hiện "GOAL! KEEP EATING!" (đã thắng), **chơi tiếp tới hết giờ**. Trận chỉ kết thúc sớm nếu map đã bị ăn 97% |
+| Sao (Classic/Solo) | Theo thời gian còn lại lúc đạt goal | Theo điểm cuối trận so với goal: x1.25 được 2 sao, x1.6 được 3 sao (Classic cần thêm #1 mới được 3 sao). Màn kết quả ghi số điểm cần để có 3 sao |
+| Goal tối thiểu | 30 | **210** (`GameManager.MinGoal`). Nếu map quá nhỏ thì goal tối đa bằng 1.6 lần phần chia đều; Solo tối đa 80% map |
+| Tốc độ lớn của hole | XP theo công thức gốc | Cần **x1.5 XP** cho mỗi size (`Hole.GrowthCost`). Ở mức x1, autopilot lên size 32 và ăn sạch map L1 trong khoảng 80 giây |
+
+Đo bằng autopilot ở tốc độ x3:
+
+| Level | Thời gian trận | Đạt goal | Điểm cuối trận |
+|---|---|---|---|
+| L1 | 160s | 210 khi còn ~35s | 320 (2 sao) |
+| L11 | 240s | 380 khi còn ~100s | 564, xếp #1 (bot mạnh nhất 433) |
+
+Cả hai trận đều chơi đủ giờ.
+
+Muốn chỉnh nhanh: đổi `MinGoal`, `TwoStarGoal`/`ThreeStarGoal` trong `GameManager.cs` và `GrowthCost` trong `Hole.cs`.
+
+## 0. TẤT CẢ 22 level đang chạy bản Neon
+
+| | Bản cũ | Bản mới |
+|---|---|---|
+| `Levels.asset` → `SceneName` của mọi level | `<map>` | `<map>_Neon` (ví dụ `S_Adria_Alley3_Neon`) |
+| Scene gốc của 22 map | | **Không đụng tới**, vẫn còn trong project |
+| Scene Neon | | Nằm **cùng thư mục** với map gốc: `<map>_Neon.unity`. Riêng MyLevel phải ở `_Game/Levels/` vì game nhận diện level tự thiết kế qua đường dẫn |
+| Build Settings | game scene + 22 map gốc (+ bản test Kenney) | game scene + **22 map Neon**. Map gốc và bản Kenney đã bị bỏ, nên bản build **không còn mang model cũ** |
+| `FreeRoam` | 0 | 1 cho mọi level. Chỉ có tác dụng với map có biển; map không có biển giữ nguyên vùng chơi |
+
+- **Kết quả:** 15.967 object được thay, toà nhà nhiều tầng được gộp thành 1 model, tường biên `boundarie`/`boundary` bị xoá. 21/22 map không còn object cũ nào.
+  - L19 còn 4 object không có hình (renderer), không ảnh hưởng gì.
+  - MyLevel chỉ có mặt đất, không có đồ vật.
+- **Mặt đất, đường, vỉa hè, bãi cát** vẫn là của map gốc, vì bộ Neon không có model cho phần này.
+- **File asset gốc không bị xoá.** Chúng chỉ không còn được đóng vào bản build, vì mặt đất của map Neon vẫn dùng một phần trong số đó.
+- **Menu (`Tools/Hole Game/Model Test/`):**
+  - `Build ALL Levels With Neon Models`: dựng lại 22 map. Mỗi lần chạy sẽ copy lại từ map gốc nên chỉnh tay trong scene Neon sẽ mất. Mất khoảng 3 phút; kết quả ghi ở `Temp/neon_all.txt`.
+  - `Restore ALL Levels Original`: trả mọi level về map gốc và đưa map gốc trở lại Build Settings.
+  - `Prune Unused Maps From Build`: bỏ khỏi Build Settings những map không level nào dùng.
+- **Đã test:**
+  - L1, L2 (hẻm), L11 (bãi biển: hàng chục người giơ tay bỏ chạy), L20 (kaiju: chơi hết trận, 59 FPS, 1.528/1.601 đồ bị ăn) và L19 (quần đảo).
+  - Không có lỗi nào từ game.
+  - Map lớn như kaiju có lúc lên tới ~486k tam giác. Cần đo lại trên điện thoại.
+- **Khảo sát toàn bộ map:** menu `Tools/Hole Dev/Survey All Level Models` → `Temp/survey.txt`. Kết quả: 16.496 object, thuộc 1.765 loại, gồm 1.053 người.
+
+### Nhận diện model theo từ khoá (áp dụng cho mọi map)
+
+Tên object được tách thành từ. Ví dụ `City_Props_S_TrafficLIght` → city, props, s, traffic, light. Rule được xét theo thứ tự, gặp rule đầu tiên khớp thì dừng:
+
+| Thứ tự | Từ khoá | Model Neon |
+|---|---|---|
+| 1 | `Character_*` có "police"/"cop" | police_officer (đã rig) |
+| 2 | `Character_*` còn lại | boy (đã rig) |
+| 3 | appartment, building, skycraper, hospital, market, shop, cafe, hall, bld, house, office, kèm điều kiện nền ≥ 4m | 6 loại nhà. Gộp mọi mảnh lớn (≥ 40% nền) đặt trên nó |
+| 4 | fire+truck / bus / taxi / police, ambulance / van, truck, pickup / car, vehicle | fire_truck / bus / taxi / police / van / sedan |
+| 5 | tree, palm, pine | oak / pine, co theo chiều cao |
+| 6 | hedge, bush / flower, plant, pot | bush / flower_planter |
+| 7 | light, lamp, traffic | street_lamp ×0.7 |
+| 8 | bench, chair, table, picnic, seat | bench |
+| 9 | garbage, bag, bin, trash, dumpster, can, barrel, bucket, basket, crate, box | trash_can |
+| 10 | cone, barrier, fence, sign, billboard, construction, banner, parking | cone_barrier |
+| 11 | pole, hydrant, meter, sewer, electric, mail, pillar | hydrant |
+| 12 | hotdog, cart, stand, food, umbrella, cabin, vending, machine, phone, kiosk | hotdog_cart |
+| — | boundarie, boundary | xoá |
+| — | không khớp gì | thay theo cỡ (bảng ở dưới) |
+
+Thứ tự xử lý là từ thấp lên cao, để nền nhà được thay trước rồi mới gộp các tầng phía trên. Component Animator và Animation cũ của object bị thay (kể cả animation legacy của vịt) cũng bị xoá.
+
+## 1. Level 1 (lần đầu thử Neon)
 
 | | Bản cũ | Bản mới |
 |---|---|---|
 | `Levels.asset` → Level 1 `SceneName` | `S_Diego_City001` | `S_Diego_City001_Neon` |
 | Scene gốc `Assets/Scenes/Maps/S_Diego_City001.unity` | | **Không đụng tới**, còn nguyên |
-| Scene test | | `S_Diego_City001_Neon.unity` (Neon), `S_Diego_City001_Kenney.unity` (Kenney). Cả hai đã được thêm vào Build Settings |
+| Scene test | | `S_Diego_City001_Neon.unity` (Neon), `S_Diego_City001_Kenney.unity` (Kenney; đã bỏ khỏi Build Settings) |
 
 **Trả Level 1 về map gốc:** `Tools/Hole Game/Model Test/Restore Level 1 Original`.
-**Dựng lại bản test:** `Tools/Hole Game/Model Test/Build Level 1 With Neon Models` (hoặc `... Kenney Models`). Lệnh này copy lại scene gốc, nên mọi chỉnh tay trong scene copy sẽ mất.
+**Dựng lại riêng Level 1:** `Tools/Hole Game/Model Test/Build Level 1 With Neon Models` (hoặc `... Kenney Models`).
 
 ### Cách swap hoạt động (`Assets/_Game/Editor/ModelSwap.cs`, trước đây tên là `KenneySwap.cs`)
-- Swap theo tiền tố tên object (Rigidbody) trong map gốc. Mỗi object **giữ nguyên GameObject, Rigidbody và vị trí**. Chỉ phần hình bị thay, rồi collider được dựng lại thành một BoxCollider bao quanh mesh mới.
+- Swap theo tên object (Rigidbody) trong map gốc: bộ Kenney dùng tiền tố tên, bộ Neon dùng từ khoá như bảng ở trên. Mỗi object **giữ nguyên GameObject, Rigidbody và vị trí**. Chỉ phần hình bị thay, rồi collider được dựng lại thành một BoxCollider bao quanh mesh mới.
 - Kích thước: model được fit vào khung cũ.
   - Mặc định co theo nền. Cột, cây thì co theo chiều cao (`FitHeight`). Hàng rào thì kéo giãn từng trục (`Stretch`).
   - Mỗi rule có thêm hệ số `Scale` (cột đèn Neon = 0.7).
   - Nhà: gộp cả tầng và mái chồng lên nhau thành **một** model. Chiều cao không vượt quá chồng tầng cũ (lần đầu nhà bị cao gấp ~2.5 lần nên phải thêm giới hạn này; giới hạn áp dụng cho cả Kenney).
-- Bộ Neon đã thay 224 object:
+- **Bản hiện tại (lần 2):** map Level 1 **không còn model cũ nào**. Đã thay 403 object, xoá 18 object, giữ lại 0 object. Mặt đất, đường và vỉa hè vẫn là của map gốc, vì bộ Neon không có model cho phần này.
 
 | Neon | Thay cho |
 |---|---|
 | 5 loại nhà | 10 toà nhà, gộp 27 mảnh tầng/mái |
 | xe cảnh sát, sedan, taxi, van | 23 xe |
-| ghế, đèn, cọc chắn, thùng rác, trụ cứu hoả, xe hotdog | 98 đồ |
-| cây sồi, cây thông, bụi cây, chậu hoa | 93 cây và chậu hoa |
+| **police_officer** | 15 nhân vật cảnh sát (`Character_*_Police*`) |
+| **boy** | 13 nhân vật còn lại (`Character_*`) |
+| ghế, đèn, cọc chắn, thùng rác, trụ cứu hoả, xe hotdog, cây, bụi, chậu hoa | các đồ có tên tương ứng |
+| **Thay theo cỡ** (`SizeFallback`) | Mọi đồ không có model tương ứng: thùng giấy, ghế gấp, hàng rào, bờ giậu, xích đu, cầu trượt, đài phun nước, biển quảng cáo, thùng rác lớn, bàn picnic, ô, sỏi, biển báo, tủ điện... |
+| *(xoá)* | 18 tường gạch biên `Boundarie_*`, vì hole giờ đi tự do |
 
-- **Giữ đồ gốc** (bộ Neon chưa có model tương ứng): thùng giấy, ghế gấp, hàng rào, bờ giậu, tường gạch, xích đu, cầu trượt, đài phun nước, biển quảng cáo.
-- **Nhân vật giữ đồ gốc**: nhân vật trong map dùng VAT animation. Nhân vật Neon chưa rig và nặng 16k tam giác mỗi con.
+- **Quy tắc thay theo cỡ.** Cỡ được tính theo nền: (cạnh dài + cạnh ngắn)/2.
+  - Dưới 1m: trụ cứu hoả, thùng rác hoặc cọc chắn.
+  - Dưới 2.5m: ghế, bụi cây, chậu hoa hoặc xe hotdog.
+  - Dưới 6m: cây sồi, cây thông hoặc bụi cây.
+  - Lớn hơn: shop, cafe hoặc house.
+- **Nhân vật Neon (tự rig, tự làm animation):**
+  - Phần người cũ bị xoá hẳn: SkinnedMesh, Animator, armature.
+  - **Auto-rig** (`Editor/NeonAutoRig.cs`, menu `Tools/Hole Game/Model Test/Rig Neon Characters`; `Build Level 1 With Neon Models` cũng tự chạy bước này):
+    - Mesh low-poly được chia theo vị trí thành 7 xương: Hips, Spine, Head, ArmL, ArmR, LegL, LegR.
+    - Đầu ở trên 58% chiều cao. Chân ở dưới 30%, tách trái/phải theo x = 0. Tay là phần nằm ngoài thân, trong khoảng 26–58% chiều cao.
+    - Ở các khớp có vùng blend khoảng 3.5% chiều cao để mesh không bị rách.
+    - Độ rộng thân đọc từ silhouette: boy 0.19, police 0.215. Tay của police dính vào thân khi nhìn từ phía trước nên không đo tự động được.
+    - Kết quả lưu ở `Assets/Art/NeonToytown/Rigged/<tên>.prefab` (SkinnedMeshRenderer, 2 bone/vertex) và `<tên>_rigged.asset`.
+    - Silhouette dùng để đo: menu `Dump Neon Character Vertices` → `Temp/rig_*.csv`.
+  - **Animation procedural** (`Scripts/Map/ToyRig.cs`), không cần clip hay Animator. Mọi cử động được tính từ tốc độ di chuyển của nhân vật:
+    - Đi: chân và tay vung ngược chiều nhau, người nhún, hông lắc.
+    - Chạy hoảng (tốc độ trên 1.6 m/s, khi bỏ chạy khỏi hole): người chúi về trước, hai tay giơ lên đầu và run.
+    - Đứng: thở, quay đầu nhìn quanh, thỉnh thoảng vẫy tay phải (mỗi 5–11 giây).
+    - Rơi vào hole: tay chân giãy.
+    - Tay chữ T của boy được hạ xuống, lệch khoảng 25° so với thân (`ArmLRest`/`ArmRRest`).
+  - `MapRuntime` coi nhân vật có `ToyRig` là người: biết **bỏ chạy** khi thấy hole (50 người) và **đi theo đường** (đi thẳng theo trục +Z, không đi ngang).
+  - Đã kiểm tra cận cảnh trong game: boy đứng tay xuôi tự nhiên, mesh không rách. Nhân vật đi trên đường có bước chân và vung tay.
+- Lần 1 (đã thay bằng lần 2): chỉ thay 224 object, còn giữ đồ cũ và nhân vật cũ.
 
 ## 2. Bộ model Neon Toytown
 
@@ -40,9 +148,40 @@ Chưa commit tại thời điểm viết.
   - Texture tối đa 512px, nén ASTC 6x6 trên Android.
   - Settings này được áp riêng từng file, không dùng AssetPostprocessor (dùng AssetPostprocessor sẽ reimport toàn bộ model của project).
 - **Material:** mỗi model có một material trong `Assets/Art/NeonToytown/Materials/`. Material dùng shader `Hole/Master Shader` với texture `<tên>_albedo.png`, nên vẫn có bóng đổ, có fade khi che hole và toon shading giống phần còn lại.
-- **Chưa xử lý:**
-  - **Tam giác cao.** Level 1 Neon có 250–417k tam giác trên màn hình, trong khi map gốc khoảng 114k. Cần giảm poly (UnityMeshSimplifier, hoặc gen lại model ít poly hơn).
-  - Dải neon chưa phát sáng (mới chỉ là màu trong texture).
+- **Giảm poly** (`Assets/_Game/Editor/NeonOptimizeMeshes.cs`, menu `Tools/Hole Game/Model Test/Optimize Neon Meshes`):
+  - Dùng package **UnityMeshSimplifier v3.1.1** (MIT), đã thêm vào `Packages/manifest.json` dưới tên `com.whinarn.unitymeshsimplifier`. Package chỉ dùng trong Editor.
+  - Mesh low-poly lưu ở `Assets/Art/NeonToytown/Optimized/<model>.asset`. ModelSwap dùng các mesh này thay cho mesh trong FBX (`UseOptimized`).
+  - Không giữ đường nối UV: model AI-gen có UV cắt rất vụn, nếu giữ thì chỉ giảm được khoảng 25%.
+
+| Nhóm | Gốc | Sau giảm |
+|---|---|---|
+| Nhà | 8000 | 2000 |
+| Xe | 5000–6000 | 1200–1544 |
+| Nhân vật | 15.7k–16.3k | 900 |
+| Đồ nhỏ | 2000–3000 | 500–700 |
+| Cây, bụi, chậu hoa | 2500–3000 | 600–992 |
+
+- **Tam giác trên màn hình** ở Level 1, đo lúc chơi bằng autopilot:
+
+| | Tam giác |
+|---|---|
+| Map gốc | ~114k |
+| Neon trước khi giảm poly | 250–417k |
+| Neon sau khi giảm poly, đầu trận | ~34–59k |
+| Neon sau khi giảm poly, giữa trận | 80–130k |
+| Neon sau khi giảm poly, đỉnh lúc nhiều đồ rơi | ~260–340k |
+
+- **Chưa xử lý:** dải neon chưa phát sáng (mới chỉ là màu trong texture).
+
+## 2b. Di chuyển tự do, ra được biển (Level 1)
+
+- **Bản cũ:** hole bị giới hạn trong vùng sáng `MapBounds` của map gốc, ngoài vùng đó bị phủ tối.
+- **Bản mới:** `LevelDef.FreeRoam` là cờ mới trong `Levels.asset`. Level 1 bật cờ này; ModelSwap tự bật khi build bản Neon và tự tắt khi Restore. Khi load map, `MapRuntime.EnableFreeRoam()` sẽ:
+  - Mở rộng vùng chơi ra cả mặt nước, tối đa 80m quanh đất liền để hole không trôi ra biển trống quá lâu. Ở Level 1, vùng chơi tăng từ 96×81m lên 250×235m.
+  - Tắt lớp phủ tối ngoài vùng chơi (renderer trong `MapBounds`). Mặt nước cũng nằm trong `MapBounds` nhưng được giữ lại.
+  - Đưa mặt nước vào layer Ground để hole **khoét xuyên mặt nước** giống như khoét đất.
+- Tường gạch biên bị xoá khỏi map Neon.
+- Bot và người vẫn chỉ chạy trên đất, vì điểm hồi sinh, chỗ bỏ chạy và power-up đều kiểm tra mặt đất.
 
 ## 3. Nước biển: viết lại shader
 
@@ -71,19 +210,22 @@ Chưa commit tại thời điểm viết.
 
 - **`Assets/_Game/Editor/DevCommandFile.cs`:** dùng khi MCP mất kết nối. Ghi lệnh vào `Temp/dev_cmd.txt` (`play`, `stop`, `menu <đường dẫn menu>`), kết quả được ghi ra `Temp/dev_cmd_log.txt`.
 - **`ModelSwapAutoRun.cs`:** nếu có file `Temp/neon_build.txt` hoặc `Temp/kenney_build.txt` thì tự chạy bản build tương ứng sau khi compile xong.
-- **`DevPlayTools`:** thêm menu `Dump Overlay`.
+- **`DevPlayTools`:** thêm menu `Dump Overlay` và `Dump Scene Models`. `Dump Scene Models` liệt kê mọi model trong scene ghi ở `Temp/dev_scene.txt`, gồm loại, có Rigidbody không và số tam giác; dùng để kiểm tra còn model cũ hay không.
 
 ## Danh sách file
 
 - **Mới:**
-  - `Scripts/Map/WaterShore.cs`, `Scripts/Hole/RenderCuller.cs`, `Scripts/Core/PerfMonitor.cs`
-  - `Editor/ModelSwap.cs`, `Editor/ModelSwapAutoRun.cs`, `Editor/NeonImportSettings.cs`, `Editor/DevCommandFile.cs`
-  - `Assets/Art/NeonToytown/**`
+  - `Scripts/Map/WaterShore.cs`, `Scripts/Map/ToyRig.cs`, `Scripts/Hole/RenderCuller.cs`, `Scripts/Core/PerfMonitor.cs`
+  - `Editor/ModelSwap.cs`, `Editor/ModelSwapAutoRun.cs`, `Editor/NeonImportSettings.cs`, `Editor/NeonOptimizeMeshes.cs`, `Editor/NeonAutoRig.cs`, `Editor/DevCommandFile.cs`
+  - `Assets/Art/NeonToytown/**` (gồm cả `Materials/`, `Optimized/`, `Rigged/`)
   - `Assets/Scenes/Maps/S_Diego_City001_Neon.unity`
 - **Sửa:**
   - `Assets/Shader/Hole_Water.shader`
-  - `Scripts/Map/MapRuntime.cs`, `Scripts/Core/GameManager.cs`, `Scripts/Core/FollowCamera.cs`, `Scripts/UI/WorldOverlay.cs`
+  - `Scripts/Map/MapRuntime.cs` (FreeRoam, LandCells, nhận ToyRig là người), `Scripts/Core/GameManager.cs`, `Scripts/Core/LevelDatabase.cs` (`FreeRoam`), `Scripts/Core/FollowCamera.cs`, `Scripts/UI/WorldOverlay.cs`
   - `Editor/DevPlayTools.cs`
-  - `Data/Levels.asset` (Level 1 → Neon)
+  - `Data/Levels.asset` (Level 1 → Neon, `FreeRoam: 1`)
+  - `Packages/manifest.json` (thêm UnityMeshSimplifier)
   - `ProjectSettings` (`enableFrameTimingStats: 1`)
+- **Không xoá file asset gốc nào.** Cả 22 level đã dùng bản Neon; file gốc chỉ được giữ để có thể Restore, và không còn được đóng vào bản build.
+- Thêm 22 file `<map>_Neon.unity` cạnh các map gốc. `ProjectSettings/EditorBuildSettings.asset` giờ chỉ gồm game scene và 22 map Neon.
 - **Đổi tên:** `Editor/KenneySwap*.cs` → `Editor/ModelSwap*.cs`. Menu cũ `Kenney Test/...` giờ là `Model Test/...`.

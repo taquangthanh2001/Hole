@@ -1,0 +1,92 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
+using UnityMeshSimplifier;
+
+namespace HoleGame.EditorTools
+{
+    /// <summary>
+    /// Low-poly copies of the Neon Toytown meshes (UnityMeshSimplifier, quadric edge collapse), saved as
+    /// Assets/Art/NeonToytown/Optimized/&lt;model&gt;.asset. ModelSwap uses them instead of the FBX meshes.
+    /// The pack ships 2-16k triangles per model; at this game's camera distance ~600-2000 look the same.
+    /// </summary>
+    public static class NeonOptimizeMeshes
+    {
+        const string OutDir = NeonImportSettings.Root + "/Optimized";
+
+        /// <summary>Target triangles per model group (first folder under the pack root).</summary>
+        static readonly Dictionary<string, int> Targets = new Dictionary<string, int>
+        {
+            { "Buildings", 2000 }, { "Vehicles", 1200 }, { "Props", 500 }, { "Nature", 600 }, { "Characters", 900 },
+        };
+
+        [MenuItem("Tools/Hole Game/Model Test/Optimize Neon Meshes")]
+        public static void Build()
+        {
+            if (!AssetDatabase.IsValidFolder(OutDir)) AssetDatabase.CreateFolder(NeonImportSettings.Root, "Optimized");
+            var report = new List<string>();
+            foreach (var path in AssetDatabase.FindAssets("t:Model", new[] { NeonImportSettings.Root }).Select(AssetDatabase.GUIDToAssetPath))
+            {
+                string group = path.Substring(NeonImportSettings.Root.Length + 1).Split('/')[0];
+                if (!Targets.TryGetValue(group, out int target)) continue;
+                var meshes = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Mesh>().ToList();
+                for (int i = 0; i < meshes.Count; i++)
+                {
+                    var src = meshes[i];
+                    int tris = Triangles(src);
+                    string name = Path.GetFileNameWithoutExtension(path) + (meshes.Count > 1 ? "_" + i : "");
+                    string outPath = $"{OutDir}/{name}.asset";
+                    Mesh result;
+                    if (tris <= target) result = Object.Instantiate(src);
+                    else
+                    {
+                        var simplifier = new MeshSimplifier
+                        {
+                            SimplificationOptions = new SimplificationOptions
+                            {
+                                PreserveBorderEdges = false,
+                                PreserveUVSeamEdges = false,  // AI-made UVs are cut into hundreds of islands: keeping every seam blocks most of the reduction
+                                PreserveUVFoldoverEdges = false,
+                                PreserveSurfaceCurvature = false,
+                                EnableSmartLink = true,
+                                VertexLinkDistance = double.Epsilon,
+                                MaxIterationCount = 100,
+                                Agressiveness = 7.0,
+                                UVComponentCount = 2,
+                            },
+                        };
+                        simplifier.Initialize(src);
+                        simplifier.SimplifyMesh(Mathf.Clamp01(target / (float)tris));
+                        result = simplifier.ToMesh();
+                    }
+                    result.name = name;
+                    result.RecalculateBounds();
+                    var existing = AssetDatabase.LoadAssetAtPath<Mesh>(outPath);
+                    if (existing) { EditorUtility.CopySerialized(result, existing); Object.DestroyImmediate(result); result = existing; }
+                    else AssetDatabase.CreateAsset(result, outPath);
+                    MeshUtility.Optimize(result);
+                    report.Add($"{name}: {tris} -> {Triangles(result)}");
+                }
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Neon] optimized meshes\n" + string.Join("\n", report));
+            File.WriteAllText("Temp/neon_optimize.txt", string.Join("\n", report));
+        }
+
+        /// <summary>The low-poly copy of a pack mesh, if one was built.</summary>
+        public static Mesh For(string modelName, int index, int count)
+        {
+            string name = modelName + (count > 1 ? "_" + index : "");
+            return AssetDatabase.LoadAssetAtPath<Mesh>($"{OutDir}/{name}.asset");
+        }
+
+        static int Triangles(Mesh m)
+        {
+            long n = 0;
+            for (int i = 0; i < m.subMeshCount; i++) n += m.GetIndexCount(i) / 3;
+            return (int)n;
+        }
+    }
+}

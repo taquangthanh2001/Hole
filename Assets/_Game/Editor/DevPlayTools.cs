@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -359,6 +360,97 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_nonedible.txt", sb.ToString());
         }
 
+        /// <summary>Temp/dev_scene.txt -> scene path. Lists what is rendered in it: root/section, prop base name, rigidbody or not, count, tris.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Scene Models")]
+        static void DumpSceneModels()
+        {
+            var path = File.Exists("Temp/dev_scene.txt") ? File.ReadAllText("Temp/dev_scene.txt").Trim() : "Assets/Scenes/Maps/S_Diego_City001_Neon.unity";
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            var rows = new Dictionary<string, (int count, long tris)>();
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (!r.gameObject.activeInHierarchy) continue;
+                    var b = r.bounds;
+                    bool flat = b.size.y < 0.35f;
+                    var rb = r.GetComponentInParent<Rigidbody>(true);
+                    // Section = child of Arena (or the root itself outside the arena); owner = the rigidbody or the section's direct child.
+                    Transform section = r.transform, owner = r.transform;
+                    while (section.parent && section.parent.name != "Arena" && section.parent.parent) { owner = section; section = section.parent; }
+                    var o = rb ? rb.transform : owner;
+                    string baseName = o.name.Split(new[] { " (" }, System.StringSplitOptions.None)[0];
+                    long tris = 0;
+                    var mf = r.GetComponent<MeshFilter>();
+                    var mesh = mf ? mf.sharedMesh : (r as SkinnedMeshRenderer)?.sharedMesh;
+                    if (mesh) for (int i = 0; i < mesh.subMeshCount; i++) tris += mesh.GetIndexCount(i) / 3;
+                    string key = $"{root.name}/{section.name}	{(rb ? "RB" : "--")}	{(flat ? "flat" : "prop")}	{r.GetType().Name}	{baseName}";
+                    rows.TryGetValue(key, out var v);
+                    rows[key] = (v.count + 1, v.tris + tris);
+                }
+            UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            var sb = new StringBuilder();
+            foreach (var kv in rows.OrderBy(k => k.Key)) sb.AppendLine($"{kv.Value.count}	{kv.Value.tris}	{kv.Key}");
+            File.WriteAllText("Temp/dev_scene_models.txt", sb.ToString());
+        }
+
+        /// <summary>
+        /// Survey of every level map (original scenes): one row per prop kind with count, levels, kind
+        /// (RB = rigidbody, SC = scenery without one, OUT = outside the arena), skinned / VAT, footprint and height.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Survey All Level Models")]
+        static void SurveyAllLevels()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>("Assets/_Game/Data/Levels.asset");
+            var rows = new Dictionary<string, (int count, HashSet<string> levels, float metric, float height, bool skinned, bool vat)>();
+            foreach (var level in db.Levels)
+            {
+                string sceneName = level.SceneName.EndsWith("_Neon") ? level.SceneName.Substring(0, level.SceneName.Length - 5) : level.SceneName;
+                var guid = AssetDatabase.FindAssets("t:Scene " + sceneName).FirstOrDefault(g => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(g)) == sceneName);
+                if (guid == null) continue;
+                var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(AssetDatabase.GUIDToAssetPath(guid), UnityEditor.SceneManagement.OpenSceneMode.Additive);
+                var seen = new HashSet<Transform>();
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    var arena = root.name == "Arena" ? root.transform : root.transform.Find("Arena");
+                    foreach (var r in root.GetComponentsInChildren<Renderer>(true))
+                    {
+                        if (!r.gameObject.activeInHierarchy || r is ParticleSystemRenderer || r is SpriteRenderer) continue;
+                        var rb = r.GetComponentInParent<Rigidbody>(true);
+                        string kind;
+                        Transform owner;
+                        if (rb) { owner = rb.transform; kind = "RB"; }
+                        else
+                        {
+                            if (r.bounds.size.y < 0.35f) continue;   // flat: ground
+                            bool inArena = arena && r.transform.IsChildOf(arena);
+                            if (inArena && (r.transform.IsChildOf(arena.Find("Ground") ?? arena) && arena.Find("Ground") != null)) continue;
+                            owner = r.transform;
+                            kind = inArena ? "SC" : "OUT";
+                        }
+                        if (!seen.Add(owner)) continue;
+                        var rs = owner.GetComponentsInChildren<Renderer>(true).Where(x => !(x is ParticleSystemRenderer)).ToArray();
+                        var bb = rs[0].bounds;
+                        foreach (var x in rs) bb.Encapsulate(x.bounds);
+                        float metric = (Mathf.Max(bb.size.x, bb.size.z) + Mathf.Min(bb.size.x, bb.size.z)) * 0.5f;
+                        bool skinned = rs.Any(x => x is SkinnedMeshRenderer);
+                        bool vat = rs.Any(x => x.sharedMaterial && x.sharedMaterial.IsKeywordEnabled("_MS_USE_VAT"));
+                        string baseName = owner.name.Split(new[] { " (" }, System.StringSplitOptions.None)[0];
+                        string key = kind + "	" + baseName;
+                        rows.TryGetValue(key, out var v);
+                        v.levels ??= new HashSet<string>();
+                        v.levels.Add(sceneName);
+                        rows[key] = (v.count + 1, v.levels, Mathf.Max(v.metric, metric), Mathf.Max(v.height, bb.size.y), v.skinned || skinned, v.vat || vat);
+                    }
+                }
+                UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            }
+            var sb = new StringBuilder();
+            foreach (var kv in rows.OrderByDescending(k => k.Value.count))
+                sb.AppendLine($"{kv.Value.count}	{kv.Key}	m={kv.Value.metric:F1}	h={kv.Value.height:F1}	{(kv.Value.skinned ? "SKIN" : "")}{(kv.Value.vat ? "VAT" : "")}	L={kv.Value.levels.Count}");
+            File.WriteAllText("Temp/survey.txt", sb.ToString());
+            Debug.Log($"[Dev] survey: {rows.Count} kinds -> Temp/survey.txt");
+        }
+
         [MenuItem("Tools/Hole Dev/Dump Overlay")]
         static void DumpOverlay()
         {
@@ -370,6 +462,40 @@ namespace HoleGame.EditorTools
                     sb.AppendLine($"{PathOf(img.transform)} active={img.gameObject.activeInHierarchy} sprite={(img.sprite ? img.sprite.name : "null")} type={img.type} ppum={img.pixelsPerUnitMultiplier} color={img.color} size={rt.rect.size} scale={rt.lossyScale}");
                 }
             File.WriteAllText("Temp/dev_overlay.txt", sb.ToString());
+        }
+
+        /// <summary>
+        /// Temp/dev_view.txt -> "px py pz tx ty tz [fov]": renders the main camera from that spot (no UI) into
+        /// Temp/view.png at 1080x1920, then puts the camera back. Works without the MCP bridge.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Capture View From File")]
+        static void CaptureView()
+        {
+            var cam = Camera.main;
+            if (!cam || !File.Exists("Temp/dev_view.txt")) { Debug.LogWarning("[Dev] no camera or Temp/dev_view.txt"); return; }
+            var v = File.ReadAllText("Temp/dev_view.txt").Trim().Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            var t = cam.transform;
+            var oldPos = t.position; var oldRot = t.rotation; float oldFov = cam.fieldOfView; float oldFar = cam.farClipPlane;
+            t.position = new Vector3(v[0], v[1], v[2]);
+            t.LookAt(new Vector3(v[3], v[4], v[5]));
+            if (v.Length > 6) cam.fieldOfView = v[6];
+            cam.farClipPlane = Mathf.Max(oldFar, 1500f);
+            var rt = new RenderTexture(1080, 1920, 24);
+            var prev = cam.targetTexture;
+            cam.targetTexture = rt;
+            cam.Render();
+            RenderTexture.active = rt;
+            var tex = new Texture2D(1080, 1920, TextureFormat.RGB24, false);
+            tex.ReadPixels(new Rect(0, 0, 1080, 1920), 0, 0);
+            tex.Apply();
+            File.WriteAllBytes("Temp/view.png", tex.EncodeToPNG());
+            cam.targetTexture = prev;
+            RenderTexture.active = null;
+            Object.DestroyImmediate(rt);
+            Object.DestroyImmediate(tex);
+            t.SetPositionAndRotation(oldPos, oldRot);
+            cam.fieldOfView = oldFov;
+            cam.farClipPlane = oldFar;
         }
 
         [MenuItem("Tools/Hole Dev/Capture Game")]

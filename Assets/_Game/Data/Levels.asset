@@ -22,192 +22,214 @@ MonoBehaviour:
     BotSkill: 0.25
     BotStartLevel: 1
     CoinReward: 40
+    FreeRoam: 1
   - DisplayName: Back Alley
     Mode: 0
-    SceneName: S_Adria_Alley3
+    SceneName: S_Adria_Alley3_Neon
     Goal: 180
     TimeLimit: 160
     Bots: 3
     BotSkill: 0.3
     BotStartLevel: 1
     CoinReward: 50
+    FreeRoam: 1
   - DisplayName: Taco Town
     Mode: 2
-    SceneName: S_Nacho_Restaurant
+    SceneName: S_Nacho_Restaurant_Neon
     Goal: 180
     TimeLimit: 180
     Bots: 3
     BotSkill: 0.35
     BotStartLevel: 1
     CoinReward: 50
+    FreeRoam: 1
   - DisplayName: UFO Square
     Mode: 0
-    SceneName: S_Aleksandr_UFO_NEW
+    SceneName: S_Aleksandr_UFO_NEW_Neon
     Goal: 230
     TimeLimit: 180
     Bots: 3
     BotSkill: 0.4
     BotStartLevel: 1
     CoinReward: 60
+    FreeRoam: 1
   - DisplayName: Riverside
     Mode: 1
-    SceneName: S_Adria_Casual
+    SceneName: S_Adria_Casual_Neon
     Goal: 230
     TimeLimit: 190
     Bots: 4
     BotSkill: 0.4
     BotStartLevel: 1
     CoinReward: 60
+    FreeRoam: 1
   - DisplayName: Main Street
     Mode: 0
-    SceneName: M_FTUE_01
+    SceneName: M_FTUE_01_Neon
     Goal: 290
     TimeLimit: 190
     Bots: 4
     BotSkill: 0.45
     BotStartLevel: 1
     CoinReward: 70
+    FreeRoam: 1
   - DisplayName: Restaurant Row
     Mode: 0
-    SceneName: City_Rebalanced_01
+    SceneName: City_Rebalanced_01_Neon
     Goal: 150
     TimeLimit: 210
     Bots: 4
     BotSkill: 0.45
     BotStartLevel: 1
     CoinReward: 70
+    FreeRoam: 1
   - DisplayName: Demo Day
     Mode: 2
-    SceneName: M_DemoDay
+    SceneName: M_DemoDay_Neon
     Goal: 210
     TimeLimit: 210
     Bots: 5
     BotSkill: 0.5
     BotStartLevel: 2
     CoinReward: 80
+    FreeRoam: 1
   - DisplayName: Vroom Service
     Mode: 0
-    SceneName: M_VroomService
+    SceneName: M_VroomService_Neon
     Goal: 310
     TimeLimit: 220
     Bots: 5
     BotSkill: 0.5
     BotStartLevel: 2
     CoinReward: 80
+    FreeRoam: 1
   - DisplayName: Little Venice
     Mode: 1
-    SceneName: M_LittleVenice
+    SceneName: M_LittleVenice_Neon
     Goal: 250
     TimeLimit: 220
     Bots: 5
     BotSkill: 0.55
     BotStartLevel: 2
     CoinReward: 90
+    FreeRoam: 1
   - DisplayName: Beach Please
     Mode: 0
-    SceneName: M_BeachPlease
+    SceneName: M_BeachPlease_Neon
     Goal: 490
     TimeLimit: 240
     Bots: 5
     BotSkill: 0.55
     BotStartLevel: 2
     CoinReward: 90
+    FreeRoam: 1
   - DisplayName: The Archives
     Mode: 0
-    SceneName: M_Eduardo_Medium01
+    SceneName: M_Eduardo_Medium01_Neon
     Goal: 260
     TimeLimit: 240
     Bots: 5
     BotSkill: 0.6
     BotStartLevel: 2
     CoinReward: 100
+    FreeRoam: 1
   - DisplayName: Traffic Jam
     Mode: 2
-    SceneName: M_Aleksandr_City
+    SceneName: M_Aleksandr_City_Neon
     Goal: 360
     TimeLimit: 240
     Bots: 6
     BotSkill: 0.6
     BotStartLevel: 2
     CoinReward: 100
+    FreeRoam: 1
   - DisplayName: Lawn & Order
     Mode: 0
-    SceneName: M_Lawn&Order
+    SceneName: M_Lawn&Order_Neon
     Goal: 540
     TimeLimit: 260
     Bots: 6
     BotSkill: 0.65
     BotStartLevel: 2
     CoinReward: 110
+    FreeRoam: 1
   - DisplayName: Suburbs
     Mode: 1
-    SceneName: Residental_Area
+    SceneName: Residental_Area_Neon
     Goal: 160
     TimeLimit: 260
     Bots: 6
     BotSkill: 0.65
     BotStartLevel: 3
     CoinReward: 110
+    FreeRoam: 1
   - DisplayName: Sandwiched
     Mode: 0
-    SceneName: S_Sandwiched
+    SceneName: S_Sandwiched_Neon
     Goal: 580
     TimeLimit: 260
     Bots: 6
     BotSkill: 0.7
     BotStartLevel: 3
     CoinReward: 120
+    FreeRoam: 1
   - DisplayName: Big Downtown
     Mode: 0
-    SceneName: M_Diego_City
+    SceneName: M_Diego_City_Neon
     Goal: 230
     TimeLimit: 270
     Bots: 6
     BotSkill: 0.7
     BotStartLevel: 3
     CoinReward: 120
+    FreeRoam: 1
   - DisplayName: Pyramid Scheme
     Mode: 2
-    SceneName: S_PyramidScheme
+    SceneName: S_PyramidScheme_Neon
     Goal: 310
     TimeLimit: 270
     Bots: 7
     BotSkill: 0.75
     BotStartLevel: 3
     CoinReward: 130
+    FreeRoam: 1
   - DisplayName: City Islands
     Mode: 0
-    SceneName: L_Aleksandr_City_Islands
+    SceneName: L_Aleksandr_City_Islands_Neon
     Goal: 210
     TimeLimit: 290
     Bots: 7
     BotSkill: 0.75
     BotStartLevel: 3
     CoinReward: 130
+    FreeRoam: 1
   - DisplayName: Kaiju Attack
     Mode: 1
-    SceneName: L_Adria_Kaiju
+    SceneName: L_Adria_Kaiju_Neon
     Goal: 460
     TimeLimit: 290
     Bots: 7
     BotSkill: 0.8
     BotStartLevel: 3
     CoinReward: 150
+    FreeRoam: 1
   - DisplayName: Metropolis
     Mode: 0
-    SceneName: City_Rebalanced_02
+    SceneName: City_Rebalanced_02_Neon
     Goal: 160
     TimeLimit: 240
     Bots: 7
     BotSkill: 0.9
     BotStartLevel: 4
     CoinReward: 200
+    FreeRoam: 1
   - DisplayName: My Level
     Mode: 0
-    SceneName: MyLevel
+    SceneName: MyLevel_Neon
     Goal: 150
     TimeLimit: 200
     Bots: 8
     BotSkill: 1
     BotStartLevel: 5
     CoinReward: 60
+    FreeRoam: 1

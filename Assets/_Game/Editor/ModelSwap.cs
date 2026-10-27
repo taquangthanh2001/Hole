@@ -8,36 +8,53 @@ using UnityEngine;
 namespace HoleGame.EditorTools
 {
     /// <summary>
-    /// Test swap of the ripped Level 1 props for another model set (Kenney CC0 in Assets/Art/Kenney, Neon Toytown in
-    /// Assets/Art/NeonToytown). Works on a copy of the map scene and points Level 1 at the copy; "Restore" points it back.
+    /// Swaps the ripped map props for another model set (Kenney CC0 in Assets/Art/Kenney, Neon Toytown in
+    /// Assets/Art/NeonToytown). Works on a copy of each map scene (&lt;map&gt;_&lt;Theme&gt;.unity next to the original),
+    /// points the level at the copy and swaps the original out of Build Settings; "Restore" undoes both.
     /// Each swapped object keeps its GameObject, Rigidbody and place in the map: only the visuals are replaced
     /// (fitted to the old footprint) and the colliders are rebuilt around the new mesh.
-    /// Characters (VAT animated) and props without a counterpart in the set are left as they are.
     /// </summary>
     public static class ModelSwap
     {
-        const string SourceScene = "Assets/Scenes/Maps/S_Diego_City001.unity";
         const string LevelsPath = "Assets/_Game/Data/Levels.asset";
-        const int LevelIndex = 0;
 
         class Rule
         {
-            public string[] Prefixes;
+            public string[] Prefixes = new string[0];
+            /// <summary>Name keywords: "bus" matches the token bus/buses, "fire+truck" needs both tokens.</summary>
+            public string[] Keys = new string[0];
             public string[] Models;    // paths under the theme root, without .fbx
             public bool Stretch;       // fit each axis (hedges, fences) instead of a uniform scale
             public bool Building;      // swallow the floors/roof stacked on it and replace the whole stack
             public bool FitHeight;     // scale to the old height (poles, trees: their footprint is an arm or a canopy)
             public float Scale = 1f;   // extra factor on top of the fit (chunky sets read bigger than the ripped props)
+            public bool Character;     // rigged/VAT person: drop the whole old hierarchy, use the auto-rigged figure (ToyRig)
+            public float MinSize;      // footprint the object needs for this rule (a "Building_Sign" is not a building)
         }
 
         static Rule R(string prefix, params string[] models) => new Rule { Prefixes = prefix.Split('|'), Models = models };
         static Rule H(string prefix, params string[] models) => new Rule { Prefixes = prefix.Split('|'), Models = models, FitHeight = true };
+        static Rule K(string keys, params string[] models) => new Rule { Keys = keys.Split('|'), Models = models };
+        static Rule KH(string keys, params string[] models) => new Rule { Keys = keys.Split('|'), Models = models, FitHeight = true };
+
+        /// <summary>Lower-case words of a name: City_Props_S_TrafficLIght -> city, props, s, traffic, light.</summary>
+        static HashSet<string> Tokens(string name) => new HashSet<string>(
+            System.Text.RegularExpressions.Regex.Split(name, @"[^A-Za-z]+|(?<=[a-z])(?=[A-Z])")
+                .Where(t => t.Length > 0).Select(t => t.ToLowerInvariant()));
+
+        static bool HasToken(HashSet<string> tokens, string key) => tokens.Contains(key) || tokens.Contains(key + "s") || tokens.Contains(key + "es");
+
+        static bool Matches(Rule rule, string baseName, HashSet<string> tokens, float size) =>
+            size >= rule.MinSize &&
+            (rule.Prefixes.Any(p => baseName.StartsWith(p)) || rule.Keys.Any(k => k.Split('+').All(part => HasToken(tokens, part))));
+
+        /// <summary>Footprint size: average of the long and short side.</summary>
+        static float Footprint(Bounds b) => (Mathf.Max(b.size.x, b.size.z) + Mathf.Min(b.size.x, b.size.z)) * 0.5f;
 
         class Theme
         {
             public string Name;
             public string Root;
-            public string TestScene;
             public Rule[] Rules;
             /// <summary>Colour overrides by converted material name (keeps foliage in the map's palette).</summary>
             public Dictionary<string, Color> ColorOverrides = new Dictionary<string, Color>();
@@ -45,6 +62,14 @@ namespace HoleGame.EditorTools
             public bool TintBuildings;
             /// <summary>Albedo saved next to each model (model_albedo.png) instead of the FBX material's texture.</summary>
             public bool AlbedoBesideModel;
+            /// <summary>Use the low-poly meshes from NeonOptimizeMeshes instead of the FBX ones.</summary>
+            public bool UseOptimized;
+            /// <summary>Level 1 lets holes roam the whole map (sea included) while it uses this copy.</summary>
+            public bool FreeRoam;
+            /// <summary>Name keywords of objects deleted outright (map boundary walls when holes may roam freely).</summary>
+            public string[] RemoveKeys = new string[0];
+            /// <summary>Anything no rule names is replaced by footprint size: first entry whose MaxSize is above it.</summary>
+            public (float MaxSize, Rule Rule)[] SizeFallback;
             public string MaterialDir => Root + "/Materials";
         }
 
@@ -52,7 +77,6 @@ namespace HoleGame.EditorTools
         {
             Name = "Kenney",
             Root = "Assets/Art/Kenney",
-            TestScene = "Assets/Scenes/Maps/S_Diego_City001_Kenney.unity",
             TintBuildings = true,
             Rules = new[]
             {
@@ -93,33 +117,51 @@ namespace HoleGame.EditorTools
             },
         };
 
-        /// <summary>Neon Toytown: 24 clay-toy models, one albedo each. Characters stay original (the map's are VAT animated).</summary>
+        static readonly string[] NeonBuildings =
+            { "Buildings/apartment/apartment", "Buildings/office/office", "Buildings/house/house", "Buildings/cafe/cafe", "Buildings/shop/shop", "Buildings/gas_station/gas_station" };
+
+        /// <summary>
+        /// Neon Toytown: 24 clay-toy models, one albedo each. Every old model goes, in every map: props are matched by
+        /// the words in their names (survey of all 22 maps: 16.5k objects, 1765 kinds), people become the boy /
+        /// police officer figures, building stacks become one building, the rest is replaced by size and the
+        /// boundary walls are removed.
+        /// </summary>
         static readonly Theme Neon = new Theme
         {
             Name = "Neon",
             Root = "Assets/Art/NeonToytown",
-            TestScene = "Assets/Scenes/Maps/S_Diego_City001_Neon.unity",
             AlbedoBesideModel = true,
+            UseOptimized = true,
+            FreeRoam = true,
+            RemoveKeys = new[] { "boundarie", "boundary" },
+            SizeFallback = new[]
+            {
+                (1.0f, R("*", "Props/hydrant/hydrant", "Props/trash_can/trash_can", "Props/cone_barrier/cone_barrier")),
+                (2.5f, R("*", "Props/bench/bench", "Nature/bush/bush", "Nature/flower_planter/flower_planter", "Props/hotdog_cart/hotdog_cart")),
+                (6f, R("*", "Nature/oak_tree/oak_tree", "Nature/pine_tree/pine_tree", "Nature/bush/bush")),
+                (float.MaxValue, new Rule { Prefixes = new[] { "*" }, Models = new[] { "Buildings/shop/shop", "Buildings/cafe/cafe", "Buildings/house/house" }, Building = true }),
+            },
             Rules = new[]
             {
-                R("City_Vehicles_Police", "Vehicles/police/police"),
-                R("City_Vehicles_Taxi", "Vehicles/taxi/taxi"),
-                R("City_Vehicles_Van", "Vehicles/van/van"),
-                R("City_Vehicles_Car", "Vehicles/sedan/sedan"),
-                R("City_Props_S_Bench", "Props/bench/bench"),
-                R("City_Vegetation_S_PottedPlant|Park_Vegetation_S_FlowerOrange", "Nature/flower_planter/flower_planter"),
-                R("Park_Vegetation_S_Bush", "Nature/bush/bush"),
-                new Rule { Prefixes = new[] { "Park_Props_S_StreetLight", "City_Props_S_LightPost" }, Models = new[] { "Props/street_lamp/street_lamp" }, FitHeight = true, Scale = 0.7f },
-                H("Park_Vegetation_S_Tree", "Nature/oak_tree/oak_tree", "Nature/pine_tree/pine_tree"),
-                R("City_Props_S_Cone", "Props/cone_barrier/cone_barrier"),
-                R("City_Props_S_Bin", "Props/trash_can/trash_can"),
-                R("City_Props_S_FireHydrant", "Props/hydrant/hydrant"),
-                R("City_Props_S_Hotdog_Cart", "Props/hotdog_cart/hotdog_cart"),
-                new Rule
-                {
-                    Prefixes = new[] { "city_appartments_M_base" }, Building = true,
-                    Models = new[] { "Buildings/apartment/apartment", "Buildings/office/office", "Buildings/house/house", "Buildings/cafe/cafe", "Buildings/shop/shop" },
-                },
+                // People first (their names also say "police").
+                new Rule { Keys = new[] { "character+police", "character+cop" }, Models = new[] { "Characters/police_officer/police_officer" }, FitHeight = true, Character = true },
+                new Rule { Prefixes = new[] { "Character_" }, Models = new[] { "Characters/boy/boy" }, FitHeight = true, Character = true },
+                new Rule { Keys = new[] { "appartment", "apartment", "building", "skycraper", "skyscraper", "hospital", "market", "shop", "cafe", "hall", "bld", "house", "office", "restaurant+building" }, Models = NeonBuildings, Building = true, MinSize = 4f },
+                K("fire+truck|firetruck", "Vehicles/fire_truck/fire_truck"),
+                K("bus", "Vehicles/bus/bus"),
+                K("taxi", "Vehicles/taxi/taxi"),
+                K("police|ambulance", "Vehicles/police/police", "Vehicles/van/van"),
+                K("van|truck|pickup|delivery", "Vehicles/van/van"),
+                K("car|vehicle|sedan|suv", "Vehicles/sedan/sedan", "Vehicles/taxi/taxi"),
+                KH("tree|palm|pine", "Nature/oak_tree/oak_tree", "Nature/pine_tree/pine_tree"),
+                K("hedge|bush|shrub", "Nature/bush/bush"),
+                K("flower|flowery|plant|potted|pot|vine", "Nature/flower_planter/flower_planter"),
+                new Rule { Keys = new[] { "light", "lamp", "lightpost", "streetlight", "traffic" }, Models = new[] { "Props/street_lamp/street_lamp" }, FitHeight = true, Scale = 0.7f },
+                K("bench|chair|table|picnic|seat|sofa", "Props/bench/bench"),
+                K("garbage|bag|bin|trash|dumpster|rubbish|can|barrel|bucket|basket|crate|box", "Props/trash_can/trash_can"),
+                K("cone|barrier|fence|sign|billboard|construction|banner|parking", "Props/cone_barrier/cone_barrier"),
+                K("pole|hydrant|meter|sewer|electric|mailbox|mail|pillar", "Props/hydrant/hydrant"),
+                K("hotdog|cart|stand|food|umbrella|cabin|vending|machine|phone|kiosk", "Props/hotdog_cart/hotdog_cart"),
             },
         };
 
@@ -127,67 +169,157 @@ namespace HoleGame.EditorTools
         static readonly Dictionary<Material, Material> s_converted = new Dictionary<Material, Material>();
 
         [MenuItem("Tools/Hole Game/Model Test/Build Level 1 With Kenney Models")]
-        public static void BuildKenney() => Build(Kenney);
+        public static void BuildKenney() => Build(Kenney, 0);
 
         [MenuItem("Tools/Hole Game/Model Test/Build Level 1 With Neon Models")]
         public static void BuildNeon()
         {
-            NeonImportSettings.Apply();
-            Build(Neon);
+            PrepareNeon();
+            Build(Neon, 0);
         }
 
-        static void Build(Theme theme)
+        [MenuItem("Tools/Hole Game/Model Test/Build ALL Levels With Neon Models")]
+        public static void BuildNeonAll()
         {
-            if (EditorApplication.isPlaying) { Debug.LogError($"[{theme.Name}] Stop play mode first."); return; }
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (EditorApplication.isPlaying) { Debug.LogError("[Neon] Stop play mode first."); return; }
+            PrepareNeon();
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
+            var report = new List<string>();
+            for (int i = 0; i < db.Levels.Count; i++)
+            {
+                EditorUtility.DisplayProgressBar("Neon", $"Level {i + 1}: {db.Levels[i].SceneName}", i / (float)db.Levels.Count);
+                try { report.Add($"L{i + 1} " + Build(Neon, i)); }
+                finally { EditorUtility.ClearProgressBar(); }
+            }
+            PruneBuildScenes();
+            File.WriteAllText("Temp/neon_all.txt", string.Join("\n", report));
+            Debug.Log("[Neon] all levels done -> Temp/neon_all.txt");
+        }
+
+        [MenuItem("Tools/Hole Game/Model Test/Restore ALL Levels Original")]
+        public static void RestoreAll()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
+            for (int i = 0; i < db.Levels.Count; i++) Restore(i);
+        }
+
+        /// <summary>Build Settings keep the game scene and the maps the levels use; test copies and replaced maps go.</summary>
+        [MenuItem("Tools/Hole Game/Model Test/Prune Unused Maps From Build")]
+        public static void PruneBuildScenes()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
+            var used = new HashSet<string>(db.Levels.Select(l => l.SceneName));
+            var all = EditorBuildSettings.scenes;
+            var kept = all.Where((s, i) => i == 0 || used.Contains(Path.GetFileNameWithoutExtension(s.path))).ToArray();
+            EditorBuildSettings.scenes = kept;
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[ModelSwap] build scenes: {kept.Length} kept, removed {string.Join(", ", all.Except(kept).Select(s => Path.GetFileNameWithoutExtension(s.path)))}");
+        }
+
+        static void PrepareNeon()
+        {
+            NeonImportSettings.Apply();
+            if (!AssetDatabase.IsValidFolder(NeonImportSettings.Root + "/Optimized")) NeonOptimizeMeshes.Build();
+            NeonAutoRig.Build();
+        }
+
+        /// <summary>The level's original map scene (the one without a _Theme suffix), searched by name.</summary>
+        static string OriginalScenePath(string sceneName)
+        {
+            foreach (var suffix in new[] { "_" + Neon.Name, "_" + Kenney.Name })
+                if (sceneName.EndsWith(suffix)) sceneName = sceneName.Substring(0, sceneName.Length - suffix.Length);
+            return AssetDatabase.FindAssets("t:Scene " + sceneName).Select(AssetDatabase.GUIDToAssetPath)
+                .FirstOrDefault(p => Path.GetFileNameWithoutExtension(p) == sceneName);
+        }
+
+        static string Build(Theme theme, int levelIndex)
+        {
+            if (EditorApplication.isPlaying) { Debug.LogError($"[{theme.Name}] Stop play mode first."); return "play mode"; }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return "cancelled";
             s_theme = theme;
 
-            AssetDatabase.DeleteAsset(theme.TestScene);
-            if (!AssetDatabase.CopyAsset(SourceScene, theme.TestScene)) { Debug.LogError($"[{theme.Name}] Cannot copy " + SourceScene); return; }
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
+            string source = OriginalScenePath(db.Levels[levelIndex].SceneName);
+            if (source == null) { Debug.LogError($"[{theme.Name}] no original scene for level {levelIndex + 1} ({db.Levels[levelIndex].SceneName})"); return "missing scene"; }
+            // Same folder as the original: hand-made levels are recognised by their path (_Game/Levels).
+            string testScene = $"{Path.GetDirectoryName(source).Replace('\\', '/')}/{Path.GetFileNameWithoutExtension(source)}_{theme.Name}.unity";
+
+            AssetDatabase.DeleteAsset(testScene);
+            if (!AssetDatabase.CopyAsset(source, testScene)) { Debug.LogError($"[{theme.Name}] Cannot copy " + source); return "copy failed"; }
             s_converted.Clear();
             s_tinted.Clear();
             s_albedo.Clear();
             if (!AssetDatabase.IsValidFolder(theme.MaterialDir)) AssetDatabase.CreateFolder(theme.Root, "Materials");
 
-            var scene = EditorSceneManager.OpenScene(theme.TestScene, OpenSceneMode.Additive);
-            var bodies = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Rigidbody>(true)).ToList();
+            var scene = EditorSceneManager.OpenScene(testScene, OpenSceneMode.Additive);
+            // Lowest first, so a building base is swapped (and swallows its floors) before the floors come up.
+            var bodies = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Rigidbody>(true))
+                .OrderBy(rb => { var rs = OwnRenderers(rb.transform); return rs.Count > 0 ? WorldBounds(rs).min.y : float.MaxValue; })
+                .ToList();
             var removed = new HashSet<Rigidbody>();
             var counts = new Dictionary<string, int>();
-            int skipped = 0;
+            int skipped = 0, deleted = 0;
             foreach (var rb in bodies)
             {
                 if (!rb || removed.Contains(rb)) continue;
                 string baseName = BaseName(rb.name);
-                var rule = theme.Rules.FirstOrDefault(r => r.Prefixes.Any(p => baseName.StartsWith(p)));
+                var tokens = Tokens(baseName);
+                if (theme.RemoveKeys.Any(k => HasToken(tokens, k)))
+                {
+                    removed.Add(rb);
+                    Object.DestroyImmediate(rb.gameObject);
+                    deleted++;
+                    continue;
+                }
+                var own = OwnRenderers(rb.transform);
+                float metric = own.Count > 0 ? Footprint(WorldBounds(own)) : 0f;
+                var rule = theme.Rules.FirstOrDefault(r => Matches(r, baseName, tokens, metric));
+                string key = rule == null ? null : (rule.Keys.Length > 0 ? rule.Keys[0] : rule.Prefixes[0]);
+                if (rule == null && theme.SizeFallback != null && own.Count > 0)
+                {
+                    rule = theme.SizeFallback.First(f => metric < f.MaxSize).Rule;
+                    key = "by size: " + baseName;
+                }
                 if (rule == null) { skipped++; continue; }
                 if (Swap(rb, rule, bodies, removed))
-                    counts[rule.Prefixes[0]] = counts.TryGetValue(rule.Prefixes[0], out var n) ? n + 1 : 1;
+                    counts[key] = counts.TryGetValue(key, out var n) ? n + 1 : 1;
             }
             EditorSceneManager.SaveScene(scene);
             EditorSceneManager.CloseScene(scene, true);
             AssetDatabase.SaveAssets();
 
-            PointLevel(theme.TestScene);
-            Debug.Log($"[{theme.Name}] {theme.TestScene}: swapped {counts.Values.Sum()} objects ({string.Join(", ", counts.Select(kv => kv.Key + " " + kv.Value))}), " +
-                      $"removed {removed.Count} stacked building pieces, left {skipped} as they were. Level {LevelIndex + 1} now uses the {theme.Name} copy.");
+            PointLevel(levelIndex, testScene, source, theme.FreeRoam);
+            string summary = $"{testScene}: swapped {counts.Values.Sum()} objects, removed {removed.Count - deleted} stacked building pieces, deleted {deleted}, left {skipped} as they were.";
+            Debug.Log($"[{theme.Name}] {summary} ({string.Join(", ", counts.OrderByDescending(kv => kv.Value).Select(kv => kv.Key + " " + kv.Value))}) Level {levelIndex + 1} now uses the {theme.Name} copy.");
+            return summary;
         }
 
         [MenuItem("Tools/Hole Game/Model Test/Restore Level 1 Original")]
-        public static void Restore()
-        {
-            PointLevel(SourceScene);
-            Debug.Log($"[ModelSwap] Level {LevelIndex + 1} uses the original map again ({SourceScene}).");
-        }
+        public static void Restore() => Restore(0);
 
-        static void PointLevel(string path)
+        static void Restore(int levelIndex)
         {
             var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
-            db.Levels[LevelIndex].SceneName = Path.GetFileNameWithoutExtension(path);
+            string current = AssetDatabase.FindAssets("t:Scene " + db.Levels[levelIndex].SceneName).Select(AssetDatabase.GUIDToAssetPath)
+                .FirstOrDefault(p => Path.GetFileNameWithoutExtension(p) == db.Levels[levelIndex].SceneName);
+            string source = OriginalScenePath(db.Levels[levelIndex].SceneName);
+            if (source == null) return;
+            PointLevel(levelIndex, source, current != source ? current : null, false);
+            Debug.Log($"[ModelSwap] Level {levelIndex + 1} uses the original map again ({source}).");
+        }
+
+        /// <summary>Points the level at the scene, puts it in Build Settings and takes the replaced one out (it still exists in the project).</summary>
+        static void PointLevel(int levelIndex, string path, string replaced, bool freeRoam)
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
+            db.Levels[levelIndex].SceneName = Path.GetFileNameWithoutExtension(path);
+            db.Levels[levelIndex].FreeRoam = freeRoam;
             EditorUtility.SetDirty(db);
             AssetDatabase.SaveAssets();
-            // The map is loaded by name, so the copy must be in the build too.
-            var scenes = EditorBuildSettings.scenes.ToList();
-            if (scenes.All(s => s.path != path)) { scenes.Add(new EditorBuildSettingsScene(path, true)); EditorBuildSettings.scenes = scenes.ToArray(); }
+            // The map is loaded by name, so it must be in the build; the replaced map (and its old models) no longer.
+            var scenes = EditorBuildSettings.scenes.Where(s => s.path != replaced).ToList();
+            if (scenes.All(s => s.path != path)) scenes.Add(new EditorBuildSettingsScene(path, true));
+            EditorBuildSettings.scenes = scenes.ToArray();
         }
 
         static string BaseName(string name)
@@ -199,7 +331,7 @@ namespace HoleGame.EditorTools
         static bool Swap(Rigidbody rb, Rule rule, List<Rigidbody> all, HashSet<Rigidbody> removed)
         {
             var t = rb.transform;
-            var oldRenderers = OwnComponents<MeshRenderer>(t);
+            var oldRenderers = OwnRenderers(t);
             if (oldRenderers.Count == 0) return false;
             var old = LocalBounds(t, oldRenderers);
 
@@ -209,11 +341,14 @@ namespace HoleGame.EditorTools
                 var foot = WorldBounds(oldRenderers);
                 foreach (var other in all)
                 {
-                    if (!other || other == rb || removed.Contains(other) || !BaseName(other.name).StartsWith("city_appartments_M_")) continue;
-                    var parts = OwnComponents<MeshRenderer>(other.transform);
+                    if (!other || other == rb || removed.Contains(other)) continue;
+                    var parts = OwnRenderers(other.transform);
                     if (parts.Count == 0) continue;
+                    // Floors and roofs, not the small props standing on them (those stay; the map hides any left floating).
+                    if (Footprint(WorldBounds(parts)) < Footprint(foot) * 0.4f) continue;
                     var c = WorldBounds(parts).center;
-                    if (c.x < foot.min.x || c.x > foot.max.x || c.z < foot.min.z || c.z > foot.max.z || c.y < foot.min.y) continue;
+                    // Anything standing on it (floors, roof, roof props), not its neighbours on the ground.
+                    if (c.x < foot.min.x || c.x > foot.max.x || c.z < foot.min.z || c.z > foot.max.z || c.y < foot.min.y + 0.5f) continue;
                     old.Encapsulate(LocalBounds(t, parts));
                     removed.Add(other);
                     Object.DestroyImmediate(other.gameObject);
@@ -227,18 +362,37 @@ namespace HoleGame.EditorTools
                 if (mf) Object.DestroyImmediate(mf);
             }
             foreach (var c in OwnComponents<Collider>(t)) Object.DestroyImmediate(c);
+            foreach (var a in OwnComponents<Animator>(t)) Object.DestroyImmediate(a);
+            foreach (var a in OwnComponents<Animation>(t)) Object.DestroyImmediate(a);   // legacy clips (ducks) on a mesh that is gone
+            if (rule.Character)
+                // Armature, mesh holders, accessories: nothing of the old person is needed any more.
+                for (int i = t.childCount - 1; i >= 0; i--) Object.DestroyImmediate(t.GetChild(i).gameObject);
 
             int n = rule.Models.Length;
             string model = rule.Models[(Hash(t.position) % n + n) % n];
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{s_theme.Root}/{model}.fbx");
+            // People use the auto-rigged skinned prefab when there is one (NeonAutoRig).
+            var prefab = rule.Character && s_theme.UseOptimized ? AssetDatabase.LoadAssetAtPath<GameObject>(NeonAutoRig.PrefabPath(Path.GetFileName(model))) : null;
+            if (!prefab) prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{s_theme.Root}/{model}.fbx");
             if (!prefab) { Debug.LogError($"[{s_theme.Name}] Missing model " + model); return false; }
-            var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, t.gameObject.scene);
+            GameObject go;
+            if (s_theme.UseOptimized)
+            {
+                // Plain copy (not a prefab link) so the low-poly meshes can replace the FBX ones.
+                go = Object.Instantiate(prefab);
+                var filters = go.GetComponentsInChildren<MeshFilter>(true);
+                for (int i = 0; i < filters.Length; i++)
+                {
+                    var low = NeonOptimizeMeshes.For(Path.GetFileName(model), i, filters.Length);
+                    if (low) filters[i].sharedMesh = low;
+                }
+            }
+            else go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, t.gameObject.scene);
             go.name = s_theme.Name + "_" + Path.GetFileName(model);
             go.transform.SetParent(t, false);
             go.transform.localPosition = Vector3.zero;
             go.transform.localRotation = Quaternion.identity;
             go.transform.localScale = Vector3.one;
-            var newRenderers = go.GetComponentsInChildren<MeshRenderer>(true).ToList();
+            var newRenderers = go.GetComponentsInChildren<Renderer>(true).Where(r => r is MeshRenderer || r is SkinnedMeshRenderer).ToList();
             var tint = rule.Building && s_theme.TintBuildings ? BuildingTint(baseNameOf: BaseName(rb.name)) : (Color?)null;
             foreach (var r in newRenderers)
             {
@@ -319,7 +473,11 @@ namespace HoleGame.EditorTools
             return t.GetComponentsInChildren<T>(true).Where(c => c.GetComponentInParent<Rigidbody>(true) == rb).ToList();
         }
 
-        static Bounds WorldBounds(List<MeshRenderer> rs)
+        /// <summary>Mesh and skinned renderers that belong to t's rigidbody.</summary>
+        static List<Renderer> OwnRenderers(Transform t) =>
+            OwnComponents<Renderer>(t).Where(r => r is MeshRenderer || r is SkinnedMeshRenderer).ToList();
+
+        static Bounds WorldBounds(List<Renderer> rs)
         {
             var b = rs[0].bounds;
             foreach (var r in rs) b.Encapsulate(r.bounds);
@@ -327,17 +485,20 @@ namespace HoleGame.EditorTools
         }
 
         /// <summary>Mesh bounds in t's local space (tighter than world AABBs for rotated objects).</summary>
-        static Bounds LocalBounds(Transform t, List<MeshRenderer> rs)
+        static Bounds LocalBounds(Transform t, List<Renderer> rs)
         {
             bool init = false;
             var b = new Bounds();
             var toLocal = t.worldToLocalMatrix;
             foreach (var r in rs)
             {
-                var mf = r ? r.GetComponent<MeshFilter>() : null;
-                if (!mf || !mf.sharedMesh) continue;
-                var mb = mf.sharedMesh.bounds;
-                var m = toLocal * r.transform.localToWorldMatrix;
+                if (!r) continue;
+                Bounds mb;
+                Matrix4x4 m;
+                var mf = r.GetComponent<MeshFilter>();
+                if (mf && mf.sharedMesh) { mb = mf.sharedMesh.bounds; m = toLocal * r.transform.localToWorldMatrix; }
+                else if (r is SkinnedMeshRenderer smr && smr.sharedMesh) { mb = smr.sharedMesh.bounds; m = toLocal * r.transform.localToWorldMatrix; }   // bind pose
+                else continue;
                 for (int i = 0; i < 8; i++)
                 {
                     var corner = mb.center + Vector3.Scale(mb.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));

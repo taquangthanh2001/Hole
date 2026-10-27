@@ -52,6 +52,11 @@ namespace HoleGame
         float m_lastSwallowTime;
         const float ComboWindow = 0.75f;
         const int ComboStep = 10, ComboBonus = 5;
+        /// <summary>Lowest goal a Classic / Solo level asks for (the city permitting).</summary>
+        public static int MinGoal = 210;
+        /// <summary>Stars by final score / goal: 2 stars from x1.25, 3 from x1.6 (Classic: 3 also needs #1).</summary>
+        public static float TwoStarGoal = 1.25f, ThreeStarGoal = 1.6f;
+        float m_nextLeftCheck;
 
         LiveLeaderboard m_leaderboard;
         PowerUps m_powerUps;
@@ -176,7 +181,7 @@ namespace HoleGame
             {
                 case LevelMode.Solo:
                     // No rivals: eat a share of the whole city.
-                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.RoundToInt(m_map.TotalScore * SoloShare / 10f) * 10);
+                    m_goal = DebugGoalOverride ?? Mathf.RoundToInt(Mathf.Max(MinGoal, Mathf.Min(m_map.TotalScore * SoloShare, m_map.TotalScore * 0.8f)) / 10f) * 10;
                     hint = $"<color=#7CFF4F>Solo!</color> Eat <color=#7CFF4F>{Mathf.RoundToInt(SoloShare * 100)}%</color> of the city!";
                     break;
                 case LevelMode.Battle:
@@ -187,9 +192,12 @@ namespace HoleGame
                     // Later levels ask for more: x1 on level 1 up to x1.25 from level 21 (playtests finished L11 with 73% of the time left),
                     // but never more than 1.4x a fair share of the city's base score: every bot eats from the same pool
                     // (kills, gold and combos add on top of it; L11 autopilot runs ended at 300-500 against 5 bots).
+                    // Never under MinGoal (a round lasts the whole timer now, an easy goal left nothing to chase),
+                    // unless the city is too small for it: then 1.6x a fair share is the most it asks.
                     float ramp = 1f + 0.0125f * Mathf.Min(index, 20);
                     float cap = Mathf.Min(0.7f, 1.4f / (m_def.Bots + 1)) * m_map.TotalScore;
-                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.RoundToInt(Mathf.Min(m_def.Goal * ramp, cap) / 10f) * 10);
+                    float floor = Mathf.Min(MinGoal, Mathf.Min(0.8f, 1.6f / (m_def.Bots + 1)) * m_map.TotalScore);
+                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.RoundToInt(Mathf.Max(floor, Mathf.Min(m_def.Goal * ramp, cap)) / 10f) * 10);
                     break;
             }
             m_timeLeft = m_matchTime = m_def.TimeLimit + Meta.TimeBonus;
@@ -269,6 +277,7 @@ namespace HoleGame
             m_mapScene = SceneManager.GetSceneByName(def.SceneName);
             SceneManager.SetActiveScene(m_mapScene);
             m_map = MapRuntime.Build(m_mapScene, m_vatMaterials);
+            if (def.FreeRoam) m_map.EnableFreeRoam();
             WaterShore.Apply(m_map);
             m_holes.Setup(m_map);
             EnsureSunShadows();
@@ -385,12 +394,17 @@ namespace HoleGame
             string title = m_mode == LevelMode.Battle ? (win ? "Victory!" : rank == 2 ? "So Close!" : $"#{rank} Place")
                 : win && m_mode == LevelMode.Classic && rank > 1 ? "Goal Reached!" : null;
             if (win && m_mode == LevelMode.Classic && rank > 1) sub += $"\n<size=80%><color=#FFD84A>Finish #1 for 3 stars</color></size>";
+            else if (win && m_mode != LevelMode.Battle && stars < 3)
+                sub += $"\n<size=80%><color=#FFD84A>Score {Mathf.CeilToInt(m_goal * ThreeStarGoal)} for 3 stars</color></size>";
             float goalProgress = win || m_mode == LevelMode.Battle ? -1f : score / (float)Mathf.Max(1, m_goal);
             if (!win && goalProgress >= 0.85f) title = "So Close!";
             m_result.Show(win, sub, reward, stars, title, goalProgress);
         }
 
-        /// <summary>1-3 stars: time left when the goal was reached, or the lead over the runner-up in a battle.</summary>
+        /// <summary>
+        /// 1-3 stars: how far past the goal the player got by the end of the timer (rounds no longer stop at the
+        /// goal), or the lead over the runner-up in a battle.
+        /// </summary>
         int StarsFor(Hole player)
         {
             if (m_mode == LevelMode.Battle)
@@ -399,8 +413,8 @@ namespace HoleGame
                 float lead = player.Score / Mathf.Max(1f, rival ? rival.Score : 0f);
                 return lead >= 1.5f ? 3 : lead >= 1.2f ? 2 : 1;
             }
-            float left = m_timeLeft / Mathf.Max(1f, m_matchTime);
-            int stars = left >= 0.5f ? 3 : left >= 0.25f ? 2 : 1;
+            float over = player.Score / (float)Mathf.Max(1, m_goal);
+            int stars = over >= ThreeStarGoal ? 3 : over >= TwoStarGoal ? 2 : 1;
             // Reaching the goal while a rival out-scores you is a pass, not a perfect run.
             if (m_mode == LevelMode.Classic && m_leaderboard.PlayerRank > 1) stars = Mathf.Min(stars, 2);
             return stars;
@@ -517,17 +531,24 @@ namespace HoleGame
                 m_hud.ShowStreak("Almost there!", null);
             }
 
-            if (m_endless)
+            // Reaching the goal wins the round but does not end it: keep eating until the timer runs out
+            // (more points = more stars and coins), or until the city is all but eaten.
+            if (!m_goalShown && player.Score >= m_goal)
             {
-                if (!m_goalShown && player.Score >= m_goal)
-                {
-                    m_goalShown = true;
-                    m_hud.ShowBanner("GOAL! KEEP EATING!", 1.6f);
-                    Sfx?.Win();
-                }
+                m_goalShown = true;
+                m_hud.ShowBanner("GOAL! KEEP EATING!", 1.6f);
+                Sfx?.Win();
+                Haptics.Play(Haptics.Strength.Heavy);
             }
-            else if (player.Score >= m_goal) StartCoroutine(EndRoutine(true));
-            else if (m_timeLeft <= 0f) StartCoroutine(EndRoutine(false));
+            if (m_endless) return;
+            if (m_timeLeft <= 0f) StartCoroutine(EndRoutine(m_goalShown));
+            else if (m_goalShown && Time.time >= m_nextLeftCheck)
+            {
+                m_nextLeftCheck = Time.time + 1f;
+                int left = 0;
+                foreach (var e in m_map.Edibles) if (e && e.Current != Edible.State.Eaten) left++;
+                if (left <= m_map.Edibles.Count * 0.03f) StartCoroutine(EndRoutine(true));
+            }
         }
 
         void OnPlayerAte(Hole h, int points, Vector3 pos)
