@@ -83,3 +83,7 @@ L11 at the final cap (~420). Other levels with the new goals. The "So Close!" ti
 - `FollowCamera.MaxShadowDistance = 130` (was a hard 220): late-game shadow pass no longer covers most of the map.
 - `Scripts/Core/PerfMonitor.cs` (`PerfMonitor.Show` const, turn off before shipping): bottom-left overlay (FPS, worst frame, CPU/GPU ms via FrameTimingManager, batches, setpass, tris, GC/frame, memory, culler counts; tap to collapse, "CULL" button toggles the culler) and `Application.persistentDataPath/perf_log.csv` (one row per second while playing + `# summary` row and `[Perf]` logcat line per level). `enableFrameTimingStats` turned on in Player Settings. Batch/tris counters need a Development Build.
 - Editor measurement (L11, autopilot 3x, RTX 2060): 60 fps either way; CPU 3.5-5.4 ms, GPU ~1.2 ms. The culler hides only 0-3 objects (almost nothing gets under 3 px at 1080x2400) and drops shadows on 50-120 objects; batches swing 150-560 with what is on screen, so its effect is within run-to-run noise on desktop. Real verdict needs the phone log (CULL ON vs OFF).
+
+## Map / model / water changes (2026-10-27)
+
+See `Docs/README_MapChanges.md` (Level 1 now on the Neon copy, Neon pack import, ModelSwap tool, rewritten Hole/Water shader + WaterShore, how to restore).

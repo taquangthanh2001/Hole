@@ -260,6 +260,7 @@ namespace HoleGame
                 while (unload != null && !unload.isDone) yield return null;
             }
             m_map = null;
+            WaterShore.Clear();
 
             var def = m_levels.Levels[index];
             var op = SceneManager.LoadSceneAsync(def.SceneName, LoadSceneMode.Additive);
@@ -268,6 +269,7 @@ namespace HoleGame
             m_mapScene = SceneManager.GetSceneByName(def.SceneName);
             SceneManager.SetActiveScene(m_mapScene);
             m_map = MapRuntime.Build(m_mapScene, m_vatMaterials);
+            WaterShore.Apply(m_map);
             m_holes.Setup(m_map);
             EnsureSunShadows();
             m_loadedLevel = index;

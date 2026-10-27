@@ -15,7 +15,7 @@ MonoBehaviour:
   Levels:
   - DisplayName: Downtown
     Mode: 0
-    SceneName: S_Diego_City001_Kenney
+    SceneName: S_Diego_City001_Neon
     Goal: 210
     TimeLimit: 160
     Bots: 2

@@ -725,6 +725,13 @@ namespace HoleGame
         Vector2 m_gridMin, m_gridMax;
         bool m_hasGrid;
 
+        /// <summary>Every visible ground cell, islands included (the walk grid keeps only the main area). Used for water shores.</summary>
+        public bool[] LandCells { get; private set; }
+        public int LandWidth { get; private set; }
+        public int LandHeight { get; private set; }
+        public Vector2 LandMin { get; private set; }
+        public const float LandCellSize = CellSize;
+
         void BuildWalkGrid()
         {
             var groundRoot = Arena.Find("Ground");
@@ -749,6 +756,10 @@ namespace HoleGame
                     for (int x = Mathf.Max(0, x0); x <= Mathf.Min(m_gw - 1, x1); x++)
                         m_cells[z * m_gw + x] = true;
             }
+            LandCells = (bool[])m_cells.Clone();
+            LandWidth = m_gw;
+            LandHeight = m_gh;
+            LandMin = m_gridMin;
             KeepLargestGroundArea();
             m_hasGrid = true;
         }
