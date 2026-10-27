@@ -9,6 +9,9 @@ namespace HoleGame
         [SerializeField] RectTransform m_base;
         [SerializeField] RectTransform m_knob;
         [SerializeField] float m_range = 110f;
+        [Tooltip("Share of the range that already gives full speed: a short drag is enough to run.")]
+        [SerializeField, Range(0.2f, 1f)] float m_fullSpeedAt = 0.45f;
+        const float DeadZone = 0.12f;
 
         public Vector2 Direction { get; private set; }
         public bool Held { get; private set; }
@@ -55,10 +58,16 @@ namespace HoleGame
         public void OnDrag(PointerEventData e)
         {
             RectTransformUtility.ScreenPointToLocalPointInRectangle(m_base, e.position, Cam, out var local);
-            var clamped = Vector2.ClampMagnitude(local, m_range);
-            m_knob.anchoredPosition = clamped;
-            var dir = local / m_range;
-            Direction = dir.magnitude < 0.12f ? Vector2.zero : Vector2.ClampMagnitude(dir, 1f);
+            // Dragging past the ring pulls the base along, so turning back is instant instead of crossing the whole ring.
+            if (local.magnitude > m_range)
+            {
+                var excess = local - local.normalized * m_range;
+                m_base.anchoredPosition += excess;
+                local -= excess;
+            }
+            m_knob.anchoredPosition = local;
+            float m = local.magnitude / m_range;
+            Direction = m < DeadZone ? Vector2.zero : local.normalized * Mathf.Clamp01(Mathf.InverseLerp(DeadZone, m_fullSpeedAt, m));
         }
 
         public void OnPointerUp(PointerEventData e) => ResetStick();

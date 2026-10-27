@@ -15,7 +15,7 @@ MonoBehaviour:
   Levels:
   - DisplayName: Downtown
     Mode: 0
-    SceneName: S_Diego_City001
+    SceneName: S_Diego_City001_Kenney
     Goal: 210
     TimeLimit: 160
     Bots: 2
@@ -203,6 +203,7 @@ MonoBehaviour:
     BotStartLevel: 4
     CoinReward: 200
   - DisplayName: My Level
+    Mode: 0
     SceneName: MyLevel
     Goal: 150
     TimeLimit: 200

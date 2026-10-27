@@ -24,6 +24,7 @@ namespace HoleGame
         {
             m_edible = edible;
             m_map = map;
+            edible.Body.interpolation = RigidbodyInterpolation.Interpolate; // runs every physics step: smooth it between steps
             m_animator = GetComponentInChildren<Animator>();
             m_calm = m_animator ? m_animator.runtimeAnimatorController : null;
             m_nextCheck = Time.time + Random.value * 0.3f;

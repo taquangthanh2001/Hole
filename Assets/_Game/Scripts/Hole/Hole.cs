@@ -72,7 +72,12 @@ namespace HoleGame
             m_visual.SetRadius(Radius, map.GroundY);
         }
 
-        public float MoveSpeed => (5.8f + Radius * 0.75f) * SpeedMultiplier * (SpeedBoosted ? SpeedBoostFactor : 1f);
+        // The camera pulls back ~14 m per metre of radius, so a big hole needs more world speed not to feel sluggish on screen.
+        public float MoveSpeed => (5.8f + Radius * 1.3f) * SpeedMultiplier * (SpeedBoosted ? SpeedBoostFactor : 1f);
+
+        /// <summary>Seconds to reach full speed / to stop: a short ramp instead of instant start and stop.</summary>
+        const float AccelTime = 0.1f, StopTime = 0.07f;
+        Vector3 m_velocity;
 
         void FixedUpdate()
         {
@@ -80,7 +85,10 @@ namespace HoleGame
 
             var input = Vector2.ClampMagnitude(MoveInput, 1f);
             var cur = m_body.position;
-            var step = new Vector3(input.x, 0, input.y) * MoveSpeed * Time.fixedDeltaTime;
+            var target = new Vector3(input.x, 0, input.y) * MoveSpeed;
+            float rampTime = target.sqrMagnitude >= m_velocity.sqrMagnitude ? AccelTime : StopTime;
+            m_velocity = Vector3.MoveTowards(m_velocity, target, MoveSpeed / rampTime * Time.fixedDeltaTime);
+            var step = m_velocity * Time.fixedDeltaTime;
             // ponytail: free roaming - only the map bounds limit movement, no walk-grid edge block.
             var pos = m_map.Clamp(cur + step, 0f);
             m_body.MovePosition(pos);
@@ -158,6 +166,7 @@ namespace HoleGame
         {
             Alive = false;
             MoveInput = Vector2.zero;
+            m_velocity = Vector3.zero;
             SpeedBoostUntil = MagnetUntil = 0f;
             m_visual.SetVisible(false);
         }

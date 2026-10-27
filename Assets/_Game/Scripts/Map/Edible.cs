@@ -174,6 +174,8 @@ namespace HoleGame
             m_sinking = false;
             GameLayers.SetLayerRecursive(gameObject, GameLayers.InHole);
             Body.isKinematic = false;
+            // Physics steps at 50 Hz, the screen at 60: interpolate the drop or it stutters right where the player looks.
+            Body.interpolation = RigidbodyInterpolation.Interpolate;
             Body.WakeUp();
             if (wasIdle && Group != null) Group.WakeAll();
             // People flail while they drop.

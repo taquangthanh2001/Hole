@@ -57,6 +57,7 @@ namespace HoleGame
         {
             m_edible = edible;
             m_body = edible.Body;
+            m_body.interpolation = RigidbodyInterpolation.Interpolate; // moved every physics step: smooth it between steps
             m_points = points;
             m_speed = m_current = speed;
             m_loop = loop ?? Vector3.Distance(points[0], points[points.Count - 1]) < 8f;

@@ -12,12 +12,17 @@ namespace HoleGame
     {
         [Range(0.05f, 1f)] public float Alpha = 0.3f;
         public float Interval = 0.08f;
+        [Tooltip("Seconds for a full fade out or back in (instead of popping between solid and see-through).")]
+        public float FadeSeconds = 0.15f;
 
         public Hole Target { get; set; }
         public MapRuntime Map { get; set; }
 
         readonly Dictionary<Material, Material> m_fadedCopies = new Dictionary<Material, Material>();
-        readonly Dictionary<Renderer, Material[]> m_faded = new Dictionary<Renderer, Material[]>();
+        /// <summary>A renderer currently swapped to the see-through copies; Alpha animates through a property block.</summary>
+        class Fade { public Material[] Original; public Color[] Base; public float Alpha = 1f; }
+        readonly Dictionary<Renderer, Fade> m_faded = new Dictionary<Renderer, Fade>();
+        MaterialPropertyBlock m_block;
         readonly HashSet<Renderer> m_wanted = new HashSet<Renderer>();
         readonly List<Renderer> m_tmp = new List<Renderer>();
         readonly RaycastHit[] m_hits = new RaycastHit[64];
@@ -29,8 +34,16 @@ namespace HoleGame
 
         void LateUpdate()
         {
-            if (Time.time < m_next) return;
-            m_next = Time.time + Interval;
+            if (Time.time >= m_next)
+            {
+                m_next = Time.time + Interval;
+                FindOccluders();
+            }
+            Animate();
+        }
+
+        void FindOccluders()
+        {
             m_wanted.Clear();
 
             if (Target && Target.Alive && Map != null)
@@ -55,25 +68,75 @@ namespace HoleGame
                 }
             }
 
-            // Restore renderers no longer in the way.
-            m_tmp.Clear();
-            foreach (var kv in m_faded) if (!m_wanted.Contains(kv.Key)) m_tmp.Add(kv.Key);
-            foreach (var r in m_tmp)
-            {
-                if (r) r.sharedMaterials = m_faded[r];
-                m_faded.Remove(r);
-            }
+        }
 
-            // Fade new ones.
+        /// <summary>Eases every tracked renderer towards Alpha (in the way) or back to solid, then restores its materials.</summary>
+        void Animate()
+        {
             foreach (var r in m_wanted)
+                if (r && !m_faded.ContainsKey(r)) Begin(r);
+            if (m_faded.Count == 0) return;
+
+            float step = (1f - Alpha) * Time.deltaTime / Mathf.Max(0.01f, FadeSeconds);
+            m_tmp.Clear();
+            foreach (var kv in m_faded)
             {
-                if (m_faded.ContainsKey(r)) continue;
-                var original = r.sharedMaterials;
-                var faded = new Material[original.Length];
-                for (int i = 0; i < original.Length; i++) faded[i] = FadedCopy(original[i]);
-                m_faded[r] = original;
-                r.sharedMaterials = faded;
+                var r = kv.Key;
+                var f = kv.Value;
+                if (!r) { m_tmp.Add(r); continue; }
+                float target = m_wanted.Contains(r) ? Alpha : 1f;
+                if (f.Alpha == target)
+                {
+                    if (target >= 1f) m_tmp.Add(r); // left the way before it started fading
+                    continue;
+                }
+                f.Alpha = Mathf.MoveTowards(f.Alpha, target, step);
+                if (f.Alpha >= 1f) m_tmp.Add(r);
+                else Apply(r, f);
             }
+            foreach (var r in m_tmp) End(r);
+        }
+
+        void Begin(Renderer r)
+        {
+            m_block ??= new MaterialPropertyBlock();
+            var original = r.sharedMaterials;
+            // Base colour per slot: a renderer-wide block (golden props) wins over the material colour.
+            r.GetPropertyBlock(m_block);
+            bool wide = r.HasPropertyBlock() && m_block.HasColor("_Color");
+            var f = new Fade { Original = original, Base = new Color[original.Length] };
+            var faded = new Material[original.Length];
+            for (int i = 0; i < original.Length; i++)
+            {
+                var m = original[i];
+                f.Base[i] = wide ? m_block.GetColor("_Color") : m && m.HasProperty("_Color") ? m.GetColor("_Color") : Color.white;
+                faded[i] = FadedCopy(m);
+            }
+            r.sharedMaterials = faded;
+            m_faded[r] = f;
+        }
+
+        void Apply(Renderer r, Fade f)
+        {
+            for (int i = 0; i < f.Base.Length; i++)
+            {
+                // Start from the renderer-wide block so VAT/golden values survive the per-slot override.
+                r.GetPropertyBlock(m_block);
+                var c = f.Base[i];
+                c.a = f.Alpha;
+                m_block.SetColor("_Color", c);
+                r.SetPropertyBlock(m_block, i);
+            }
+        }
+
+        void End(Renderer r)
+        {
+            if (r && m_faded.TryGetValue(r, out var f))
+            {
+                for (int i = 0; i < f.Original.Length; i++) r.SetPropertyBlock(null, i);
+                r.sharedMaterials = f.Original;
+            }
+            m_faded.Remove(r);
         }
 
         /// <summary>
@@ -130,9 +193,6 @@ namespace HoleGame
                 copy.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
                 copy.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
                 copy.SetFloat("_ZWrite", 0f);
-                var c = copy.HasProperty("_Color") ? copy.GetColor("_Color") : Color.white;
-                c.a = Alpha;
-                if (copy.HasProperty("_Color")) copy.SetColor("_Color", c);
                 copy.renderQueue = 3000;
             }
             m_fadedCopies[src] = copy;
@@ -141,8 +201,11 @@ namespace HoleGame
 
         public void ResetAll()
         {
-            foreach (var kv in m_faded) if (kv.Key) kv.Key.sharedMaterials = kv.Value;
+            m_tmp.Clear();
+            m_tmp.AddRange(m_faded.Keys);
+            foreach (var r in m_tmp) End(r);
             m_faded.Clear();
+            m_wanted.Clear();
             m_rendererCache.Clear();
             m_clusterCache.Clear();
         }

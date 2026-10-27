@@ -67,3 +67,12 @@ L1 win (3 stars, before the star change). L11 at goal 550: lost at 484 when the 
 
 ### Not verified
 L11 at the final cap (~420). Other levels with the new goals. The "So Close!" title (needs a loss at >= 85%).
+
+## Feel pass (2026-10-26)
+- Falling edibles, path movers (cars) and fleeing people use Rigidbody interpolation: physics steps at 50 Hz, the screen at 60, so they used to stutter (the hole was already interpolated).
+- Hole movement ramps: full speed in 0.1 s, stop in 0.07 s (`Hole.AccelTime/StopTime`), instead of instant start/stop.
+- `Hole.MoveSpeed` = 5.8 + 1.3 x radius (was 0.75): with the farther camera a big hole halved its on-screen speed.
+- Joystick: full speed at 45% of the ring (`m_fullSpeedAt`), dead zone 12%; dragging past the ring pulls the base along.
+- Occluder fade eases over 0.15 s through per-slot property blocks (`OccluderFader.FadeSeconds`) instead of popping; the renderer-wide block (golden props, VAT) is carried over.
+- Shader fixes for player builds: `Hole/Master Shader` no longer relies on the stripped `_MS_IS_TRANSPARENT` keyword (alpha always comes from the colour); TMP Mobile `OUTLINE_ON` is `multi_compile_local`.
+- Tested: Level 1 (Kenney test map) autopilot win 212/210 with 63 s left; fade in/out under a building with no errors. Not tested on a device.
