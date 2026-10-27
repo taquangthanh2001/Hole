@@ -37,11 +37,73 @@ namespace HoleGame
             m_arrowTemplate.gameObject.SetActive(false);
         }
 
+        const float BarHeight = 16f, BarInset = 3f;
+        bool m_styled;
+
+        /// <summary>
+        /// Slim progress pill under the name: the ripped bar sprites stretch into a tapered cigar at label size
+        /// and read wider than a small hole.
+        /// </summary>
+        void RestyleLabel()
+        {
+            if (m_styled) return;
+            m_styled = true;
+            var pill = Capsule();
+            var bar = (RectTransform)m_labelTemplate.Find("Bar");
+            bar.anchoredPosition = new Vector2(0f, -4f);
+            bar.sizeDelta = new Vector2(120f, BarHeight);
+            StylePill(bar.GetComponent<Image>(), pill, new Color(0.06f, 0.05f, 0.16f, 0.85f), BarHeight);
+            var fill = (RectTransform)bar.Find("Fill");
+            fill.offsetMin = new Vector2(BarInset, BarInset);
+            StylePill(fill.GetComponent<Image>(), pill, Color.white, BarHeight - BarInset * 2f);
+            var name = (RectTransform)m_labelTemplate.Find("Name");
+            name.anchoredPosition = new Vector2(0f, 24f);
+            name.GetComponent<TMP_Text>().fontSize = 28f;
+            var size = (RectTransform)m_labelTemplate.Find("Size");
+            size.anchoredPosition = new Vector2(0f, -30f);
+            size.GetComponent<TMP_Text>().fontSize = 24f;
+        }
+
+        static void StylePill(Image img, Sprite pill, Color color, float height)
+        {
+            img.color = color;
+            img.sprite = pill;
+            img.type = Image.Type.Sliced;
+            // Caps sized to exactly half the bar height: round ends at any bar length.
+            img.pixelsPerUnitMultiplier = CapsuleSize / Mathf.Max(1f, height);
+        }
+
+        const int CapsuleSize = 32;
+        static Sprite s_capsule;
+
+        /// <summary>White anti-aliased circle as a 9-slice capsule (the HUD pill sprites taper when this thin).</summary>
+        static Sprite Capsule()
+        {
+            if (s_capsule) return s_capsule;
+            const int n = CapsuleSize;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "LabelCapsule" };
+            var px = new Color32[n * n];
+            float r = n * 0.5f;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(r, r));
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(Mathf.Clamp01(r - d) * 255f));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            float b = r - 1f;
+            s_capsule = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(b, b, b, b));
+            return s_capsule;
+        }
+
         public void Bind(HoleManager manager, Camera cam)
         {
             m_manager = manager;
             m_cam = cam;
             Clear();
+            // Bind runs before the HUD (and so Awake) is active: restyle the template here, before cloning it.
+            RestyleLabel();
             foreach (var h in manager.Holes)
             {
                 var root = Instantiate(m_labelTemplate, m_labelTemplate.parent);
@@ -56,6 +118,7 @@ namespace HoleGame
                 };
                 label.Name.text = h.IsPlayer ? "" : h.DisplayName;
                 label.Name.color = Color.Lerp(h.Color, Color.white, 0.25f);
+                label.Fill.color = Color.Lerp(h.Color, Color.white, 0.35f);
                 m_labels.Add(label);
 
                 if (!h.IsPlayer)
@@ -122,7 +185,7 @@ namespace HoleGame
                 var l = m_labels[i];
                 var h = l.Hole;
                 bool alive = h && h.Alive;
-                var sp = alive ? m_cam.WorldToScreenPoint(h.Position + Vector3.back * (h.Radius + 0.4f)) : Vector3.zero;
+                var sp = alive ? m_cam.WorldToScreenPoint(h.Position + Vector3.back * (h.Radius * 1.12f + 0.5f)) : Vector3.zero;
                 // The top fifth holds the HUD and leaderboard: hide name tags there instead of drawing over them.
                 bool onScreen = alive && sp.z > 0 && sp.x > 0 && sp.x < Screen.width && sp.y > 0 && sp.y < Screen.height * 0.8f;
                 l.Root.gameObject.SetActive(onScreen);
@@ -130,8 +193,10 @@ namespace HoleGame
                 {
                     l.Root.anchoredPosition = ScreenToLocal(sp);
                     l.Size.text = $"Size {h.SizeLevel}";
-                    l.Fill.rectTransform.anchorMax = new Vector2(Mathf.Max(0.04f, h.SizeProgress), 1f);
-                    l.Fill.rectTransform.offsetMax = new Vector2(-4f, -4f);
+                    // Never narrower than its own height, or the rounded caps overlap.
+                    l.Fill.enabled = h.SizeProgress > 0.01f;
+                    l.Fill.rectTransform.anchorMax = new Vector2(Mathf.Lerp(0.14f, 1f, h.SizeProgress), 1f);
+                    l.Fill.rectTransform.offsetMax = new Vector2(-BarInset, -BarInset);
                 }
 
                 var arrow = m_arrows[i];

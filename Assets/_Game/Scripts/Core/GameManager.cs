@@ -67,6 +67,15 @@ namespace HoleGame
                 return m_fader;
             }
         }
+        RenderCuller m_culler;
+        RenderCuller Culler
+        {
+            get
+            {
+                if (!m_culler && !m_camera.TryGetComponent(out m_culler)) m_culler = m_camera.gameObject.AddComponent<RenderCuller>();
+                return m_culler;
+            }
+        }
 
         void Awake()
         {
@@ -76,6 +85,7 @@ namespace HoleGame
             QualitySettings.vSyncCount = 0;
             Input.multiTouchEnabled = false;
             GameLayers.ConfigureCollisionMatrix();
+            PerfMonitor.Create();
             m_unlocked = Mathf.Clamp(PlayerPrefs.GetInt(KeyUnlocked, 0), 0, m_levels.Levels.Count - 1);
             m_selected = m_unlocked;
 
@@ -210,6 +220,10 @@ namespace HoleGame
             m_camera.Snap();
             Fader.Target = player;
             Fader.Map = m_map;
+            Culler.Bind(m_map);
+            PerfMonitor.Level = $"L{index + 1}";
+            PerfMonitor.Player = player;
+            PerfMonitor.Culler = Culler;
             m_overlay.Bind(m_holes, m_camera.GetComponent<Camera>());
             m_hudRoot.SetActive(true);
             m_joystick.ResetStick();
@@ -223,6 +237,7 @@ namespace HoleGame
             Sfx?.PlayMusic(true);
             m_holes.Running = true;
             m_state = State.Playing;
+            PerfMonitor.Playing = true;
         }
 
         IEnumerator LoadLevelMap(int index)
@@ -233,6 +248,8 @@ namespace HoleGame
             Fx.I.Clear();
             Fader.ResetAll();
             Fader.Target = null;
+            Culler.ResetAll();
+            PerfMonitor.Playing = false;
             m_holes.Clear();
             m_camera.Target = null;
             Debug.Log($"[Game] Loading level {index}");
@@ -323,6 +340,7 @@ namespace HoleGame
         {
             m_state = State.Result;
             m_holes.Running = false;
+            PerfMonitor.Playing = false;
             m_joystick.ResetStick();
             var player = m_holes.Player;
             if (player) player.MoveInput = Vector2.zero;

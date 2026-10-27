@@ -76,3 +76,10 @@ L11 at the final cap (~420). Other levels with the new goals. The "So Close!" ti
 - Occluder fade eases over 0.15 s through per-slot property blocks (`OccluderFader.FadeSeconds`) instead of popping; the renderer-wide block (golden props, VAT) is carried over.
 - Shader fixes for player builds: `Hole/Master Shader` no longer relies on the stripped `_MS_IS_TRANSPARENT` keyword (alpha always comes from the colour); TMP Mobile `OUTLINE_ON` is `multi_compile_local`.
 - Tested: Level 1 (Kenney test map) autopilot win 212/210 with 63 s left; fade in/out under a building with no errors. Not tested on a device.
+
+## Render culling + on-device perf log (2026-10-27)
+
+- `Scripts/Hole/RenderCuller.cs` (added to the camera by GameManager, bound per level): idle edibles under 3 px on screen get `Renderer.enabled = false`, under 16 px stop casting shadows. Colliders, rigidbodies, movers and scoring are untouched; anything falling/loose is restored at once. 600 objects re-checked per frame.
+- `FollowCamera.MaxShadowDistance = 130` (was a hard 220): late-game shadow pass no longer covers most of the map.
+- `Scripts/Core/PerfMonitor.cs` (`PerfMonitor.Show` const, turn off before shipping): bottom-left overlay (FPS, worst frame, CPU/GPU ms via FrameTimingManager, batches, setpass, tris, GC/frame, memory, culler counts; tap to collapse, "CULL" button toggles the culler) and `Application.persistentDataPath/perf_log.csv` (one row per second while playing + `# summary` row and `[Perf]` logcat line per level). `enableFrameTimingStats` turned on in Player Settings. Batch/tris counters need a Development Build.
+- Editor measurement (L11, autopilot 3x, RTX 2060): 60 fps either way; CPU 3.5-5.4 ms, GPU ~1.2 ms. The culler hides only 0-3 objects (almost nothing gets under 3 px at 1080x2400) and drops shadows on 50-120 objects; batches swing 150-560 with what is on screen, so its effect is within run-to-run noise on desktop. Real verdict needs the phone log (CULL ON vs OFF).

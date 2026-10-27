@@ -359,6 +359,19 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_nonedible.txt", sb.ToString());
         }
 
+        [MenuItem("Tools/Hole Dev/Dump Overlay")]
+        static void DumpOverlay()
+        {
+            var sb = new StringBuilder();
+            foreach (var o in Object.FindObjectsByType<WorldOverlay>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                foreach (var img in o.GetComponentsInChildren<UnityEngine.UI.Image>(true))
+                {
+                    var rt = img.rectTransform;
+                    sb.AppendLine($"{PathOf(img.transform)} active={img.gameObject.activeInHierarchy} sprite={(img.sprite ? img.sprite.name : "null")} type={img.type} ppum={img.pixelsPerUnitMultiplier} color={img.color} size={rt.rect.size} scale={rt.lossyScale}");
+                }
+            File.WriteAllText("Temp/dev_overlay.txt", sb.ToString());
+        }
+
         [MenuItem("Tools/Hole Dev/Capture Game")]
         static void CaptureGame()
         {

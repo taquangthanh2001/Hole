@@ -20,6 +20,8 @@ namespace HoleGame
         public float LookAhead = 1.1f;
         [Tooltip("Shadow distance = camera distance x this (the far edge of the screen is further than the focus).")]
         public float ShadowDistanceFactor = 1.9f;
+        [Tooltip("Cap on the shadow distance: past this the shadow pass draws most of the map for little visible gain.")]
+        public float MaxShadowDistance = 130f;
 
         public Hole Target { get; set; }
         float m_distance;
@@ -82,7 +84,7 @@ namespace HoleGame
                 pos += rot * offset * (m_shake * k * k * (1f + m_distance * 0.02f));
             }
             transform.SetPositionAndRotation(pos, rot);
-            if (m_pipeline) m_pipeline.shadowDistance = Mathf.Clamp(m_distance * ShadowDistanceFactor, 40f, 220f);
+            if (m_pipeline) m_pipeline.shadowDistance = Mathf.Clamp(m_distance * ShadowDistanceFactor, 40f, MaxShadowDistance);
         }
 
         /// <summary>Orbit for the home screen.</summary>
