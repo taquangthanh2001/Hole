@@ -218,7 +218,10 @@ namespace HoleGame
                     continue;
                 }
 
-                if (!owner.Alive || (dist > owner.Radius + e.Metric * 0.5f && b.min.y > g - 0.3f))
+                // Same reach as the grab (magnet pulls from 1.6x the radius): with the plain radius here a magnet
+                // grab was dropped again next step, re-grabbed, dropped... and sat on the rim forever.
+                float reach = owner.Radius * (owner.Magnetic ? Hole.MagnetReach : 1f);
+                if (!owner.Alive || (dist > reach + e.Metric * 0.5f && b.min.y > g - 0.3f))
                 {
                     // Hole moved away before it dropped: put it back on the ground (or hand it to another hole).
                     var other = HoleContaining(b.center, e.SwallowSize);

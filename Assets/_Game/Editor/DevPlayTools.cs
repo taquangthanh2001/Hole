@@ -529,5 +529,119 @@ namespace HoleGame.EditorTools
             // Game view capture includes the UI overlay.
             ScreenCapture.CaptureScreenshot("Temp/game.png");
         }
+            // Repro for "small things get shoved to the rim and ride along outside it": grows the player to size 9,
+        // drives it through the nearest bush/tree group and logs those edibles for 4 s into Temp/dev_push.txt.
+        static readonly List<Edible> s_pushWatch = new List<Edible>();
+        static readonly StringBuilder s_pushLog = new StringBuilder();
+        static double s_pushStart;
+
+        [MenuItem("Tools/Hole Dev/Test Push Small")]
+        static void TestPush()
+        {
+            var gm = GameManager.Instance;
+            var hm = gm ? gm.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            if (!p) return;
+            p.ForceLevel(9);
+            if (File.Exists("Temp/dev_push_magnet.txt")) p.MagnetUntil = Time.time + 10f;
+            // Phone conditions from the bug report: speed boost on, ~27 fps.
+            if (File.Exists("Temp/dev_push_boost.txt")) { p.SpeedBoostUntil = Time.time + 10f; Application.targetFrameRate = 25; QualitySettings.vSyncCount = 0; }
+            var key = File.Exists("Temp/dev_push_key.txt") ? File.ReadAllText("Temp/dev_push_key.txt").Trim() : "bush";
+            // "edge": the candidate farthest from the middle of the map, driven through outwards.
+            bool edge = File.Exists("Temp/dev_push_edge.txt");
+            var mid = Vector3.zero;
+            foreach (var e in hm.Map.Edibles) mid += e.WorldBounds().center;
+            mid /= Mathf.Max(1, hm.Map.Edibles.Count);
+            var target = hm.Map.Edibles.Where(e => e.Current == Edible.State.Idle && e.name.ToLowerInvariant().Contains(key))
+                .OrderBy(e => edge ? -(e.WorldBounds().center - mid).sqrMagnitude : (e.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
+            if (!target) { Debug.LogWarning("[Dev] no " + key); return; }
+            var c = target.WorldBounds().center;
+            var dir = edge ? Vector3.ProjectOnPlane(c - mid, Vector3.up).normalized : Vector3.right;
+            // "along": drive along the row instead of across it (start a bit outside, heading sideways).
+            if (File.Exists("Temp/dev_push_along.txt")) dir = Vector3.Cross(Vector3.up, dir);
+            var start = c - dir * 6f;
+            p.transform.position = new Vector3(start.x, p.Position.y, start.z);
+            p.GetComponent<Rigidbody>().position = p.transform.position;
+            gm.DebugInputOverride = new Vector2(dir.x, dir.z);
+            s_pushWatch.Clear();
+            s_pushWatch.AddRange(hm.Map.Edibles.Where(e => e.Current != Edible.State.Eaten && (e.WorldBounds().center - c).sqrMagnitude < 100f));
+            s_pushLog.Clear();
+            s_pushLog.AppendLine($"target {target.name} at {c} metric={target.Metric:F2} cap={p.Capacity:F2} watch={s_pushWatch.Count}");
+            s_pushDrive = File.Exists("Temp/dev_push_time.txt") ? double.Parse(File.ReadAllText("Temp/dev_push_time.txt").Trim(), System.Globalization.CultureInfo.InvariantCulture) : 1.2;
+            s_pushStart = EditorApplication.timeSinceStartup;
+            EditorApplication.update -= PushTick;
+            EditorApplication.update += PushTick;
+        }
+
+        static double s_pushNext, s_pushDrive = 1.2;
+        static void PushTick()
+        {
+            var gm = GameManager.Instance;
+            var p = gm && gm.DebugHoles ? gm.DebugHoles.Player : null;
+            double t = EditorApplication.timeSinceStartup - s_pushStart;
+            if (!p || t > s_pushDrive + 3.0)
+            {
+                EditorApplication.update -= PushTick;
+                if (gm) gm.DebugInputOverride = null;
+                File.WriteAllText("Temp/dev_push.txt", s_pushLog.ToString());
+                return;
+            }
+            if (EditorApplication.timeSinceStartup < s_pushNext) return;
+            s_pushNext = EditorApplication.timeSinceStartup + 0.2;
+            if (t > s_pushDrive) gm.DebugInputOverride = Vector2.zero; // stop right on top of them
+            s_pushLog.AppendLine($"t={t:F1} hole={p.Position} r={p.Radius:F2}");
+            foreach (var e in s_pushWatch)
+            {
+                if (!e || e.Current == Edible.State.Eaten) continue;
+                var b = e.WorldBounds();
+                var d = b.center - p.Position; d.y = 0;
+                s_pushLog.AppendLine($"   {e.name} {e.Current} layer={LayerMask.LayerToName(e.gameObject.layer)} kin={e.Body.isKinematic} dist={d.magnitude:F2} y={b.min.y:F2}..{b.max.y:F2} m={e.Metric:F2} v={e.Body.linearVelocity.magnitude:F1}");
+            }
+        }
+            // Things that were shoved off their spot: remember every edible's start position, later list the ones
+        // that moved (not eaten, not a mover) with their state and where the nearest hole is. Temp/dev_moved.txt
+        static readonly Dictionary<Edible, Vector3> s_startPos = new Dictionary<Edible, Vector3>();
+
+        [MenuItem("Tools/Hole Dev/Mark Positions")]
+        static void MarkPositions()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            if (hm == null || hm.Map == null) return;
+            s_startPos.Clear();
+            foreach (var e in hm.Map.Edibles)
+                if (e && e.Current == Edible.State.Idle && !e.GetComponent<PathMover>() && !e.GetComponentInChildren<ToyRig>() && !e.GetComponentInChildren<Animator>())
+                    s_startPos[e] = e.transform.position;
+            Debug.Log("[Dev] marked " + s_startPos.Count);
+        }
+
+        [MenuItem("Tools/Hole Dev/Dump Moved")]
+        static void DumpMoved()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            if (hm == null) return;
+            var sb = new StringBuilder();
+            foreach (var kv in s_startPos)
+            {
+                var e = kv.Key;
+                if (!e || e.Current == Edible.State.Eaten) continue;
+                var moved = e.transform.position - kv.Value;
+                if (moved.magnitude < 0.3f) continue;
+                var b = e.WorldBounds();
+                string near = "";
+                float best = float.MaxValue;
+                foreach (var h in hm.Holes)
+                {
+                    var d = b.center - h.Position; d.y = 0;
+                    if (d.magnitude < best) { best = d.magnitude; near = $"{h.DisplayName} d={d.magnitude:F2} r={h.Radius:F2} cap={h.Capacity:F2}"; }
+                }
+                sb.AppendLine($"{e.name} {e.Current} L={LayerMask.LayerToName(e.gameObject.layer)} kin={e.Body.isKinematic} moved={moved.magnitude:F2} y={b.min.y:F2} m={e.SwallowSize:F2} onGround={hm.Map.IsOnGround(b.center)} near {near}");
+            }
+            File.WriteAllText("Temp/dev_moved.txt", sb.ToString());
+        }
+            [MenuItem("Tools/Hole Dev/Old Falling Collisions On")]
+        static void OldCollOn() => Physics.IgnoreLayerCollision(GameLayers.InHole, GameLayers.OnGround, false);
+
+        [MenuItem("Tools/Hole Dev/Old Falling Collisions Off")]
+        static void OldCollOff() => Physics.IgnoreLayerCollision(GameLayers.InHole, GameLayers.OnGround, true);
     }
 }

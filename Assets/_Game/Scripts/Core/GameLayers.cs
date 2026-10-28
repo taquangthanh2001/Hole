@@ -24,7 +24,9 @@ namespace HoleGame
             Physics.IgnoreLayerCollision(InHole, Ground, true);
             Physics.IgnoreLayerCollision(OnGround, Ground, false);
             Physics.IgnoreLayerCollision(InHole, InHole, false);
-            Physics.IgnoreLayerCollision(InHole, OnGround, false);
+            // Dropping objects pass through what is still on the ground: otherwise they shove loose neighbours
+            // out to the rim (where they wait to be grabbed again) or wedge against them on the way in.
+            Physics.IgnoreLayerCollision(InHole, OnGround, true);
         }
 
         public static void SetLayerRecursive(GameObject go, int layer)

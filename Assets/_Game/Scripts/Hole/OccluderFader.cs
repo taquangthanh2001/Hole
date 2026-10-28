@@ -61,7 +61,9 @@ namespace HoleGame
                     if (e.SwallowSize <= Target.Capacity) continue;
                     foreach (var member in ClusterOf(e))
                     {
-                        if (!member || member.Current == Edible.State.Eaten) continue;
+                        // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
+                        if (!member || member.Current == Edible.State.Eaten || member.Current == Edible.State.Falling) continue;
+                        if (member.SwallowSize <= Target.Capacity) continue;
                         if (!m_rendererCache.TryGetValue(member, out var rends)) m_rendererCache[member] = rends = member.GetComponentsInChildren<Renderer>(true);
                         foreach (var r in rends) if (r) m_wanted.Add(r);
                     }

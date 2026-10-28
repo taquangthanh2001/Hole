@@ -3,6 +3,12 @@
 Ghi lại mọi thứ đã sửa liên quan đến map, model và nước, để khi quay lại biết bản mới khác bản cũ ở đâu và cách đưa về như cũ.
 Chưa commit tại thời điểm viết.
 
+## Bugfix: item mờ / item bị đẩy kẹt ở mép hole
+
+- **Item ăn được mà vẫn mờ**: `OccluderFader` làm mờ cả cụm (toà nhà + đồ dính trên/cạnh nó). Giờ những mảnh trong cụm mà hole đã ăn được (`SwallowSize <= Capacity`) hoặc đang rơi thì giữ nguyên, không mờ.
+- **Bụi cây/đồ nhỏ bám mãi ngoài vành hole khi có Nam châm** (ảnh `Assets/Templates/Bug_dính_viền_hiện tại.jpg`): nam châm hút đồ từ 1.6× bán kính, nhưng `HoleManager.ResolveFalling` lại coi đồ ở ngoài 1× bán kính là "hole đã đi mất" → trả về mặt đất → frame sau hút lại → lặp vô hạn, đồ nằm trên vành không bao giờ rơi. Giờ kiểm tra theo đúng tầm hút (có nam châm thì 1.6×). Dựng lại lỗi bằng menu `Tools/Hole Dev/Test Push Small` (file `Temp/dev_push_magnet.txt` bật nam châm).
+- **Item bị đẩy ra mép rồi mới ăn**: vật đang rơi (layer InHole) va chạm với vật còn trên đất (OnGround), đẩy vật lỏng ra mép hoặc bị vật bên cạnh chặn lại. `GameLayers`: InHole bỏ va chạm với OnGround, vật rơi đi xuyên qua đồ còn trên đất.
+
 ## 0000. Map đêm: Level 2 "Back Alley" (cập nhật mới nhất)
 
 - **Bật/tắt:** cờ mới `LevelDef.Night` trong `Levels.asset`. Hiện chỉ Level 2 có `Night: 1`; muốn level nào thành map đêm thì đổi cờ đó thành 1.
