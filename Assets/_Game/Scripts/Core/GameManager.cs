@@ -269,6 +269,7 @@ namespace HoleGame
             }
             m_map = null;
             WaterShore.Clear();
+            NightMode.Clear();
 
             var def = m_levels.Levels[index];
             var op = SceneManager.LoadSceneAsync(def.SceneName, LoadSceneMode.Additive);
@@ -279,6 +280,7 @@ namespace HoleGame
             m_map = MapRuntime.Build(m_mapScene, m_vatMaterials);
             if (def.FreeRoam) m_map.EnableFreeRoam();
             WaterShore.Apply(m_map);
+            NightMode.Apply(m_map, m_camera.GetComponent<Camera>(), def.Night);
             m_holes.Setup(m_map);
             EnsureSunShadows();
             m_loadedLevel = index;

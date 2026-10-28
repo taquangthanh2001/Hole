@@ -3,6 +3,32 @@
 Ghi lại mọi thứ đã sửa liên quan đến map, model và nước, để khi quay lại biết bản mới khác bản cũ ở đâu và cách đưa về như cũ.
 Chưa commit tại thời điểm viết.
 
+## 0000. Map đêm: Level 2 "Back Alley" (cập nhật mới nhất)
+
+- **Bật/tắt:** cờ mới `LevelDef.Night` trong `Levels.asset`. Hiện chỉ Level 2 có `Night: 1`; muốn level nào thành map đêm thì đổi cờ đó thành 1.
+- **Không dùng đèn realtime**, để tối ưu cho mobile. Mọi hiệu ứng đều là giả lập (`Scripts/Map/NightMode.cs`):
+  1. **Shader Master** (cả 2 file `Hole_Master Shader*.shader`): thêm 2 biến global `_NightAmount` và `_NightTint`, không tạo thêm variant shader nào.
+     - Ban đêm mọi thứ nhân với màu đêm xanh `(0.30, 0.34, 0.62)`.
+     - Màu **rực và sáng** (viền neon hồng/xanh ngọc, cửa sổ vàng, đầu đèn, ghế cam) giữ nguyên độ sáng, trông như tự phát sáng.
+     - Màu xanh lá và vàng chanh (cỏ, cây) không phát sáng.
+     - Ban ngày `_NightAmount = 0` nên không đổi gì.
+  2. **Shader nước:** cũng tối theo màu đêm, riêng bọt giữ một chút ánh trăng.
+  3. **Vũng đèn:**
+     - Mỗi cột đèn (tên có streetlight/lightpost/lamp, hoặc có con tên `street_lamp`) có một quad 2 tam giác dán trên mặt đất, bán kính 4m.
+     - Dùng shader `Hole/Light Pool`: additive, độ sáng giảm dần mượt ra mép, không dùng texture, có stencil để hole khoét xuyên được.
+     - Shader đặt ở `_Game/Resources/Shaders/` để chắc chắn được đóng vào bản build.
+     - Đèn bắt đầu rơi vào hole thì vũng sáng mất theo (qua `Edible.FallingStarted`).
+  4. **Trời:**
+     - Camera clear màu navy.
+     - Nắng giảm còn 0.25 và đổi sang màu trăng xanh; ambient chuyển sang Flat tối.
+     - Bước này cần cho tấm cỏ nền 5km dùng shader URP/Lit gốc. Tấm này tên là "WaterPlane" nhưng thực ra là cỏ.
+     - Tất cả được trả lại như cũ khi đổi map.
+- **Chi phí:** vài phép tính trong shader, một biến global, và một quad trong suốt cho mỗi đèn (L2 có 16 đèn, dùng chung một material). Không có point light, không thêm lượt render, không thêm variant.
+- **Test (Editor):**
+  - Chụp so sánh ngày/đêm cùng góc: nhà và đường tối xanh, cửa sổ vàng sáng, neon rực, vũng đèn vàng ấm, nền trời đen xanh.
+  - Menu `Tools/Hole Dev/Toggle Night` bật/tắt đêm ngay trong trận để so sánh; `Tools/Hole Dev/Dump Big Renderers` liệt kê các mặt phẳng lớn.
+- **Chỉnh nhanh** trong `NightMode.cs`: `Tint`, `Sky`, `LampColor`, `PoolRadius`, `Moon`, `Ambient`. Độ sáng vũng đèn là `_Intensity` trong `HoleLightPool.shader`.
+
 ## 000. Viền đảo / bờ biển (cập nhật mới nhất)
 
 - **Vấn đề:**

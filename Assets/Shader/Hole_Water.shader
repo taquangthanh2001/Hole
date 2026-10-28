@@ -37,6 +37,8 @@ Shader "Hole/Water" {
 			TEXTURE2D(_ShoreTex); SAMPLER(sampler_ShoreTex);
 			float4 _ShoreRect;   // minX, minZ, 1/width, 1/height (world metres)
 			float _ShoreEnabled;
+			half _NightAmount;   // NightMode globals, as in Hole/Master Shader
+			half4 _NightTint;
 
 			CBUFFER_START(UnityPerMaterial)
 				float4 _WaterMasks_ST;
@@ -110,6 +112,8 @@ Shader "Hole/Water" {
 				half atten = MainLightRealtimeShadow(TransformWorldToShadowCoord(i.posWS));
 				atten = lerp(atten, 1.0, GetMainLightShadowFade(i.posWS));
 				col *= lerp(0.7, 1.0, atten);
+				// Night: dark water, the foam keeps a little moonlight.
+				col = lerp(col, col * _NightTint.rgb * (1.0 + foam * 0.8), _NightAmount);
 				return half4(col, 1);
 			}
 			ENDHLSL

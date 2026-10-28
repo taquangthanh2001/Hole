@@ -498,6 +498,31 @@ namespace HoleGame.EditorTools
             cam.farClipPlane = oldFar;
         }
 
+        /// <summary>Renderers larger than 40 m (ground planes, sea, backdrops): name, type, shader, layer, bounds -> Temp/dev_big.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Big Renderers")]
+        static void DumpBig()
+        {
+            var sb = new StringBuilder();
+            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                var b = r.bounds;
+                if (Mathf.Max(b.size.x, b.size.z) < 40f) continue;
+                var mats = string.Join(",", r.sharedMaterials.Select(m => m ? m.name + "/" + m.shader.name : "null"));
+                sb.AppendLine($"{PathOf(r.transform)} {r.GetType().Name} enabled={r.enabled} layer={LayerMask.LayerToName(r.gameObject.layer)} y={b.center.y:F2} size={b.size} mats={mats}");
+            }
+            File.WriteAllText("Temp/dev_big.txt", sb.ToString());
+        }
+
+        /// <summary>Switches the night look on/off on the running map (to compare the same view day / night).</summary>
+        [MenuItem("Tools/Hole Dev/Toggle Night")]
+        static void ToggleNight()
+        {
+            var gm = GameManager.Instance;
+            if (!gm || gm.DebugHoles.Map == null) return;
+            if (NightMode.Active) NightMode.Clear();
+            else NightMode.Apply(gm.DebugHoles.Map, Camera.main, true);
+        }
+
         [MenuItem("Tools/Hole Dev/Capture Game")]
         static void CaptureGame()
         {

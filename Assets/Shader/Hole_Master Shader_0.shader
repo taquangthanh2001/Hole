@@ -50,6 +50,23 @@ Shader "Hole/Master Shader" {
 				float _MinTransparency, _MaxTransparency;
 			CBUFFER_END
 
+			// Night maps (NightMode): 0 = day. Globals, so no extra variants and no per-material state.
+			half _NightAmount;
+			half4 _NightTint;
+
+			// Everything dims to the night tint except bright saturated colours (neon trims, lit windows, lamp
+			// heads), which keep their daytime brightness as if they glowed. Greens (grass, trees) do not glow.
+			half3 ApplyNight(half3 c)
+			{
+				half mx = max(c.r, max(c.g, c.b));
+				half mn = min(c.r, min(c.g, c.b));
+				half sat = (mx - mn) / max(mx, 0.001);
+				half green = saturate((c.g - max(c.r, c.b)) * 12.0);   // lime / yellow-green grass too, not just pure green
+				half neon = smoothstep(0.5, 0.8, sat) * smoothstep(0.45, 0.75, mx) * (1.0 - green);
+				half3 night = lerp(c * _NightTint.rgb, c * 1.1, neon);
+				return lerp(c, night, _NightAmount);
+			}
+
 			// Object-space position, animated by the vertex-animation texture when _MS_USE_VAT is on.
 			float3 AnimatedPosition(float3 p, uint vid)
 			{
@@ -145,6 +162,7 @@ Shader "Hole/Master Shader" {
 				// Alpha always comes from the colour: opaque materials blend One/Zero so it is ignored there,
 				// and the occluder fade (a runtime material) cannot rely on a shader_feature keyword,
 				// whose variant is stripped from player builds.
+				if (_NightAmount > 0.001) c.rgb = ApplyNight(c.rgb);
 				c.a = saturate(c.a);
 				return c;
 			}

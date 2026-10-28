@@ -23,6 +23,7 @@ MonoBehaviour:
     BotStartLevel: 1
     CoinReward: 40
     FreeRoam: 1
+    Night: 0
   - DisplayName: Back Alley
     Mode: 0
     SceneName: S_Adria_Alley3_Neon
@@ -33,6 +34,7 @@ MonoBehaviour:
     BotStartLevel: 1
     CoinReward: 50
     FreeRoam: 1
+    Night: 1
   - DisplayName: Taco Town
     Mode: 2
     SceneName: S_Nacho_Restaurant_Neon
@@ -43,6 +45,7 @@ MonoBehaviour:
     BotStartLevel: 1
     CoinReward: 50
     FreeRoam: 1
+    Night: 0
   - DisplayName: UFO Square
     Mode: 0
     SceneName: S_Aleksandr_UFO_NEW_Neon
@@ -53,6 +56,7 @@ MonoBehaviour:
     BotStartLevel: 1
     CoinReward: 60
     FreeRoam: 1
+    Night: 0
   - DisplayName: Riverside
     Mode: 1
     SceneName: S_Adria_Casual_Neon
@@ -63,6 +67,7 @@ MonoBehaviour:
     BotStartLevel: 1
     CoinReward: 60
     FreeRoam: 1
+    Night: 0
   - DisplayName: Main Street
     Mode: 0
     SceneName: M_FTUE_01_Neon
@@ -73,6 +78,7 @@ MonoBehaviour:
     BotStartLevel: 1
     CoinReward: 70
     FreeRoam: 1
+    Night: 0
   - DisplayName: Restaurant Row
     Mode: 0
     SceneName: City_Rebalanced_01_Neon
@@ -83,6 +89,7 @@ MonoBehaviour:
     BotStartLevel: 1
     CoinReward: 70
     FreeRoam: 1
+    Night: 0
   - DisplayName: Demo Day
     Mode: 2
     SceneName: M_DemoDay_Neon
@@ -93,6 +100,7 @@ MonoBehaviour:
     BotStartLevel: 2
     CoinReward: 80
     FreeRoam: 1
+    Night: 0
   - DisplayName: Vroom Service
     Mode: 0
     SceneName: M_VroomService_Neon
@@ -103,6 +111,7 @@ MonoBehaviour:
     BotStartLevel: 2
     CoinReward: 80
     FreeRoam: 1
+    Night: 0
   - DisplayName: Little Venice
     Mode: 1
     SceneName: M_LittleVenice_Neon
@@ -113,6 +122,7 @@ MonoBehaviour:
     BotStartLevel: 2
     CoinReward: 90
     FreeRoam: 1
+    Night: 0
   - DisplayName: Beach Please
     Mode: 0
     SceneName: M_BeachPlease_Neon
@@ -123,6 +133,7 @@ MonoBehaviour:
     BotStartLevel: 2
     CoinReward: 90
     FreeRoam: 1
+    Night: 0
   - DisplayName: The Archives
     Mode: 0
     SceneName: M_Eduardo_Medium01_Neon
@@ -133,6 +144,7 @@ MonoBehaviour:
     BotStartLevel: 2
     CoinReward: 100
     FreeRoam: 1
+    Night: 0
   - DisplayName: Traffic Jam
     Mode: 2
     SceneName: M_Aleksandr_City_Neon
@@ -143,6 +155,7 @@ MonoBehaviour:
     BotStartLevel: 2
     CoinReward: 100
     FreeRoam: 1
+    Night: 0
   - DisplayName: Lawn & Order
     Mode: 0
     SceneName: M_Lawn&Order_Neon
@@ -153,6 +166,7 @@ MonoBehaviour:
     BotStartLevel: 2
     CoinReward: 110
     FreeRoam: 1
+    Night: 0
   - DisplayName: Suburbs
     Mode: 1
     SceneName: Residental_Area_Neon
@@ -163,6 +177,7 @@ MonoBehaviour:
     BotStartLevel: 3
     CoinReward: 110
     FreeRoam: 1
+    Night: 0
   - DisplayName: Sandwiched
     Mode: 0
     SceneName: S_Sandwiched_Neon
@@ -173,6 +188,7 @@ MonoBehaviour:
     BotStartLevel: 3
     CoinReward: 120
     FreeRoam: 1
+    Night: 0
   - DisplayName: Big Downtown
     Mode: 0
     SceneName: M_Diego_City_Neon
@@ -183,6 +199,7 @@ MonoBehaviour:
     BotStartLevel: 3
     CoinReward: 120
     FreeRoam: 1
+    Night: 0
   - DisplayName: Pyramid Scheme
     Mode: 2
     SceneName: S_PyramidScheme_Neon
@@ -193,6 +210,7 @@ MonoBehaviour:
     BotStartLevel: 3
     CoinReward: 130
     FreeRoam: 1
+    Night: 0
   - DisplayName: City Islands
     Mode: 0
     SceneName: L_Aleksandr_City_Islands_Neon
@@ -203,6 +221,7 @@ MonoBehaviour:
     BotStartLevel: 3
     CoinReward: 130
     FreeRoam: 1
+    Night: 0
   - DisplayName: Kaiju Attack
     Mode: 1
     SceneName: L_Adria_Kaiju_Neon
@@ -213,6 +232,7 @@ MonoBehaviour:
     BotStartLevel: 3
     CoinReward: 150
     FreeRoam: 1
+    Night: 0
   - DisplayName: Metropolis
     Mode: 0
     SceneName: City_Rebalanced_02_Neon
@@ -223,6 +243,7 @@ MonoBehaviour:
     BotStartLevel: 4
     CoinReward: 200
     FreeRoam: 1
+    Night: 0
   - DisplayName: My Level
     Mode: 0
     SceneName: MyLevel_Neon
@@ -233,3 +254,4 @@ MonoBehaviour:
     BotStartLevel: 5
     CoinReward: 60
     FreeRoam: 1
+    Night: 0
