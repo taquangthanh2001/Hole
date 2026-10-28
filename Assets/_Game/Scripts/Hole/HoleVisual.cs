@@ -116,8 +116,8 @@ namespace HoleGame
             m_flash = Mathf.Max(0f, m_flash - Time.deltaTime / FlashDuration);
             float t = 1f - m_flash;                       // 0..1
             float pulse = Mathf.Sin(t * Mathf.PI);        // 0 -> 1 -> 0
-            if (m_rim) m_rim.localScale = Vector3.one * (1f + 0.35f * pulse);
-            m_rimMat.SetColor("_Color", Color.Lerp(m_color, Color.white, pulse * 0.85f));
+            if (m_rim) m_rim.localScale = Vector3.one * (1f + 0.08f * pulse);
+            m_rimMat.SetColor("_Color", Color.Lerp(m_color, Color.white, pulse * 0.4f));
             if (m_flash <= 0f) enabled = false;
         }
 

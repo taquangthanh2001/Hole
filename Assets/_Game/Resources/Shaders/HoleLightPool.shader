@@ -4,6 +4,7 @@ Shader "Hole/Light Pool" {
 	Properties {
 		_Color ("Color", Color) = (1, 0.8, 0.45, 1)
 		_Intensity ("Intensity", Float) = 0.85
+		_Inner ("Full-bright inner radius (0..1)", Float) = 0
 	}
 	SubShader {
 		Tags { "RenderType"="Transparent" "Queue"="Transparent-10" "RenderPipeline"="UniversalPipeline" "IgnoreProjector"="True" }
@@ -21,6 +22,7 @@ Shader "Hole/Light Pool" {
 			CBUFFER_START(UnityPerMaterial)
 				half4 _Color;
 				half _Intensity;
+				half _Inner;
 			CBUFFER_END
 
 			struct A { float4 pos : POSITION; float2 uv : TEXCOORD0; };
@@ -36,7 +38,8 @@ Shader "Hole/Light Pool" {
 
 			half4 frag(V i) : SV_Target
 			{
-				half r = saturate(1 - length(i.uv));
+				// Full brightness up to _Inner (size-up glow: the hole rim), then a smooth falloff to the edge.
+				half r = saturate(1 - max(0, length(i.uv) - _Inner) / max(0.001, 1 - _Inner));
 				half glow = r * r * (3 - 2 * r);        // smooth falloff to the rim
 				return half4(_Color.rgb * glow * _Intensity, 0);
 			}

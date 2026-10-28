@@ -643,5 +643,58 @@ namespace HoleGame.EditorTools
 
         [MenuItem("Tools/Hole Dev/Old Falling Collisions Off")]
         static void OldCollOff() => Physics.IgnoreLayerCollision(GameLayers.InHole, GameLayers.OnGround, true);
+            // Size-up effect check: levels the player up once and captures the Game view at a few moments
+        // of the effect into Temp/sizeup_0..3.png.
+        static readonly float[] s_sizeUpShots = { 0.12f, 0.3f, 0.55f, 0.9f };
+        static int s_sizeUpShot;
+        static double s_sizeUpStart;
+
+        [MenuItem("Tools/Hole Dev/Size Up Preview")]
+        static void SizeUpPreview()
+        {
+            var p = GameManager.Instance ? GameManager.Instance.DebugHoles.Player : null;
+            if (!p) return;
+            p.AddPoints(Mathf.Max(1, Hole.XpForLevel(p.SizeLevel + 1) - p.Xp));
+            s_sizeUpShot = 0;
+            s_sizeUpStart = EditorApplication.timeSinceStartup;
+            EditorApplication.update -= SizeUpTick;
+            EditorApplication.update += SizeUpTick;
+        }
+
+        static void SizeUpTick()
+        {
+            if (s_sizeUpShot >= s_sizeUpShots.Length) { EditorApplication.update -= SizeUpTick; return; }
+            if (EditorApplication.timeSinceStartup - s_sizeUpStart < s_sizeUpShots[s_sizeUpShot]) return;
+            ScreenCapture.CaptureScreenshot($"Temp/sizeup_{s_sizeUpShot}.png");
+            s_sizeUpShot++;
+        }
+            // Sea check: puts the player on open water Temp/dev_sea.txt metres from the coast (default 8) and sails it
+        // along the coast (or straight out with "out" as the second word), so the wake / "got lost" guide show.
+        [MenuItem("Tools/Hole Dev/Sail Out To Sea")]
+        static void SailOut()
+        {
+            var gm = GameManager.Instance;
+            var hm = gm ? gm.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            if (!p || !WaterShore.Sea) { Debug.LogWarning("[Dev] no player or no sea"); return; }
+            var args = File.Exists("Temp/dev_sea.txt") ? File.ReadAllText("Temp/dev_sea.txt").Trim().Split(' ') : new string[0];
+            float want = args.Length > 0 ? float.Parse(args[0], System.Globalization.CultureInfo.InvariantCulture) : 8f;
+            bool outward = args.Length > 1 && args[1] == "out";
+            var b = hm.Map.PlayBounds;
+            Vector3 best = p.Position;
+            float bestErr = float.MaxValue;
+            for (int i = 0; i < 4000; i++)
+            {
+                var q = new Vector3(Random.Range(b.min.x + 6f, b.max.x - 6f), p.Position.y, Random.Range(b.min.z + 6f, b.max.z - 6f));
+                float err = Mathf.Abs(WaterShore.DistanceToLand(q) - want);
+                if (err < bestErr) { bestErr = err; best = q; }
+            }
+            p.transform.position = best;
+            p.GetComponent<Rigidbody>().position = best;
+            var toLand = WaterShore.DirectionToLand(best);
+            var dir = outward ? -toLand : Vector3.Cross(Vector3.up, toLand);
+            gm.DebugInputOverride = new Vector2(dir.x, dir.z);
+            Debug.Log($"[Dev] sailing from {best} dist={WaterShore.DistanceToLand(best):F1} out={outward}");
+        }
     }
 }

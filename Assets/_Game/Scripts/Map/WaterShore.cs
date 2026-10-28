@@ -19,12 +19,20 @@ namespace HoleGame
         static readonly int s_rect = Shader.PropertyToID("_ShoreRect");
         static readonly int s_enabled = Shader.PropertyToID("_ShoreEnabled");
         static Texture2D s_texture;
+        // Distance field kept for gameplay queries (wake, "got lost" guide): cells, padded grid.
+        static float[] s_dist;
+        static int s_w, s_h;
+        static Vector2 s_min;
+
+        /// <summary>True while the loaded map has a sea around its land.</summary>
+        public static bool Sea { get; private set; }
 
         public static void Apply(MapRuntime map)
         {
             Clear();
             if (map == null || map.LandCells == null) return;
             bool sea = HasSea(map);
+            Sea = sea;
             Debug.Log($"[WaterShore] {map.LandWidth}x{map.LandHeight} land cells, sea={sea}");
             if (sea) BuildQuay(map);
 
@@ -86,9 +94,59 @@ namespace HoleGame
             s_texture.Apply(false, true);
 
             var min = map.LandMin - new Vector2(Padding * cell, Padding * cell);
+            s_dist = dist;
+            s_w = w;
+            s_h = h;
+            s_min = min;
             Shader.SetGlobalTexture(s_tex, s_texture);
             Shader.SetGlobalVector(s_rect, new Vector4(min.x, min.y, 1f / (w * cell), 1f / (h * cell)));
             Shader.SetGlobalFloat(s_enabled, 1f);
+        }
+
+        /// <summary>Metres from p to the nearest land (0 on land). Past the shore grid it adds the straight distance to the grid.</summary>
+        public static float DistanceToLand(Vector3 p)
+        {
+            if (s_dist == null) return 0f;
+            Grid(p, out float gx, out float gz, out float cx, out float cz);
+            float outside = new Vector2(gx - cx, gz - cz).magnitude;
+            return Mathf.Max(0f, Sample(cx, cz) - 0.5f + outside) * MapRuntime.LandCellSize;
+        }
+
+        /// <summary>Flat unit direction from p towards the nearest coast (down the distance field).</summary>
+        public static Vector3 DirectionToLand(Vector3 p)
+        {
+            if (s_dist == null) return Vector3.zero;
+            Grid(p, out float gx, out float gz, out float cx, out float cz);
+            Vector2 d;
+            if ((gx - cx) * (gx - cx) + (gz - cz) * (gz - cz) > 0.01f) d = new Vector2(cx - gx, cz - gz);
+            else
+            {
+                // A few cells apart: the chamfer field is blocky up close.
+                const float k = 2.5f;
+                d = -new Vector2(Sample(cx + k, cz) - Sample(cx - k, cz), Sample(cx, cz + k) - Sample(cx, cz - k));
+            }
+            return d.sqrMagnitude < 1e-6f ? Vector3.zero : new Vector3(d.x, 0f, d.y).normalized;
+        }
+
+        static void Grid(Vector3 p, out float gx, out float gz, out float cx, out float cz)
+        {
+            float cell = MapRuntime.LandCellSize;
+            gx = (p.x - s_min.x) / cell - 0.5f;
+            gz = (p.z - s_min.y) / cell - 0.5f;
+            cx = Mathf.Clamp(gx, 0f, s_w - 1);
+            cz = Mathf.Clamp(gz, 0f, s_h - 1);
+        }
+
+        static float Sample(float x, float z)
+        {
+            x = Mathf.Clamp(x, 0f, s_w - 1);
+            z = Mathf.Clamp(z, 0f, s_h - 1);
+            int x0 = Mathf.Min((int)x, s_w - 2), z0 = Mathf.Min((int)z, s_h - 2);
+            if (x0 < 0 || z0 < 0) return s_dist[0];
+            float fx = x - x0, fz = z - z0;
+            int i = z0 * s_w + x0;
+            float a = Mathf.Lerp(s_dist[i], s_dist[i + 1], fx), b = Mathf.Lerp(s_dist[i + s_w], s_dist[i + s_w + 1], fx);
+            return Mathf.Lerp(a, b, fz);
         }
 
         // ------------------------------------------------------------------ quay wall
@@ -216,6 +274,8 @@ namespace HoleGame
             Shader.SetGlobalFloat(s_enabled, 0f);
             if (s_texture) Object.Destroy(s_texture);
             s_texture = null;
+            s_dist = null;
+            Sea = false;
         }
     }
 }

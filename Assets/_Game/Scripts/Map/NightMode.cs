@@ -111,7 +111,6 @@ namespace HoleGame
                 s_poolMat = new Material(shader) { name = "LampPool" };
                 s_poolMat.SetColor("_Color", LampColor);
             }
-            s_quad ??= BuildQuad();
             var b = e.WorldBounds();
             // Scene root in the map scene (unloads with it); lamps stand still until they fall, which removes it.
             var go = new GameObject("LampPool");
@@ -119,7 +118,7 @@ namespace HoleGame
             float scale = PoolRadius * Mathf.Clamp(b.size.y / 3.5f, 0.7f, 1.6f);
             go.transform.SetPositionAndRotation(new Vector3(b.center.x, groundY + 0.04f, b.center.z), Quaternion.identity);
             go.transform.localScale = new Vector3(scale, 1f, scale);
-            go.AddComponent<MeshFilter>().sharedMesh = s_quad;
+            go.AddComponent<MeshFilter>().sharedMesh = GroundQuad;
             var mr = go.AddComponent<MeshRenderer>();
             mr.sharedMaterial = s_poolMat;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -138,7 +137,9 @@ namespace HoleGame
             }
         }
 
-        /// <summary>Flat 2x2 quad facing up, UV 0..1.</summary>
+        /// <summary>Flat 2x2 quad facing up, UV 0..1 (also the size-up glow).</summary>
+        public static Mesh GroundQuad => s_quad ? s_quad : s_quad = BuildQuad();
+
         static Mesh BuildQuad()
         {
             var m = new Mesh { name = "LampPoolQuad" };

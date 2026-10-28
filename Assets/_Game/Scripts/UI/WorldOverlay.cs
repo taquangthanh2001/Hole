@@ -18,6 +18,7 @@ namespace HoleGame
         class Label { public RectTransform Root; public TMP_Text Name, Size; public Image Fill; public Hole Hole; }
         class PopupItem { public TMP_Text Text; public Vector3 World; public float Start; public float Life; }
         class IconItem { public Image Image; public Vector3 World; public float Start; public float Life; public float Size; }
+        class RiseItem { public Image Image; public Hole Hole; public Vector2 Offset; public float Start, Delay, Life, Size; public Color Color; }
 
         readonly List<Label> m_labels = new List<Label>();
         readonly List<RectTransform> m_arrows = new List<RectTransform>();
@@ -25,6 +26,11 @@ namespace HoleGame
         readonly Stack<TMP_Text> m_popupPool = new Stack<TMP_Text>();
         readonly List<IconItem> m_icons = new List<IconItem>();
         readonly Stack<Image> m_iconPool = new Stack<Image>();
+        readonly List<RiseItem> m_rises = new List<RiseItem>();
+        readonly Stack<Image> m_risePool = new Stack<Image>();
+        TMP_Text m_sizeText;
+        Hole m_sizeHole;
+        float m_sizeStart = -10f;
         RectTransform m_rect;
         Camera m_cam;
         HoleManager m_manager;
@@ -138,6 +144,11 @@ namespace HoleGame
             foreach (var p in m_popups) { p.Text.gameObject.SetActive(false); m_popupPool.Push(p.Text); }
             foreach (var ic in m_icons) { ic.Image.gameObject.SetActive(false); m_iconPool.Push(ic.Image); }
             m_icons.Clear();
+            foreach (var r in m_rises) { r.Image.gameObject.SetActive(false); m_risePool.Push(r.Image); }
+            m_rises.Clear();
+            if (m_sizeText) m_sizeText.gameObject.SetActive(false);
+            m_sizeHole = null;
+            SetLost(false);
             m_labels.Clear();
             m_arrows.Clear();
             m_popups.Clear();
@@ -173,6 +184,293 @@ namespace HoleGame
             img.gameObject.SetActive(true);
             img.transform.SetAsLastSibling();
             m_icons.Add(new IconItem { Image = img, World = world, Start = Time.time, Life = life, Size = size });
+        }
+
+        // ---- Size-up (reference video): big gold "Size N" over the hole + soft arrows floating up behind it ----
+
+        public const float SizeUpLife = 1.3f;
+        static readonly Color SizeTop = new Color(1f, 0.93f, 0.3f), SizeBottom = new Color(1f, 0.55f, 0.12f);
+        static readonly Color[] ArrowColors = { new Color(0.8f, 1f, 0.35f, 0.95f), new Color(0.55f, 0.88f, 1f, 0.9f) };
+
+        public void SizeUp(Hole h, int level)
+        {
+            if (!h) return;
+            if (!m_sizeText)
+            {
+                m_sizeText = Instantiate(m_popupTemplate, m_popupTemplate.transform.parent);
+                m_sizeText.name = "SizeUpText";
+                m_sizeText.fontSize = m_popupTemplate.fontSize * 1.7f;
+                m_sizeText.fontStyle |= FontStyles.Bold;
+                m_sizeText.color = Color.white;
+                m_sizeText.enableVertexGradient = true;
+                m_sizeText.colorGradient = new VertexGradient(SizeTop, SizeTop, SizeBottom, SizeBottom);
+                // Own material instance: dark outline like the cartoon lettering in the reference.
+                m_sizeText.outlineWidth = 0.22f;
+                m_sizeText.outlineColor = new Color32(90, 40, 10, 255);
+            }
+            m_sizeText.text = $"Size {level}";
+            m_sizeText.gameObject.SetActive(true);
+            m_sizeText.transform.SetAsLastSibling();
+            m_sizeHole = h;
+            m_sizeStart = Time.time;
+
+            // A few arrows behind the text, staggered so they keep rising for about a second.
+            for (int i = 0; i < 5; i++)
+            {
+                Image img;
+                if (m_risePool.Count > 0) img = m_risePool.Pop();
+                else
+                {
+                    var go = new GameObject("SizeUpArrow", typeof(RectTransform), typeof(Image));
+                    go.transform.SetParent(m_rect, false);
+                    img = go.GetComponent<Image>();
+                    img.raycastTarget = false;
+                    img.sprite = ArrowSprite();
+                }
+                img.gameObject.SetActive(true);
+                img.transform.SetSiblingIndex(m_sizeText.transform.GetSiblingIndex());
+                float x = (i - 2) * 0.42f + Random.Range(-0.1f, 0.1f);
+                m_rises.Add(new RiseItem
+                {
+                    Image = img, Hole = h, Offset = new Vector2(x, Random.Range(-0.15f, 0.15f)), Start = Time.time,
+                    Delay = Mathf.Abs(i - 2) * 0.08f + Random.Range(0f, 0.08f), Life = 0.8f,
+                    Size = Random.Range(75f, 110f) * (i == 2 ? 1.3f : 1f), Color = ArrowColors[i % 2],
+                });
+            }
+        }
+
+        void UpdateSizeUp()
+        {
+            if (m_sizeText && m_sizeText.gameObject.activeSelf)
+            {
+                float t = (Time.time - m_sizeStart) / SizeUpLife;
+                if (t >= 1f || !m_sizeHole || !m_sizeHole.Alive) m_sizeText.gameObject.SetActive(false);
+                else
+                {
+                    // Just above the far rim; pops in big, settles, drifts up a little and fades at the end.
+                    var sp = m_cam.WorldToScreenPoint(m_sizeHole.Position + Vector3.forward * m_sizeHole.Radius);
+                    ((RectTransform)m_sizeText.transform).anchoredPosition = ScreenToLocal(sp) + Vector2.up * (70f + 30f * t);
+                    float s = t < 0.12f ? Mathf.Lerp(0.4f, 1.25f, t / 0.12f) : t < 0.22f ? Mathf.Lerp(1.25f, 1f, (t - 0.12f) / 0.1f) : 1f;
+                    m_sizeText.transform.localScale = Vector3.one * s;
+                    m_sizeText.alpha = t < 0.75f ? 1f : 1f - (t - 0.75f) / 0.25f;
+                }
+            }
+
+            for (int i = m_rises.Count - 1; i >= 0; i--)
+            {
+                var r = m_rises[i];
+                float t = (Time.time - r.Start - r.Delay) / r.Life;
+                if (t >= 1f || !r.Hole || !r.Hole.Alive)
+                {
+                    r.Image.gameObject.SetActive(false);
+                    m_risePool.Push(r.Image);
+                    m_rises.RemoveAt(i);
+                    continue;
+                }
+                if (t < 0f) { r.Image.enabled = false; continue; }
+                r.Image.enabled = true;
+                var h = r.Hole;
+                var world = h.Position + new Vector3(r.Offset.x, 0f, 0.35f + r.Offset.y) * h.Radius;
+                float ease = 1f - (1f - t) * (1f - t);
+                r.Image.rectTransform.anchoredPosition = ScreenToLocal(m_cam.WorldToScreenPoint(world)) + Vector2.up * (20f + 150f * ease);
+                r.Image.rectTransform.sizeDelta = Vector2.one * r.Size;
+                var c = r.Color;
+                c.a *= t < 0.2f ? t / 0.2f : 1f - (t - 0.2f) / 0.8f;
+                r.Image.color = c;
+            }
+        }
+
+        // ---- Lost at sea (reference video): "GOT LOST? COME BACK!" band + yellow arrows leading back to land ----
+
+        /// <summary>Metres of open water between the hole's rim and the coast before the guide shows.</summary>
+        public static float LostDistance = 14f;
+        const int LostArrowCount = 5;
+        static readonly Color LostYellow = new Color(1f, 0.88f, 0.1f);
+        RectTransform m_lostBand;
+        readonly Image[] m_lostArrows = new Image[LostArrowCount];
+        bool m_lost;
+        float m_lostSince;
+
+        void UpdateLost()
+        {
+            var p = m_manager.Player;
+            bool lost = false;
+            if (p && p.Alive && WaterShore.Sea)
+            {
+                // A little hysteresis so it does not flicker right at the limit.
+                float limit = LostDistance + p.Radius - (m_lost ? 3f : 0f);
+                lost = WaterShore.DistanceToLand(p.Position) > limit;
+            }
+            if (lost != m_lost) SetLost(lost);
+            if (!m_lost) return;
+
+            // The band blinks: 2.2 s on (popping in), 1 s off.
+            float since = Time.time - m_lostSince;
+            float cycle = since % 3.2f;
+            bool band = cycle < 2.2f;
+            m_lostBand.gameObject.SetActive(band);
+            if (band) m_lostBand.localScale = Vector3.one * (cycle < 0.15f ? Mathf.Lerp(1.15f, 1f, cycle / 0.15f) : 1f);
+
+            // Chevrons marching from the hole towards the coast, drawn on the water.
+            var dir = WaterShore.DirectionToLand(p.Position);
+            if (dir == Vector3.zero) dir = Vector3.back;
+            float spacing = 2.6f + p.Radius * 0.45f;
+            float phase = (Time.time * 1.2f) % 1f;
+            for (int i = 0; i < LostArrowCount; i++)
+            {
+                var img = m_lostArrows[i];
+                float k = i + phase;
+                var world = p.Position + dir * (p.Radius * 1.15f + k * spacing);
+                var a = m_cam.WorldToScreenPoint(world);
+                var b = m_cam.WorldToScreenPoint(world + dir);
+                if (a.z <= 0f) { img.enabled = false; continue; }
+                img.enabled = true;
+                img.rectTransform.anchoredPosition = ScreenToLocal(a);
+                var sd = new Vector2(b.x - a.x, b.y - a.y);
+                img.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(sd.y, sd.x) * Mathf.Rad2Deg - 90f);
+                img.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(115f, 145f, k / LostArrowCount);
+                var c = LostYellow;
+                c.a = Mathf.Clamp01(k / 0.6f) * Mathf.Clamp01((LostArrowCount - k) / 1.2f);
+                img.color = c;
+            }
+        }
+
+        void SetLost(bool lost)
+        {
+            m_lost = lost;
+            m_lostSince = Time.time;
+            if (lost && !m_lostBand) BuildLost();
+            if (!m_lostBand) return;
+            m_lostBand.gameObject.SetActive(lost);
+            foreach (var a in m_lostArrows) if (a) a.gameObject.SetActive(lost);
+        }
+
+        void BuildLost()
+        {
+            float h = m_rect.rect.height;
+            for (int i = 0; i < LostArrowCount; i++)
+            {
+                var go = new GameObject("LostArrow", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(m_rect, false);
+                var img = go.GetComponent<Image>();
+                img.raycastTarget = false;
+                img.sprite = ChevronSprite();
+                m_lostArrows[i] = img;
+            }
+
+            var band = new GameObject("LostBand", typeof(RectTransform), typeof(Image));
+            m_lostBand = (RectTransform)band.transform;
+            m_lostBand.SetParent(m_rect, false);
+            m_lostBand.anchorMin = new Vector2(0f, 1f);
+            m_lostBand.anchorMax = new Vector2(1f, 1f);
+            m_lostBand.pivot = new Vector2(0.5f, 1f);
+            m_lostBand.anchoredPosition = new Vector2(0f, -h * 0.2f); // under the HUD and the leaderboard
+            m_lostBand.sizeDelta = new Vector2(0f, h * 0.12f);
+            // Over the rest of the HUD (the goal hint shows faintly behind it, as in the reference).
+            var layer = band.AddComponent<Canvas>();
+            layer.overrideSorting = true;
+            layer.sortingOrder = 50;
+            var bg = band.GetComponent<Image>();
+            bg.color = new Color(0.07f, 0.07f, 0.1f, 0.85f);
+            bg.raycastTarget = false;
+            LostLine(m_lostBand, "GOT LOST?", LostYellow, new Vector2(0f, 0.48f), new Vector2(1f, 0.98f), h * 0.045f);
+            LostLine(m_lostBand, "COME BACK!", Color.white, new Vector2(0f, 0.05f), new Vector2(1f, 0.5f), h * 0.034f);
+        }
+
+        void LostLine(RectTransform parent, string text, Color color, Vector2 min, Vector2 max, float size)
+        {
+            var t = Instantiate(m_popupTemplate, parent);
+            t.name = text;
+            t.gameObject.SetActive(true);
+            var rt = (RectTransform)t.transform;
+            rt.anchorMin = min;
+            rt.anchorMax = max;
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            rt.localScale = Vector3.one;
+            t.text = text;
+            t.enableAutoSizing = false;
+            t.fontSize = size;
+            t.fontStyle |= FontStyles.Bold;
+            t.alignment = TextAlignmentOptions.Center;
+            t.color = color;
+            t.alpha = 1f;
+            t.outlineWidth = 0.18f;
+            t.outlineColor = new Color32(20, 20, 30, 255);
+        }
+
+        static Sprite s_chevron;
+
+        /// <summary>Glowing yellow triangle pointing up (white, tinted in code), with a soft halo.</summary>
+        static Sprite ChevronSprite()
+        {
+            if (s_chevron) return s_chevron;
+            const int n = 96;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "LostChevron" };
+            var px = new Color32[n * n];
+            // Triangle corners in -1..1 space, rounded by measuring the distance to an inset triangle.
+            var t0 = new Vector2(0f, 0.62f); var t1 = new Vector2(-0.62f, -0.48f); var t2 = new Vector2(0.62f, -0.48f);
+            const float round = 0.14f, halo = 0.22f;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    var q = new Vector2((x + 0.5f) / n * 2f - 1f, (y + 0.5f) / n * 2f - 1f);
+                    float d = TriangleDistance(q, t0, t1, t2) - round;   // < 0 inside
+                    float core = Mathf.Clamp01(0.5f - d * n * 0.5f);
+                    float glow = Mathf.Clamp01(1f - Mathf.Max(0f, d) / halo) * 0.35f;
+                    float a = Mathf.Max(core, glow * glow * 2f);
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(a * 255f));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            s_chevron = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+            return s_chevron;
+        }
+
+        /// <summary>Signed distance from q to triangle abc (negative inside).</summary>
+        static float TriangleDistance(Vector2 q, Vector2 a, Vector2 b, Vector2 c)
+        {
+            float d = Mathf.Min(SegmentDistance(q, a, b), Mathf.Min(SegmentDistance(q, b, c), SegmentDistance(q, c, a)));
+            bool inside = Cross(b - a, q - a) <= 0f == Cross(c - b, q - b) <= 0f && Cross(c - b, q - b) <= 0f == Cross(a - c, q - c) <= 0f;
+            return inside ? -d : d;
+        }
+
+        static float Cross(Vector2 u, Vector2 v) => u.x * v.y - u.y * v.x;
+
+        static float SegmentDistance(Vector2 q, Vector2 a, Vector2 b)
+        {
+            var ab = b - a;
+            float t = Mathf.Clamp01(Vector2.Dot(q - a, ab) / ab.sqrMagnitude);
+            return (q - (a + ab * t)).magnitude;
+        }
+
+        static Sprite s_arrow;
+
+        /// <summary>Soft white up-arrow (head + shaft), drawn once in code.</summary>
+        static Sprite ArrowSprite()
+        {
+            if (s_arrow) return s_arrow;
+            const int n = 64, ss = 4;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, name = "SizeUpArrow" };
+            var px = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    int hit = 0;
+                    for (int sy = 0; sy < ss; sy++)
+                        for (int sx = 0; sx < ss; sx++)
+                        {
+                            float u = (x + (sx + 0.5f) / ss) / n * 2f - 1f;  // -1..1
+                            float v = (y + (sy + 0.5f) / ss) / n;            // 0 bottom .. 1 top
+                            bool head = v >= 0.45f && v <= 0.95f && Mathf.Abs(u) <= (0.95f - v) / 0.5f * 0.9f;
+                            bool shaft = v >= 0.05f && v < 0.47f && Mathf.Abs(u) <= 0.36f;
+                            if (head || shaft) hit++;
+                        }
+                    px[y * n + x] = new Color32(255, 255, 255, (byte)(hit * 255 / (ss * ss)));
+                }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            s_arrow = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+            return s_arrow;
         }
 
         void LateUpdate()
@@ -218,6 +516,9 @@ namespace HoleGame
                     arrow.localScale = Vector3.one * s;
                 }
             }
+
+            UpdateSizeUp();
+            UpdateLost();
 
             for (int i = m_icons.Count - 1; i >= 0; i--)
             {

@@ -209,12 +209,21 @@ namespace HoleGame
             player.SpeedMultiplier = Meta.SpeedBonus;
             player.OnAte += OnPlayerAte;
             player.OnSwallowed += OnPlayerSwallowed;
+            HoleWake.Attach(player);
             player.OnSizeUp += (h, lvl) =>
             {
                 if (m_state != State.Playing) return;
-                m_overlay.Popup(h.Position + Vector3.forward * h.Radius, $"Size {lvl}", new Color(1f, 0.8f, 0.3f), 1.5f);
+                // Reference video: gold "Size N" + rising arrows, a warm glow blooming round the rim, sparkles.
+                m_overlay.SizeUp(h, lvl);
                 h.FlashGrowth();
-                Fx.I.Ring(h.Position, h.Color, h.Radius, 32, 7f + h.Radius);
+                SizeUpGlow.Play(h);
+                Fx.I.Ring(h.Position, Color.Lerp(h.Color, SizeUpGlow.GlowColor, 0.6f), h.Radius, 32, 7f + h.Radius);
+                for (int i = 0; i < 10; i++)
+                {
+                    float a = Random.Range(0f, Mathf.PI * 2f);
+                    var at = h.Position + new Vector3(Mathf.Cos(a), 0.3f, Mathf.Sin(a)) * h.Radius * Random.Range(1.05f, 1.5f);
+                    Fx.I.Burst(at, SizeUpGlow.GlowColor, 1, 1.5f, 0.35f + h.Radius * 0.08f, 0.8f);
+                }
                 Haptics.Play(Haptics.Strength.Medium);
                 Sfx?.SizeUp();
             };
@@ -222,6 +231,7 @@ namespace HoleGame
             for (int i = 0; i < bots; i++)
             {
                 var bot = m_holes.SpawnHole(false, i, Mathf.Max(1, m_def.BotStartLevel + Random.Range(-1, 1)));
+                HoleWake.Attach(bot);
                 bot.gameObject.AddComponent<BotBrain>().Init(bot, m_holes, Mathf.Clamp01(m_def.BotSkill + Random.Range(-0.15f, 0.15f)));
             }
             m_camera.Target = player;

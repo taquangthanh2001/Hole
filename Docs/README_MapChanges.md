@@ -3,6 +3,23 @@
 Ghi lại mọi thứ đã sửa liên quan đến map, model và nước, để khi quay lại biết bản mới khác bản cũ ở đâu và cách đưa về như cũ.
 Chưa commit tại thời điểm viết.
 
+## Đi trên biển: vệt nước + "GOT LOST? COME BACK!" (theo video `Assets/Templates/Demo_khi đi trên map biển.mp4`)
+
+- **Vệt nước** (`Hole/HoleWake.cs`, gắn cho mọi hole): 2 TrailRenderer nằm phẳng ở hai bên hole, hẹp ở hole rồi toả rộng và mờ dần trong 1.6 s (shader mới `Resources/Shaders/HoleWake.shader`: mép mềm, stencil để không vẽ đè lên hole). Thêm vòng bọt xanh nhạt sát vành (quad additive `Hole/Light Pool`). Chỉ bật khi hole ở trên biển (cách bờ > 0.6 bán kính) và đang chạy.
+- **Khoảng cách tới bờ** (`WaterShore.DistanceToLand / DirectionToLand / Sea`): dùng lại distance field của bờ biển đã tính cho shader nước, ra ngoài lưới thì cộng thêm khoảng cách thẳng.
+- **"GOT LOST? COME BACK!"** (`WorldOverlay.UpdateLost`): khi mép hole cách bờ hơn `LostDistance` = 14 m. Dải đen mờ ngang màn hình dưới bảng xếp hạng, chữ vàng/trắng viền đậm, nhấp nháy (2.2 s hiện, 1 s tắt), vẽ đè lên HUD. Về gần bờ 3 m là tắt.
+- **Mũi tên vàng**: 5 tam giác vàng có quầng sáng, chạy liên tục từ hole về phía bờ gần nhất (vẽ theo phối cảnh mặt nước).
+- Thử trong Editor: menu `Tools/Hole Dev/Sail Out To Sea`, file `Temp/dev_sea.txt` = "khoảng_cách [out]" (vd `5` = chạy dọc bờ cách 5 m, `30 out` = ra xa 30 m).
+
+## Hiệu ứng lên size (theo video `Assets/Templates/Demo_khi nâng cấp.mp4`)
+
+- **Chữ "Size N"**: to (1.7× chữ +điểm), màu vàng→cam (vertex gradient), viền nâu đậm; nảy to 1.25× rồi về 1×, đặt ngay trên vành xa, trôi lên nhẹ và mờ dần trong 1.3 s. `WorldOverlay.SizeUp()`.
+- **Mũi tên bay lên**: 5 mũi tên mờ (xanh chanh / xanh nhạt xen kẽ) mọc sau hole, bay lên lệch thời gian nhau. Sprite mũi tên vẽ bằng code (`WorldOverlay.ArrowSprite`).
+- **Vầng sáng mặt đất**: `Hole/SizeUpGlow.cs`, một quad additive (shader `Hole/Light Pool`, thêm tham số `_Inner` để sáng nhất sát vành rồi nhạt ra ngoài), loé lên rồi lan rộng 1.5→2.6× bán kính và tắt trong 0.8 s. Hole vẫn đen (stencil).
+- **Lấp lánh**: 10 hạt sparkle quanh vành + vòng hạt màu kem.
+- Vành hole bỏ kiểu phình to 35% + chớp trắng (làm lộ đất giữa vành và lòng hole), giờ chỉ phình 8%, chớp trắng 40%.
+- Xem nhanh trong Editor: menu `Tools/Hole Dev/Size Up Preview` (lên 1 size và chụp 4 khung `Temp/sizeup_0..3.png`).
+
 ## Bugfix: item mờ / item bị đẩy kẹt ở mép hole
 
 - **Item ăn được mà vẫn mờ**: `OccluderFader` làm mờ cả cụm (toà nhà + đồ dính trên/cạnh nó). Giờ những mảnh trong cụm mà hole đã ăn được (`SwallowSize <= Capacity`) hoặc đang rơi thì giữ nguyên, không mờ.
