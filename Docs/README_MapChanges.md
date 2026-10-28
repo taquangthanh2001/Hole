@@ -3,6 +3,15 @@
 Ghi lại mọi thứ đã sửa liên quan đến map, model và nước, để khi quay lại biết bản mới khác bản cũ ở đâu và cách đưa về như cũ.
 Chưa commit tại thời điểm viết.
 
+## Chơi lâu: nhà sụp từng tầng, map dày, ván 5 phút (theo video `Assets/Templates/Demo_Trải nghiệm khi chơi lâu.mp4`)
+
+- **Nhà cắt thành tầng** (`Map/BuildingSlicer.cs`, chạy lúc load map, bước 11 trong `MapRuntime.Build`): mỗi toà nhà cao ≥ 2 tầng (`FloorHeight` = 2.2 m, tối đa 7 tầng) được cắt thành từng lát tầng. Tam giác bị cắt đúng tại mặt phẳng tầng (không bị hở tường), mặt cắt được bịt bằng nắp màu mái. Mỗi tầng là 1 edible riêng, chung 1 group: ăn tầng dưới là cả chồng sụp, các tầng lắc/lăn lộn (`EdibleGroup.WakeAll` thêm xoay ngẫu nhiên). Mỗi tầng +1 điểm, XP của cả toà chia đều cho các tầng (`Edible.SetRewards`). Mesh tầng được cache theo (mesh, số tầng) nên các toà cùng mẫu dùng chung.
+- **Thêm nhà vào chỗ trống** (`MapRuntime.FillWithBuildings`, trước khi rải đồ nhỏ): copy nhà có sẵn của map vào bãi trống, cách nhau ≥ 2 m, tránh đường xe / lối đi bộ, phủ tối đa `ExtraBuildingCoverage` = 45% đất trống. Level 1: +22 nhà; map Diego City lớn: +42–47 nhà, khoảng 260–280 tầng.
+- **Ván dài 5 phút**: `GameManager.LongRoundSeconds` = 300 (level nào có TimeLimit dài hơn thì giữ). Mục tiêu nhân theo tỉ lệ thời gian dài thêm (vẫn bị giới hạn theo phần chia đều với bot).
+- **Hole lớn chậm hơn**: `Hole.GrowthCost` 1.5 → 3, nhưng phần tuyến tính chỉ tính một nửa nên mấy size đầu vẫn nhanh. Autopilot Level 1: Size 8 sau ~1.5 phút, 10–11 ở phút 3, 14 lúc hết giờ, 335/350 điểm, map còn đồ đến cuối (trước khi chỉnh: size 29, ăn hết map trong 1.5 phút).
+- Hiệu năng (Editor): Level 1 khoảng 100k tris, map lớn 160–175k tris, 60 FPS.
+- Menu thử: `Tools/Hole Dev/Capture Burst` (6 ảnh liên tiếp `Temp/burst_0..5.png`), `Test Push Small` với `Temp/dev_push_key.txt` = `_f0` để lao vào một toà đã cắt tầng.
+
 ## Đi trên biển: vệt nước + "GOT LOST? COME BACK!" (theo video `Assets/Templates/Demo_khi đi trên map biển.mp4`)
 
 - **Vệt nước** (`Hole/HoleWake.cs`, gắn cho mọi hole): 2 TrailRenderer nằm phẳng ở hai bên hole, hẹp ở hole rồi toả rộng và mờ dần trong 1.6 s (shader mới `Resources/Shaders/HoleWake.shader`: mép mềm, stencil để không vẽ đè lên hole). Thêm vòng bọt xanh nhạt sát vành (quad additive `Hole/Light Pool`). Chỉ bật khi hole ở trên biển (cách bờ > 0.6 bán kính) và đang chạy.

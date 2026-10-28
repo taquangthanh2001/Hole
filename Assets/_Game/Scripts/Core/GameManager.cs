@@ -54,6 +54,9 @@ namespace HoleGame
         const int ComboStep = 10, ComboBonus = 5;
         /// <summary>Lowest goal a Classic / Solo level asks for (the city permitting).</summary>
         public static int MinGoal = 210;
+        /// <summary>Long rounds (reference video plays 9 minutes): every level runs at least this long; goals grow with it.</summary>
+        public static float LongRoundSeconds = 300f;
+        float RoundSeconds => Mathf.Max(m_def.TimeLimit, LongRoundSeconds);
         /// <summary>Stars by final score / goal: 2 stars from x1.25, 3 from x1.6 (Classic: 3 also needs #1).</summary>
         public static float TwoStarGoal = 1.25f, ThreeStarGoal = 1.6f;
         float m_nextLeftCheck;
@@ -197,10 +200,12 @@ namespace HoleGame
                     float ramp = 1f + 0.0125f * Mathf.Min(index, 20);
                     float cap = Mathf.Min(0.7f, 1.4f / (m_def.Bots + 1)) * m_map.TotalScore;
                     float floor = Mathf.Min(MinGoal, Mathf.Min(0.8f, 1.6f / (m_def.Bots + 1)) * m_map.TotalScore);
-                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.RoundToInt(Mathf.Max(floor, Mathf.Min(m_def.Goal * ramp, cap)) / 10f) * 10);
+                    // The level's goal was tuned for its own timer: scale it to the longer round.
+                    float lengthen = RoundSeconds / Mathf.Max(1f, m_def.TimeLimit);
+                    m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.RoundToInt(Mathf.Max(floor, Mathf.Min(m_def.Goal * ramp * lengthen, cap)) / 10f) * 10);
                     break;
             }
-            m_timeLeft = m_matchTime = m_def.TimeLimit + Meta.TimeBonus;
+            m_timeLeft = m_matchTime = RoundSeconds + Meta.TimeBonus;
             m_almostShown = m_halfwayShown = m_goalShown = m_warn30Shown = false;
             m_combo = 0;
             m_endless = PlayerPrefs.GetInt(KeyEndless, 0) == 1;

@@ -696,5 +696,26 @@ namespace HoleGame.EditorTools
             gm.DebugInputOverride = new Vector2(dir.x, dir.z);
             Debug.Log($"[Dev] sailing from {best} dist={WaterShore.DistanceToLand(best):F1} out={outward}");
         }
+            // Burst of Game view captures: Temp/burst_0..5.png, one every 0.3 s.
+        static int s_burstShot;
+        static double s_burstNext;
+
+        [MenuItem("Tools/Hole Dev/Capture Burst")]
+        static void CaptureBurst()
+        {
+            s_burstShot = 0;
+            s_burstNext = EditorApplication.timeSinceStartup;
+            EditorApplication.update -= BurstTick;
+            EditorApplication.update += BurstTick;
+        }
+
+        static void BurstTick()
+        {
+            if (s_burstShot >= 6) { EditorApplication.update -= BurstTick; return; }
+            if (EditorApplication.timeSinceStartup < s_burstNext) return;
+            ScreenCapture.CaptureScreenshot($"Temp/burst_{s_burstShot}.png");
+            s_burstShot++;
+            s_burstNext = EditorApplication.timeSinceStartup + 0.3;
+        }
     }
 }

@@ -237,7 +237,8 @@ namespace HoleGame
 
             SetupTraffic();
 
-            // 8) More food: fill empty ground with small clusters cloned from the map's own props/people/cars.
+            // 8) More food: empty lots get buildings cloned from the map's own, then small clusters of props/people/cars.
+            FillWithBuildings();
             FillEmptyGround();
 
             // 9) People: the ripped Animators lost their controllers (T-pose). Give them idle / dance / walk anims.
@@ -246,6 +247,9 @@ namespace HoleGame
 
             // 10) Pieces hanging in the air with nothing under them (decks whose supports are not in the map).
             HideUnsupported();
+
+            // 11) Tall buildings become stacks of floors that crumble into the hole (+1 each).
+            SliceBuildings();
 
             Debug.Log($"[MapRuntime] {scene.name}: edibles={Edibles.Count} buildings={Edibles.Count(e => e.IsBuilding)} points={TotalPoints} score={TotalScore} groundY={GroundY:F2} bounds={PlayBounds.size} spawns={SpawnPoints.Count} carPaths={CarPaths.Count} charPaths={CharacterPaths.Count} movers={m_movers}");
         }
@@ -612,6 +616,151 @@ namespace HoleGame
         public static float ExtraItemDensity = 0.025f;
         int m_extra;
 
+        /// <summary>Cells under anything standing (edibles and any other visible scenery) plus clear lanes along roads and walkways.</summary>
+        bool[] Occupancy()
+        {
+            var occupied = new bool[m_cells.Length];
+            foreach (var r in Arena.GetComponentsInChildren<Renderer>())
+            {
+                if (r.gameObject.layer == GameLayers.Ground || r is SpriteRenderer || r is ParticleSystemRenderer) continue;
+                var b = r.bounds;
+                if (b.max.y < GroundY + 0.2f || b.size.x > 200f || b.size.z > 200f) continue;
+                Mark(occupied, b, 0.5f);
+            }
+            // Keep roads and walkways clear: traffic must never be blocked by extra props.
+            void MarkPath(List<Vector3> pts, float pad)
+            {
+                for (int i = 0; i + 1 < pts.Count; i++)
+                {
+                    float len = Vector3.Distance(pts[i], pts[i + 1]);
+                    for (float d = 0; d <= len; d += 1f)
+                        Mark(occupied, new Bounds(Vector3.Lerp(pts[i], pts[i + 1], len > 0 ? d / len : 0), Vector3.zero), pad);
+                }
+            }
+            foreach (var path in CarPaths) MarkPath(path, 2.5f);
+            foreach (var path in CharacterPaths) MarkPath(path, 1.2f);
+            foreach (var route in Arena.GetComponentsInChildren<RouteSettings>(true))
+                MarkPath(route.Points(), route.Kind == RouteSettings.RouteKind.Cars ? 2.5f : 1.2f);
+            return occupied;
+        }
+
+        void Mark(bool[] occupied, Bounds b, float pad)
+        {
+            int x0 = Mathf.FloorToInt((b.min.x - pad - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x + pad - m_gridMin.x) / CellSize);
+            int z0 = Mathf.FloorToInt((b.min.z - pad - m_gridMin.y) / CellSize), z1 = Mathf.FloorToInt((b.max.z + pad - m_gridMin.y) / CellSize);
+            for (int z = Mathf.Max(0, z0); z <= Mathf.Min(m_gh - 1, z1); z++)
+                for (int x = Mathf.Max(0, x0); x <= Mathf.Min(m_gw - 1, x1); x++)
+                    occupied[z * m_gw + x] = true;
+        }
+
+        bool Free(bool[] occupied, Bounds b)
+        {
+            int x0 = Mathf.FloorToInt((b.min.x - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x - m_gridMin.x) / CellSize);
+            int z0 = Mathf.FloorToInt((b.min.z - m_gridMin.y) / CellSize), z1 = Mathf.FloorToInt((b.max.z - m_gridMin.y) / CellSize);
+            if (x0 < 0 || z0 < 0 || x1 >= m_gw || z1 >= m_gh) return false;
+            for (int z = z0; z <= z1; z++)
+                for (int x = x0; x <= x1; x++)
+                    if (!m_cells[z * m_gw + x] || occupied[z * m_gw + x]) return false;
+            return PlayBounds.Contains(new Vector3(b.center.x, GroundY, b.center.z));
+        }
+
+        int FreeCells(bool[] occupied)
+        {
+            int free = 0;
+            for (int i = 0; i < m_cells.Length; i++) if (m_cells[i] && !occupied[i]) free++;
+            return free;
+        }
+
+        /// <summary>Copies an edible standing on the ground to pos (yaw in 90° steps) and registers it.</summary>
+        Edible Place(Edible template, Vector3 pos, float yaw, Transform parent, string suffix)
+        {
+            var tb = template.WorldBounds();
+            // Keep the template's pivot-to-bottom offset so it stands on the ground.
+            var pivotOffset = Quaternion.Euler(0, yaw, 0) * (template.transform.position - new Vector3(tb.center.x, tb.min.y, tb.center.z));
+            var go = Object.Instantiate(template.gameObject, new Vector3(pos.x, GroundY, pos.z) + pivotOffset, Quaternion.Euler(0, yaw, 0) * template.transform.rotation, parent);
+            go.name = template.name + suffix;
+            go.SetActive(true);
+            var rb = go.GetComponent<Rigidbody>();
+            var e = go.GetComponent<Edible>();
+            e.Init(rb);
+            e.Group = null;
+            Edibles.Add(e);
+            ByBody[rb] = e;
+            TotalPoints += e.Points; TotalScore += e.Score;
+            return e;
+        }
+
+        // ------------------------------------------------------------------ long play: more buildings, floors
+
+        /// <summary>Share of the free ground (after roads and walkways) that extra buildings may cover.</summary>
+        public static float ExtraBuildingCoverage = 0.45f;
+        const float BuildingGap = 2f;
+
+        /// <summary>
+        /// Empty lots (lawns, bare ground) get copies of the map's own buildings, so a big hole still finds a city to
+        /// eat late in a long round (reference video: wall-to-wall blocks).
+        /// </summary>
+        void FillWithBuildings()
+        {
+            if (!m_hasGrid || ExtraBuildingCoverage <= 0f || IsCustomLevel) return;
+            var templates = Edibles.Where(e => e.IsBuilding && e.gameObject.activeInHierarchy && !e.GetComponentInChildren<SkinnedMeshRenderer>())
+                .Where(e => { var b = e.WorldBounds(); return b.min.y < GroundY + 0.3f && b.size.y > 4f && Mathf.Max(b.size.x, b.size.z) < 16f; })
+                .ToList();
+            if (templates.Count == 0) return;
+            var occupied = Occupancy();
+            float budget = FreeCells(occupied) * CellSize * CellSize * ExtraBuildingCoverage;
+            var parent = new GameObject("ExtraBuildings").transform;
+            parent.SetParent(Arena, false);
+            int placed = 0;
+            for (int tries = 0; budget > 0f && tries < 3000; tries++)
+            {
+                var template = templates[Random.Range(0, templates.Count)];
+                var tb = template.WorldBounds();
+                float yaw = Random.Range(0, 4) * 90f;
+                bool swap = Mathf.RoundToInt(yaw / 90f) % 2 == 1;
+                var size = swap ? new Vector3(tb.size.z, tb.size.y, tb.size.x) : tb.size;
+                var pos = RandomPointInBounds();
+                var footprint = new Bounds(new Vector3(pos.x, GroundY + size.y * 0.5f, pos.z), size + new Vector3(BuildingGap * 2f, 0f, BuildingGap * 2f));
+                if (!Free(occupied, footprint)) continue;
+                var e = Place(template, pos, yaw, parent, "_Extra");
+                Mark(occupied, e.WorldBounds(), BuildingGap);
+                budget -= size.x * size.z;
+                placed++;
+            }
+            if (placed > 0) Debug.Log($"[MapRuntime] added {placed} extra buildings");
+        }
+
+        void SliceBuildings()
+        {
+            int sliced = 0, floors = 0;
+            foreach (var e in Edibles.ToList())
+            {
+                if (!e || !e.gameObject.activeInHierarchy || e.Current != Edible.State.Idle) continue;
+                int n = BuildingSlicer.FloorsFor(e);
+                if (n == 0) continue;
+                var parts = BuildingSlicer.Slice(e, n);
+                if (parts == null || parts.Count == 0) continue;
+                // Same growth as the whole building, +1 score per floor.
+                int share = Mathf.Max(1, Mathf.RoundToInt(e.Points / (float)parts.Count));
+                foreach (var part in parts)
+                {
+                    part.SetRewards(share, 1);
+                    Edibles.Add(part);
+                    ByBody[part.Body] = part;
+                    TotalPoints += part.Points; TotalScore += part.Score;
+                }
+                if (e.Group != null) e.Group.Members.Remove(e);
+                Edibles.Remove(e);
+                ByBody.Remove(e.Body);
+                TotalPoints -= e.Points; TotalScore -= e.Score;
+                e.gameObject.SetActive(false);
+                Object.Destroy(e.gameObject);
+                sliced++;
+                floors += parts.Count;
+            }
+            if (sliced > 0) Debug.Log($"[MapRuntime] sliced {sliced} buildings into {floors} floors");
+        }
+
         void FillEmptyGround()
         {
             if (!m_hasGrid || ExtraItemDensity <= 0f || IsCustomLevel) return;
@@ -622,51 +771,11 @@ namespace HoleGame
                 .ToList();
             if (templates.Count == 0) return;
 
-            // Occupancy: every cell under anything standing (edibles and any other visible scenery).
-            var occupied = new bool[m_cells.Length];
-            void Mark(Bounds b, float pad)
-            {
-                int x0 = Mathf.FloorToInt((b.min.x - pad - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x + pad - m_gridMin.x) / CellSize);
-                int z0 = Mathf.FloorToInt((b.min.z - pad - m_gridMin.y) / CellSize), z1 = Mathf.FloorToInt((b.max.z + pad - m_gridMin.y) / CellSize);
-                for (int z = Mathf.Max(0, z0); z <= Mathf.Min(m_gh - 1, z1); z++)
-                    for (int x = Mathf.Max(0, x0); x <= Mathf.Min(m_gw - 1, x1); x++)
-                        occupied[z * m_gw + x] = true;
-            }
-            foreach (var r in Arena.GetComponentsInChildren<Renderer>())
-            {
-                if (r.gameObject.layer == GameLayers.Ground || r is SpriteRenderer || r is ParticleSystemRenderer) continue;
-                var b = r.bounds;
-                if (b.max.y < GroundY + 0.2f || b.size.x > 200f || b.size.z > 200f) continue;
-                Mark(b, 0.5f);
-            }
-            // Keep roads and walkways clear: traffic must never be blocked by extra props.
-            void MarkPath(List<Vector3> pts, float pad)
-            {
-                for (int i = 0; i + 1 < pts.Count; i++)
-                {
-                    float len = Vector3.Distance(pts[i], pts[i + 1]);
-                    for (float d = 0; d <= len; d += 1f)
-                        Mark(new Bounds(Vector3.Lerp(pts[i], pts[i + 1], len > 0 ? d / len : 0), Vector3.zero), pad);
-                }
-            }
-            foreach (var path in CarPaths) MarkPath(path, 2.5f);
-            foreach (var path in CharacterPaths) MarkPath(path, 1.2f);
-            foreach (var route in Arena.GetComponentsInChildren<RouteSettings>(true))
-                MarkPath(route.Points(), route.Kind == RouteSettings.RouteKind.Cars ? 2.5f : 1.2f);
+            var occupied = Occupancy();
+            void Mark(Bounds b, float pad) => this.Mark(occupied, b, pad);
+            bool Free(Bounds b) => this.Free(occupied, b);
 
-            bool Free(Bounds b)
-            {
-                int x0 = Mathf.FloorToInt((b.min.x - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x - m_gridMin.x) / CellSize);
-                int z0 = Mathf.FloorToInt((b.min.z - m_gridMin.y) / CellSize), z1 = Mathf.FloorToInt((b.max.z - m_gridMin.y) / CellSize);
-                if (x0 < 0 || z0 < 0 || x1 >= m_gw || z1 >= m_gh) return false;
-                for (int z = z0; z <= z1; z++)
-                    for (int x = x0; x <= x1; x++)
-                        if (!m_cells[z * m_gw + x] || occupied[z * m_gw + x]) return false;
-                return PlayBounds.Contains(new Vector3(b.center.x, GroundY, b.center.z));
-            }
-
-            int freeCells = 0;
-            for (int i = 0; i < m_cells.Length; i++) if (m_cells[i] && !occupied[i]) freeCells++;
+            int freeCells = FreeCells(occupied);
             int clusters = Mathf.RoundToInt(freeCells * CellSize * CellSize * ExtraItemDensity);
             var parent = new GameObject("ExtraItems").transform;
             parent.SetParent(Arena, false);

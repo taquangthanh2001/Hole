@@ -102,6 +102,13 @@ namespace HoleGame
             }
         }
 
+        /// <summary>Overrides the size-based rewards (one floor of a sliced building: +1, its share of the growth).</summary>
+        public void SetRewards(int points, int score)
+        {
+            Points = Mathf.Max(1, points);
+            Score = Mathf.Max(1, score);
+        }
+
         /// <summary>Call after moving an idle edible by script (e.g. traffic).</summary>
         public void InvalidateBounds() => m_boundsValid = false;
 
@@ -255,7 +262,17 @@ namespace HoleGame
         {
             if (m_woken) return;
             m_woken = true;
-            foreach (var e in Members) e.MakeLoose();
+            foreach (var e in Members)
+            {
+                bool idle = e && e.Current == Edible.State.Idle;
+                if (e) e.MakeLoose();
+                // Building floors crumble instead of dropping as a neat stack.
+                if (idle && e.IsBuilding)
+                {
+                    e.Body.angularVelocity = Random.insideUnitSphere * 1.2f;
+                    e.Body.linearVelocity = new Vector3(Random.Range(-0.6f, 0.6f), 0f, Random.Range(-0.6f, 0.6f));
+                }
+            }
         }
     }
 }

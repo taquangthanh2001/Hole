@@ -55,9 +55,10 @@ namespace HoleGame
             m_visual.SetColor(c);
         }
 
-        /// <summary>XP to reach a size. x1.5 since rounds run the whole timer: at x1 a good player outgrew the map and ate it all in ~80 s.</summary>
-        public static float GrowthCost = 1.5f;
-        public static int XpForLevel(int level) => Mathf.RoundToInt(GrowthCost * (1.2f * (level - 1) * (level - 1) + 3.5f * (level - 1)));
+        /// <summary>XP to reach a size. x3 since rounds run 5 minutes on denser maps: at x1.5 autopilot outgrew Level 1 (size 29) and ate it all in ~90 s.</summary>
+        public static float GrowthCost = 3f;
+        /// <summary>The first sizes stay quick (the linear part costs half), so a round still starts fast.</summary>
+        public static int XpForLevel(int level) => Mathf.RoundToInt(GrowthCost * (1.2f * (level - 1) * (level - 1) + 0.5f * 3.5f * (level - 1)));
         public static float RadiusForLevel(int level) => 0.9f + 0.31f * (level - 1);
 
         public void Init(MapRuntime map, HoleVisual visual, Vector3 position, int startLevel)
