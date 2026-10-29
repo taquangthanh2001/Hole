@@ -102,6 +102,9 @@ namespace HoleGame
             }
         }
 
+        /// <summary>Overrides the footprint size (floors of one building share the smallest, so whoever eats the first eats the rest).</summary>
+        public void SetMetric(float metric) => Metric = metric;
+
         /// <summary>Overrides the size-based rewards (one floor of a sliced building: +1, its share of the growth).</summary>
         public void SetRewards(int points, int score)
         {

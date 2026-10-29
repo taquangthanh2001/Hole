@@ -82,7 +82,9 @@ namespace HoleGame
 
             // 1) Ground collider + ground height.
             var groundCols = Arena.GetComponentsInChildren<Collider>(true)
-                .Where(c => c.name == "GroundCollider" && !c.attachedRigidbody).ToList();
+                .Where(c => c.name == "GroundCollider" && !c.attachedRigidbody)
+                // Big city maps also keep a sunken, rotated slab (y -6) for another mode: not the street level.
+                .Where(c => c.bounds.max.y > -1f).ToList();
             Bounds gb;
             if (groundCols.Count > 0)
             {
@@ -106,6 +108,17 @@ namespace HoleGame
                 var box = go.AddComponent<BoxCollider>();
                 box.center = new Vector3(0, -0.5f, 0);
                 box.size = new Vector3(400, 1, 400);
+                // Cover the whole ground the map draws (the 300 m cities do not fit in 400 m around the origin).
+                var tiles = Arena.Find("Ground") ? Arena.Find("Ground").GetComponentsInChildren<Renderer>(true) : new Renderer[0];
+                if (tiles.Length > 0)
+                {
+                    var tb = tiles[0].bounds;
+                    foreach (var r in tiles) tb.Encapsulate(r.bounds);
+                    box.center = new Vector3(tb.center.x, -0.5f, tb.center.z);
+                    box.size = new Vector3(Mathf.Max(400f, tb.size.x + 40f), 1f, Mathf.Max(400f, tb.size.z + 40f));
+                    // Play area of a big city: its whole ground (smaller maps keep the old 100 m square).
+                    if (tb.size.x > 100f || tb.size.z > 100f) gb = new Bounds(new Vector3(tb.center.x, -0.5f, tb.center.z), new Vector3(tb.size.x, 1f, tb.size.z));
+                }
                 groundCols.Add(box);
             }
 
@@ -695,6 +708,19 @@ namespace HoleGame
         /// <summary>Share of the free ground (after roads and walkways) that extra buildings may cover.</summary>
         public static float ExtraBuildingCoverage = 0.45f;
         const float BuildingGap = 2f;
+        /// <summary>Gap between the buildings of one extra row.</summary>
+        const float RowGap = 1.2f;
+
+        /// <summary>True when a part of the edible (its own name or a model under it) contains one of the words.</summary>
+        static bool HasPart(Edible e, params string[] words)
+        {
+            foreach (var t in e.GetComponentsInChildren<Transform>(true))
+            {
+                var n = t.name.ToLowerInvariant();
+                foreach (var w in words) if (n.Contains(w)) return true;
+            }
+            return false;
+        }
 
         /// <summary>
         /// Empty lots (lawns, bare ground) get copies of the map's own buildings, so a big hole still finds a city to
@@ -703,7 +729,8 @@ namespace HoleGame
         void FillWithBuildings()
         {
             if (!m_hasGrid || ExtraBuildingCoverage <= 0f || IsCustomLevel) return;
-            var templates = Edibles.Where(e => e.IsBuilding && e.gameObject.activeInHierarchy && !e.GetComponentInChildren<SkinnedMeshRenderer>())
+            // A gas station belongs on its own corner, not in a row of houses.
+            var templates = Edibles.Where(e => e.IsBuilding && e.gameObject.activeInHierarchy && !e.GetComponentInChildren<SkinnedMeshRenderer>() && !HasPart(e, "gas_station"))
                 .Where(e => { var b = e.WorldBounds(); return b.min.y < GroundY + 0.3f && b.size.y > 4f && Mathf.Max(b.size.x, b.size.z) < 16f; })
                 .ToList();
             if (templates.Count == 0) return;
@@ -720,12 +747,23 @@ namespace HoleGame
                 bool swap = Mathf.RoundToInt(yaw / 90f) % 2 == 1;
                 var size = swap ? new Vector3(tb.size.z, tb.size.y, tb.size.x) : tb.size;
                 var pos = RandomPointInBounds();
-                var footprint = new Bounds(new Vector3(pos.x, GroundY + size.y * 0.5f, pos.z), size + new Vector3(BuildingGap * 2f, 0f, BuildingGap * 2f));
-                if (!Free(occupied, footprint)) continue;
-                var e = Place(template, pos, yaw, parent, "_Extra");
-                Mark(occupied, e.WorldBounds(), BuildingGap);
-                budget -= size.x * size.z;
-                placed++;
+                // A short street of the same building side by side (longest row that fits), not scattered singles.
+                bool alongX = Random.value < 0.5f;
+                var step = alongX ? new Vector3(size.x + RowGap, 0f, 0f) : new Vector3(0f, 0f, size.z + RowGap);
+                for (int count = Random.Range(2, 5); count >= 1; count--)
+                {
+                    var row = new Bounds(new Vector3(pos.x, GroundY + size.y * 0.5f, pos.z) + step * ((count - 1) * 0.5f), size + step * (count - 1));
+                    row.Expand(new Vector3(BuildingGap * 2f, 0f, BuildingGap * 2f));
+                    if (!Free(occupied, row)) continue;
+                    for (int k = 0; k < count; k++)
+                    {
+                        var e = Place(template, pos + step * k, yaw, parent, "_Extra");
+                        Mark(occupied, e.WorldBounds(), BuildingGap);
+                        budget -= size.x * size.z;
+                        placed++;
+                    }
+                    break;
+                }
             }
             if (placed > 0) Debug.Log($"[MapRuntime] added {placed} extra buildings");
         }
@@ -742,8 +780,11 @@ namespace HoleGame
                 if (parts == null || parts.Count == 0) continue;
                 // Same growth as the whole building, +1 score per floor.
                 int share = Mathf.Max(1, Mathf.RoundToInt(e.Points / (float)parts.Count));
+                // A wider balcony or roof floor must not stay too big (and see-through) once the floor under it is gone.
+                float metric = parts.Min(p => p.Metric);
                 foreach (var part in parts)
                 {
+                    part.SetMetric(metric);
                     part.SetRewards(share, 1);
                     Edibles.Add(part);
                     ByBody[part.Body] = part;
@@ -765,8 +806,10 @@ namespace HoleGame
         {
             if (!m_hasGrid || ExtraItemDensity <= 0f || IsCustomLevel) return;
             // Templates: loose things standing on the ground that a small/medium hole can eat.
+            // Lamps, posts, trees and signs stand where the map put them: a grid of them in a lawn reads as clutter.
             var templates = Edibles.Where(e => e.gameObject.activeInHierarchy && e.Group == null && !e.GetComponent<PathMover>()
-                                               && e.Metric > 0.3f && e.Metric < 4.5f)
+                                               && e.Metric > 0.3f && e.Metric < 4.5f
+                                               && !HasPart(e, "lamp", "light", "pole", "hydrant", "tree", "palm", "sign", "cone", "coin", "gem"))
                 .Where(e => { var b = e.WorldBounds(); return b.min.y < GroundY + 0.3f && b.size.y < 4.5f; })
                 .ToList();
             if (templates.Count == 0) return;

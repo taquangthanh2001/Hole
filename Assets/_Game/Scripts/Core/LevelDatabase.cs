@@ -26,6 +26,8 @@ namespace HoleGame
         public bool FreeRoam;
         [Tooltip("Night map: dark blue tint, glowing neon colours, light pools under the street lamps (NightMode).")]
         public bool Night;
+        [Tooltip("Classic level asks for points instead of eat-by-type goals (\"eat 40 people, 12 cars...\").")]
+        public bool ScoreGoal;
 
         /// <summary>Default mode rotation for the built-in campaign: every 5th level is a battle, the 3rd of each block is solo.</summary>
         public static LevelMode DefaultModeFor(int index) => index % 5 == 4 ? LevelMode.Battle : index % 5 == 2 ? LevelMode.Solo : LevelMode.Classic;

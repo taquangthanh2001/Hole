@@ -30,7 +30,11 @@ namespace HoleGame.EditorTools
             public float Scale = 1f;   // extra factor on top of the fit (chunky sets read bigger than the ripped props)
             public bool Character;     // rigged/VAT person: drop the whole old hierarchy, use the auto-rigged figure (ToyRig)
             public float MinSize;      // footprint the object needs for this rule (a "Building_Sign" is not a building)
+            /// <summary>Building families: one family per city block (BlockSize), so a block reads as one kind of street.</summary>
+            public string[][] Blocks;
         }
+
+        const float BlockSize = 30f;
 
         static Rule R(string prefix, params string[] models) => new Rule { Prefixes = prefix.Split('|'), Models = models };
         static Rule H(string prefix, params string[] models) => new Rule { Prefixes = prefix.Split('|'), Models = models, FitHeight = true };
@@ -68,6 +72,8 @@ namespace HoleGame.EditorTools
             public bool FreeRoam;
             /// <summary>Name keywords of objects deleted outright (map boundary walls when holes may roam freely).</summary>
             public string[] RemoveKeys = new string[0];
+            /// <summary>Copies of a model closer than this to a kept one are deleted after the swap.</summary>
+            public Dictionary<string, float> Spacing = new Dictionary<string, float>();
             /// <summary>Anything no rule names is replaced by footprint size: first entry whose MaxSize is above it.</summary>
             public (float MaxSize, Rule Rule)[] SizeFallback;
             public string MaterialDir => Root + "/Materials";
@@ -118,7 +124,26 @@ namespace HoleGame.EditorTools
         };
 
         static readonly string[] NeonBuildings =
-            { "Buildings/apartment/apartment", "Buildings/office/office", "Buildings/house/house", "Buildings/cafe/cafe", "Buildings/shop/shop", "Buildings/gas_station/gas_station" };
+            { "Buildings/apartment/apartment", "Buildings/office/office", "Buildings/house/house", "Buildings/cafe/cafe", "Buildings/shop/shop" };
+        /// <summary>Residential, shops, downtown: a block of row houses instead of a gas station between two apartments.</summary>
+        static readonly string[][] NeonBlocks =
+        {
+            new[] { "Buildings/house/house", "Buildings/apartment/apartment" },
+            new[] { "Buildings/shop/shop", "Buildings/cafe/cafe" },
+            new[] { "Buildings/office/office", "Buildings/apartment/apartment" },
+        };
+        /// <summary>Minimum distance between two copies of a prop: the ripped maps line every kerb with posts and lamps.</summary>
+        static readonly Dictionary<string, float> NeonSpacing = new Dictionary<string, float>
+        {
+            { "Props/street_lamp/street_lamp", 10f },
+            { "Props/hydrant/hydrant", 6f },
+            { "Props/cone_barrier/cone_barrier", 5f },
+            { "Props/trash_can/trash_can", 4f },
+            { "Nature/flower_planter/flower_planter", 6f },
+            { "Nature/bush/bush", 3f },
+            { "Nature/oak_tree/oak_tree", 4f },
+            { "Nature/pine_tree/pine_tree", 4f },
+        };
 
         /// <summary>
         /// Neon Toytown: 24 clay-toy models, one albedo each. Every old model goes, in every map: props are matched by
@@ -133,20 +158,23 @@ namespace HoleGame.EditorTools
             AlbedoBesideModel = true,
             UseOptimized = true,
             FreeRoam = true,
-            RemoveKeys = new[] { "boundarie", "boundary" },
+            // Coins and gems of the original (lines of them across the roads) would come back as rows of hydrants and cones.
+            RemoveKeys = new[] { "boundarie", "boundary", "coin", "gem" },
+            Spacing = NeonSpacing,
             SizeFallback = new[]
             {
                 (1.0f, R("*", "Props/hydrant/hydrant", "Props/trash_can/trash_can", "Props/cone_barrier/cone_barrier")),
                 (2.5f, R("*", "Props/bench/bench", "Nature/bush/bush", "Nature/flower_planter/flower_planter", "Props/hotdog_cart/hotdog_cart")),
                 (6f, R("*", "Nature/oak_tree/oak_tree", "Nature/pine_tree/pine_tree", "Nature/bush/bush")),
-                (float.MaxValue, new Rule { Prefixes = new[] { "*" }, Models = new[] { "Buildings/shop/shop", "Buildings/cafe/cafe", "Buildings/house/house" }, Building = true }),
+                (float.MaxValue, new Rule { Prefixes = new[] { "*" }, Models = new[] { "Buildings/shop/shop", "Buildings/cafe/cafe", "Buildings/house/house" }, Blocks = NeonBlocks, Building = true }),
             },
             Rules = new[]
             {
                 // People first (their names also say "police").
                 new Rule { Keys = new[] { "character+police", "character+cop" }, Models = new[] { "Characters/police_officer/police_officer" }, FitHeight = true, Character = true },
                 new Rule { Prefixes = new[] { "Character_" }, Models = new[] { "Characters/boy/boy" }, FitHeight = true, Character = true },
-                new Rule { Keys = new[] { "appartment", "apartment", "building", "skycraper", "skyscraper", "hospital", "market", "shop", "cafe", "hall", "bld", "house", "office", "restaurant+building" }, Models = NeonBuildings, Building = true, MinSize = 4f },
+                new Rule { Keys = new[] { "gas+station", "petrol", "fuel" }, Models = new[] { "Buildings/gas_station/gas_station" }, Building = true, MinSize = 4f },
+                new Rule { Keys = new[] { "appartment", "apartment", "building", "skycraper", "skyscraper", "hospital", "market", "shop", "cafe", "hall", "bld", "house", "office", "restaurant+building" }, Models = NeonBuildings, Blocks = NeonBlocks, Building = true, MinSize = 4f },
                 K("fire+truck|firetruck", "Vehicles/fire_truck/fire_truck"),
                 K("bus", "Vehicles/bus/bus"),
                 K("taxi", "Vehicles/taxi/taxi"),
@@ -232,6 +260,8 @@ namespace HoleGame.EditorTools
                 .FirstOrDefault(p => Path.GetFileNameWithoutExtension(p) == sceneName);
         }
 
+        internal static string BuildNeonLevel(int levelIndex) { PrepareNeon(); return Build(Neon, levelIndex); }
+
         static string Build(Theme theme, int levelIndex)
         {
             if (EditorApplication.isPlaying) { Debug.LogError($"[{theme.Name}] Stop play mode first."); return "play mode"; }
@@ -247,6 +277,7 @@ namespace HoleGame.EditorTools
             AssetDatabase.DeleteAsset(testScene);
             if (!AssetDatabase.CopyAsset(source, testScene)) { Debug.LogError($"[{theme.Name}] Cannot copy " + source); return "copy failed"; }
             s_converted.Clear();
+            s_placed.Clear();
             s_tinted.Clear();
             s_albedo.Clear();
             if (!AssetDatabase.IsValidFolder(theme.MaterialDir)) AssetDatabase.CreateFolder(theme.Root, "Materials");
@@ -284,12 +315,13 @@ namespace HoleGame.EditorTools
                 if (Swap(rb, rule, bodies, removed))
                     counts[key] = counts.TryGetValue(key, out var n) ? n + 1 : 1;
             }
+            int thinned = Thin(theme);
             EditorSceneManager.SaveScene(scene);
             EditorSceneManager.CloseScene(scene, true);
             AssetDatabase.SaveAssets();
 
             PointLevel(levelIndex, testScene, source, theme.FreeRoam);
-            string summary = $"{testScene}: swapped {counts.Values.Sum()} objects, removed {removed.Count - deleted} stacked building pieces, deleted {deleted}, left {skipped} as they were.";
+            string summary = $"{testScene}: swapped {counts.Values.Sum()} objects, removed {removed.Count - deleted} stacked building pieces, deleted {deleted}, thinned {thinned}, left {skipped} as they were.";
             Debug.Log($"[{theme.Name}] {summary} ({string.Join(", ", counts.OrderByDescending(kv => kv.Value).Select(kv => kv.Key + " " + kv.Value))}) Level {levelIndex + 1} now uses the {theme.Name} copy.");
             return summary;
         }
@@ -368,8 +400,15 @@ namespace HoleGame.EditorTools
                 // Armature, mesh holders, accessories: nothing of the old person is needed any more.
                 for (int i = t.childCount - 1; i >= 0; i--) Object.DestroyImmediate(t.GetChild(i).gameObject);
 
-            int n = rule.Models.Length;
-            string model = rule.Models[(Hash(t.position) % n + n) % n];
+            var models = rule.Models;
+            if (rule.Blocks != null)
+            {
+                var block = new Vector3(Mathf.Floor(t.position.x / BlockSize), 0f, Mathf.Floor(t.position.z / BlockSize));
+                int b = rule.Blocks.Length;
+                models = rule.Blocks[(Hash(block * 10f) % b + b) % b];
+            }
+            int n = models.Length;
+            string model = models[(Hash(t.position) % n + n) % n];
             // People use the auto-rigged skinned prefab when there is one (NeonAutoRig).
             var prefab = rule.Character && s_theme.UseOptimized ? AssetDatabase.LoadAssetAtPath<GameObject>(NeonAutoRig.PrefabPath(Path.GetFileName(model))) : null;
             if (!prefab) prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{s_theme.Root}/{model}.fbx");
@@ -432,7 +471,33 @@ namespace HoleGame.EditorTools
             var box = t.gameObject.AddComponent<BoxCollider>();
             box.center = nb.center;
             box.size = Vector3.Max(nb.size, Vector3.one * 0.1f);
+            s_placed.Add((t, model));
             return true;
+        }
+
+        static readonly List<(Transform T, string Model)> s_placed = new List<(Transform, string)>();
+
+        /// <summary>Deletes props standing closer than the theme's spacing to a kept copy of the same model (kerbs of lamps and posts).</summary>
+        static int Thin(Theme theme)
+        {
+            int thinned = 0;
+            foreach (var group in s_placed.Where(p => p.T && theme.Spacing.ContainsKey(p.Model)).GroupBy(p => p.Model))
+            {
+                float min = theme.Spacing[group.Key];
+                var kept = new List<Vector3>();
+                foreach (var p in group.Where(p => p.T).ToList().OrderBy(p => p.T.position.x).ThenBy(p => p.T.position.z))
+                {
+                    if (!p.T) continue;   // went with a thinned parent
+                    var pos = p.T.position;
+                    if (kept.Any(k => (k.x - pos.x) * (k.x - pos.x) + (k.z - pos.z) * (k.z - pos.z) < min * min))
+                    {
+                        Object.DestroyImmediate(p.T.gameObject);
+                        thinned++;
+                    }
+                    else kept.Add(pos);
+                }
+            }
+            return thinned;
         }
 
         /// <summary>The ripped apartments are colour-coded by name (red/purple/blue/yellow): keep that colour on grey buildings.</summary>

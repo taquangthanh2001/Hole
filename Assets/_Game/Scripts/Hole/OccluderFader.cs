@@ -57,13 +57,16 @@ namespace HoleGame
                 {
                     var rb = m_hits[i].collider.attachedRigidbody;
                     if (!rb || !Map.ByBody.TryGetValue(rb, out var e) || e.Current == Edible.State.Eaten) continue;
+                    // A building already collapsing (its bottom floor eaten) tumbles down onto the hole: keep it solid.
+                    if (e.Group != null && e.IsBuilding && e.Current != Edible.State.Idle) continue;
                     // Only things still too big to swallow get in the way; edible ones stay solid.
                     if (e.SwallowSize <= Target.Capacity) continue;
                     foreach (var member in ClusterOf(e))
                     {
                         // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
-                        if (!member || member.Current == Edible.State.Eaten || member.Current == Edible.State.Falling) continue;
-                        if (member.SwallowSize <= Target.Capacity) continue;
+                        if (!member || member.Current != Edible.State.Idle) continue;
+                        // Floors of one building fade together: a small roof slice must not stay solid above see-through floors.
+                        if (member.SwallowSize <= Target.Capacity && !GroupTooBig(member)) continue;
                         if (!m_rendererCache.TryGetValue(member, out var rends)) m_rendererCache[member] = rends = member.GetComponentsInChildren<Renderer>(true);
                         foreach (var r in rends) if (r) m_wanted.Add(r);
                     }
@@ -172,6 +175,15 @@ namespace HoleGame
             }
             foreach (var m in cluster) if (!m_clusterCache.ContainsKey(m)) m_clusterCache[m] = cluster;
             return cluster;
+        }
+
+        /// <summary>A building piece whose group still has a standing piece the hole cannot swallow.</summary>
+        bool GroupTooBig(Edible e)
+        {
+            if (e.Group == null || !e.IsBuilding) return false;
+            foreach (var m in e.Group.Members)
+                if (m && m.Current == Edible.State.Idle && m.SwallowSize > Target.Capacity) return true;
+            return false;
         }
 
         static bool Stacked(Bounds a, Bounds b)

@@ -3,6 +3,60 @@
 Ghi lại mọi thứ đã sửa liên quan đến map, model và nước, để khi quay lại biết bản mới khác bản cũ ở đâu và cách đưa về như cũ.
 Chưa commit tại thời điểm viết.
 
+## Bố cục map gọn lại: đèn, cây, cây xăng, khu nhà, tầng nhà (2026-10-29)
+
+- `ModelSwap` (Neon):
+  - Mỗi khu 30×30 m dùng một kiểu nhà: nhà ở (house + apartment), cửa hàng (shop + cafe) hoặc trung tâm (office + apartment). Không còn cảnh trộn lẫn mọi kiểu.
+  - Cây xăng không còn nằm trong bộ nhà ngẫu nhiên. Chỉ vật gốc có tên gas station, petrol hoặc fuel mới thành cây xăng.
+  - Xóa coin và gem của bản gốc. Trước đây chúng bị đổi thành các hàng trụ cứu hỏa và cọc chắn nằm ngang đường.
+  - Đồ cùng loại đặt quá gần nhau thì bị bỏ bớt (`NeonSpacing`):
+    - Đèn: cách nhau 10 m.
+    - Trụ cứu hỏa: 6 m.
+    - Chậu hoa: 6 m.
+    - Cọc chắn: 5 m.
+    - Thùng rác: 4 m.
+    - Cây: 4 m.
+    - Bụi cây: 3 m.
+  - Level 1 bị bỏ khoảng 680 vật.
+- `MapRuntime`:
+  - Nhà rải thêm bỏ qua cây xăng và được xếp thành dãy 2–4 căn cùng mẫu, cách nhau 1,2 m.
+  - Cụm đồ rải thêm không lấy đèn, cột, trụ cứu hỏa, cây, biển báo, cọc chắn.
+- Các tầng của một toà nhà dùng chung kích thước của tầng nhỏ nhất, nên ăn được tầng 1 thì ăn được các tầng còn lại.
+- `OccluderFader` không làm mờ toà nhà đang sụp, tức là sau khi tầng dưới đã bị ăn.
+
+## 53 level theo map của bản gốc, toàn bộ model Neon (2026-10-29)
+
+- Map Level 1 cũ (`S_Diego_City001`, ~105×100 m) là map nhỏ, bản gốc chỉ dùng trong danh sách thử nghiệm. Level của bản gốc là thành phố ~250×310 m.
+- `Data/Levels.asset`: 53 level, xếp theo thứ tự danh sách `AB_AssetPack30` của bản gốc (Big City, City Blocks, Pyramid Scheme, Harbour Town, Beach Please…). Tiếp theo là 3 thành phố lớn (Mega/Giga/Train City, 250–400 m), rồi các map M/L đã có, cuối cùng là các map S nhỏ.
+  - Độ khó tăng theo vị trí: bot 2 → 8, độ khôn 0.25 → 0.85, xu thưởng 40 → 200. Chế độ chơi lặp theo nhịp Classic, Classic, Solo, Classic, Battle. Back Alley vẫn là map đêm.
+- Map mới import (`Assets/Scenes/Levels/Original/`, 18 map) lấy từ thư mục bản gốc `Assets/HoleIO_Levels_Models~` (đã thêm `~` để Unity bỏ qua).
+  - Bản rip khác nên GUID khác. Mesh, material và texture được nối sang asset cùng tên trong project. MonoBehaviour và Animator bị bỏ (giống các map `Surge` có sẵn).
+  - Material mặt đất cát `M_Atlas_City_Ground_GridPainter_Sand` → `M_Atlas_City_Ground_GridPainter` (cùng atlas).
+  - Đổi tên: `City (CityDensity)` → `City_CityDensity` (tương tự CityExtended, CityTrain), `M_Next Day Devourly` → `M_NextDayDevourly`.
+  - Script import nằm ngoài repo. Muốn import thêm map thì báo để làm lại.
+- Chuyển Neon: menu `Tools/Hole Dev/Build Neon Levels From File` (`Temp/dev_neon.txt` = các chỉ số level, bắt đầu từ 0). Dùng `ModelSwap.BuildNeonLevel`.
+- Không chuyển các map theo chủ đề riêng: Pirates, Jurassic, Mars, Winter, Scifi, FTUE đồ ăn, tutorial công viên 30 m.
+- `MapRuntime`: bỏ `GroundCollider` nằm sâu (y < -1, map thành phố có một khối xoay 45° ở y -6.45). Mặt đất tự tạo phủ hết phần ground của map, và vùng chơi lấy theo nó khi map lớn hơn 100 m.
+- `EatGoals.Build`:
+  - Level 1–4 đòi ít hơn (×0.6 / 0.7 / 0.8 / 0.9).
+  - Có trần theo level: khối nhà 40 + 6×level (tối đa 200), xe/cây 10 + 2×level (tối đa 60), đồ nhỏ 30 + 4×level (tối đa 150).
+- Đã chạy thử cả 53 level trong Editor: 60 FPS, map 125–400 m. `My Level` không có vật nào (có từ trước).
+
+## OccluderFader: các tầng một toà nhà mờ cùng nhau
+
+- Trước đây tầng mái nhỏ nên hố "ăn được" và giữ đặc, còn tầng dưới bị mờ. Giờ còn tầng nào hố chưa ăn được thì làm mờ cả toà (`GroupTooBig`).
+
+## Mục tiêu "ăn theo loại" như bản gốc (level Classic)
+
+Bản gốc (xem phân tích `Assets/HoleIO_Levels_Models~/`): phần lớn level là "eat 60 City_Apartments_Red, 10 Police…" — mỗi món trên map có tag, nhiều prefab chung 1 tag.
+
+- **Loại** (`Core/EatGoals.cs`, `EatKind`): People, Cars, Trees, Plants (bụi/hoa), Buildings (khối nhà = từng tầng đã cắt), Lamps, Benches, Bins, Cones. Phân loại theo model Neon đang hiện (`Neon_oak_tree`…), người = có `ToyRig`, nhà = `Edible.IsBuilding`; map không phải Neon thì theo tên object.
+- **Chọn mục tiêu** (cố định theo số level): 1 loại nhỏ + 1 loại vừa (xe/cây) + khối nhà nếu map có ≥ 8; mỗi loại đòi một phần những gì map đang có: `share = 1.4/(bot+1) + 0.12` (0.25–0.6), tăng 1.5%/level tới level 21; > 20 thì làm tròn 5.
+- **Bot ăn mất đồ mục tiêu**: mỗi giây, mục tiêu không bao giờ đòi nhiều hơn số còn trên map (bản gốc thì respawn đồ đó) → level luôn thắng được.
+- **HUD**: hàng ô dưới thanh điểm: icon + "đếm/mục tiêu", nảy khi ăn, dấu tick + chữ xanh khi xong; thanh điểm = tổng tiến độ. Icon chụp từ chính model 3D lúc vào level (`Core/IconRenderer.cs`, layer 30, camera tạm, không cần ảnh asset). Câu hint đầu ván: "Eat 70 Bins, 15 Trees, 65 Building blocks!".
+- **Thắng / sao**: xong hết mục tiêu = thắng, vẫn chơi tiếp đến hết giờ. Sao theo lúc xong: còn ≥ 40% thời gian = 3 sao, ≥ 15% = 2 sao, còn lại 1 sao. Thua: "Goals done: x/3".
+- Level muốn đòi điểm như cũ: tick `ScoreGoal` trong `Levels.asset`. Battle / Solo không đổi.
+
 ## Chơi lâu: nhà sụp từng tầng, map dày, ván 5 phút (theo video `Assets/Templates/Demo_Trải nghiệm khi chơi lâu.mp4`)
 
 - **Nhà cắt thành tầng** (`Map/BuildingSlicer.cs`, chạy lúc load map, bước 11 trong `MapRuntime.Build`): mỗi toà nhà cao ≥ 2 tầng (`FloorHeight` = 2.2 m, tối đa 7 tầng) được cắt thành từng lát tầng. Tam giác bị cắt đúng tại mặt phẳng tầng (không bị hở tường), mặt cắt được bịt bằng nắp màu mái. Mỗi tầng là 1 edible riêng, chung 1 group: ăn tầng dưới là cả chồng sụp, các tầng lắc/lăn lộn (`EdibleGroup.WakeAll` thêm xoay ngẫu nhiên). Mỗi tầng +1 điểm, XP của cả toà chia đều cho các tầng (`Edible.SetRewards`). Mesh tầng được cache theo (mesh, số tầng) nên các toà cùng mẫu dùng chung.

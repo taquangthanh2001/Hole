@@ -1,4 +1,6 @@
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -40,6 +42,10 @@ namespace HoleGame
         MapRuntime m_map;
         LevelDef m_def;
         int m_goal;
+        /// <summary>Eat-by-type goals of a classic level (null: the level asks for points).</summary>
+        List<EatGoal> m_eatGoals;
+        float m_goalDoneFraction, m_nextGoalCheck;
+        bool EatMode => m_eatGoals != null;
         float m_timeLeft;
         bool m_almostShown, m_halfwayShown;
         bool m_endless, m_goalShown;
@@ -179,6 +185,8 @@ namespace HoleGame
 
             m_def = m_levels.Levels[index];
             m_mode = m_def.Mode;
+            m_eatGoals = null;
+            m_goalDoneFraction = 0f;
             string hint = null;
             switch (m_mode)
             {
@@ -203,6 +211,17 @@ namespace HoleGame
                     // The level's goal was tuned for its own timer: scale it to the longer round.
                     float lengthen = RoundSeconds / Mathf.Max(1f, m_def.TimeLimit);
                     m_goal = DebugGoalOverride ?? Mathf.Max(30, Mathf.RoundToInt(Mathf.Max(floor, Mathf.Min(m_def.Goal * ramp * lengthen, cap)) / 10f) * 10);
+                    // Original game: most levels are "eat N of these" rather than a score.
+                    if (!m_def.ScoreGoal && !DebugGoalOverride.HasValue)
+                    {
+                        m_eatGoals = EatGoals.Build(m_map, index, m_def.Bots);
+                        if (m_eatGoals.Count == 0) m_eatGoals = null;
+                        else
+                        {
+                            foreach (var g in m_eatGoals) g.Icon = IconRenderer.For(EatGoals.Sample(g.Kind));
+                            hint = "Eat " + string.Join(", ", m_eatGoals.Select(g => $"<color=#7CFF4F>{g.Target} {g.Label}</color>")) + "!";
+                        }
+                    }
                     break;
             }
             m_timeLeft = m_matchTime = RoundSeconds + Meta.TimeBonus;
@@ -251,6 +270,7 @@ namespace HoleGame
             m_hudRoot.SetActive(true);
             m_joystick.ResetStick();
             m_hud.Begin($"LEVEL {index + 1}", m_goal, hint);
+            m_hud.SetEatGoals(m_eatGoals);
             if (m_endless) m_hud.SetTimeText("--:--"); else m_hud.SetTime(m_timeLeft);
             m_hud.SetKills(0);
             m_leaderboard.Bind(m_mode == LevelMode.Solo ? null : m_holes);
@@ -407,23 +427,46 @@ namespace HoleGame
             string sub = win
                 ? $"Score {score}  •  Size {player.SizeLevel}  •  Kills {player.Kills}"
                 : m_mode == LevelMode.Battle ? $"You finished #{rank} with {score} points"
+                : EatMode ? $"Goals done: {m_eatGoals.Count(g => g.Done)}/{m_eatGoals.Count}"
                 : $"You reached {score}/{m_goal} points";
             string title = m_mode == LevelMode.Battle ? (win ? "Victory!" : rank == 2 ? "So Close!" : $"#{rank} Place")
-                : win && m_mode == LevelMode.Classic && rank > 1 ? "Goal Reached!" : null;
-            if (win && m_mode == LevelMode.Classic && rank > 1) sub += $"\n<size=80%><color=#FFD84A>Finish #1 for 3 stars</color></size>";
+                : win && m_mode == LevelMode.Classic && rank > 1 && !EatMode ? "Goal Reached!" : null;
+            if (win && EatMode && stars < 3) sub += "\n<size=80%><color=#FFD84A>Finish the goals sooner for 3 stars</color></size>";
+            else if (win && m_mode == LevelMode.Classic && rank > 1) sub += $"\n<size=80%><color=#FFD84A>Finish #1 for 3 stars</color></size>";
             else if (win && m_mode != LevelMode.Battle && stars < 3)
                 sub += $"\n<size=80%><color=#FFD84A>Score {Mathf.CeilToInt(m_goal * ThreeStarGoal)} for 3 stars</color></size>";
-            float goalProgress = win || m_mode == LevelMode.Battle ? -1f : score / (float)Mathf.Max(1, m_goal);
+            float goalProgress = win || m_mode == LevelMode.Battle ? -1f : EatMode ? EatProgress(out _, out _) : score / (float)Mathf.Max(1, m_goal);
             if (!win && goalProgress >= 0.85f) title = "So Close!";
             m_result.Show(win, sub, reward, stars, title, goalProgress);
         }
 
+        /// <summary>Items eaten towards all eat goals (each capped at its target) over the total asked.</summary>
+        float EatProgress(out int got, out int need)
+        {
+            got = need = 0;
+            foreach (var g in m_eatGoals) { got += Mathf.Min(g.Count, g.Target); need += g.Target; }
+            return got / (float)Mathf.Max(1, need);
+        }
+
+        /// <summary>
+        /// Bots eat goal items too: once a second, a goal never asks for more than is still on the map
+        /// (the original game respawns them; lowering the count keeps every level winnable).
+        /// </summary>
+        void UpdateEatGoals()
+        {
+            if (Time.time < m_nextGoalCheck) return;
+            m_nextGoalCheck = Time.time + 1f;
+            foreach (var g in m_eatGoals)
+                if (!g.Done) g.Target = Mathf.Max(1, Mathf.Min(g.Target, g.Count + EatGoals.Remaining(m_map, g.Kind)));
+        }
+
         /// <summary>
         /// 1-3 stars: how far past the goal the player got by the end of the timer (rounds no longer stop at the
-        /// goal), or the lead over the runner-up in a battle.
+        /// goal), or the lead over the runner-up in a battle. Eat goals: how early they were all done.
         /// </summary>
         int StarsFor(Hole player)
         {
+            if (EatMode) return m_goalDoneFraction >= EatThreeStarTimeLeft ? 3 : m_goalDoneFraction >= EatTwoStarTimeLeft ? 2 : 1;
             if (m_mode == LevelMode.Battle)
             {
                 var rival = m_leaderboard.RunnerUp;
@@ -518,6 +561,12 @@ namespace HoleGame
                 var rival = m_leaderboard.PlayerRank == 1 ? m_leaderboard.RunnerUp : m_leaderboard.Leader;
                 m_hud.SetBattle(m_leaderboard.PlayerRank, player.Score, rival ? rival.Score : 0);
             }
+            else if (EatMode)
+            {
+                UpdateEatGoals();
+                m_hud.SetProgress(EatProgress(out int got, out int need), $"{got}/{need}");
+                m_hud.UpdateEatGoals(m_eatGoals);
+            }
             else m_hud.SetScore(player.Score, m_goal);
 
             // Active power-ups and the rainbow skin.
@@ -537,12 +586,13 @@ namespace HoleGame
                 return;
             }
 
-            if (!m_halfwayShown && player.Score >= m_goal * HalfwayFraction)
+            float progress = EatMode ? EatProgress(out _, out _) : player.Score / (float)Mathf.Max(1, m_goal);
+            if (!m_halfwayShown && progress >= HalfwayFraction)
             {
                 m_halfwayShown = true;
                 m_hud.ShowStreak("Halfway there!", null);
             }
-            if (!m_almostShown && player.Score >= m_goal * AlmostFraction)
+            if (!m_almostShown && progress >= AlmostFraction)
             {
                 m_almostShown = true;
                 m_hud.ShowStreak("Almost there!", null);
@@ -550,9 +600,10 @@ namespace HoleGame
 
             // Reaching the goal wins the round but does not end it: keep eating until the timer runs out
             // (more points = more stars and coins), or until the city is all but eaten.
-            if (!m_goalShown && player.Score >= m_goal)
+            if (!m_goalShown && progress >= 1f)
             {
                 m_goalShown = true;
+                m_goalDoneFraction = m_matchTime > 0f ? m_timeLeft / m_matchTime : 0f;
                 m_hud.ShowBanner("GOAL! KEEP EATING!", 1.6f);
                 Sfx?.Win();
                 Haptics.Play(Haptics.Strength.Heavy);
@@ -578,6 +629,17 @@ namespace HoleGame
         void OnPlayerSwallowed(Hole h, Edible e)
         {
             if (m_state != State.Playing) return;
+            if (EatMode && EatGoals.TryKind(e, out var kind))
+                foreach (var g in m_eatGoals)
+                    if (g.Kind == kind && !g.Done)
+                    {
+                        g.Count++;
+                        if (g.Done)
+                        {
+                            m_hud.ShowStreak($"{g.Target} {g.Label}!", "Done!");
+                            Sfx?.Coin();
+                        }
+                    }
             float size = e.Metric;
             bool big = size >= h.Radius * 1.1f || e.IsBuilding && size > 3f;
             var at = new Vector3(h.Position.x, m_holes.Map.GroundY + 0.3f, h.Position.z);
@@ -624,6 +686,8 @@ namespace HoleGame
         const float SoloShare = 0.6f;
 
         const float HalfwayFraction = 0.5f, AlmostFraction = 0.85f;
+        /// <summary>Eat goals: share of the timer still left when the last goal was met, for 3 / 2 stars.</summary>
+        const float EatThreeStarTimeLeft = 0.4f, EatTwoStarTimeLeft = 0.15f;
 
         /// <summary>Kill announcement by the player's total kills this match (reference video 64s-252s).</summary>
         static readonly string[] KillNames =

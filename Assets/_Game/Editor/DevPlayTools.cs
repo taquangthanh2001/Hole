@@ -717,5 +717,21 @@ namespace HoleGame.EditorTools
             s_burstShot++;
             s_burstNext = EditorApplication.timeSinceStartup + 0.3;
         }
+
+        /// <summary>Neon conversion of the levels listed (0-based, space separated) in Temp/dev_neon.txt; report in Temp/dev_neon_report.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Build Neon Levels From File")]
+        static void BuildNeonFromFile()
+        {
+            var report = new System.Collections.Generic.List<string>();
+            foreach (var tok in File.ReadAllText("Temp/dev_neon.txt").Split(new[] { ' ', ',', (char)10, (char)13 }, System.StringSplitOptions.RemoveEmptyEntries))
+            {
+                int i = int.Parse(tok);
+                try { report.Add($"L{i + 1} " + ModelSwap.BuildNeonLevel(i)); }
+                catch (System.Exception ex) { report.Add($"L{i + 1} FAILED {ex.Message}"); Debug.LogException(ex); }
+                finally { EditorUtility.ClearProgressBar(); }
+            }
+            ModelSwap.PruneBuildScenes();
+            File.WriteAllText("Temp/dev_neon_report.txt", string.Join(System.Environment.NewLine, report));
+        }
     }
 }

@@ -64,6 +64,7 @@ namespace HoleGame
             m_respawnText.gameObject.SetActive(false);
             if (m_skullRow) m_skullRow.gameObject.SetActive(false);
             ClearBoosts();
+            SetEatGoals(null);
             ShowGoalHint(goalHint ?? $"<color=#7CFF4F>Eat everything</color> until you get <color=#7CFF4F>{goal} points</color>!");
         }
 
@@ -154,6 +155,68 @@ namespace HoleGame
                 m_scoreReflection.offsetMax = new Vector2(-7f, -7f);
             }
             m_scoreText.text = text;
+        }
+
+        // ---------------------------------------------------------------- eat-by-type goals (original game's goal row)
+
+        class GoalSlot { public RectTransform Root; public Image Icon, Check; public TMP_Text Count; public int Shown = -1; public float Pop; }
+        readonly List<GoalSlot> m_goalSlots = new List<GoalSlot>();
+        RectTransform m_goalRow;
+        const float GoalSlotWidth = 150f;
+
+        /// <summary>One icon + "count/target" per goal under the score bar (null or empty hides the row).</summary>
+        public void SetEatGoals(List<EatGoal> goals)
+        {
+            if (!m_goalRow)
+            {
+                m_goalRow = UIKit.Rect("EatGoals", transform, new Vector2(0.5f, 1f), new Vector2(0f, -275f), new Vector2(600f, 150f));
+                m_goalRow.pivot = new Vector2(0.5f, 1f);
+            }
+            int n = goals?.Count ?? 0;
+            m_goalRow.gameObject.SetActive(n > 0);
+            while (m_goalSlots.Count < n)
+            {
+                var root = UIKit.Rect("Goal", m_goalRow, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(GoalSlotWidth - 10f, 150f));
+                UIKit.Image("Bg", root, GameArt.I.Circle, new Color(0.1f, 0.07f, 0.22f, 0.8f), new Vector2(0f, 20f), new Vector2(104f, 104f));
+                var icon = UIKit.Image("Icon", root, null, Color.white, new Vector2(0f, 20f), new Vector2(96f, 96f));
+                var check = UIKit.Image("Check", root, GameArt.I.Check, Color.white, new Vector2(38f, -16f), new Vector2(48f, 48f));
+                var count = UIKit.Text("Count", root, "", 34f, Color.white, new Vector2(0f, -50f), new Vector2(GoalSlotWidth, 44f));
+                m_goalSlots.Add(new GoalSlot { Root = root, Icon = icon, Check = check, Count = count });
+            }
+            for (int i = 0; i < m_goalSlots.Count; i++)
+            {
+                var s = m_goalSlots[i];
+                bool on = i < n;
+                s.Root.gameObject.SetActive(on);
+                if (!on) continue;
+                s.Root.anchoredPosition = new Vector2((i - (n - 1) * 0.5f) * GoalSlotWidth, -75f);
+                s.Icon.sprite = goals[i].Icon;
+                s.Icon.enabled = goals[i].Icon;
+                s.Shown = -1;
+            }
+            UpdateEatGoals(goals);
+        }
+
+        public void UpdateEatGoals(List<EatGoal> goals)
+        {
+            if (goals == null) return;
+            for (int i = 0; i < goals.Count && i < m_goalSlots.Count; i++)
+            {
+                var g = goals[i];
+                var s = m_goalSlots[i];
+                int count = Mathf.Min(g.Count, g.Target);
+                if (count != s.Shown)
+                {
+                    // Pop on every new item (not on the first fill).
+                    if (s.Shown >= 0) s.Pop = 1f;
+                    s.Shown = count;
+                    s.Count.text = $"{count}/{g.Target}";
+                    s.Count.color = g.Done ? new Color(0.5f, 1f, 0.3f) : Color.white;
+                    s.Check.gameObject.SetActive(g.Done);
+                }
+                s.Pop = Mathf.Max(0f, s.Pop - Time.deltaTime * 4f);
+                s.Root.localScale = Vector3.one * (1f + 0.18f * s.Pop);
+            }
         }
 
         // ---------------------------------------------------------------- active boosts (icons with a draining ring)
