@@ -44,6 +44,9 @@ namespace HoleGame
         public Sprite GlowRays;
         public Sprite RingGlow;
         public Material ParticleMaterial;
+        [Header("Map (filled by the Neon build)")]
+        public Mesh SeaWallMesh;     // 2 m quay railing segment, pivot bottom-centre, length along X
+        public Material SeaWallMaterial;
 
         static GameArt s_instance;
         public static GameArt I

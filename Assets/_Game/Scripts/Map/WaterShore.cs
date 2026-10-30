@@ -8,6 +8,8 @@ namespace HoleGame
     /// grid at load time (no depth texture needed). The shader draws shallow colour, a foam rim and waves
     /// rolling in from it. Maps with a sea also get a quay wall along every coast, so the flat ground tiles
     /// do not end in a paper-thin edge (the ripped maps used boundary walls there, which the Neon swap removes).
+    /// On top of the quay stands a railing of edible sea wall segments (GameArt.SeaWallMesh): eat one and the way
+    /// out to sea is open.
     /// </summary>
     public static class WaterShore
     {
@@ -185,9 +187,11 @@ namespace HoleGame
             var normals = new List<Vector3>();
             var lipTris = new List<int>();
             var bodyTris = new List<int>();
+            var runs = new List<(Vector3 P0, Vector3 P1, Vector3 N)>();
             // p0 -> p1 runs left to right as seen from the water (outside), normal points out to the water.
             void Wall(Vector3 p0, Vector3 p1, Vector3 n)
             {
+                runs.Add((p0, p1, n));
                 Band(p0, p1, n, top, lipBottom, lipTris);
                 Band(p0, p1, n, lipBottom, bottom, bodyTris);
                 // Kerb top and its land-side face, half a metre wide.
@@ -267,6 +271,50 @@ namespace HoleGame
             mr.sharedMaterials = new[] { s_lip, s_body };
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             Debug.Log($"[WaterShore] quay wall: {verts.Count / 16} segments");
+            BuildSeaWall(map, runs, top);
+        }
+
+        /// <summary>Sea wall segments shorter than this are not placed (1 m steps of a diagonal coast).</summary>
+        const float MinSeaWallRun = 1.5f;
+
+        /// <summary>
+        /// Edible railing segments along every straight coast run, standing on the quay kerb. Each run gets whole
+        /// segments, stretched a little so they meet end to end; at a corner the two runs' end posts meet.
+        /// </summary>
+        static void BuildSeaWall(MapRuntime map, List<(Vector3 P0, Vector3 P1, Vector3 N)> runs, float y)
+        {
+            var art = GameArt.I;
+            if (!art.SeaWallMesh || !art.SeaWallMaterial) return;
+            var mb = art.SeaWallMesh.bounds;
+            float length = mb.size.x, inset = mb.size.z * 0.5f;
+            var root = new GameObject("SeaWall");
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, map.Arena.gameObject.scene);
+            int placed = 0;
+            foreach (var (p0, p1, n) in runs)
+            {
+                float run = Vector3.Distance(p0, p1);
+                if (run < MinSeaWallRun) continue;
+                int count = Mathf.Max(1, Mathf.RoundToInt(run / length));
+                float seg = run / count;
+                var dir = (p1 - p0) / run;
+                // Length along X, facing the water.
+                var rot = Quaternion.LookRotation(n);
+                for (int i = 0; i < count; i++)
+                {
+                    var c = p0 + dir * (seg * (i + 0.5f)) - n * inset;
+                    var go = new GameObject("SeaWall_" + placed);
+                    go.transform.SetParent(root.transform, false);
+                    go.transform.SetPositionAndRotation(new Vector3(c.x, y - mb.min.y, c.z), rot);
+                    go.transform.localScale = new Vector3(seg / length, 1f, 1f);
+                    go.AddComponent<MeshFilter>().sharedMesh = art.SeaWallMesh;
+                    var mr = go.AddComponent<MeshRenderer>();
+                    mr.sharedMaterial = art.SeaWallMaterial;
+                    mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                    map.AddEdible(go);
+                    placed++;
+                }
+            }
+            Debug.Log($"[WaterShore] sea wall: {placed} segments");
         }
 
         public static void Clear()

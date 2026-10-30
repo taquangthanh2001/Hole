@@ -733,5 +733,29 @@ namespace HoleGame.EditorTools
             ModelSwap.PruneBuildScenes();
             File.WriteAllText("Temp/dev_neon_report.txt", string.Join(System.Environment.NewLine, report));
         }
+
+        /// <summary>Triangles, bounds and materials of the model assets listed (one path per line) in Temp/dev_models.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Models From File")]
+        static void DumpModelsFromFile()
+        {
+            var sb = new StringBuilder();
+            foreach (var path in File.ReadAllLines("Temp/dev_models.txt").Select(l => l.Trim()).Where(l => l.Length > 0))
+            {
+                sb.AppendLine(path);
+                foreach (var a in AssetDatabase.LoadAllAssetsAtPath(path))
+                {
+                    if (a is Mesh m)
+                    {
+                        long tris = 0;
+                        for (int s = 0; s < m.subMeshCount; s++) tris += m.GetIndexCount(s) / 3;
+                        sb.AppendLine($"  mesh {m.name}: tris={tris} verts={m.vertexCount} subs={m.subMeshCount} bounds min={m.bounds.min} max={m.bounds.max}");
+                    }
+                    else if (a is GameObject go && go.transform.parent == null)
+                        foreach (var t in go.GetComponentsInChildren<Transform>(true))
+                            sb.AppendLine($"  node {t.name}: pos={t.localPosition} rot={t.localEulerAngles} scale={t.localScale} renderer={(t.GetComponent<Renderer>() ? t.GetComponent<Renderer>().sharedMaterials.Length : -1)}");
+                }
+            }
+            File.WriteAllText("Temp/dev_models_report.txt", sb.ToString());
+        }
     }
 }

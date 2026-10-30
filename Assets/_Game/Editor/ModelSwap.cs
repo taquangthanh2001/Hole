@@ -35,6 +35,8 @@ namespace HoleGame.EditorTools
         }
 
         const float BlockSize = 30f;
+        /// <summary>Floors of a stacked building (the slicer used to stop at 7; a module stack is cheap to go one higher).</summary>
+        const int MinStack = 2, MaxStack = 8;
 
         static Rule R(string prefix, params string[] models) => new Rule { Prefixes = prefix.Split('|'), Models = models };
         static Rule H(string prefix, params string[] models) => new Rule { Prefixes = prefix.Split('|'), Models = models, FitHeight = true };
@@ -74,6 +76,8 @@ namespace HoleGame.EditorTools
             public string[] RemoveKeys = new string[0];
             /// <summary>Copies of a model closer than this to a kept one are deleted after the swap.</summary>
             public Dictionary<string, float> Spacing = new Dictionary<string, float>();
+            /// <summary>Tall models built from one floor module stacked to the old height (model -> floor module).</summary>
+            public Dictionary<string, string> Stacks = new Dictionary<string, string>();
             /// <summary>Anything no rule names is replaced by footprint size: first entry whose MaxSize is above it.</summary>
             public (float MaxSize, Rule Rule)[] SizeFallback;
             public string MaterialDir => Root + "/Materials";
@@ -161,6 +165,11 @@ namespace HoleGame.EditorTools
             // Coins and gems of the original (lines of them across the roads) would come back as rows of hydrants and cones.
             RemoveKeys = new[] { "boundarie", "boundary", "coin", "gem" },
             Spacing = NeonSpacing,
+            Stacks = new Dictionary<string, string>
+            {
+                { "Buildings/apartment/apartment", "Buildings/apartment_floor/apartment_floor" },
+                { "Buildings/office/office", "Buildings/office_floor/office_floor" },
+            },
             SizeFallback = new[]
             {
                 (1.0f, R("*", "Props/hydrant/hydrant", "Props/trash_can/trash_can", "Props/cone_barrier/cone_barrier")),
@@ -248,6 +257,23 @@ namespace HoleGame.EditorTools
         {
             NeonImportSettings.Apply();
             if (!AssetDatabase.IsValidFolder(NeonImportSettings.Root + "/Optimized")) NeonOptimizeMeshes.Build();
+            else NeonOptimizeMeshes.BuildMissing();
+            AssignSeaWall();
+        }
+
+        /// <summary>The sea wall is placed along the coast at runtime (WaterShore): hand its low-poly mesh and material to GameArt.</summary>
+        [MenuItem("Tools/Hole Game/Model Test/Assign Neon Sea Wall")]
+        public static void AssignSeaWall()
+        {
+            const string model = "Props/seawall/seawall";
+            s_theme = Neon;
+            var art = Resources.Load<GameArt>("GameArt");
+            if (!art) { Debug.LogError("[Neon] Resources/GameArt missing"); return; }
+            art.SeaWallMesh = NeonOptimizeMeshes.For(Path.GetFileName(model), 0, 1);
+            if (!art.SeaWallMesh) Debug.LogError("[Neon] no low-poly sea wall mesh (Optimize New Neon Meshes)");
+            art.SeaWallMaterial = AlbedoMaterial(model);
+            EditorUtility.SetDirty(art);
+            AssetDatabase.SaveAssets();
             NeonAutoRig.Build();
         }
 
@@ -409,23 +435,44 @@ namespace HoleGame.EditorTools
             }
             int n = models.Length;
             string model = models[(Hash(t.position) % n + n) % n];
+            bool stacked = s_theme.Stacks.TryGetValue(model, out var floorModel);
+            if (stacked) model = floorModel;
             // People use the auto-rigged skinned prefab when there is one (NeonAutoRig).
             var prefab = rule.Character && s_theme.UseOptimized ? AssetDatabase.LoadAssetAtPath<GameObject>(NeonAutoRig.PrefabPath(Path.GetFileName(model))) : null;
             if (!prefab) prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{s_theme.Root}/{model}.fbx");
             if (!prefab) { Debug.LogError($"[{s_theme.Name}] Missing model " + model); return false; }
-            GameObject go;
-            if (s_theme.UseOptimized)
+            GameObject Spawn()
             {
+                if (!s_theme.UseOptimized) return (GameObject)PrefabUtility.InstantiatePrefab(prefab, t.gameObject.scene);
                 // Plain copy (not a prefab link) so the low-poly meshes can replace the FBX ones.
-                go = Object.Instantiate(prefab);
-                var filters = go.GetComponentsInChildren<MeshFilter>(true);
+                var copy = Object.Instantiate(prefab);
+                var filters = copy.GetComponentsInChildren<MeshFilter>(true);
                 for (int i = 0; i < filters.Length; i++)
                 {
                     var low = NeonOptimizeMeshes.For(Path.GetFileName(model), i, filters.Length);
                     if (low) filters[i].sharedMesh = low;
                 }
+                return copy;
             }
-            else go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, t.gameObject.scene);
+            GameObject go;
+            if (stacked)
+            {
+                // One floor module repeated up to the old height, each floor turned a random quarter so the
+                // stack does not read as one window pattern copied. The slicer makes every floor its own edible.
+                var module = prefab.GetComponentsInChildren<MeshFilter>(true).Select(f => f.sharedMesh.bounds).First();
+                float fit = Mathf.Min(old.size.x, old.size.z) / Mathf.Max(module.size.x, module.size.z) * rule.Scale;
+                int floors = Mathf.Clamp(Mathf.RoundToInt(old.size.y / (module.size.y * fit)), MinStack, MaxStack);
+                go = new GameObject();
+                for (int k = 0; k < floors; k++)
+                {
+                    var floor = Spawn();
+                    floor.name = "Floor" + k;
+                    floor.transform.SetParent(go.transform, false);
+                    floor.transform.localPosition = new Vector3(0f, module.size.y * k - module.min.y, 0f);
+                    floor.transform.localRotation = Quaternion.Euler(0f, 90f * (((Hash(t.position + Vector3.up * k) >> 4) % 4 + 4) % 4), 0f);
+                }
+            }
+            else go = Spawn();
             go.name = s_theme.Name + "_" + Path.GetFileName(model);
             go.transform.SetParent(t, false);
             go.transform.localPosition = Vector3.zero;
@@ -460,7 +507,8 @@ namespace HoleGame.EditorTools
             {
                 float u = rule.FitHeight ? old.size.y / nb.size.y : Mathf.Min(old.size.x / nb.size.x, old.size.z / nb.size.z);
                 // A squat model fitted to a wide plot would tower over the street: never taller than the old stack.
-                if (rule.Building) u = Mathf.Min(u, old.size.y / nb.size.y);
+                // (A floor stack already has the old height, give or take half a floor.)
+                if (rule.Building && !stacked) u = Mathf.Min(u, old.size.y / nb.size.y);
                 scale = Vector3.one * (u * rule.Scale);
             }
             go.transform.localScale = scale;

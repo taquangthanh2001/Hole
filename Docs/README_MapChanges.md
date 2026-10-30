@@ -3,6 +3,41 @@
 Ghi lại mọi thứ đã sửa liên quan đến map, model và nước, để khi quay lại biết bản mới khác bản cũ ở đâu và cách đưa về như cũ.
 Chưa commit tại thời điểm viết.
 
+## Nhà ghép từ model tầng, tường biển ăn được (2026-10-30)
+
+- Model mới:
+  - `Buildings/apartment_floor` và `Buildings/office_floor`: mỗi model là một tầng 7×7×2,5 m.
+  - `Props/seawall`: một đoạn tường dài 2 m.
+  - Họa sĩ để nhầm vào `Optimized`, đã chuyển về đúng thư mục. Ba bản FBX nhiều material để lẫn ở đó được cất vào `Temp/kit_loose`.
+- `ModelSwap`:
+  - `Theme.Stacks` thay apartment và office bằng một chồng tầng.
+  - Số tầng tính từ chiều cao nhà gốc, từ 2 đến 8 tầng.
+  - Mỗi tầng xoay ngẫu nhiên một góc 90°.
+  - Nhà được đặt tên `Neon_apartment_floor` hoặc `Neon_office_floor`, các tầng con tên `Floor0..N`.
+- `BuildingSlicer`:
+  - Nhà dạng chồng tầng được tách thành từng tầng, không cắt mesh nữa.
+  - Mỗi tầng là một vật ăn được, giữ cơ chế cũ: ăn tầng dưới thì cả chồng sụp.
+  - Nhà không phải dạng chồng tầng vẫn cắt như trước.
+- `WaterShore`:
+  - Dọc mọi đoạn bờ thẳng dài từ 1,5 m trở lên, dựng các đoạn tường biển trên gờ kè, mỗi đoạn là một vật ăn được.
+  - Đoạn tường được kéo giãn nhẹ để nối khít nhau. Ở góc bờ, trụ đầu tường của hai cạnh gặp nhau.
+  - Ăn tường xong hố vẫn ra biển như cũ.
+  - Mesh và material lấy từ `GameArt.SeaWallMesh` và `GameArt.SeaWallMaterial`. Hai trường này được gán ở bước chuẩn bị Neon (menu Assign Neon Sea Wall).
+- `NeonOptimizeMeshes`:
+  - Có giới hạn tam giác riêng cho từng model và menu "Optimize New Neon Meshes" chỉ tối ưu model mới.
+  - Kết quả chưa đạt mục tiêu: apartment_floor còn khoảng 4.100 tam giác, office_floor khoảng 2.400, seawall khoảng 2.200.
+- Kết quả:
+  - Level 1: 78 nhà thành 519 tầng, 548 đoạn tường biển, 60 FPS trong editor.
+  - Đã build lại cả 53 level.
+- Cách bỏ: xóa `Stacks` trong theme Neon, để `GameArt.SeaWallMesh` trống, rồi build lại các level Neon.
+
+## Chỉ chia tầng cho apartment và office (2026-10-29)
+
+- `Edible.IsBuilding` dựa vào tên model Neon (`Neon_apartment`, `Neon_office`, `Neon_house`, `Neon_cafe`, `Neon_shop`, `Neon_gas_station`), không dựa vào tên nhóm cha nữa. Trước đây cây và ghế nằm trong nhóm `Buildings` của map cũng bị coi là nhà và bị chia tầng.
+- `BuildingSlicer` chỉ chia tầng cho apartment và office. House, cafe, shop, gas station bị ăn nguyên căn.
+- Level 1: số nhà bị chia tầng giảm từ 165 xuống 82.
+- Bước tiếp theo: thay phần tự cắt tầng bằng bộ model tầng rời (tầng trệt, tầng giữa, mái) do họa sĩ làm. Tường biển sẽ là các mảng nối nhau, hố ăn được và ăn xong vẫn ra biển như cũ.
+
 ## Bố cục map gọn lại: đèn, cây, cây xăng, khu nhà, tầng nhà (2026-10-29)
 
 - `ModelSwap` (Neon):

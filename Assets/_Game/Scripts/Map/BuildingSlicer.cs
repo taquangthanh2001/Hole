@@ -8,7 +8,8 @@ namespace HoleGame
     /// each floor +1. The Neon buildings are single meshes, so at map load every tall building is cut into floor
     /// slices (triangles clipped at each floor plane, open cuts closed with a roof-coloured cap) and replaced by one
     /// edible per floor, grouped so the whole stack collapses once the bottom goes. Slices are cached per mesh and
-    /// floor count, so all copies of a model share them.
+    /// floor count, so all copies of a model share them. Buildings made of stacked floor modules (ModelSwap Stacks:
+    /// Neon_apartment_floor / Neon_office_floor with Floor0..N children) are split per module instead, no cutting.
     /// </summary>
     public static class BuildingSlicer
     {
@@ -22,9 +23,22 @@ namespace HoleGame
         public static int FloorsFor(Edible e)
         {
             if (!e.IsBuilding || e.GetComponentInChildren<SkinnedMeshRenderer>()) return 0;
+            var stack = StackOf(e.transform);
+            if (stack) return stack.childCount >= 2 ? stack.childCount : 0;
+            // One-storey models (house, cafe, shop, gas station) are eaten whole; only the tall ones have floors.
+            var model = e.NeonModel;
+            if (model != null && model != "Neon_apartment" && model != "Neon_office") return 0;
             float h = e.WorldBounds().size.y;
             int n = Mathf.Min(MaxFloors, Mathf.RoundToInt(h / FloorHeight));
             return n >= 2 ? n : 0;
+        }
+
+        /// <summary>The floor module stack under a building (its Floor0..N children, bottom first), if it is one.</summary>
+        static Transform StackOf(Transform building)
+        {
+            foreach (Transform c in building)
+                if (c.name.StartsWith("Neon_") && c.name.EndsWith("_floor")) return c;
+            return null;
         }
 
         /// <summary>
@@ -35,7 +49,9 @@ namespace HoleGame
         {
             var filters = building.GetComponentsInChildren<MeshFilter>(true);
             if (filters.Length == 0) return null;
-            foreach (var f in filters) if (!f.sharedMesh || !f.sharedMesh.isReadable) return null;
+            bool stacked = StackOf(building.transform);
+            if (!stacked)
+                foreach (var f in filters) if (!f.sharedMesh || !f.sharedMesh.isReadable) return null;
 
             var result = new List<Edible>(floors);
             var group = new EdibleGroup();
@@ -43,18 +59,37 @@ namespace HoleGame
             {
                 var copy = Object.Instantiate(building.gameObject, building.transform.parent);
                 copy.name = building.name + "_F" + k;
-                var copyFilters = copy.GetComponentsInChildren<MeshFilter>(true);
+                var kept = new List<MeshFilter>();
+                if (stacked)
+                {
+                    // Keep module k, drop the others (deactivated now, Destroy is deferred).
+                    var stack = StackOf(copy.transform);
+                    for (int j = stack.childCount - 1; j >= 0; j--)
+                    {
+                        var floor = stack.GetChild(j).gameObject;
+                        if (j == k) { kept.AddRange(floor.GetComponentsInChildren<MeshFilter>(true)); continue; }
+                        floor.SetActive(false);
+                        Object.Destroy(floor);
+                    }
+                }
+                else
+                {
+                    var copyFilters = copy.GetComponentsInChildren<MeshFilter>(true);
+                    for (int i = 0; i < copyFilters.Length; i++)
+                    {
+                        var slices = SlicesFor(filters[i].sharedMesh, floors);
+                        copyFilters[i].sharedMesh = slices[k];
+                        if (slices[k].vertexCount > 0) kept.Add(copyFilters[i]);
+                    }
+                }
                 Bounds local = default;
                 bool any = false;
-                for (int i = 0; i < copyFilters.Length; i++)
+                foreach (var mf in kept)
                 {
-                    var src = filters[i];
-                    var slices = SlicesFor(src.sharedMesh, floors);
-                    copyFilters[i].sharedMesh = slices[k];
-                    if (slices[k].vertexCount == 0) continue;
-                    // Slice bounds in the copy's root space, for its collider.
-                    var m = copy.transform.worldToLocalMatrix * copyFilters[i].transform.localToWorldMatrix;
-                    var mb = slices[k].bounds;
+                    if (!mf.sharedMesh) continue;
+                    // Floor bounds in the copy's root space, for its collider.
+                    var m = copy.transform.worldToLocalMatrix * mf.transform.localToWorldMatrix;
+                    var mb = mf.sharedMesh.bounds;
                     for (int c = 0; c < 8; c++)
                     {
                         var p = m.MultiplyPoint3x4(mb.center + Vector3.Scale(mb.extents, new Vector3((c & 1) == 0 ? -1 : 1, (c & 2) == 0 ? -1 : 1, (c & 4) == 0 ? -1 : 1)));

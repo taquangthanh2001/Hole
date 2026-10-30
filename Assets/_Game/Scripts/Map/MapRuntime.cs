@@ -684,6 +684,19 @@ namespace HoleGame
             return free;
         }
 
+        /// <summary>Makes a scene object built at runtime (sea wall) edible: kinematic body, Edible, registered.</summary>
+        public Edible AddEdible(GameObject go)
+        {
+            var rb = go.AddComponent<Rigidbody>();
+            rb.isKinematic = true;
+            var e = go.AddComponent<Edible>();
+            e.Init(rb);
+            Edibles.Add(e);
+            ByBody[rb] = e;
+            TotalPoints += e.Points; TotalScore += e.Score;
+            return e;
+        }
+
         /// <summary>Copies an edible standing on the ground to pos (yaw in 90° steps) and registers it.</summary>
         Edible Place(Edible template, Vector3 pos, float yaw, Transform parent, string suffix)
         {

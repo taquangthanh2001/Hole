@@ -22,8 +22,20 @@ namespace HoleGame.EditorTools
             { "Buildings", 2000 }, { "Vehicles", 1200 }, { "Props", 500 }, { "Nature", 600 }, { "Characters", 900 },
         };
 
+        /// <summary>Per-model targets: floor modules are stacked up to 8 high and the sea wall repeats every 2 m of coast.</summary>
+        static readonly Dictionary<string, int> ModelTargets = new Dictionary<string, int>
+        {
+            { "apartment_floor", 700 }, { "office_floor", 700 }, { "seawall", 160 },
+        };
+
         [MenuItem("Tools/Hole Game/Model Test/Optimize Neon Meshes")]
-        public static void Build()
+        public static void Build() => Build(false);
+
+        /// <summary>Only the models that have no low-poly copy yet (new models added to the pack).</summary>
+        [MenuItem("Tools/Hole Game/Model Test/Optimize New Neon Meshes")]
+        public static void BuildMissing() => Build(true);
+
+        static void Build(bool onlyMissing)
         {
             if (!AssetDatabase.IsValidFolder(OutDir)) AssetDatabase.CreateFolder(NeonImportSettings.Root, "Optimized");
             var report = new List<string>();
@@ -31,6 +43,7 @@ namespace HoleGame.EditorTools
             {
                 string group = path.Substring(NeonImportSettings.Root.Length + 1).Split('/')[0];
                 if (!Targets.TryGetValue(group, out int target)) continue;
+                if (ModelTargets.TryGetValue(Path.GetFileNameWithoutExtension(path), out int own)) target = own;
                 var meshes = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Mesh>().ToList();
                 for (int i = 0; i < meshes.Count; i++)
                 {
@@ -38,29 +51,10 @@ namespace HoleGame.EditorTools
                     int tris = Triangles(src);
                     string name = Path.GetFileNameWithoutExtension(path) + (meshes.Count > 1 ? "_" + i : "");
                     string outPath = $"{OutDir}/{name}.asset";
+                    if (onlyMissing && AssetDatabase.LoadAssetAtPath<Mesh>(outPath)) continue;
                     Mesh result;
                     if (tris <= target) result = Object.Instantiate(src);
-                    else
-                    {
-                        var simplifier = new MeshSimplifier
-                        {
-                            SimplificationOptions = new SimplificationOptions
-                            {
-                                PreserveBorderEdges = false,
-                                PreserveUVSeamEdges = false,  // AI-made UVs are cut into hundreds of islands: keeping every seam blocks most of the reduction
-                                PreserveUVFoldoverEdges = false,
-                                PreserveSurfaceCurvature = false,
-                                EnableSmartLink = true,
-                                VertexLinkDistance = double.Epsilon,
-                                MaxIterationCount = 100,
-                                Agressiveness = 7.0,
-                                UVComponentCount = 2,
-                            },
-                        };
-                        simplifier.Initialize(src);
-                        simplifier.SimplifyMesh(Mathf.Clamp01(target / (float)tris));
-                        result = simplifier.ToMesh();
-                    }
+                    else result = Simplify(src, tris, target);
                     result.name = name;
                     result.RecalculateBounds();
                     var existing = AssetDatabase.LoadAssetAtPath<Mesh>(outPath);
@@ -73,6 +67,28 @@ namespace HoleGame.EditorTools
             AssetDatabase.SaveAssets();
             Debug.Log("[Neon] optimized meshes\n" + string.Join("\n", report));
             File.WriteAllText("Temp/neon_optimize.txt", string.Join("\n", report));
+        }
+
+        static Mesh Simplify(Mesh src, int tris, int target)
+        {
+            var simplifier = new MeshSimplifier
+            {
+                SimplificationOptions = new SimplificationOptions
+                {
+                    PreserveBorderEdges = false,
+                    PreserveUVSeamEdges = false,  // AI-made UVs are cut into hundreds of islands: keeping every seam blocks most of the reduction
+                    PreserveUVFoldoverEdges = false,
+                    PreserveSurfaceCurvature = false,
+                    EnableSmartLink = true,
+                    VertexLinkDistance = double.Epsilon,
+                    MaxIterationCount = 100,
+                    Agressiveness = 7.0,
+                    UVComponentCount = 2,
+                },
+            };
+            simplifier.Initialize(src);
+            simplifier.SimplifyMesh(Mathf.Clamp01(target / (float)tris));
+            return simplifier.ToMesh();
         }
 
         /// <summary>The low-poly copy of a pack mesh, if one was built.</summary>

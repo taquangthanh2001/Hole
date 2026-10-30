@@ -71,8 +71,25 @@ namespace HoleGame
             m_boundsValid = true;
         }
 
+        /// <summary>The Neon models that are buildings (a tree or bench filed under the map's "Buildings" section is not).</summary>
+        static readonly string[] s_neonBuildings = { "Neon_apartment", "Neon_office", "Neon_house", "Neon_cafe", "Neon_shop", "Neon_gas_station", "Neon_apartment_floor", "Neon_office_floor" };
+
+        /// <summary>The swapped-in Neon model under this edible, if any (its name says what the object is).</summary>
+        public string NeonModel
+        {
+            get
+            {
+                foreach (Transform c in transform)
+                    if (c.name.StartsWith("Neon_")) return c.name;
+                return null;
+            }
+        }
+
         static bool LooksLikeBuilding(Transform t)
         {
+            var e = t.GetComponent<Edible>();
+            var model = e ? e.NeonModel : null;
+            if (model != null) return System.Array.IndexOf(s_neonBuildings, model) >= 0;
             for (int depth = 0; t && depth < 6; depth++, t = t.parent)
             {
                 var n = t.name.ToLowerInvariant();
