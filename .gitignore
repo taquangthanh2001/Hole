@@ -33,3 +33,13 @@ Thumbs.db
 *.unitypackage
 *.app
 crashlytics-build.properties
+
+# Android native build cache (Gradle/CMake)
+/.utmp/
+
+# Local-only: reference videos/images, ripped original project, generated Addressables link file
+/Assets/Templates/
+/Assets/Templates.meta
+/Assets/HoleIO_Levels_Models~/
+/Assets/AddressableAssetsData/link.xml
+/Assets/AddressableAssetsData/link.xml.meta
