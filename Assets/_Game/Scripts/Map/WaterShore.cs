@@ -154,12 +154,12 @@ namespace HoleGame
 
         // ------------------------------------------------------------------ quay wall
 
-        /// <summary>Top band and body of the quay: Neon plinth lavender with a pale lip.</summary>
-        public static Color QuayLip = new Color(0.96f, 0.93f, 1f), QuayBody = new Color(0.66f, 0.58f, 0.9f);
+        /// <summary>The quay: Neon plinth lavender, one colour from the kerb top down (a pale lip read as a white stripe under the sea wall).</summary>
+        public static Color QuayBody = new Color(0.66f, 0.58f, 0.9f);
         /// <summary>The quay rises a little above the ground (a kerb), so the coast reads as a solid edge even
         /// where the sea is only 0.3 m under the ground.</summary>
-        const float Rise = 0.3f, LipHeight = 0.18f, QuayDepth = 4f;
-        static Material s_lip, s_body;
+        const float Rise = 0.3f, QuayDepth = 4f;
+        static Material s_body;
 
         static bool HasSea(MapRuntime map)
         {
@@ -172,7 +172,7 @@ namespace HoleGame
 
         /// <summary>
         /// One mesh of vertical walls on every land cell side that faces water, merged into runs along each row
-        /// and column. Two submeshes: a pale lip at the top and the body down below the waterline. It sits on the
+        /// and column, from the kerb top down below the waterline. It sits on the
         /// Ground layer so holes cut through it like through the ground.
         /// </summary>
         static void BuildQuay(MapRuntime map)
@@ -181,26 +181,24 @@ namespace HoleGame
             float cell = MapRuntime.LandCellSize;
             var land = map.LandCells;
             bool Land(int x, int z) => x >= 0 && z >= 0 && x < lw && z < lh && land[z * lw + x];
-            float top = map.GroundY + Rise, lipBottom = top - LipHeight, bottom = map.GroundY - QuayDepth;
+            float top = map.GroundY + Rise, bottom = map.GroundY - QuayDepth;
             var origin = map.LandMin;
 
             var verts = new List<Vector3>();
             var normals = new List<Vector3>();
-            var lipTris = new List<int>();
-            var bodyTris = new List<int>();
+            var tris = new List<int>();
             var runs = new List<(Vector3 P0, Vector3 P1, Vector3 N)>();
             // p0 -> p1 runs left to right as seen from the water (outside), normal points out to the water.
             void Wall(Vector3 p0, Vector3 p1, Vector3 n)
             {
                 runs.Add((p0, p1, n));
-                Band(p0, p1, n, top, lipBottom, lipTris);
-                Band(p0, p1, n, lipBottom, bottom, bodyTris);
+                Band(p0, p1, n, top, bottom);
                 // Kerb top and its land-side face, half a metre wide.
                 var inward = -n * 0.5f;
-                Cap(p0, p1, inward, top, lipTris);
-                Band(p1 + inward, p0 + inward, -n, top, map.GroundY, bodyTris);
+                Cap(p0, p1, inward, top);
+                Band(p1 + inward, p0 + inward, -n, top, map.GroundY);
             }
-            void Cap(Vector3 p0, Vector3 p1, Vector3 inward, float y, List<int> tris)
+            void Cap(Vector3 p0, Vector3 p1, Vector3 inward, float y)
             {
                 int i = verts.Count;
                 verts.Add(new Vector3(p0.x, y, p0.z)); verts.Add(new Vector3((p0 + inward).x, y, (p0 + inward).z));
@@ -209,7 +207,7 @@ namespace HoleGame
                 tris.Add(i); tris.Add(i + 1); tris.Add(i + 2);
                 tris.Add(i); tris.Add(i + 2); tris.Add(i + 3);
             }
-            void Band(Vector3 p0, Vector3 p1, Vector3 n, float y0, float y1, List<int> tris)
+            void Band(Vector3 p0, Vector3 p1, Vector3 n, float y0, float y1)
             {
                 int i = verts.Count;
                 verts.Add(new Vector3(p0.x, y1, p0.z)); verts.Add(new Vector3(p0.x, y0, p0.z));
@@ -253,9 +251,7 @@ namespace HoleGame
             var mesh = new Mesh { name = "Quay", indexFormat = verts.Count > 65000 ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16 };
             mesh.SetVertices(verts);
             mesh.SetNormals(normals);
-            mesh.subMeshCount = 2;
-            mesh.SetTriangles(lipTris, 0);
-            mesh.SetTriangles(bodyTris, 1);
+            mesh.SetTriangles(tris, 0);
             mesh.RecalculateBounds();
 
             var go = new GameObject("Quay");
@@ -265,13 +261,11 @@ namespace HoleGame
             go.AddComponent<MeshFilter>().sharedMesh = mesh;
             var mr = go.AddComponent<MeshRenderer>();
             var shader = Shader.Find("Hole/Master Shader");
-            if (!s_lip) s_lip = new Material(shader) { name = "QuayLip" };
             if (!s_body) s_body = new Material(shader) { name = "QuayBody" };
-            s_lip.SetColor("_Color", QuayLip);
             s_body.SetColor("_Color", QuayBody);
-            mr.sharedMaterials = new[] { s_lip, s_body };
+            mr.sharedMaterial = s_body;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            Debug.Log($"[WaterShore] quay wall: {verts.Count / 16} segments");
+            Debug.Log($"[WaterShore] quay wall: {verts.Count / 12} segments");
             BuildSeaWall(map, runs, top);
         }
 
@@ -325,7 +319,7 @@ namespace HoleGame
                     var mr = go.AddComponent<MeshRenderer>();
                     mr.sharedMaterial = art.SeaWallMaterial;
                     mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-                    map.AddEdible(go);
+                    map.AddEdible(go).CanBeGolden = false;
                     placed++;
                 }
             }

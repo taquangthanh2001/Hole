@@ -48,7 +48,7 @@ namespace HoleGame
 
             // Golden objects: ~5% of the small props, never building pieces.
             foreach (var e in m_map.Edibles)
-                if (e.Current == Edible.State.Idle && !e.IsBuilding && e.Metric < Edible.SmallScoreMetric && UnityEngine.Random.value < 0.05f)
+                if (e.Current == Edible.State.Idle && !e.IsBuilding && e.CanBeGolden && e.Metric < Edible.SmallScoreMetric && UnityEngine.Random.value < 0.05f)
                 {
                     e.MakeGolden();
                     m_golden.Add(e);

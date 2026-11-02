@@ -18,7 +18,13 @@ namespace HoleGame
         /// <summary>True for building pieces (floors, roofs, towers): they need one hole size more than their footprint.</summary>
         public bool IsBuilding { get; private set; }
         /// <summary>What the hole's capacity is compared with to decide if it can swallow this.</summary>
-        public float SwallowSize => IsBuilding ? Metric + BuildingExtraSize : Metric;
+        public float SwallowSize => IsBuilding ? Metric + BuildingExtraSize : IsTree ? Mathf.Min(Metric, TreeSwallowSize) : Metric;
+
+        /// <summary>True for trees: their wide canopy would otherwise keep them out of reach until size ~9.</summary>
+        public bool IsTree { get; private set; }
+        /// <summary>Largest swallow size a tree counts as: the capacity of a size 4 hole (2 × 1.83 radius × 0.95 = 3.48).</summary>
+        public static float TreeSwallowSize = 3.4f;
+        static readonly string[] s_trees = { "Neon_oak_tree", "Neon_pine_tree" };
 
         /// <summary>Extra capacity a building needs: one hole size step (2 × 0.31 radius / 0.95 capacity factor).</summary>
         public static float BuildingExtraSize = 0.65f;
@@ -65,6 +71,7 @@ namespace HoleGame
             float a = wb.size.x, c2 = wb.size.z;
             Metric = (Mathf.Max(a, c2) + Mathf.Min(a, c2)) * 0.5f;
             IsBuilding = LooksLikeBuilding(transform);
+            IsTree = !IsBuilding && System.Array.IndexOf(s_trees, NeonModel) >= 0;
             Points = Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Metric, 1.6f) * 0.8f));
             Score = Metric < SmallScoreMetric ? 1 : Metric < LargeScoreMetric ? 2 : 3;
             m_cachedBounds = wb;
@@ -100,6 +107,8 @@ namespace HoleGame
 
         /// <summary>Golden bonus item: worth GoldenMultiplier times the score, tinted gold.</summary>
         public bool IsGolden { get; private set; }
+        /// <summary>False for pieces of a run that must stay one colour (sea wall segments).</summary>
+        public bool CanBeGolden { get; set; } = true;
         public const int GoldenMultiplier = 5;
         public static readonly Color GoldColor = new Color(1f, 0.78f, 0.15f);
 
