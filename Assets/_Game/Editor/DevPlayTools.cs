@@ -734,6 +734,60 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_neon_report.txt", string.Join(System.Environment.NewLine, report));
         }
 
+        /// <summary>Every idle edible: model, where it came from (map, extra fill, sea wall) and the ground under it. Temp/dev_census.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Edible Census")]
+        static void DumpCensus()
+        {
+            var map = GameManager.Instance && GameManager.Instance.DebugHoles ? GameManager.Instance.DebugHoles.Map : null;
+            if (map == null) return;
+            var rows = new List<(string Model, string Source, string Ground, Vector3 Pos, Vector3 Size)>();
+            var grounds = Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)
+                .Where(r => r.gameObject.layer == GameLayers.Ground && r.bounds.size.y < 1f && r.bounds.size.x < 120f && r.bounds.size.z < 120f).ToList();
+            foreach (var e in map.Edibles)
+            {
+                if (!e || !e.gameObject.activeInHierarchy || e.Current != Edible.State.Idle) continue;
+                string source = "map";
+                for (var t = e.transform; t; t = t.parent)
+                    if (t.name == "ExtraItems" || t.name == "ExtraBuildings" || t.name == "SeaWall") { source = t.name; break; }
+                string model = e.NeonModel ?? e.name.Split(' ')[0];
+                var b = e.WorldBounds();
+                // Topmost flat ground piece under the centre (road, pavement, grass...).
+                string ground = "-";
+                float top = float.NegativeInfinity;
+                foreach (var r in grounds)
+                {
+                    var gb = r.bounds;
+                    if (gb.max.y <= top || b.center.x < gb.min.x || b.center.x > gb.max.x || b.center.z < gb.min.z || b.center.z > gb.max.z) continue;
+                    top = gb.max.y;
+                    ground = r.name.Split(' ')[0] + "/" + (r.sharedMaterial ? r.sharedMaterial.name.Split(' ')[0] : "-");
+                }
+                rows.Add((model, source, ground, b.center, b.size));
+            }
+            var sb = new StringBuilder();
+            sb.AppendLine("== by model/source");
+            foreach (var g in rows.GroupBy(r => (r.Model, r.Source)).OrderByDescending(g => g.Count()))
+                sb.AppendLine($"{g.Count(),5} {g.Key.Model} [{g.Key.Source}]");
+            sb.AppendLine("== by model/ground");
+            foreach (var g in rows.GroupBy(r => (r.Model, r.Ground)).OrderByDescending(g => g.Count()))
+                sb.AppendLine($"{g.Count(),5} {g.Key.Model} on {g.Key.Ground}");
+            sb.AppendLine("== rows");
+            foreach (var r in rows) sb.AppendLine($"{r.Model}|{r.Source}|{r.Ground}|{r.Pos.x:F1}|{r.Pos.z:F1}|{r.Size.x:F1}|{r.Size.y:F1}|{r.Size.z:F1}");
+            File.WriteAllText("Temp/dev_census.txt", sb.ToString());
+        }
+
+        /// <summary>One capture per line of Temp/dev_views.txt ("px py pz tx ty tz fov name") into Temp/name.png.</summary>
+        [MenuItem("Tools/Hole Dev/Capture Views From File")]
+        static void CaptureViews()
+        {
+            foreach (var line in File.ReadAllLines("Temp/dev_views.txt").Select(l => l.Trim()).Where(l => l.Length > 0))
+            {
+                var parts = line.Split(' ');
+                File.WriteAllText("Temp/dev_view.txt", string.Join(" ", parts.Take(7)));
+                CaptureView();
+                File.Copy("Temp/view.png", $"Temp/{parts[7]}.png", true);
+            }
+        }
+
         /// <summary>Triangles, bounds and materials of the model assets listed (one path per line) in Temp/dev_models.txt.</summary>
         [MenuItem("Tools/Hole Dev/Dump Models From File")]
         static void DumpModelsFromFile()

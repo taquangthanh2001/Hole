@@ -3,6 +3,32 @@
 Ghi lại mọi thứ đã sửa liên quan đến map, model và nước, để khi quay lại biết bản mới khác bản cũ ở đâu và cách đưa về như cũ.
 Chưa commit tại thời điểm viết.
 
+## Dọn item trên map: đồng bộ, hợp lí, không rắc linh tinh (2026-11-02)
+
+- Kiểm tra Level 1 qua 24 góc chụp và bảng thống kê "Dump Edible Census". Bảng này cho biết loại item, nguồn (map gốc hay đồ rắc thêm) và loại nền dưới item.
+- Lỗi tìm thấy:
+  - Khoảng 800 item rắc thêm thành ô lưới trên vỉa hè và giữa đường (thùng rác, ghế, xe).
+  - Trụ cứu hỏa và cọc chắn đứng giữa đường.
+  - Xe đậu trên vỉa hè và bãi cỏ.
+  - Ghế bị tường biển đâm xuyên.
+  - Nhà và chung cư lẫn lộn trong cùng một khu.
+  - Ghế, chậu thu nhỏ xíu do thay cho ghế, bàn nhỏ của map gốc.
+- Sửa ở `MapRuntime`:
+  - Đọc loại nền từ tên tile: đường, vỉa hè, công viên, bãi đỗ, sân thể thao (`KindAt`).
+  - `HideStrayProps` ẩn đồ đường phố nằm trên đường, bãi đỗ hoặc sân thể thao, và xe đậu (không chạy) trên vỉa hè, cỏ hoặc sân.
+  - `FillEmptyGround` chỉ rắc trong công viên, mỗi chỗ một hàng ngắn 2–3 bụi cây, chậu hoa hoặc cây cùng loại. Không rắc thùng rác, ghế, xe hay người nữa.
+  - `FillWithBuildings` chọn mẫu nhà theo căn gần nhất, để nhà thêm vào hợp với khu.
+- Sửa ở `WaterShore`: tường biển không chạy xuyên qua nhà, và ẩn đồ nhỏ nằm ngay trên đường tường.
+- Sửa ở `ModelSwap`:
+  - Mỗi khu 30 m chỉ một loại nhà: nhà thấp, chung cư (2 phần), cửa hàng + cafe, hoặc văn phòng.
+  - Bỏ đồ trang trí bị thu nhỏ dưới 0,55 lần (`MinPropScale`).
+  - Khoảng cách tối thiểu: thùng rác 8 m, trụ cứu hỏa 15 m, cọc chắn 12 m.
+- Kết quả Level 1:
+  - Ẩn 29 đồ đặt sai chỗ, công viên có 52 cây, bụi, chậu hoa rắc thêm.
+  - Item thường (không tính tầng nhà) giảm từ khoảng 1.700 xuống khoảng 550.
+  - 60 FPS.
+- Đã build lại cả 53 level. Level 7, 20, 43 chạy khoảng 60 FPS, không lỗi.
+
 ## Nhà ghép từ model tầng, tường biển ăn được (2026-10-30)
 
 - Model mới:

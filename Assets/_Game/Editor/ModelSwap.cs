@@ -76,6 +76,8 @@ namespace HoleGame.EditorTools
             public string[] RemoveKeys = new string[0];
             /// <summary>Copies of a model closer than this to a kept one are deleted after the swap.</summary>
             public Dictionary<string, float> Spacing = new Dictionary<string, float>();
+            /// <summary>Props that would be scaled below this to fit their original are deleted instead (0 = keep all).</summary>
+            public float MinPropScale;
             /// <summary>Tall models built from one floor module stacked to the old height (model -> floor module).</summary>
             public Dictionary<string, string> Stacks = new Dictionary<string, string>();
             /// <summary>Anything no rule names is replaced by footprint size: first entry whose MaxSize is above it.</summary>
@@ -129,20 +131,25 @@ namespace HoleGame.EditorTools
 
         static readonly string[] NeonBuildings =
             { "Buildings/apartment/apartment", "Buildings/office/office", "Buildings/house/house", "Buildings/cafe/cafe", "Buildings/shop/shop" };
-        /// <summary>Residential, shops, downtown: a block of row houses instead of a gas station between two apartments.</summary>
+        /// <summary>
+        /// One kind of building per block (BlockSize): low houses, apartment towers, a high street of shops and
+        /// cafes, or offices. Towers are the commonest, as in the original city maps.
+        /// </summary>
         static readonly string[][] NeonBlocks =
         {
-            new[] { "Buildings/house/house", "Buildings/apartment/apartment" },
+            new[] { "Buildings/house/house" },
+            new[] { "Buildings/apartment/apartment" },
+            new[] { "Buildings/apartment/apartment" },
             new[] { "Buildings/shop/shop", "Buildings/cafe/cafe" },
-            new[] { "Buildings/office/office", "Buildings/apartment/apartment" },
+            new[] { "Buildings/office/office" },
         };
         /// <summary>Minimum distance between two copies of a prop: the ripped maps line every kerb with posts and lamps.</summary>
         static readonly Dictionary<string, float> NeonSpacing = new Dictionary<string, float>
         {
             { "Props/street_lamp/street_lamp", 10f },
-            { "Props/hydrant/hydrant", 6f },
-            { "Props/cone_barrier/cone_barrier", 5f },
-            { "Props/trash_can/trash_can", 4f },
+            { "Props/hydrant/hydrant", 15f },
+            { "Props/cone_barrier/cone_barrier", 12f },
+            { "Props/trash_can/trash_can", 8f },
             { "Nature/flower_planter/flower_planter", 6f },
             { "Nature/bush/bush", 3f },
             { "Nature/oak_tree/oak_tree", 4f },
@@ -165,6 +172,7 @@ namespace HoleGame.EditorTools
             // Coins and gems of the original (lines of them across the roads) would come back as rows of hydrants and cones.
             RemoveKeys = new[] { "boundarie", "boundary", "coin", "gem" },
             Spacing = NeonSpacing,
+            MinPropScale = 0.55f,
             Stacks = new Dictionary<string, string>
             {
                 { "Buildings/apartment/apartment", "Buildings/apartment_floor/apartment_floor" },
@@ -525,10 +533,22 @@ namespace HoleGame.EditorTools
 
         static readonly List<(Transform T, string Model)> s_placed = new List<(Transform, string)>();
 
-        /// <summary>Deletes props standing closer than the theme's spacing to a kept copy of the same model (kerbs of lamps and posts).</summary>
+        /// <summary>
+        /// Deletes props standing closer than the theme's spacing to a kept copy of the same model (kerbs of lamps and
+        /// posts), and props shrunk below MinPropScale to fit a tiny original (a chair as a doll-size bench).
+        /// </summary>
         static int Thin(Theme theme)
         {
             int thinned = 0;
+            if (theme.MinPropScale > 0f)
+                foreach (var p in s_placed.ToList())
+                {
+                    if (!p.T || !(p.Model.StartsWith("Props/") || p.Model.StartsWith("Nature/"))) continue;
+                    var model = p.T.Find(theme.Name + "_" + Path.GetFileName(p.Model));
+                    if (!model || model.localScale.x >= theme.MinPropScale) continue;
+                    Object.DestroyImmediate(p.T.gameObject);
+                    thinned++;
+                }
             foreach (var group in s_placed.Where(p => p.T && theme.Spacing.ContainsKey(p.Model)).GroupBy(p => p.Model))
             {
                 float min = theme.Spacing[group.Key];

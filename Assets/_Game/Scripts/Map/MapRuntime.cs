@@ -216,6 +216,9 @@ namespace HoleGame
             // hide it, it was never meant to be reachable.
             HideOffGroundEdibles();
 
+            // 4d) Props the swap left standing where nothing like them belongs: hydrants in the road, vans on the pavement.
+            HideStrayProps();
+
             // 5) Play area: ground collider footprint, a bit inset.
             var pb = area ?? gb;
             if (area.HasValue)
@@ -754,12 +757,13 @@ namespace HoleGame
             int placed = 0;
             for (int tries = 0; budget > 0f && tries < 3000; tries++)
             {
-                var template = templates[Random.Range(0, templates.Count)];
+                var pos = RandomPointInBounds();
+                // The nearest building's kind, so the new row matches its block (no house among the offices).
+                var template = templates.OrderBy(e => (e.transform.position - pos).sqrMagnitude).First();
                 var tb = template.WorldBounds();
                 float yaw = Random.Range(0, 4) * 90f;
                 bool swap = Mathf.RoundToInt(yaw / 90f) % 2 == 1;
                 var size = swap ? new Vector3(tb.size.z, tb.size.y, tb.size.x) : tb.size;
-                var pos = RandomPointInBounds();
                 // A short street of the same building side by side (longest row that fits), not scattered singles.
                 bool alongX = Random.value < 0.5f;
                 var step = alongX ? new Vector3(size.x + RowGap, 0f, 0f) : new Vector3(0f, 0f, size.z + RowGap);
@@ -818,44 +822,52 @@ namespace HoleGame
         void FillEmptyGround()
         {
             if (!m_hasGrid || ExtraItemDensity <= 0f || IsCustomLevel) return;
-            // Templates: loose things standing on the ground that a small/medium hole can eat.
-            // Lamps, posts, trees and signs stand where the map put them: a grid of them in a lawn reads as clutter.
+            // Extra food only where a park would have it: lawns get short rows of bushes, planters and trees.
+            // Roads, pavements, parking lots and courts keep what the map put there (grids of bins and benches
+            // scattered over the pavement read as litter, cars on a lawn as a mistake).
             var templates = Edibles.Where(e => e.gameObject.activeInHierarchy && e.Group == null && !e.GetComponent<PathMover>()
                                                && e.Metric > 0.3f && e.Metric < 4.5f
-                                               && !HasPart(e, "lamp", "light", "pole", "hydrant", "tree", "palm", "sign", "cone", "coin", "gem"))
-                .Where(e => { var b = e.WorldBounds(); return b.min.y < GroundY + 0.3f && b.size.y < 4.5f; })
+                                               && HasPart(e, "neon_bush", "neon_flower_planter", "neon_oak_tree", "neon_pine_tree"))
+                .Where(e => { var b = e.WorldBounds(); return b.min.y < GroundY + 0.3f && b.size.y < 6f; })
+                .GroupBy(e => e.NeonModel).Select(g => g.First())
                 .ToList();
-            if (templates.Count == 0) return;
+            if (templates.Count == 0) { Debug.Log("[MapRuntime] park extras: no park templates"); return; }
 
             var occupied = Occupancy();
             void Mark(Bounds b, float pad) => this.Mark(occupied, b, pad);
             bool Free(Bounds b) => this.Free(occupied, b);
 
-            int freeCells = FreeCells(occupied);
-            int clusters = Mathf.RoundToInt(freeCells * CellSize * CellSize * ExtraItemDensity);
+            KindAt(Vector3.zero);   // builds the tile list
+            var parks = m_groundKinds.Where(g => g.Kind == GroundKind.Park).Select(g => g.B).ToList();
+            float parkArea = parks.Sum(b => b.size.x * b.size.z);
+            if (parks.Count == 0) return;
+            int clusters = Mathf.RoundToInt(parkArea * ExtraItemDensity);
             var parent = new GameObject("ExtraItems").transform;
             parent.SetParent(Arena, false);
-            for (int c = 0, tries = 0; c < clusters && tries < clusters * 6; tries++)
+            for (int c = 0, tries = 0; c < clusters && tries < clusters * 20; tries++)
             {
+                // A random spot on a lawn (tiles picked by area).
+                float pick = Random.value * parkArea;
+                var tile = parks[parks.Count - 1];
+                foreach (var b in parks) { pick -= b.size.x * b.size.z; if (pick <= 0f) { tile = b; break; } }
+                var center = new Vector3(Random.Range(tile.min.x, tile.max.x), GroundY, Random.Range(tile.min.z, tile.max.z));
+                if (KindAt(center) != GroundKind.Park) continue;
                 var template = templates[Random.Range(0, templates.Count)];
                 var tb = template.WorldBounds();
-                var center = RandomPointInBounds();
                 float yaw = Random.Range(0, 4) * 90f;
                 var rot = Quaternion.Euler(0, yaw, 0) * template.transform.rotation;
-                // Footprint after the yaw step (90° steps keep the AABB exact enough).
                 bool swap = Mathf.RoundToInt(yaw / 90f) % 2 == 1;
                 var size = swap ? new Vector3(tb.size.z, tb.size.y, tb.size.x) : tb.size;
-                float stepX = size.x + 0.5f, stepZ = size.z + 0.5f;
-                int count = Random.Range(4, 10), cols = Mathf.Min(count, Random.Range(2, 5));
-                int placed = 0;
+                // A short row of the same thing, like a planted hedge.
+                bool alongX = Random.value < 0.5f;
+                var step = alongX ? new Vector3(size.x + 1f, 0f, 0f) : new Vector3(0f, 0f, size.z + 1f);
+                int count = Random.Range(2, 4), placed = 0;
                 for (int k = 0; k < count; k++)
                 {
-                    var pos = center + new Vector3((k % cols - (cols - 1) * 0.5f) * stepX, 0, (k / cols) * stepZ);
+                    var pos = center + step * k;
                     var footprint = new Bounds(new Vector3(pos.x, GroundY + size.y * 0.5f, pos.z), size);
-                    if (!Free(footprint)) continue;
-                    // Keep the template's pivot-to-bottom offset so it stands on the ground.
-                    var pivotOffset = template.transform.position - new Vector3(tb.center.x, tb.min.y, tb.center.z);
-                    pivotOffset = Quaternion.Euler(0, yaw, 0) * pivotOffset;
+                    if (KindAt(pos) != GroundKind.Park || !Free(footprint)) break;
+                    var pivotOffset = Quaternion.Euler(0, yaw, 0) * (template.transform.position - new Vector3(tb.center.x, tb.min.y, tb.center.z));
                     var go = Object.Instantiate(template.gameObject, new Vector3(pos.x, GroundY, pos.z) + pivotOffset, rot, parent);
                     go.name = template.name + "_Extra";
                     go.SetActive(true);
@@ -865,12 +877,93 @@ namespace HoleGame
                     Edibles.Add(e);
                     ByBody[rb] = e;
                     TotalPoints += e.Points; TotalScore += e.Score;
-                    Mark(e.WorldBounds(), 0.3f);
+                    Mark(e.WorldBounds(), 0.5f);
                     placed++;
                 }
                 if (placed > 0) { c++; m_extra += placed; }
             }
-            if (m_extra > 0) Debug.Log($"[MapRuntime] added {m_extra} extra items in {clusters} clusters");
+            Debug.Log($"[MapRuntime] park extras: {m_extra} items in {clusters} clusters ({templates.Count} kinds, {parkArea:F0} m² of park)");
+        }
+
+        // ------------------------------------------------------------------ ground kinds
+
+        public enum GroundKind { None, Road, Pavement, Park, Parking, Court }
+
+        List<(Bounds B, GroundKind Kind)> m_groundKinds;
+
+        /// <summary>Kind of a ground tile from its name (the city maps are painted from named tiles: Straight, Crosswalk, Sidewalk, Park...).</summary>
+        static GroundKind KindOf(string name)
+        {
+            var n = name.ToLowerInvariant();
+            if (n.Contains("parking")) return GroundKind.Parking;
+            if (n.Contains("tennis") || n.Contains("basket") || n.Contains("court") || n.Contains("football") || n.Contains("soccer")) return GroundKind.Court;
+            if (n.Contains("park") || n.Contains("grass") || n.Contains("lawn")) return GroundKind.Park;
+            if (n.Contains("straight") || n.Contains("crosswalk") || n.Contains("road") || n.Contains("intersection") || n.Contains("curve")
+                || n.Contains("turn") || n.Contains("junction") || n.Contains("roundabout") || n.Contains("street")) return GroundKind.Road;
+            if (n.Contains("sidewalk") || n.Contains("pavement") || n.Contains("blank") || n.Contains("plaza")) return GroundKind.Pavement;
+            return GroundKind.None;
+        }
+
+        /// <summary>The kind of the topmost flat ground tile under p (None where the map has no named tiles).</summary>
+        public GroundKind KindAt(Vector3 p)
+        {
+            if (m_groundKinds == null)
+            {
+                m_groundKinds = new List<(Bounds, GroundKind)>();
+                foreach (Transform section in Arena)
+                    foreach (var r in section.GetComponentsInChildren<MeshRenderer>(true))
+                    {
+                        if (r.gameObject.layer != GameLayers.Ground || !r.gameObject.activeInHierarchy) continue;
+                        var b = r.bounds;
+                        if (b.size.y > 1f || b.size.x > 120f || b.size.z > 120f) continue;
+                        var kind = KindOf(r.name);
+                        if (kind != GroundKind.None) m_groundKinds.Add((b, kind));
+                    }
+            }
+            var result = GroundKind.None;
+            float top = float.NegativeInfinity;
+            foreach (var (b, kind) in m_groundKinds)
+            {
+                if (b.max.y <= top || p.x < b.min.x || p.x > b.max.x || p.z < b.min.z || p.z > b.max.z) continue;
+                top = b.max.y;
+                result = kind;
+            }
+            return result;
+        }
+
+        static readonly string[] s_vehicleModels = { "Neon_sedan", "Neon_taxi", "Neon_van", "Neon_police", "Neon_bus", "Neon_fire_truck" };
+        static readonly string[] s_peopleModels = { "Neon_boy", "Neon_police_officer" };
+
+        /// <summary>
+        /// Swapped props that ended up somewhere they make no sense: street furniture standing in the road or on a
+        /// sports court, parked cars on the pavement or a lawn. Moving traffic and people are left alone.
+        /// </summary>
+        void HideStrayProps()
+        {
+            int hidden = 0;
+            foreach (var e in Edibles.ToList())
+            {
+                var model = e.NeonModel;
+                if (model == null || e.IsBuilding || e.GetComponent<PathMover>() || System.Array.IndexOf(s_peopleModels, model) >= 0) continue;
+                var kind = KindAt(e.WorldBounds().center);
+                bool vehicle = System.Array.IndexOf(s_vehicleModels, model) >= 0;
+                bool stray = vehicle ? kind == GroundKind.Pavement || kind == GroundKind.Park || kind == GroundKind.Court
+                                     : kind == GroundKind.Road || kind == GroundKind.Court || kind == GroundKind.Parking;
+                if (!stray) continue;
+                Hide(e);
+                hidden++;
+            }
+            if (hidden > 0) Debug.Log($"[MapRuntime] hid {hidden} props standing where they do not belong");
+        }
+
+        /// <summary>Takes an idle edible off the map (deactivated, no longer counted).</summary>
+        public void Hide(Edible e)
+        {
+            if (e.Group != null) e.Group.Members.Remove(e);
+            e.gameObject.SetActive(false);
+            Edibles.Remove(e);
+            ByBody.Remove(e.Body);
+            TotalPoints -= e.Points; TotalScore -= e.Score;
         }
 
         public Vector3 RandomPointInBounds()

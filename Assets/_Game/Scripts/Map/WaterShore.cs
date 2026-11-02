@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace HoleGame
@@ -289,7 +290,9 @@ namespace HoleGame
             float length = mb.size.x, inset = mb.size.z * 0.5f;
             var root = new GameObject("SeaWall");
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, map.Arena.gameObject.scene);
-            int placed = 0;
+            int placed = 0, cleared = 0;
+            // Idle things standing on the coast line (benches cut through by the railing).
+            var others = map.Edibles.Where(e => e && e.gameObject.activeInHierarchy && e.Current == Edible.State.Idle).Select(e => (E: e, B: e.WorldBounds())).ToList();
             foreach (var (p0, p1, n) in runs)
             {
                 float run = Vector3.Distance(p0, p1);
@@ -302,6 +305,18 @@ namespace HoleGame
                 for (int i = 0; i < count; i++)
                 {
                     var c = p0 + dir * (seg * (i + 0.5f)) - n * inset;
+                    var along = new Vector3(Mathf.Abs(dir.x), 0f, Mathf.Abs(dir.z));
+                    var wall = new Bounds(new Vector3(c.x, y + mb.size.y * 0.5f, c.z), along * seg + (Vector3.one - along) * mb.size.z + Vector3.up * mb.size.y);
+                    // A building on the quay keeps its spot (no railing through its wall); smaller things make way.
+                    bool blocked = false;
+                    foreach (var (e, b) in others)
+                    {
+                        if (!e.gameObject.activeSelf || !b.Intersects(wall)) continue;
+                        if (e.IsBuilding) { blocked = true; break; }
+                    }
+                    if (blocked) continue;
+                    foreach (var (e, b) in others)
+                        if (e.gameObject.activeSelf && !e.IsBuilding && b.Intersects(wall)) { map.Hide(e); cleared++; }
                     var go = new GameObject("SeaWall_" + placed);
                     go.transform.SetParent(root.transform, false);
                     go.transform.SetPositionAndRotation(new Vector3(c.x, y - mb.min.y, c.z), rot);
@@ -314,7 +329,7 @@ namespace HoleGame
                     placed++;
                 }
             }
-            Debug.Log($"[WaterShore] sea wall: {placed} segments");
+            Debug.Log($"[WaterShore] sea wall: {placed} segments, cleared {cleared} things standing in its way");
         }
 
         public static void Clear()
