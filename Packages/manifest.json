@@ -1,7 +1,7 @@
 {
   "dependencies": {
-    "com.whinarn.unitymeshsimplifier": "https://github.com/Whinarn/UnityMeshSimplifier.git#v3.1.1",
     "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
+    "com.raccoon.adpack": "https://github.com/raccoon-studio-tripglobal/raccoon-ads-kit.git#beta_test",
     "com.unity.2d.common": "12.0.1",
     "com.unity.addressables": "2.8.0",
     "com.unity.burst": "1.8.27",
@@ -19,6 +19,7 @@
     "com.unity.splines": "2.8.2",
     "com.unity.timeline": "1.8.10",
     "com.unity.ugui": "2.0.0",
+    "com.whinarn.unitymeshsimplifier": "https://github.com/Whinarn/UnityMeshSimplifier.git#v3.1.1",
     "com.unity.modules.ai": "1.0.0",
     "com.unity.modules.androidjni": "1.0.0",
     "com.unity.modules.animation": "1.0.0",
@@ -49,6 +50,29 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0"
-  }
+    "com.unity.modules.xr": "1.0.0",
+    "com.google.firebase.app": "https://github.com/namtuoc91/unity-firebase-upm.git#release/app",
+    "com.google.firebase.analytics": "https://github.com/namtuoc91/unity-firebase-upm.git#release/analytics",
+    "com.google.firebase.remote-config": "https://github.com/namtuoc91/unity-firebase-upm.git#release/remote-config",
+    "com.google.firebase.crashlytics": "https://github.com/namtuoc91/unity-firebase-upm.git#release/crashlytics"
+  },
+  "scopedRegistries": [
+    {
+      "name": "package.openupm.com",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.google",
+        "com.google.external-dependency-manager"
+      ]
+    },
+    {
+      "name": "AppLovin MAX Unity",
+      "url": "https://unity.packages.applovin.com/",
+      "scopes": [
+        "com.applovin.mediation.ads",
+        "com.applovin.mediation.adapters",
+        "com.applovin.mediation.dsp"
+      ]
+    }
+  ]
 }

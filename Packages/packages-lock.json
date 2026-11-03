@@ -17,6 +17,56 @@
       },
       "hash": "aa5fc638d623f56178d50329d9ad8c541a57fe66"
     },
+    "com.google.external-dependency-manager": {
+      "version": "1.2.186",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://package.openupm.com"
+    },
+    "com.google.firebase.analytics": {
+      "version": "https://github.com/namtuoc91/unity-firebase-upm.git#release/analytics",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.google.firebase.app": "13.15.0"
+      },
+      "hash": "c328a1834f4d7618fc6d8a80899d8651fb0ea787"
+    },
+    "com.google.firebase.app": {
+      "version": "https://github.com/namtuoc91/unity-firebase-upm.git#release/app",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.google.external-dependency-manager": "1.2.186"
+      },
+      "hash": "a809a1a9858dc726a4dd12f8823df06e260babe2"
+    },
+    "com.google.firebase.crashlytics": {
+      "version": "https://github.com/namtuoc91/unity-firebase-upm.git#release/crashlytics",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.google.firebase.app": "13.15.0"
+      },
+      "hash": "754c9b61e8bb42a8ca6dbe55ec1d8b01c80be2ab"
+    },
+    "com.google.firebase.remote-config": {
+      "version": "https://github.com/namtuoc91/unity-firebase-upm.git#release/remote-config",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.google.firebase.app": "13.15.0"
+      },
+      "hash": "8ff9a2e9f5822153b48ad4b0de9b07058662256f"
+    },
+    "com.raccoon.adpack": {
+      "version": "https://github.com/raccoon-studio-tripglobal/raccoon-ads-kit.git#beta_test",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "680c4402de597793d53a0ea2ac7e1023634cbadd"
+    },
     "com.unity.2d.common": {
       "version": "12.0.1",
       "depth": 0,
