@@ -36,8 +36,6 @@ namespace HoleGame
         public Sprite VibrateOff;
         public Sprite Settings;
         public Sprite Home;
-        public Sprite LoadingBg;     // full-screen art of the Loading scene
-        public Sprite BarBack, BarFill; // 9-slice progress bar (same as the HUD score bar)
         public Sprite ArrowPrev;
         public Sprite ArrowNext;
         [Header("Power-ups")]

@@ -27,7 +27,7 @@ namespace HoleGame
 
         // ---------------------------------------------------------------- setup
 
-        /// <summary>Starts Firebase (Analytics + Crashlytics) and reports a match the player left last time.</summary>
+        /// <summary>Reports a match the player left last time and sends queued events once Firebase is ready (FirebaseService).</summary>
         public static void Init()
         {
             if (s_started) return;
@@ -36,14 +36,9 @@ namespace HoleGame
 #if UNITY_EDITOR
             Debug.Log("[Analytics] Editor: events are logged here, not sent");
 #else
-            Firebase.Extensions.TaskExtension.ContinueWithOnMainThread(Firebase.FirebaseApp.CheckAndFixDependenciesAsync(), task =>
+            FirebaseService.Init();
+            FirebaseService.WhenReady(() =>
             {
-                if (task.Result != Firebase.DependencyStatus.Available)
-                {
-                    Debug.LogError("[Analytics] Firebase unavailable: " + task.Result);
-                    return;
-                }
-                Firebase.Crashlytics.Crashlytics.ReportUncaughtExceptionsAsFatal = true;
                 s_ready = true;
                 foreach (var e in s_queue) FirebaseAnalytics.LogEvent(e.Name, e.Args);
                 s_queue.Clear();

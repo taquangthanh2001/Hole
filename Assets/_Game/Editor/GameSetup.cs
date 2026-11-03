@@ -99,9 +99,6 @@ namespace HoleGame.EditorTools
             art.VibrateOff = GeneratedSprite("btn_vibrate_off");
             art.Settings = GeneratedSprite("btn_settings");
             art.Home = GeneratedSprite("btn_home");
-            art.LoadingBg = GeneratedSprite("loading_bg");
-            art.BarBack = LoadSprite("Assets/Sprite/bar_dark_rounded_back_9s_CoreAndFeel.asset");
-            art.BarFill = LoadSprite("Assets/Sprite/bar_fill_green_9s.asset");
             art.ArrowPrev = GeneratedSprite("btn_prev");
             art.ArrowNext = GeneratedSprite("btn_next");
             art.PowerSpeed = LoadSprite("Assets/Sprite/Icon_PowerUps_Cheats.asset");
@@ -400,10 +397,19 @@ namespace HoleGame.EditorTools
         static Sprite s_rounded, s_circle, s_bg;
 
         [MenuItem("Tools/Hole Game/Build Loading Scene")]
+        /// <summary>
+        /// Creates Loading.unity with its UI as scene objects (edit them in the scene afterwards; running this again
+        /// starts over). The "Loading" object carries LoadingScreen and SdkBootstrap, where SDKs start.
+        /// </summary>
         public static void BuildLoadingScene()
         {
-            SetupGameArt();
+            var bgSprite = GeneratedSprite("loading_bg");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            s_font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset");
+            if (!s_font) s_font = TMP_Settings.defaultFontAsset;
+            var barBack = LoadSprite("Assets/Sprite/bar_dark_rounded_back_9s_CoreAndFeel.asset");
+            var barFill = LoadSprite("Assets/Sprite/bar_fill_green_9s.asset");
+
             var camGo = new GameObject("Main Camera");
             camGo.tag = "MainCamera";
             var cam = camGo.AddComponent<Camera>();
@@ -411,7 +417,75 @@ namespace HoleGame.EditorTools
             cam.backgroundColor = new Color(0.22f, 0.42f, 0.78f);
             cam.cullingMask = 0;
             camGo.AddComponent<UniversalAdditionalCameraData>();
-            new GameObject("Loading").AddComponent<LoadingScreen>();
+
+            var root = new GameObject("Loading");
+            var loading = root.AddComponent<LoadingScreen>();
+            root.AddComponent<SdkBootstrap>();
+
+            var canvasGo = new GameObject("Canvas", typeof(RectTransform));
+            canvasGo.transform.SetParent(root.transform, false);
+            var canvas = canvasGo.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 100;
+            var scaler = canvasGo.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            // Tall phones: fill the height, the background is cropped at the sides.
+            scaler.matchWidthOrHeight = 1f;
+            // Blocks taps on Home underneath while the Game scene loads.
+            canvasGo.AddComponent<GraphicRaycaster>();
+            var group = canvasGo.AddComponent<CanvasGroup>();
+            var cr = (RectTransform)canvasGo.transform;
+
+            var bg = Stretch("Background", cr).gameObject.AddComponent<Image>();
+            bg.sprite = bgSprite;
+            bg.color = bgSprite ? Color.white : cam.backgroundColor;
+            if (bgSprite)
+            {
+                var fitter = bg.gameObject.AddComponent<AspectRatioFitter>();
+                fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fitter.aspectRatio = bgSprite.rect.width / bgSprite.rect.height;
+            }
+
+            var title = Anchored("Title", cr, new Vector2(0.5f, 1f), new Vector2(0, -330), new Vector2(1000, 400));
+            var hole = Text("Hole", title, "HOLE", 190, Color.white, new Vector2(0, 70), new Vector2(1000, 210));
+            var eater = Text("Eater", title, "EATER", 150, new Color(1f, 0.85f, 0.25f), new Vector2(0, -95), new Vector2(1000, 170));
+
+            var bottom = Anchored("Bottom", cr, new Vector2(0.5f, 0f), new Vector2(0, 250), new Vector2(900, 300));
+            var tip = Text("Tip", bottom, "Eat small things first to grow bigger!", 40, Color.white, new Vector2(0, 110), new Vector2(900, 60));
+
+            var barRt = Anchored("ProgressBar", bottom, new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(820, 70));
+            var back = Stretch("Background", barRt).gameObject.AddComponent<Image>();
+            back.sprite = barBack;
+            back.type = Image.Type.Sliced;
+            var fillArea = Stretch("Fill Area", barRt);
+            Fill(fillArea, 8);
+            var fill = Stretch("Fill", fillArea);
+            var fillImg = fill.gameObject.AddComponent<Image>();
+            fillImg.sprite = barFill;
+            fillImg.type = Image.Type.Sliced;
+            var slider = barRt.gameObject.AddComponent<Slider>();
+            slider.fillRect = fill;
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = 0.3f;
+            slider.interactable = false;
+            slider.transition = Selectable.Transition.None;
+            var percent = Text("Percent", barRt, "30%", 38, Color.white, Vector2.zero, new Vector2(820, 60));
+            var label = Text("Label", bottom, "LOADING...", 34, new Color(0.85f, 0.9f, 1f), new Vector2(0, -75), new Vector2(900, 50));
+
+            foreach (var t in new[] { hole, eater, tip, percent, label })
+            {
+                t.fontStyle = FontStyles.Bold;
+                t.outlineWidth = t == hole || t == eater ? 0.3f : 0.25f;
+                t.outlineColor = new Color32(24, 16, 47, 255);
+            }
+
+            SetRef(loading, "m_group", group);
+            SetRef(loading, "m_slider", slider);
+            SetRef(loading, "m_percent", percent);
+            SetRef(loading, "m_tip", tip);
             EditorSceneManager.SaveScene(scene, LoadingScenePath);
             SetupBuildSettings(AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath));
             Debug.Log("[GameSetup] Loading scene ready: " + LoadingScenePath);
