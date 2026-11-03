@@ -19,6 +19,7 @@ namespace HoleGame.EditorTools
     {
         const string Root = "Assets/_Game";
         const string ScenePath = Root + "/Scenes/Game.unity";
+        const string LoadingScenePath = Root + "/Scenes/Loading.unity";
         const string LevelsPath = Root + "/Data/Levels.asset";
         const string PipelinePath = Root + "/Rendering/GamePipeline.asset";
         const string RendererPath = Root + "/Rendering/GameRenderer.asset";
@@ -98,6 +99,9 @@ namespace HoleGame.EditorTools
             art.VibrateOff = GeneratedSprite("btn_vibrate_off");
             art.Settings = GeneratedSprite("btn_settings");
             art.Home = GeneratedSprite("btn_home");
+            art.LoadingBg = GeneratedSprite("loading_bg");
+            art.BarBack = LoadSprite("Assets/Sprite/bar_dark_rounded_back_9s_CoreAndFeel.asset");
+            art.BarFill = LoadSprite("Assets/Sprite/bar_fill_green_9s.asset");
             art.ArrowPrev = GeneratedSprite("btn_prev");
             art.ArrowNext = GeneratedSprite("btn_next");
             art.PowerSpeed = LoadSprite("Assets/Sprite/Icon_PowerUps_Cheats.asset");
@@ -375,7 +379,10 @@ namespace HoleGame.EditorTools
 
         static void SetupBuildSettings(LevelDatabase db)
         {
-            var scenes = new List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(ScenePath, true) };
+            var scenes = new List<EditorBuildSettingsScene>();
+            // The Loading scene opens the build when it exists (Tools/Hole Game/Build Loading Scene).
+            if (System.IO.File.Exists(LoadingScenePath)) scenes.Add(new EditorBuildSettingsScene(LoadingScenePath, true));
+            scenes.Add(new EditorBuildSettingsScene(ScenePath, true));
             foreach (var l in db.Levels)
             {
                 var p = FindScene(l.SceneName);
@@ -391,6 +398,24 @@ namespace HoleGame.EditorTools
 
         static TMP_FontAsset s_font;
         static Sprite s_rounded, s_circle, s_bg;
+
+        [MenuItem("Tools/Hole Game/Build Loading Scene")]
+        public static void BuildLoadingScene()
+        {
+            SetupGameArt();
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            var camGo = new GameObject("Main Camera");
+            camGo.tag = "MainCamera";
+            var cam = camGo.AddComponent<Camera>();
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.22f, 0.42f, 0.78f);
+            cam.cullingMask = 0;
+            camGo.AddComponent<UniversalAdditionalCameraData>();
+            new GameObject("Loading").AddComponent<LoadingScreen>();
+            EditorSceneManager.SaveScene(scene, LoadingScenePath);
+            SetupBuildSettings(AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath));
+            Debug.Log("[GameSetup] Loading scene ready: " + LoadingScenePath);
+        }
 
         [MenuItem("Tools/Hole Game/Rebuild Game Scene")]
         public static void RebuildSceneOnly() => BuildScene(SetupLevels(false));

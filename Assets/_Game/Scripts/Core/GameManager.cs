@@ -573,6 +573,8 @@ namespace HoleGame
         // ---------------------------------------------------------------- debug hooks (used by editor dev tools)
 
         public string DebugState => m_state.ToString();
+        /// <summary>Home is on screen with its map loaded (the Loading scene waits for it).</summary>
+        public bool IsHome => m_state == State.Home;
         public HoleManager DebugHoles => m_holes;
         public int DebugGoal => m_goal;
         public float DebugTimeLeft => m_timeLeft;

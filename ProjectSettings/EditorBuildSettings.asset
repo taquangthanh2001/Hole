@@ -6,167 +6,170 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Game/Scenes/Loading.unity
+    guid: 2ec6f3aab6b88f84f9d5dc5c3c5fba15
+  - enabled: 1
     path: Assets/_Game/Scenes/Game.unity
     guid: c652b26eec9e46e4bbc4b75e37833927
   - enabled: 1
-    path: Assets/Scenes/Maps/S_Diego_City001_Neon.unity
-    guid: 1694dd8672d66d84fabc9905a1ca27d6
-  - enabled: 1
-    path: Assets/Scenes/Maps/S_Adria_Alley3_Neon.unity
-    guid: 6a4c6810b52ab4c41b77ffe034a6d2a7
-  - enabled: 1
-    path: Assets/Scenes/Maps/S_Nacho_Restaurant_Neon.unity
-    guid: efbefac7ae2e04a41ab6a9c7b2d19742
-  - enabled: 1
-    path: Assets/Scenes/Maps/S_Aleksandr_UFO_NEW_Neon.unity
-    guid: b8bdb1c2c1b9d7a44b2719812076b041
-  - enabled: 1
-    path: Assets/Scenes/Maps/S_Adria_Casual_Neon.unity
-    guid: 1f3875e088d907149a0315d57fef4667
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/City_Rebalanced_01_Neon.unity
-    guid: c2eb7b6686e815f458b1793086e47d1b
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/M_DemoDay_Neon.unity
-    guid: aa997794c0e31444e9fd8a4ed5c38d91
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/M_VroomService_Neon.unity
-    guid: 9f1ac1a4dc26565478f2dc7835e6b4d3
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/M_LittleVenice_Neon.unity
-    guid: 8b81e99a35952cc4599a3305f934a5ad
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/M_BeachPlease_Neon.unity
-    guid: a55ac9cf76a181b41a095596dce7e06c
-  - enabled: 1
-    path: Assets/Scenes/Maps/M_Eduardo_Medium01_Neon.unity
-    guid: 573c8e39ed06dcf4faaaffdfd3fef910
-  - enabled: 1
-    path: Assets/Scenes/Maps/M_Aleksandr_City_Neon.unity
-    guid: 6e1b3b0dd6939ca4f9cd220aa85db4c8
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/M_Lawn&Order_Neon.unity
-    guid: 7d80f3a10f8f86546b3ecd8a52ac1721
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/Residental_Area_Neon.unity
-    guid: 366b4f963a9c96142a45bf77c521b6e7
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/S_Sandwiched_Neon.unity
-    guid: 52c96607caa3030479228a0f94fd68b6
-  - enabled: 1
-    path: Assets/Scenes/Maps/M_Diego_City_Neon.unity
-    guid: 88c65c625b220644aa2608c2cbcce060
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/S_PyramidScheme_Neon.unity
-    guid: a13201bb29c9e8d42bcce1e8b7ab8adf
-  - enabled: 1
-    path: Assets/Scenes/Maps/L_Aleksandr_City_Islands_Neon.unity
-    guid: 20bb6f1c9f5bf0b4db0792115624aa34
-  - enabled: 1
-    path: Assets/Scenes/Maps/L_Adria_Kaiju_Neon.unity
-    guid: cfa51435c9e13ac4796f73e4c1598f48
-  - enabled: 1
-    path: Assets/Scenes/Levels/Surge/City_Rebalanced_02_Neon.unity
-    guid: 52c3db2e48906aa478ef6805797f3d29
-  - enabled: 1
-    path: Assets/_Game/Levels/MyLevel_Neon.unity
-    guid: 9c7acc305ed0c0b48898122c6d3156da
+    path: Assets/Scenes/Levels/Surge/City_Rebalanced_00_Neon.unity
+    guid: 4fcc2d395a1ca2948acdf71a5ba56582
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/City_Rebalanced_NoLandmark_Neon.unity
-    guid: c7b80e22206e17e4d94e9adc4db39666
+    guid: 49f4ccd8a7b71824aaabdb638faf2a28
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/S_PyramidScheme_Neon.unity
+    guid: 3211acc287af4ac459bf6f22fdbda76f
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/L_FTUE_02_Neon.unity
-    guid: b34c8d02a68cab447875ef1ca7211f30
+    guid: 99c1f59b5311fd44bb925701a549ef32
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_BeachPlease_Neon.unity
+    guid: 1146a1be22ae2794ebd43906438a4327
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/M_Beach_01_Neon.unity
-    guid: 13064cf29517f4b48919cc1aa9e9c9e5
+    guid: e5bd4be17ff72e642bbbbc1f145560c1
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_TheDamThing_Neon.unity
-    guid: e1eb6d6eb22712b45b1896d9e9f6a22b
+    guid: 6fecb43aaad54a94d96c0da3e4902ec7
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/S_Sandwiched_Neon.unity
+    guid: db41e5eb80f395c4eac9e09ab45f7b9a
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/City_Rebalanced_03_Neon.unity
-    guid: 9ed31bf3bc9ae7343a8d1f90cd25b3a9
+    guid: cc4e53f0628a0f64e885cbfa2d6da18d
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_SurfCompetition_01_Neon.unity
-    guid: 616ddee0d47c3de4299f978f48170e04
+    guid: c7b6ce3d83f60584c80ed4a1a7e1f893
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_Marathon_01_Neon.unity
-    guid: d114d65cb2e2b0940ae43f94b93d0d69
+    guid: b03d500974ac2f34ba32e04b8580e852
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_ProteinBoulevard_Neon.unity
-    guid: 92be2dc816ab4864d87f9cbec3ef1419
+    guid: 75af8762baf819a4ca563116f6a1e4c7
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_KnightRun_Neon.unity
-    guid: f39a33355006f494caf3a54230278818
+    guid: 12f25c8c5123d154da53889496142909
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_Stadium_Neon.unity
-    guid: 53d7ca759af81f44386a6d8d789d45ac
+    guid: c6818185901b3fc4c92740e78890c2f4
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/M_CentralFountain_Neon.unity
-    guid: 7b7f25a5b75b960458431ac23ea801a4
+    guid: 5cbc61329a47b1d44894cd4d6cab08ce
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/M_Target_NamasteForDinner_Neon.unity
-    guid: 220810135cac363478bd3979b7b0af8f
+    guid: bdc32bacd3d2db2439540836b5eb936e
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/City_Rebalanced_04_Neon.unity
-    guid: 7604b16d13598a543a0f6158ec959e2f
+    guid: 741c438cbfd55824ea63bda9b23e8279
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_Park_01_Neon.unity
-    guid: 9ad9020230c98f44b8a07252c577576b
+    guid: f8c00e4ee08a44f4792aba1fa8fe382c
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/M_University_01_Neon.unity
-    guid: 5b3528876884fa049a6c7e376434d837
+    guid: 7c43dceea4c63324bb5675f844f22af7
   - enabled: 1
     path: Assets/Scenes/Levels/Original/L_MowTown_Neon.unity
-    guid: 2915861a704756247beb4b2aadcce196
+    guid: 055480586d6e31142941351d676d1e0d
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_VroomService_Neon.unity
+    guid: 793d1519850038447a31e9a261923d73
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/Residental_Area_Neon.unity
+    guid: e9e1ffcf7401b7947bb5ae075463a64a
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_NextDayDevourly_Neon.unity
-    guid: 6f111801d3258804bb38ffdcbec4b7e7
+    guid: 95afde7ec2795994db7b78e9dd0be759
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/City_Rebalanced_02_Neon.unity
+    guid: 93a9c1c092dbcf841bcc2b33567388e7
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/City_Rebalanced_01_Neon.unity
+    guid: 41d47e5bca1795e4eb4f20697417ab94
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_Wreck&Roll_Neon.unity
-    guid: bf258b0a2e345e14a99a74561d9d86f2
+    guid: b3f067ae8353d414ab9f61799bf9d695
   - enabled: 1
     path: Assets/Scenes/Levels/Original/City_CityDensity_Neon.unity
-    guid: 745d5a6104a65544596df73a2464b478
+    guid: 7d40336a3677cd74e984b759f2ce702c
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_DemoDay_Neon.unity
+    guid: 8240f6d4799808e4abb4c1d339179122
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_LittleVenice_Neon.unity
+    guid: da720c3cfdca2df4b9179e5206c183a3
+  - enabled: 1
+    path: Assets/Scenes/Levels/Surge/M_Lawn&Order_Neon.unity
+    guid: 3212fe584df481d498483a9913fa1b20
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/L_HoleInBigCity_01_Neon.unity
-    guid: 9197866113058fe4f95cbc9b3c3b1d45
+    guid: 584fcd872f58c294dad888d1de26babc
   - enabled: 1
     path: Assets/Scenes/Levels/Surge/M_FTUE_04_Neon.unity
-    guid: cbf2246fcb7b93b4793a5f57519f5c22
+    guid: cc483132482fcbd4b9f015df91bb899e
+  - enabled: 1
+    path: Assets/Scenes/Maps/L_Aleksandr_City_Islands_Neon.unity
+    guid: 8db40e040c5dd2b429f7cf4e56755eb5
+  - enabled: 1
+    path: Assets/Scenes/Maps/L_Adria_Kaiju_Neon.unity
+    guid: 186b940cd777b0a45bf04191ce0dab3c
+  - enabled: 1
+    path: Assets/Scenes/Maps/M_Diego_City_Neon.unity
+    guid: 539fa9be6a80f4e429bfd8d5aabbbba7
+  - enabled: 1
+    path: Assets/Scenes/Maps/M_Aleksandr_City_Neon.unity
+    guid: da1d99158221b7c47a08d0d54dfc6a72
+  - enabled: 1
+    path: Assets/Scenes/Maps/M_Eduardo_Medium01_Neon.unity
+    guid: 331ac505a7f6ba04cbdcc2d3e9b98403
   - enabled: 1
     path: Assets/Scenes/Maps/M_Adria_Invasion_Neon.unity
-    guid: 10587820aa72e7842a47c11bdda42d74
+    guid: 5497d22aad0d9a64aaaf64289285d7be
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_MusicConcert_Neon.unity
-    guid: 07d938246152eee48902acba0b0c815b
+    guid: 584826facf6b72748a6240f24412d3f2
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_NeedForHole_Neon.unity
-    guid: 39a4f18187f435e44ab050f869d7f1de
+    guid: 35078453957d9bd46ba8c9e254243cdd
   - enabled: 1
     path: Assets/Scenes/Levels/Original/M_StoreyTime_Neon.unity
-    guid: 4f05b8752fc720c48b12fec735d74a49
+    guid: 179f9e71cd3a1c548abfadad7b145dd8
   - enabled: 1
     path: Assets/Scenes/Levels/Original/L_SandBoxBlocks_01_Neon.unity
-    guid: 6f09467ebf54d0946ad3f92c84539168
+    guid: ec133c6b0adfe6646aadbaabcad526af
   - enabled: 1
     path: Assets/Scenes/Levels/Original/City_CityExtended_Neon.unity
-    guid: fc64e897284ba834fa9c444ce82bef13
+    guid: 16e2b1bb1c971f445b444cf7ea7730e2
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Adria_Casual_Neon.unity
+    guid: 2d2bf32ab3a8c834b9066bef87d8a52c
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Aleksandr_UFO_NEW_Neon.unity
+    guid: f42368de3bbb066459884d4141636524
   - enabled: 1
     path: Assets/Scenes/Maps/S_Aleksandr_UFO2_Neon.unity
-    guid: 7a8d8b3eda6dd8e468aac0c37e0545bd
+    guid: 64fb10ed85c48c04cb9bef3d8c83f892
   - enabled: 1
     path: Assets/Scenes/Maps/S_FTUE_03_Neon.unity
-    guid: 5f4d79fe5c56b904d96defcbcb8aa708
+    guid: 80aa8302b70395b4abaff4588a90c55e
   - enabled: 1
     path: Assets/Scenes/Levels/Original/S_BeachCleanup_01_Neon.unity
-    guid: 699bebba9258824408b78b629a0d6453
+    guid: 7e7c3123dccb51844a667176ce0e1e8c
   - enabled: 1
     path: Assets/Scenes/Levels/Original/City_CityTrain_Neon.unity
-    guid: da8c91f5d4f68fc429548814c69a6b51
+    guid: ec82cb5e672533c45942e34d8d95d113
   - enabled: 1
-    path: Assets/Scenes/Levels/Surge/City_Rebalanced_00_Neon.unity
-    guid: 30cff741d84c4ec4b81670447ab35604
+    path: Assets/Scenes/Maps/S_Diego_City001_Neon.unity
+    guid: 0f6b3e62f2379a64d807305ffbc7226b
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Adria_Alley3_Neon.unity
+    guid: fc6a49d89289962428012b842fd8237d
+  - enabled: 1
+    path: Assets/Scenes/Maps/S_Nacho_Restaurant_Neon.unity
+    guid: 31c056137a05c4a4cb5343ad7ed59a75
+  - enabled: 1
+    path: Assets/_Game/Levels/MyLevel_Neon.unity
+    guid: 7dc519568fb7f2c4b8f83d5afd30e8bd
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 0bb0021bc40f67a4488b81c6f8a17dc9, type: 2}
   m_UseUCBPForAssetBundles: 0
