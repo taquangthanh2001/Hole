@@ -8,14 +8,15 @@ namespace HoleGame
     /// <summary>
     /// The match in progress, written when the app goes to the background or closes, when the player leaves to Home,
     /// and every few seconds as a safety net. Home then offers CONTINUE and the match picks up where it stopped.
-    /// Items are saved by their index in MapRuntime.Edibles: the map is built with a fixed random seed per level,
-    /// so the list is the same at every load; a save whose map no longer matches (item count) is dropped.
-    /// Moving cars and people restart on their routes, items still falling count as eaten.
+    /// Items are saved by Edible.SaveKey (name + spawn position), not by list index: a few extra props placed by
+    /// physics checks can differ between loads, and the other items must still be found. An item of the save
+    /// missing from the map is skipped. Moving cars and people restart on their routes, items still falling count
+    /// as eaten.
     /// </summary>
     [Serializable]
     public class MatchSave
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
 
         public int Version = CurrentVersion;
         public int Level;
@@ -30,8 +31,8 @@ namespace HoleGame
 
         public HoleSave Player;
         public List<HoleSave> Bots = new List<HoleSave>();
-        public List<int> Eaten = new List<int>();
-        public List<int> Golden = new List<int>();
+        public List<string> Eaten = new List<string>();
+        public List<string> Golden = new List<string>();
         /// <summary>Eat goals in their build order: items counted and the (possibly lowered) target.</summary>
         public List<int> GoalCounts = new List<int>(), GoalTargets = new List<int>();
 

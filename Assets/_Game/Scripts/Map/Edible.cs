@@ -37,6 +37,8 @@ namespace HoleGame
         public Hole Owner { get; private set; }
         public float FallStartTime { get; private set; }
         public EdibleGroup Group { get; set; }
+        /// <summary>Name and spawn position, set when the map is built: finds this item again in a match save.</summary>
+        public string SaveKey { get; set; }
 
         public static event System.Action<Edible> FallingStarted;
 

@@ -85,6 +85,8 @@ namespace HoleGame
         void FixedUpdate()
         {
             if (m_map == null || !Alive) return;
+            // Waiting behind Home (or the match is over): no moving, no eating.
+            if (HoleManager.Active && !HoleManager.Active.Running) return;
 
             var input = Vector2.ClampMagnitude(MoveInput, 1f);
             var cur = m_body.position;

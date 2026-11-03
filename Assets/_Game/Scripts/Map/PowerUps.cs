@@ -38,8 +38,8 @@ namespace HoleGame
             return t switch { PowerType.Speed => art.PowerSpeed, PowerType.Magnet => art.PowerMagnet, PowerType.Grow => art.PowerGrow, _ => art.PowerTime };
         }
 
-        /// <param name="golden">Continued match: the saved golden items (indices in Edibles) instead of a new random pick.</param>
-        public void Begin(HoleManager holes, Camera cam, bool allowTimeBonus, IList<int> golden = null)
+        /// <param name="golden">Continued match: the saved golden items instead of a new random pick.</param>
+        public void Begin(HoleManager holes, Camera cam, bool allowTimeBonus, IList<Edible> golden = null)
         {
             m_holes = holes;
             m_map = holes.Map;
@@ -50,11 +50,11 @@ namespace HoleGame
             // Golden objects: ~5% of the small props, never building pieces.
             if (golden != null)
             {
-                foreach (int i in golden)
-                    if (i >= 0 && i < m_map.Edibles.Count && m_map.Edibles[i])
+                foreach (var e in golden)
+                    if (e)
                     {
-                        m_map.Edibles[i].MakeGolden();
-                        m_golden.Add(m_map.Edibles[i]);
+                        e.MakeGolden();
+                        m_golden.Add(e);
                     }
             }
             else
@@ -146,7 +146,7 @@ namespace HoleGame
                 p.RingSprite.color = rc;
                 p.Root.localScale = Vector3.one * (1f + wave * 0.08f);
 
-                if (player && player.Alive)
+                if (player && player.Alive && m_holes.Running)
                 {
                     var d = player.Position - p.Pos;
                     d.y = 0;

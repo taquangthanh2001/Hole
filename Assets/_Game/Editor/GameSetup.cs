@@ -552,7 +552,6 @@ namespace HoleGame.EditorTools
             var (hudRoot, hud, overlay, joystick) = BuildHUD(cr);
             var home = BuildHome(cr);
             var result = BuildResult(cr);
-            var (loading, loadingText) = BuildLoading(cr);
 
             var audioGo = new GameObject("Audio");
             var audio = audioGo.AddComponent<AudioManager>();
@@ -580,8 +579,6 @@ namespace HoleGame.EditorTools
             SetRef(gm, "m_home", home);
             SetRef(gm, "m_result", result);
             SetRef(gm, "m_hudRoot", hudRoot);
-            SetRef(gm, "m_loading", loading);
-            SetRef(gm, "m_loadingText", loadingText);
             SetRefs(gm, "m_vatMaterials", AssetDatabase.FindAssets("t:Material", new[] { "Assets/Material" })
                 .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<Material>)
                 .Where(m => m && m.IsKeywordEnabled("_MS_USE_VAT")).Cast<Object>().ToArray());
@@ -841,22 +838,6 @@ namespace HoleGame.EditorTools
             SetRef(result, "m_confetti", confetti);
             root.gameObject.SetActive(false);
             return result;
-        }
-
-        static (CanvasGroup, TMP_Text) BuildLoading(RectTransform parent)
-        {
-            var root = Stretch("Loading", parent);
-            var bg = root.gameObject.AddComponent<Image>();
-            bg.color = new Color(0.02f, 0.34f, 0.93f);
-            var group = root.gameObject.AddComponent<CanvasGroup>();
-            group.alpha = 1;
-            ImageRect("Artwork", root, LoadSprite("Assets/Sprite/loading_main_icon.asset") ?? s_circle, Color.white, new Vector2(0, 110), new Vector2(530, 620));
-            var ringBase = ImageRect("SpinnerBase", root, LoadSprite("Assets/Sprite/splash_loading_base.asset") ?? s_circle, Color.white, new Vector2(0, -315), new Vector2(130, 130));
-            ImageRect("Spinner", ringBase, LoadSprite("Assets/Sprite/splash_loading_ring.asset") ?? s_circle, Color.white, Vector2.zero, new Vector2(126, 126));
-            var text = Text("Text", root, "Loading...", 60, Color.white, Vector2.zero, new Vector2(800, 90));
-            Anchor(text.rectTransform, new Vector2(0.5f, 0f), new Vector2(0, 260));
-            text.fontStyle = FontStyles.Bold;
-            return (group, text);
         }
 
         // ------------------------------------------------------------------ UI helpers
