@@ -554,6 +554,8 @@ namespace HoleGame
             m_hint = hint;
             m_preparedResume = resume;
             m_prepared = true;
+            // Done loading: the match waits (behind Home, or for StartMatch right away after a result).
+            m_state = State.Home;
         }
 
         /// <summary>PLAY / CONTINUE: the match behind Home starts where it stands, joystick and HUD on.</summary>
