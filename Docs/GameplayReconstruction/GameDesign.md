@@ -1,6 +1,6 @@
 # Game Design: hố nuốt thành phố (kiểu Hole.io)
 
-Cập nhật 2026-11-02, theo đúng code hiện tại. Lịch sử thay đổi từng bước và cách hoàn tác nằm ở `Docs/README_MapChanges.md`. Tài liệu này chỉ mô tả game đang được thiết kế như thế nào.
+Cập nhật 2026-11-03, theo đúng code hiện tại. Lịch sử thay đổi từng bước và cách hoàn tác nằm ở `Docs/README_MapChanges.md`. Tài liệu này chỉ mô tả game đang được thiết kế như thế nào.
 
 Nguồn tham khảo: video gốc `Assets/-----.mp4` (phân tích ở `VideoAnalysis.md`) và các video demo trong `Assets/Templates/`.
 
@@ -197,6 +197,132 @@ Có 3–8 vật phẩm nổi trên map tùy diện tích. Chạy qua là nhận.
 - Model mới vẫn nặng hơn mục tiêu: một tầng nhà nên khoảng 800 tam giác, một đoạn tường khoảng 300.
 - Đo lại trên máy: build Development, cắm USB, rồi trong Editor chạy menu `Tools/Hole Dev/Connect Profiler To Device`, sau đó `Dump Profiler Frames` (kết quả ở `Temp/dev_profile.txt`).
 
-## 10. Ngoài phạm vi
+## 10. Đo số liệu người chơi (Firebase)
+
+**Trạng thái:**
+- Các gói Firebase (app, analytics, remote-config, crashlytics) đã cài.
+- Code gửi log **đã làm** trong `Assets/_Game/Scripts/Core/GameAnalytics.cs`, đủ các sự kiện và thuộc tính dưới đây.
+- Remote Config mới là đề xuất, chưa nối vào code.
+- Trong Editor, sự kiện chỉ in ra console (`[Analytics] ...`), không gửi đi.
+
+**Mục tiêu:** khi game lên store phải trả lời được bốn câu hỏi:
+1. Người chơi chơi bao lâu, mỗi lần mở game và mỗi ngày?
+2. Họ bỏ game ở đâu: level nào, giữa trận hay sau trận, sau khi thua hay khi đang thắng?
+3. Level nào quá khó hoặc quá dễ?
+4. Những gì kéo họ quay lại?
+
+Có số liệu rồi mới chỉnh độ khó, thưởng và thời lượng trận để thời gian chơi tăng lên.
+
+### Firebase tự ghi sẵn (không cần code)
+
+| Sự kiện / số liệu | Dùng để xem |
+|---|---|
+| `first_open` | Lượt cài mới mỗi ngày |
+| `session_start` | Số lần mở game. Một phiên kết thúc khi game ở nền quá 30 phút |
+| `user_engagement` | Thời gian thật sự nhìn vào game, ra **thời gian chơi trung bình mỗi ngày và mỗi phiên** |
+| `app_remove` (Android) | Người gỡ game, kèm sự kiện cuối cùng của họ |
+| Retention (Firebase/GA4) | Tỉ lệ quay lại ngày 1, ngày 7, ngày 30 theo nhóm ngày cài |
+
+### Sự kiện game cần gửi
+
+Quy ước:
+- Tên sự kiện viết `snake_case`, tối đa 40 ký tự.
+- Mỗi sự kiện tối đa 25 tham số.
+- Thời gian tính bằng giây.
+- Mọi sự kiện trong trận đều có `level`, `mode` và `attempt`. `attempt` là lần thứ mấy chơi level này.
+
+**Trong trận**
+
+| Sự kiện | Khi nào | Tham số |
+|---|---|---|
+| `level_start` | Bắt đầu trận | `level`, `mode` (classic / score / solo / battle), `map`, `attempt`, `start_size`, `upg_speed`, `upg_time`, `upg_size`, `skin` |
+| `goal_reached` | Đạt mục tiêu ("GOAL! KEEP EATING!") | `level`, `mode`, `time_sec`, `size` |
+| `player_eaten` | Hố người chơi bị bot nuốt | `level`, `time_sec`, `size`, `killer_size` |
+| `size_up` | Hố lên size 3, 5, 8, 11, 15 (chỉ các mốc, để đỡ tốn sự kiện) | `level`, `size`, `time_sec` |
+| `level_end` | Màn kết quả hiện ra | `level`, `mode`, `attempt`, `result` (win / lose), `stars`, `rank`, `duration_sec`, `goal_pct`, `final_size`, `kills`, `deaths`, `coins`, `fps_avg` |
+| `level_abandon` | Người chơi rời trận giữa chừng (xem bên dưới) | `level`, `mode`, `attempt`, `time_sec`, `goal_pct`, `size`, `deaths` |
+| `level_quit` | Người chơi bấm nút Home trong trận rồi chọn HOME ở bảng tạm dừng | `level`, `mode`, `attempt`, `time_sec`, `goal_pct`, `size`, `deaths` |
+
+**Bắt người bỏ ngang trận:**
+- Game không có nút thoát trận, nên bỏ ngang chỉ có thể là ra màn hình chính hoặc tắt app.
+- Lúc vào trận, lưu cờ "đang trong trận" cùng tiến độ (level, giây, % mục tiêu, size) vào PlayerPrefs.
+- Cập nhật cờ này mỗi 10 giây và khi app vào nền (`OnApplicationPause`).
+- Xoá cờ khi trận kết thúc.
+- Lần mở game sau, nếu cờ vẫn còn thì gửi `level_abandon` với tiến độ đã lưu. Không gửi lúc tắt app vì lúc đó Firebase không kịp đẩy log đi.
+
+**Ngoài trận**
+
+| Sự kiện | Khi nào | Tham số |
+|---|---|---|
+| `screen_view` | Mở màn Home, Shop, Result, Daily Reward, Settings, bảng tạm dừng (`pause`) | `screen_name` |
+| `result_action` | Bấm nút ở màn kết quả | `action` (next / retry / home), `level`, `result`, `stars` |
+| `daily_reward_claim` | Nhận thưởng ngày | `day` (1–7), `coins` |
+| `earn_virtual_currency` | Nhận xu (cuối trận, thưởng ngày) | `virtual_currency_name` = coin, `value`, `source` |
+| `spend_virtual_currency` | Mua skin hoặc nâng cấp | `virtual_currency_name` = coin, `value`, `item_name` (ví dụ `skin_rainbow`, `upg_speed_3`) |
+
+**Thuộc tính người chơi** (user property, cập nhật khi đổi):
+- `max_level`;
+- `matches_played`;
+- `coins_bucket` (0–500, 500–2k, 2k+);
+- `skin`;
+- `upg_total`;
+- `haptics_on`;
+- `perf_tier` (FPS trung bình lúc chơi: <30, 30–50, 50+).
+
+Thuộc tính này dùng để lọc báo cáo, ví dụ chỉ xem máy yếu hoặc chỉ xem người đã qua level 10.
+
+### Đọc số liệu ra sao
+
+| Câu hỏi | Xem ở đâu |
+|---|---|
+| Chơi bao lâu mỗi ngày, mỗi phiên | Thời gian tương tác trung bình (`user_engagement`), số trận mỗi phiên = số `level_start` / số `session_start` |
+| Bỏ game ở level nào | Phễu (funnel) `level_start` level 1 → 2 → … → 10: level nào tụt mạnh là chỗ cần sửa |
+| Bỏ giữa trận hay sau trận | Tỉ lệ (`level_abandon` + `level_quit`) / `level_start` theo level, và giây bỏ (`time_sec`) |
+| Bỏ sau khi thua | Sự kiện cuối trước khi người chơi không quay lại: `level_end` với `result = lose`, hoặc `player_eaten` |
+| Level khó/dễ | Theo từng level: tỉ lệ thắng, số sao trung bình, `attempt` trung bình, `goal_pct` khi thua |
+| Trận dài quá hay ngắn quá | `time_sec` lúc `goal_reached` so với 300 s: xong quá sớm là dễ, sát giờ là khó |
+| Máy yếu có bỏ nhiều hơn không | Lọc retention và `level_abandon` theo `perf_tier` |
+| Thưởng có kéo người quay lại không | Retention ngày 1 và ngày 7 của nhóm đã nhận `daily_reward_claim` ngày 2+ so với nhóm không nhận |
+
+### Chỉ số mục tiêu ban đầu (game casual)
+
+- Quay lại ngày 1 ≥ 35%, ngày 7 ≥ 12%.
+- Thời gian chơi trung bình ≥ 10 phút mỗi ngày.
+- Mỗi phiên ≥ 3 trận.
+- Mỗi level từ 1 đến 10: tỉ lệ thắng 70–90%, tỉ lệ bỏ ngang trận < 10%.
+
+Các con số này để so sánh ban đầu. Có số liệu thật thì chỉnh lại.
+
+### Núm chỉnh qua Remote Config
+
+Đưa các giá trị đang cố định trong code lên Remote Config. Khi đó chỉnh được mà không cần ra bản mới, và chạy A/B test (Firebase A/B Testing) để xem bản nào giữ người chơi lâu hơn.
+
+| Khoá đề xuất | Giá trị hiện tại | Ảnh hưởng |
+|---|---|---|
+| `round_seconds` | 300 (`GameManager.LongRoundSeconds`) | Thời lượng trận |
+| `goal_share_mult` | 1 | Mục tiêu đòi nhiều hay ít (độ khó) |
+| `easy_levels` | Level 1–4 giảm ×0,6–0,9 | Độ dễ những trận đầu, quyết định ngày 1 |
+| `bot_count`, `bot_aggression` | Theo level | Áp lực bị nuốt |
+| `respawn_seconds` | Theo code hiện tại | Thời gian chờ sau khi bị nuốt |
+| `coin_mult`, `daily_rewards` | ×1; 100 → 600 | Tốc độ mở skin và nâng cấp |
+| `golden_chance` | 5% | Tần suất item vàng (cảm giác thưởng) |
+
+### Cách làm trong code
+
+- Một lớp duy nhất `GameAnalytics` (static) bọc Firebase. Các chỗ khác chỉ gọi `GameAnalytics.LevelStart(...)` và các hàm tương tự.
+- Không gửi gì trong Editor. Ghi ra `Debug.Log` thay thế để kiểm tra.
+- Gọi từ `GameManager`:
+  - lúc vào trận: `level_start`;
+  - lúc hiện kết quả: `level_end`;
+  - trong `HandleKill`: `player_eaten`;
+  - lúc hiện "GOAL!": `goal_reached`.
+- Gọi từ `ResultScreen`, `ShopScreen` và `HomeExtras` (thưởng ngày) cho các sự kiện ngoài trận.
+- Kiểm tra trên máy thật bằng DebugView:
+  - bật: `adb shell setprop debug.firebase.analytics.app com.holegame.holeeater`;
+  - xem sự kiện trong Firebase Console → DebugView;
+  - tắt: đặt lại thành `.none.`.
+- Crashlytics đã cài, chỉ cần khởi tạo Firebase lúc mở game là có báo cáo crash.
+
+## 11. Ngoài phạm vi
 
 Quảng cáo, tiền tệ phụ (nấm), rương, online thật (bot thay cho người chơi khác).

@@ -34,6 +34,10 @@ namespace HoleGame
         public Sprite SoundOff;
         public Sprite VibrateOn;
         public Sprite VibrateOff;
+        public Sprite Settings;
+        public Sprite Home;
+        public Sprite ArrowPrev;
+        public Sprite ArrowNext;
         [Header("Power-ups")]
         public Sprite PowerSpeed;
         public Sprite PowerGrow;

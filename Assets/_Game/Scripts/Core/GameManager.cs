@@ -68,6 +68,10 @@ namespace HoleGame
         float m_nextLeftCheck;
 
         LiveLeaderboard m_leaderboard;
+        // Analytics: deaths, frames and wall-clock start of the running match, next progress save.
+        int m_deaths, m_matchFrames;
+        float m_matchStartReal, m_nextProgressSave;
+        int m_lastStars;
         PowerUps m_powerUps;
 
         public static GameManager Instance { get; private set; }
@@ -118,9 +122,83 @@ namespace HoleGame
                 m_selected = Mathf.Clamp(m_selected + d, 0, Mathf.Min(m_unlocked, m_levels.Levels.Count - 1));
                 RefreshHome();
             };
-            m_result.OnPrimary += () => { Sfx?.Click(); OnResultPrimary(); };
-            m_result.OnHome += () => { Sfx?.Click(); StartCoroutine(HomeRoutine()); };
+            m_result.OnPrimary += () =>
+            {
+                Sfx?.Click();
+                GameAnalytics.ResultAction(m_lastWin ? "next" : "retry", m_selected + 1, m_lastWin, m_lastStars);
+                OnResultPrimary();
+            };
+            m_result.OnHome += () =>
+            {
+                Sfx?.Click();
+                GameAnalytics.ResultAction("home", m_selected + 1, m_lastWin, m_lastStars);
+                StartCoroutine(HomeRoutine());
+            };
             m_holes.OnHoleKilled += HandleKill;
+            m_hud.AddHomeButton(OpenPause);
+            GameAnalytics.Init();
+            GameAnalytics.UpdateUserProperties(m_unlocked + 1);
+        }
+
+        /// <summary>Mode name sent with every match event.</summary>
+        string AnalyticsMode => m_mode switch
+        {
+            LevelMode.Battle => "battle",
+            LevelMode.Solo => "solo",
+            _ => EatMode ? "classic_eat" : "classic_score",
+        };
+
+        float MatchElapsed => m_matchTime - Mathf.Max(0f, m_timeLeft);
+
+        float GoalProgress(Hole player) =>
+            EatMode ? EatProgress(out _, out _) : m_goal > 0 && player ? player.Score / (float)m_goal : 0f;
+
+        void SaveMatchProgress()
+        {
+            var player = m_holes.Player;
+            GameAnalytics.SaveProgress(m_selected + 1, AnalyticsMode, MatchElapsed, GoalProgress(player), player ? player.SizeLevel : 1, m_deaths);
+        }
+
+        void OnApplicationPause(bool paused)
+        {
+            if (paused && m_state == State.Playing) SaveMatchProgress();
+        }
+
+        // ---------------------------------------------------------------- pause / back to home
+
+        bool m_paused;
+
+        /// <summary>HUD home button or Android back: freezes the match and asks resume / home.</summary>
+        void OpenPause()
+        {
+            if (m_state != State.Playing || m_paused) return;
+            Sfx?.Click();
+            m_paused = true;
+            Time.timeScale = 0f;
+            m_joystick.ResetStick();
+            GameAnalytics.Screen("pause");
+            m_hud.ShowPause(ClosePause, QuitToHome);
+        }
+
+        void ClosePause()
+        {
+            Sfx?.Click();
+            m_paused = false;
+            Time.timeScale = 1f;
+            m_hud.HidePause();
+        }
+
+        void QuitToHome()
+        {
+            ClosePause();
+            if (m_state != State.Playing) return;
+            var player = m_holes.Player;
+            GameAnalytics.LevelQuit(m_selected + 1, AnalyticsMode, MatchElapsed, GoalProgress(player), player ? player.SizeLevel : 1, m_deaths);
+            m_state = State.Result;
+            m_holes.Running = false;
+            PerfMonitor.Playing = false;
+            if (player) player.MoveInput = Vector2.zero;
+            StartCoroutine(HomeRoutine());
         }
 
         IEnumerator Start()
@@ -158,6 +236,7 @@ namespace HoleGame
                 yield return LoadLevelMap(m_selected);
             m_state = State.Home;
             RefreshHome();
+            GameAnalytics.Screen("home");
             yield return Fade(0f);
         }
 
@@ -250,6 +329,7 @@ namespace HoleGame
                 }
                 Haptics.Play(Haptics.Strength.Medium);
                 Sfx?.SizeUp();
+                GameAnalytics.SizeUp(m_selected + 1, AnalyticsMode, lvl, MatchElapsed);
             };
             int bots = m_mode == LevelMode.Solo ? 0 : m_def.Bots;
             for (int i = 0; i < bots; i++)
@@ -281,6 +361,10 @@ namespace HoleGame
             m_holes.Running = true;
             m_state = State.Playing;
             PerfMonitor.Playing = true;
+            m_deaths = m_matchFrames = 0;
+            m_matchStartReal = Time.realtimeSinceStartup;
+            m_nextProgressSave = Time.time + 10f;
+            GameAnalytics.LevelStart(index + 1, AnalyticsMode, m_def.SceneName, player.SizeLevel, Meta.Skins[Meta.SelectedSkin].Name);
         }
 
         IEnumerator LoadLevelMap(int index)
@@ -423,6 +507,12 @@ namespace HoleGame
                 PlayerPrefs.Save();
             }
             m_hudRoot.SetActive(false);
+            m_lastStars = stars;
+            float realSecs = Mathf.Max(1f, Time.realtimeSinceStartup - m_matchStartReal);
+            GameAnalytics.LevelEnd(m_selected + 1, AnalyticsMode, win, stars, rank, MatchElapsed, GoalProgress(player),
+                player ? player.SizeLevel : 1, player ? player.Kills : 0, m_deaths, reward, m_matchFrames / realSecs);
+            GameAnalytics.UpdateUserProperties(m_unlocked + 1);
+            GameAnalytics.Screen("result");
             int score = player ? player.Score : 0;
             string sub = win
                 ? $"Score {score}  •  Size {player.SizeLevel}  •  Kills {player.Kills}"
@@ -503,7 +593,7 @@ namespace HoleGame
         public void DebugPlay(int index)
         {
             m_selected = Mathf.Clamp(index, 0, m_levels.Levels.Count - 1);
-            if (m_state == State.Playing) { m_state = State.Result; m_holes.Running = false; }
+            if (m_state == State.Playing) { m_state = State.Result; m_holes.Running = false; GameAnalytics.ClearProgress(); }
             StartCoroutine(PlayRoutine(m_selected));
         }
 
@@ -522,7 +612,8 @@ namespace HoleGame
                     }
                     break;
                 case State.Playing:
-                    TickPlaying();
+                    if (Input.GetKeyDown(KeyCode.Escape)) { if (m_paused) ClosePause(); else OpenPause(); }
+                    if (!m_paused) TickPlaying();
                     break;
             }
         }
@@ -531,6 +622,12 @@ namespace HoleGame
         {
             var player = m_holes.Player;
             if (!player) return;
+            m_matchFrames++;
+            if (Time.time >= m_nextProgressSave)
+            {
+                m_nextProgressSave = Time.time + 10f;
+                SaveMatchProgress();
+            }
 
             // Input: joystick, or keyboard in the editor.
             var input = m_joystick.Direction;
@@ -607,6 +704,7 @@ namespace HoleGame
                 m_hud.ShowBanner("GOAL! KEEP EATING!", 1.6f);
                 Sfx?.Win();
                 Haptics.Play(Haptics.Strength.Heavy);
+                GameAnalytics.GoalReached(m_selected + 1, AnalyticsMode, MatchElapsed, player.SizeLevel);
             }
             if (m_endless) return;
             if (m_timeLeft <= 0f) StartCoroutine(EndRoutine(m_goalShown));
@@ -716,6 +814,8 @@ namespace HoleGame
                 Haptics.Play(Haptics.Strength.Heavy);
                 Sfx?.Eaten();
                 m_hud.ShowBanner($"Eaten by {killer.DisplayName}!", 1.8f);
+                m_deaths++;
+                GameAnalytics.PlayerEaten(m_selected + 1, AnalyticsMode, MatchElapsed, victim.SizeLevel, killer.SizeLevel);
             }
         }
     }

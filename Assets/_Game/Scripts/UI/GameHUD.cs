@@ -37,6 +37,7 @@ namespace HoleGame
         RectTransform m_skullRow;
         CanvasGroup m_skullGroup;
         readonly List<Image> m_skulls = new List<Image>();
+        RectTransform m_pause;
 
         /// <summary>The skull sprite of the kill counter, reused for kill feedback.</summary>
         public Sprite SkullSprite
@@ -46,6 +47,37 @@ namespace HoleGame
                 var icon = m_killsText ? m_killsText.transform.parent.Find("SkullIcon") : null;
                 return icon ? icon.GetComponent<Image>().sprite : null;
             }
+        }
+
+        /// <summary>Home button left of the level badge (the badge narrows to make room). Built once, at runtime.</summary>
+        public void AddHomeButton(System.Action onClick)
+        {
+            var badge = (RectTransform)m_levelText.transform.parent;
+            badge.anchoredPosition = new Vector2(-305f, badge.anchoredPosition.y);
+            badge.sizeDelta = new Vector2(185f, badge.sizeDelta.y);
+            m_levelText.rectTransform.sizeDelta = new Vector2(175f, m_levelText.rectTransform.sizeDelta.y);
+            UIKit.Button("HomeButton", badge.parent, GameArt.I.Home, "", new Vector2(0.5f, 0.5f), new Vector2(-462f, badge.anchoredPosition.y), new Vector2(88f, 88f), 0, onClick);
+        }
+
+        /// <summary>Pause popup over the match: keep playing, or leave to Home (the match is lost).</summary>
+        public void ShowPause(System.Action resume, System.Action home)
+        {
+            HidePause();
+            var art = GameArt.I;
+            m_pause = UIKit.Stretch("Pause", transform);
+            var dim = m_pause.gameObject.AddComponent<Image>();
+            dim.color = new Color(0.03f, 0.03f, 0.12f, 0.78f);
+            var panel = UIKit.Image("Panel", m_pause, art.Panel, new Color(0.2f, 0.15f, 0.42f, 1f), new Vector2(0, 40), new Vector2(780, 660), true).rectTransform;
+            UIKit.Text("Title", panel, "PAUSED", 80, new Color(1f, 0.85f, 0.25f), new Vector2(0, 230), new Vector2(700, 100), 0.3f);
+            UIKit.Text("Info", panel, "Leaving now ends this match.", 34, new Color(0.8f, 0.9f, 1f), new Vector2(0, 140), new Vector2(700, 50), 0.2f);
+            UIKit.Button("PauseResume", panel, art.ButtonGreen, "RESUME", new Vector2(0.5f, 0.5f), new Vector2(0, 5), new Vector2(480, 140), 60, resume);
+            UIKit.Button("PauseHome", panel, art.ButtonRed, "HOME", new Vector2(0.5f, 0.5f), new Vector2(0, -170), new Vector2(480, 140), 60, home);
+        }
+
+        public void HidePause()
+        {
+            if (m_pause) Destroy(m_pause.gameObject);
+            m_pause = null;
         }
 
         public void Begin(string levelName, int goal, string goalHint = null)

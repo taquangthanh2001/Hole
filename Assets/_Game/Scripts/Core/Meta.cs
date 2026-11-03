@@ -75,6 +75,7 @@ namespace HoleGame
         {
             if (OwnsSkin(i) || Coins < Skins[i].Price) return false;
             Coins -= Skins[i].Price;
+            GameAnalytics.SpendCoins(Skins[i].Price, "skin_" + Skins[i].Name.ToLowerInvariant());
             var owned = PlayerPrefs.GetString(KeyOwned, "");
             PlayerPrefs.SetString(KeyOwned, (owned.Length == 0 ? "|" : owned) + i + "|");
             SelectedSkin = i;
@@ -104,6 +105,7 @@ namespace HoleGame
         public static bool BuyUpgrade(Upgrade u)
         {
             if (IsMaxed(u) || Coins < Cost(u)) return false;
+            GameAnalytics.SpendCoins(Cost(u), $"upg_{u.ToString().ToLowerInvariant()}_{Level(u) + 1}");
             Coins -= Cost(u);
             PlayerPrefs.SetInt(KeyUpgrade + u, Level(u) + 1);
             PlayerPrefs.Save();
@@ -150,6 +152,7 @@ namespace HoleGame
             PlayerPrefs.SetString(KeyDaily, DateTime.Now.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture));
             PlayerPrefs.SetInt(KeyDailyStreak, day + 1);
             Coins += reward;
+            GameAnalytics.DailyReward(day + 1, reward);
             return reward;
         }
     }

@@ -36,6 +36,7 @@ namespace HoleGame
             transform.SetAsLastSibling();
             ShowTab(true);
             Refresh();
+            GameAnalytics.Screen("shop");
         }
 
         public void Close() => gameObject.SetActive(false);

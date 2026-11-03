@@ -96,6 +96,10 @@ namespace HoleGame.EditorTools
             art.SoundOff = GeneratedSprite("btn_sound_off");
             art.VibrateOn = GeneratedSprite("btn_vibrate_on");
             art.VibrateOff = GeneratedSprite("btn_vibrate_off");
+            art.Settings = GeneratedSprite("btn_settings");
+            art.Home = GeneratedSprite("btn_home");
+            art.ArrowPrev = GeneratedSprite("btn_prev");
+            art.ArrowNext = GeneratedSprite("btn_next");
             art.PowerSpeed = LoadSprite("Assets/Sprite/Icon_PowerUps_Cheats.asset");
             art.PowerGrow = LoadSprite("Assets/Sprite/tutorial_arrow_cf.asset");
             art.PowerMagnet = LoadSprite("Assets/Sprite/daily_mission_icon_size.asset");
