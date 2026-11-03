@@ -242,6 +242,7 @@ Quy ước:
 | `level_end` | Màn kết quả hiện ra | `level`, `mode`, `attempt`, `result` (win / lose), `stars`, `rank`, `duration_sec`, `goal_pct`, `final_size`, `kills`, `deaths`, `coins`, `fps_avg` |
 | `level_abandon` | Người chơi rời trận giữa chừng (xem bên dưới) | `level`, `mode`, `attempt`, `time_sec`, `goal_pct`, `size`, `deaths` |
 | `level_quit` | Người chơi bấm nút Home trong trận rồi chọn HOME ở bảng tạm dừng | `level`, `mode`, `attempt`, `time_sec`, `goal_pct`, `size`, `deaths` |
+| `level_resume` | Bấm CONTINUE trên Home để chơi tiếp trận đã lưu (cùng `attempt` với lúc bắt đầu) | `level`, `mode`, `attempt`, `time_sec`, `size` |
 
 **Bắt người bỏ ngang trận:**
 - Game không có nút thoát trận, nên bỏ ngang chỉ có thể là ra màn hình chính hoặc tắt app.

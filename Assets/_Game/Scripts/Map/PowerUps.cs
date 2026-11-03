@@ -38,7 +38,8 @@ namespace HoleGame
             return t switch { PowerType.Speed => art.PowerSpeed, PowerType.Magnet => art.PowerMagnet, PowerType.Grow => art.PowerGrow, _ => art.PowerTime };
         }
 
-        public void Begin(HoleManager holes, Camera cam, bool allowTimeBonus)
+        /// <param name="golden">Continued match: the saved golden items (indices in Edibles) instead of a new random pick.</param>
+        public void Begin(HoleManager holes, Camera cam, bool allowTimeBonus, IList<int> golden = null)
         {
             m_holes = holes;
             m_map = holes.Map;
@@ -47,12 +48,22 @@ namespace HoleGame
             Clear();
 
             // Golden objects: ~5% of the small props, never building pieces.
-            foreach (var e in m_map.Edibles)
-                if (e.Current == Edible.State.Idle && !e.IsBuilding && e.CanBeGolden && e.Metric < Edible.SmallScoreMetric && UnityEngine.Random.value < 0.05f)
-                {
-                    e.MakeGolden();
-                    m_golden.Add(e);
-                }
+            if (golden != null)
+            {
+                foreach (int i in golden)
+                    if (i >= 0 && i < m_map.Edibles.Count && m_map.Edibles[i])
+                    {
+                        m_map.Edibles[i].MakeGolden();
+                        m_golden.Add(m_map.Edibles[i]);
+                    }
+            }
+            else
+                foreach (var e in m_map.Edibles)
+                    if (e.Current == Edible.State.Idle && !e.IsBuilding && e.CanBeGolden && e.Metric < Edible.SmallScoreMetric && UnityEngine.Random.value < 0.05f)
+                    {
+                        e.MakeGolden();
+                        m_golden.Add(e);
+                    }
 
             var size = m_map.PlayBounds.size;
             int count = Mathf.Clamp(Mathf.RoundToInt(size.x * size.z / 1800f), 3, 8);

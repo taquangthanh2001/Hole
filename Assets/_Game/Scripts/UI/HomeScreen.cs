@@ -106,6 +106,13 @@ namespace HoleGame
             }
         }
 
+        /// <summary>PLAY, or CONTINUE when a saved match of this level is waiting.</summary>
+        public void SetPlayLabel(string text)
+        {
+            var label = m_playButton.GetComponentInChildren<TMP_Text>(true);
+            if (label) label.text = text;
+        }
+
         public void Hide() => gameObject.SetActive(false);
     }
 }

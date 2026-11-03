@@ -73,6 +73,8 @@ namespace HoleGame
         float m_matchStartReal, m_nextProgressSave;
         int m_lastStars;
         PowerUps m_powerUps;
+        /// <summary>Saved match waiting on Home (CONTINUE), or null.</summary>
+        MatchSave m_resume;
 
         public static GameManager Instance { get; private set; }
         static AudioManager Sfx => AudioManager.Instance;
@@ -106,6 +108,9 @@ namespace HoleGame
             PerfMonitor.Create();
             m_unlocked = Mathf.Clamp(PlayerPrefs.GetInt(KeyUnlocked, 0), 0, m_levels.Levels.Count - 1);
             m_selected = m_unlocked;
+            m_resume = MatchSave.Load();
+            if (m_resume != null && (m_resume.Level < 0 || m_resume.Level > m_unlocked)) DropSave();
+            if (m_resume != null) m_selected = m_resume.Level;
 
             // Runtime-built additions: live ranking in the HUD, power-ups, shop / daily reward on Home.
             m_leaderboard = LiveLeaderboard.Create(m_hudRoot.transform);
@@ -114,7 +119,7 @@ namespace HoleGame
             HomeExtras.Attach(m_home, m_home.transform.parent);
             Meta.Changed += () => { if (m_state == State.Home) RefreshHome(); };
 
-            m_home.OnPlay += () => { Sfx?.Click(); StartCoroutine(PlayRoutine(m_selected)); };
+            m_home.OnPlay += () => { Sfx?.Click(); StartCoroutine(PlayRoutine(m_selected, ResumeFor(m_selected))); };
             m_home.OnSound += () => { if (Sfx) { Sfx.Muted = !Sfx.Muted; Sfx.Click(); } RefreshHome(); };
             m_home.OnBrowse += d =>
             {
@@ -161,8 +166,107 @@ namespace HoleGame
 
         void OnApplicationPause(bool paused)
         {
-            if (paused && m_state == State.Playing) SaveMatchProgress();
+            if (paused && m_state == State.Playing)
+            {
+                SaveMatchProgress();
+                SaveMatch();
+            }
         }
+
+        void OnApplicationQuit()
+        {
+            if (m_state == State.Playing) SaveMatch();
+        }
+
+        // ---------------------------------------------------------------- continue a match
+
+        MatchSave ResumeFor(int level) => m_resume != null && m_resume.Level == level ? m_resume : null;
+
+        void DropSave()
+        {
+            m_resume = null;
+            MatchSave.Delete();
+        }
+
+        /// <summary>Writes the running match so Home can offer CONTINUE (app to background or closed, HOME from pause).</summary>
+        void SaveMatch()
+        {
+            var player = m_holes.Player;
+            if (m_state != State.Playing || m_map == null || !player) return;
+            var save = new MatchSave
+            {
+                Level = m_selected,
+                Scene = m_def.SceneName,
+                EdibleCount = m_map.Edibles.Count,
+                Attempt = GameAnalytics.Attempt,
+                Goal = m_goal,
+                TimeLeft = m_timeLeft,
+                MatchTime = m_matchTime,
+                GoalDoneFraction = m_goalDoneFraction,
+                GoalShown = m_goalShown,
+                HalfwayShown = m_halfwayShown,
+                AlmostShown = m_almostShown,
+                Warn30Shown = m_warn30Shown,
+                Deaths = m_deaths,
+                Player = SaveHole(player),
+            };
+            foreach (var h in m_holes.Holes)
+                if (h && !h.IsPlayer) save.Bots.Add(SaveHole(h));
+            var edibles = m_map.Edibles;
+            for (int i = 0; i < edibles.Count; i++)
+            {
+                var e = edibles[i];
+                // Still dropping: it is gone, its points are not worth the bookkeeping.
+                if (!e || e.Current == Edible.State.Eaten || e.Current == Edible.State.Falling) save.Eaten.Add(i);
+                else if (e.IsGolden) save.Golden.Add(i);
+            }
+            if (m_eatGoals != null)
+                foreach (var g in m_eatGoals)
+                {
+                    save.GoalCounts.Add(g.Count);
+                    save.GoalTargets.Add(g.Target);
+                }
+            save.Write();
+            m_resume = save;
+        }
+
+        static HoleSave SaveHole(Hole h) => new HoleSave
+        {
+            Name = h.DisplayName,
+            Position = h.Position,
+            Score = h.Score,
+            Xp = h.Xp,
+            Kills = h.Kills,
+            Skill = h.TryGetComponent<BotBrain>(out var brain) ? brain.Skill : 0f,
+            SpeedLeft = Mathf.Max(0f, h.SpeedBoostUntil - Time.time),
+            MagnetLeft = Mathf.Max(0f, h.MagnetUntil - Time.time),
+        };
+
+        static void RestoreHole(Hole h, HoleSave s)
+        {
+            h.Restore(s.Position, s.Score, s.Xp, s.Kills);
+            if (s.SpeedLeft > 0f) h.SpeedBoostUntil = Time.time + s.SpeedLeft;
+            if (s.MagnetLeft > 0f) h.MagnetUntil = Time.time + s.MagnetLeft;
+        }
+
+        /// <summary>Hides what was eaten; whatever stood on an eaten floor comes down, as it did when the floor went.</summary>
+        void RestoreEaten(MatchSave s)
+        {
+            var edibles = m_map.Edibles;
+            var groups = new HashSet<EdibleGroup>();
+            foreach (int i in s.Eaten)
+            {
+                if (i < 0 || i >= edibles.Count || !edibles[i]) continue;
+                var e = edibles[i];
+                if (e.Group != null) groups.Add(e.Group);
+                e.MarkEaten();
+            }
+            foreach (var g in groups) g.WakeAll();
+        }
+
+        /// <summary>Same seed at every load of a level: the map's random picks (traffic models, props) and so the
+        /// order of its edibles stay the same, which the match save relies on.</summary>
+        static int MapSeed(int index) => 9173 + index * 7919;
 
         // ---------------------------------------------------------------- pause / back to home
 
@@ -193,6 +297,7 @@ namespace HoleGame
             ClosePause();
             if (m_state != State.Playing) return;
             var player = m_holes.Player;
+            SaveMatch();
             GameAnalytics.LevelQuit(m_selected + 1, AnalyticsMode, MatchElapsed, GoalProgress(player), player ? player.SizeLevel : 1, m_deaths);
             m_state = State.Result;
             m_holes.Running = false;
@@ -244,6 +349,7 @@ namespace HoleGame
         {
             var def = m_levels.Levels[m_selected];
             m_home.Show(m_selected, m_unlocked, m_levels.Levels.Count, ModeLabel(def.Mode) + def.DisplayName, Meta.Coins, !(Sfx && Sfx.Muted));
+            m_home.SetPlayLabel(ResumeFor(m_selected) != null ? "CONTINUE" : "PLAY");
         }
 
         static string ModeLabel(LevelMode mode) => mode switch
@@ -253,7 +359,8 @@ namespace HoleGame
             _ => "",
         };
 
-        IEnumerator PlayRoutine(int index)
+        /// <param name="resume">Saved match to continue, or null for a new one (which drops any save).</param>
+        IEnumerator PlayRoutine(int index, MatchSave resume = null)
         {
             if (m_state == State.Loading) yield break;
             m_state = State.Loading;
@@ -263,6 +370,13 @@ namespace HoleGame
                 yield return LoadLevelMap(index);
 
             m_def = m_levels.Levels[index];
+            // The map changed since the save (items added or removed): the indices no longer fit, start over.
+            if (resume != null && (resume.Scene != m_def.SceneName || resume.EdibleCount != m_map.Edibles.Count))
+            {
+                Debug.LogWarning("[Game] Saved match does not fit the map any more, starting a new one");
+                resume = null;
+            }
+            if (resume == null) DropSave();
             m_mode = m_def.Mode;
             m_eatGoals = null;
             m_goalDoneFraction = 0f;
@@ -307,8 +421,29 @@ namespace HoleGame
             m_almostShown = m_halfwayShown = m_goalShown = m_warn30Shown = false;
             m_combo = 0;
             m_endless = PlayerPrefs.GetInt(KeyEndless, 0) == 1;
+            if (resume != null)
+            {
+                m_goal = resume.Goal;
+                if (m_eatGoals != null)
+                    for (int i = 0; i < m_eatGoals.Count && i < resume.GoalCounts.Count; i++)
+                    {
+                        m_eatGoals[i].Count = resume.GoalCounts[i];
+                        m_eatGoals[i].Target = resume.GoalTargets[i];
+                    }
+                m_timeLeft = resume.TimeLeft;
+                m_matchTime = resume.MatchTime;
+                m_goalDoneFraction = resume.GoalDoneFraction;
+                m_goalShown = resume.GoalShown;
+                m_halfwayShown = resume.HalfwayShown;
+                m_almostShown = resume.AlmostShown;
+                m_warn30Shown = resume.Warn30Shown;
+                // Before the holes spawn: spawn points look for food that is still there.
+                RestoreEaten(resume);
+                hint = "<color=#7CFF4F>Welcome back!</color> " + (hint ?? $"Get <color=#7CFF4F>{m_goal} points</color>!");
+            }
 
             var player = m_holes.SpawnHole(true, 0, 1 + Meta.StartSizeBonus);
+            if (resume != null) RestoreHole(player, resume.Player);
             player.SpeedMultiplier = Meta.SpeedBonus;
             player.OnAte += OnPlayerAte;
             player.OnSwallowed += OnPlayerSwallowed;
@@ -331,12 +466,20 @@ namespace HoleGame
                 Sfx?.SizeUp();
                 GameAnalytics.SizeUp(m_selected + 1, AnalyticsMode, lvl, MatchElapsed);
             };
-            int bots = m_mode == LevelMode.Solo ? 0 : m_def.Bots;
+            int bots = resume != null ? resume.Bots.Count : m_mode == LevelMode.Solo ? 0 : m_def.Bots;
             for (int i = 0; i < bots; i++)
             {
                 var bot = m_holes.SpawnHole(false, i, Mathf.Max(1, m_def.BotStartLevel + Random.Range(-1, 1)));
                 HoleWake.Attach(bot);
-                bot.gameObject.AddComponent<BotBrain>().Init(bot, m_holes, Mathf.Clamp01(m_def.BotSkill + Random.Range(-0.15f, 0.15f)));
+                float skill = Mathf.Clamp01(m_def.BotSkill + Random.Range(-0.15f, 0.15f));
+                if (resume != null)
+                {
+                    var saved = resume.Bots[i];
+                    bot.DisplayName = saved.Name;
+                    skill = saved.Skill;
+                    RestoreHole(bot, saved);
+                }
+                bot.gameObject.AddComponent<BotBrain>().Init(bot, m_holes, skill);
             }
             m_camera.Target = player;
             m_camera.Snap();
@@ -352,19 +495,21 @@ namespace HoleGame
             m_hud.Begin($"LEVEL {index + 1}", m_goal, hint);
             m_hud.SetEatGoals(m_eatGoals);
             if (m_endless) m_hud.SetTimeText("--:--"); else m_hud.SetTime(m_timeLeft);
-            m_hud.SetKills(0);
+            m_hud.SetKills(player.Kills);
             m_leaderboard.Bind(m_mode == LevelMode.Solo ? null : m_holes);
-            m_powerUps.Begin(m_holes, m_camera.GetComponent<Camera>(), !m_endless);
+            m_powerUps.Begin(m_holes, m_camera.GetComponent<Camera>(), !m_endless, resume?.Golden);
 
             yield return Fade(0f);
             Sfx?.PlayMusic(true);
             m_holes.Running = true;
             m_state = State.Playing;
             PerfMonitor.Playing = true;
-            m_deaths = m_matchFrames = 0;
+            m_deaths = resume != null ? resume.Deaths : 0;
+            m_matchFrames = 0;
             m_matchStartReal = Time.realtimeSinceStartup;
             m_nextProgressSave = Time.time + 10f;
-            GameAnalytics.LevelStart(index + 1, AnalyticsMode, m_def.SceneName, player.SizeLevel, Meta.Skins[Meta.SelectedSkin].Name);
+            if (resume != null) GameAnalytics.LevelResume(index + 1, AnalyticsMode, resume.Attempt, MatchElapsed, player.SizeLevel);
+            else GameAnalytics.LevelStart(index + 1, AnalyticsMode, m_def.SceneName, player.SizeLevel, Meta.Skins[Meta.SelectedSkin].Name);
         }
 
         IEnumerator LoadLevelMap(int index)
@@ -396,7 +541,9 @@ namespace HoleGame
             while (!op.isDone) yield return null;
             m_mapScene = SceneManager.GetSceneByName(def.SceneName);
             SceneManager.SetActiveScene(m_mapScene);
+            Random.InitState(MapSeed(index));
             m_map = MapRuntime.Build(m_mapScene, m_vatMaterials);
+            Random.InitState(System.Environment.TickCount);
             if (def.FreeRoam) m_map.EnableFreeRoam();
             WaterShore.Apply(m_map);
             NightMode.Apply(m_map, m_camera.GetComponent<Camera>(), def.Night);
@@ -471,6 +618,7 @@ namespace HoleGame
         IEnumerator EndRoutine(bool win)
         {
             m_state = State.Result;
+            DropSave();
             m_holes.Running = false;
             PerfMonitor.Playing = false;
             m_joystick.ResetStick();
@@ -573,8 +721,8 @@ namespace HoleGame
         // ---------------------------------------------------------------- debug hooks (used by editor dev tools)
 
         public string DebugState => m_state.ToString();
-        /// <summary>Home is on screen with its map loaded (the Loading scene waits for it).</summary>
-        public bool IsHome => m_state == State.Home;
+        /// <summary>First map loaded and Home (or a match already) on screen: the Loading scene waits for it.</summary>
+        public bool IsReady => m_state != State.Boot && m_state != State.Loading;
         public HoleManager DebugHoles => m_holes;
         public int DebugGoal => m_goal;
         public float DebugTimeLeft => m_timeLeft;
@@ -596,6 +744,7 @@ namespace HoleGame
         {
             m_selected = Mathf.Clamp(index, 0, m_levels.Levels.Count - 1);
             if (m_state == State.Playing) { m_state = State.Result; m_holes.Running = false; GameAnalytics.ClearProgress(); }
+            DropSave();
             StartCoroutine(PlayRoutine(m_selected));
         }
 
@@ -629,6 +778,8 @@ namespace HoleGame
             {
                 m_nextProgressSave = Time.time + 10f;
                 SaveMatchProgress();
+                // Safety net for a crash or a kill without the background callback.
+                SaveMatch();
             }
 
             // Input: joystick, or keyboard in the editor.

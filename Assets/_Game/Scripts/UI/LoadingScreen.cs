@@ -50,7 +50,7 @@ namespace HoleGame
             {
                 t += Time.unscaledDeltaTime;
                 // Never ahead of the real load: the bar waits near the end until Home is ready.
-                bool ready = GameManager.Instance && GameManager.Instance.IsHome;
+                bool ready = GameManager.Instance && GameManager.Instance.IsReady;
                 float target = Mathf.Min(t / Mathf.Max(0.1f, m_duration), ready ? 1f : 0.95f);
                 shown = Mathf.MoveTowards(shown, target, Time.unscaledDeltaTime * 0.5f);
                 SetProgress(shown);

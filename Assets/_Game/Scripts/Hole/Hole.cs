@@ -189,6 +189,20 @@ namespace HoleGame
             Alive = true;
         }
 
+        /// <summary>Puts back a saved hole (continued match): position, score, growth and kills, without size-up effects.</summary>
+        public void Restore(Vector3 position, int score, int xp, int kills)
+        {
+            Score = score;
+            Kills = kills;
+            Xp = Mathf.Max(0, xp);
+            SizeLevel = 1;
+            while (Xp >= XpForLevel(SizeLevel + 1)) SizeLevel++;
+            Radius = m_targetRadius = RadiusForLevel(SizeLevel);
+            transform.position = m_map.Clamp(position, 0f);
+            m_body.position = transform.position;
+            m_visual.SetRadius(Radius, m_map.GroundY);
+        }
+
         /// <summary>Instant growth used by the end-of-level tower phase.</summary>
         public void ForceLevel(int level)
         {

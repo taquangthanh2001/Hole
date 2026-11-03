@@ -114,6 +114,14 @@ namespace HoleGame
             SaveProgress(level, mode, 0f, 0f, startSize, 0);
         }
 
+        /// <summary>A saved match continued from Home (CONTINUE): same attempt as when it started.</summary>
+        public static void LevelResume(int level, string mode, int attempt, float timeSec, int size)
+        {
+            Attempt = Mathf.Max(1, attempt);
+            Event("level_resume", "level", level, "mode", mode, "attempt", Attempt, "time_sec", Mathf.RoundToInt(timeSec), "size", size);
+            SaveProgress(level, mode, timeSec, 0f, size, 0);
+        }
+
         public static void GoalReached(int level, string mode, float timeSec, int size) =>
             Event("goal_reached", "level", level, "mode", mode, "attempt", Attempt, "time_sec", Mathf.RoundToInt(timeSec), "size", size);
 
