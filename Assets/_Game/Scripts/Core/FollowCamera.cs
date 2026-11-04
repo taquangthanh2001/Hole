@@ -15,6 +15,10 @@ namespace HoleGame
         [Tooltip("Zoom-out per metre of hole radius: keeps a grown hole at roughly a third of the screen width.")]
         public float DistancePerRadius = 14f;
         public float FollowSharpness = 8f;
+        [Tooltip("Seconds of travel the camera looks ahead of a moving hole, so more of what is coming is on screen.")]
+        public float LeadSeconds = 0.45f;
+        [Tooltip("How fast the look-ahead swings to a new heading (lower = calmer when reversing).")]
+        public float LeadSharpness = 4f;
         public float ZoomSharpness = 2.5f;
         [Tooltip("Shift the look point forward so the hole sits a bit below screen centre.")]
         public float LookAhead = 1.1f;
@@ -25,7 +29,7 @@ namespace HoleGame
 
         public Hole Target { get; set; }
         float m_distance;
-        Vector3 m_focus;
+        Vector3 m_focus, m_lead;
         float m_shake, m_shakeTime, m_shakeDuration;
         UniversalRenderPipelineAsset m_pipeline;
         float m_originalShadowDistance = -1f;
@@ -46,6 +50,7 @@ namespace HoleGame
         {
             if (!Target) return;
             m_focus = Target.Position;
+            m_lead = Vector3.zero;
             m_distance = DesiredDistance();
             Apply();
         }
@@ -65,7 +70,9 @@ namespace HoleGame
         {
             if (!Target) return;
             float dt = Time.deltaTime;
-            m_focus = Vector3.Lerp(m_focus, Target.Position, 1f - Mathf.Exp(-FollowSharpness * dt));
+            // Look ahead along the hole's motion: the hole sits a little behind the centre while it runs.
+            m_lead = Vector3.Lerp(m_lead, Target.Velocity * LeadSeconds, 1f - Mathf.Exp(-LeadSharpness * dt));
+            m_focus = Vector3.Lerp(m_focus, Target.Position + m_lead, 1f - Mathf.Exp(-FollowSharpness * dt));
             m_distance = Mathf.Lerp(m_distance, DesiredDistance(), 1f - Mathf.Exp(-ZoomSharpness * dt));
             Apply();
         }

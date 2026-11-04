@@ -58,6 +58,10 @@ namespace HoleGame.EditorTools
         [MenuItem("Tools/Hole Dev/Give Player 100 Points")]
         static void Give() { var p = GameManager.Instance ? GameManager.Instance.DebugHoles.Player : null; if (p) p.AddPoints(100); }
 
+        /// <summary>Scripted joystick test of the player hole, results in Temp/movement_probe.txt / .csv.</summary>
+        [MenuItem("Tools/Hole Dev/Movement Probe")]
+        static void Probe() { if (GameManager.Instance) MovementProbe.Run(); }
+
         [MenuItem("Tools/Hole Dev/Add 5000 Coins")]
         static void AddCoins() => Meta.Coins += 5000;
 

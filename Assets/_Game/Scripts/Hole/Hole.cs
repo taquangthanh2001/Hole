@@ -79,11 +79,14 @@ namespace HoleGame
         }
 
         // The camera pulls back ~14 m per metre of radius, so a big hole needs more world speed not to feel sluggish on screen.
-        public float MoveSpeed => (5.8f + Radius * 1.3f) * SpeedMultiplier * (SpeedBoosted ? SpeedBoostFactor : 1f);
+        // 1.8 per metre: at size 8 the hole still crosses ~1.8 of its own widths a second (1.3 gave 1.6, it felt heavy).
+        public float MoveSpeed => (5.8f + Radius * 1.8f) * SpeedMultiplier * (SpeedBoosted ? SpeedBoostFactor : 1f);
 
         /// <summary>Seconds to reach full speed / to stop: a short ramp instead of instant start and stop.</summary>
         const float AccelTime = 0.1f, StopTime = 0.07f;
         Vector3 m_velocity;
+        /// <summary>Current ground velocity from the stick (the camera leads with it).</summary>
+        public Vector3 Velocity => Alive ? m_velocity : Vector3.zero;
 
         void FixedUpdate()
         {
