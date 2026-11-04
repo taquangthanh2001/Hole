@@ -104,6 +104,7 @@ namespace HoleGame.EditorTools
             art.VibrateOn = UiSprite("ui_tile_vibrate_on", 0);
             art.VibrateOff = UiSprite("ui_tile_vibrate_off", 0);
             art.Settings = UiSprite("ui_round_settings", 0);
+            art.ShopButton = UiSprite("ui_round_shop", 0);
             art.Home = UiSprite("ui_round_home", 0);
             art.ArrowPrev = UiSprite("ui_round_prev", 0);
             art.ArrowNext = UiSprite("ui_round_next", 0);

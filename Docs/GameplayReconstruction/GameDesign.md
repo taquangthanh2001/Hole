@@ -173,13 +173,13 @@ Có 3–8 vật phẩm nổi trên map tùy diện tích. Chạy qua là nhận.
 - **Xu cuối trận:** xu gốc của level (40 → 200) × (0,2 + 0,4 × số sao), cộng 10 xu cho mỗi hố nuốt được.
 - **Thưởng hằng ngày:** 100, 150, 200, 250, 300, 400, 600 xu theo chuỗi 7 ngày. Bỏ một ngày là chuỗi về đầu.
 - **Skin hố:** 11 màu, từ Ocean (miễn phí) tới Rainbow (5.000 xu).
-- **Nâng cấp vĩnh viễn:**
+- **Nâng cấp vĩnh viễn (Shop → Upgrades):** chỉ làm vật phẩm nhặt trong trận mạnh hơn, không đổi chỉ số gốc. Trận nào cũng bắt đầu ở size 1, tốc độ gốc, thời gian gốc.
 
-  | Nâng cấp | Tác dụng mỗi cấp | Số cấp | Giá |
-  |---|---|---|---|
-  | Start Size | Bắt đầu trận lớn hơn 1 size | 3 | 400 / 900 / 1.800 |
-  | Speed | +4% tốc độ | 5 | 150 + 150 × cấp hiện tại |
-  | Extra Time | +10 s mỗi trận | 5 | 150 + 150 × cấp hiện tại |
+  | Nâng cấp | Tác dụng | Gốc | Mỗi cấp | Số cấp | Giá |
+  |---|---|---|---|---|---|
+  | Speed Boost | Vật phẩm tăng tốc (×1,45) kéo dài hơn | 7 s | +1,5 s | 5 | 150 + 150 × cấp hiện tại |
+  | Magnet | Vật phẩm nam châm kéo dài hơn | 8 s | +1,5 s | 5 | 150 + 150 × cấp hiện tại |
+  | Time Bonus | Vật phẩm đồng hồ cộng nhiều giây hơn | +10 s | +2 s | 5 | 150 + 150 × cấp hiện tại |
 
 - Rung (haptics) khi nuốt, mạnh hơn khi nuốt vật lớn. Có thể tắt.
 
@@ -235,7 +235,7 @@ Quy ước:
 
 | Sự kiện | Khi nào | Tham số |
 |---|---|---|
-| `level_start` | Bắt đầu trận | `level`, `mode` (classic / score / solo / battle), `map`, `attempt`, `start_size`, `upg_speed`, `upg_time`, `upg_size`, `skin` |
+| `level_start` | Bắt đầu trận | `level`, `mode` (classic / score / solo / battle), `map`, `attempt`, `start_size`, `upg_speed`, `upg_magnet`, `upg_time`, `skin` |
 | `goal_reached` | Đạt mục tiêu ("GOAL! KEEP EATING!") | `level`, `mode`, `time_sec`, `size` |
 | `player_eaten` | Hố người chơi bị bot nuốt | `level`, `time_sec`, `size`, `killer_size` |
 | `size_up` | Hố lên size 3, 5, 8, 11, 15 (chỉ các mốc, để đỡ tốn sự kiện) | `level`, `size`, `time_sec` |

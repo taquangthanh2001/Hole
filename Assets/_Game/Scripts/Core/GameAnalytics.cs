@@ -104,8 +104,8 @@ namespace HoleGame
             PlayerPrefs.SetInt(KeyAttempt + level, Attempt);
             PlayerPrefs.SetInt(KeyMatches, PlayerPrefs.GetInt(KeyMatches, 0) + 1);
             Event("level_start", "level", level, "mode", mode, "map", map, "attempt", Attempt, "start_size", startSize,
-                "upg_speed", Meta.Level(Meta.Upgrade.Speed), "upg_time", Meta.Level(Meta.Upgrade.Time),
-                "upg_size", Meta.Level(Meta.Upgrade.StartSize), "skin", skin);
+                "upg_speed", Meta.Level(Meta.Upgrade.SpeedBoost), "upg_magnet", Meta.Level(Meta.Upgrade.Magnet),
+                "upg_time", Meta.Level(Meta.Upgrade.TimeBonus), "skin", skin);
             SaveProgress(level, mode, 0f, 0f, startSize, 0);
         }
 
@@ -207,7 +207,7 @@ namespace HoleGame
         public static void UpdateUserProperties(int maxLevel)
         {
             int coins = Meta.Coins;
-            int upgrades = Meta.Level(Meta.Upgrade.StartSize) + Meta.Level(Meta.Upgrade.Speed) + Meta.Level(Meta.Upgrade.Time);
+            int upgrades = Meta.Level(Meta.Upgrade.SpeedBoost) + Meta.Level(Meta.Upgrade.Magnet) + Meta.Level(Meta.Upgrade.TimeBonus);
             UserProperty("max_level", maxLevel.ToString(Inv));
             UserProperty("matches_played", PlayerPrefs.GetInt(KeyMatches, 0).ToString(Inv));
             UserProperty("coins_bucket", coins < 500 ? "0_500" : coins < 2000 ? "500_2k" : "2k_plus");

@@ -74,7 +74,8 @@ namespace HoleGame.EditorTools
         {
             var art = GameArt.I;
             var root = home.transform;
-            Remove(root, "SettingsButton", "SettingsPopup", "DailyRewardPopup");
+            Remove(root, "SettingsButton", "SettingsPopup", "DailyRewardPopup", "ShopButton");
+            Remove(root.parent, "Shop");
 
             var play = Get<Button>(home, "m_playButton");
             Skin(play.image, art.ButtonGreen);
@@ -93,6 +94,15 @@ namespace HoleGame.EditorTools
             }
 
             var settingsButton = UIKit.Button("SettingsButton", root, art.Settings, "", new Vector2(1f, 1f), new Vector2(-90, -90), new Vector2(130, 130), 0, null);
+
+            // Shop: round button under the coins, the shop itself over the whole Canvas.
+            var shopButton = UIKit.Button("ShopButton", root, art.ShopButton ? art.ShopButton : art.ButtonBlue, "", new Vector2(0f, 1f), new Vector2(105, -235), new Vector2(150, 150), 0, null);
+            UIKit.Text("Label", shopButton.transform, "Shop", 40, Color.white, new Vector2(0, -88), new Vector2(200, 50));
+            var shopRoot = UIKit.Stretch("Shop", root.parent);
+            shopRoot.SetSiblingIndex(root.GetSiblingIndex() + 1);
+            var shop = shopRoot.gameObject.AddComponent<ShopScreen>();
+            shop.Build();
+            shopRoot.gameObject.SetActive(false);
 
             // Settings: cream popup, blue title ribbon, two toggle tiles, version, round close button under it.
             var settings = Overlay("SettingsPopup", root);
@@ -131,6 +141,8 @@ namespace HoleGame.EditorTools
             var extras = home.GetComponent<HomeExtras>();
             if (!extras) extras = home.gameObject.AddComponent<HomeExtras>();
             Set(extras, "m_settingsButton", settingsButton);
+            Set(extras, "m_shopButton", shopButton);
+            Set(extras, "m_shop", shop);
             Set(extras, "m_settings", settingsPopup);
             Set(extras, "m_daily", dailyPopup);
         }

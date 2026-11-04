@@ -40,6 +40,7 @@ namespace HoleGame
         public Sprite VibrateOn;
         public Sprite VibrateOff;
         public Sprite Settings;
+        public Sprite ShopButton;    // round blue button with the storefront
         public Sprite Home;
         public Sprite ArrowPrev;
         public Sprite ArrowNext;

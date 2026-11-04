@@ -42,6 +42,7 @@ MonoBehaviour:
   VibrateOn: {fileID: 21300000, guid: 54ef9f5457dfdc64fa7025ef66509a32, type: 3}
   VibrateOff: {fileID: 21300000, guid: 531098f44fd15364491223f7c6453e45, type: 3}
   Settings: {fileID: 21300000, guid: d6e74de5894a85d43b988a61b7e0d863, type: 3}
+  ShopButton: {fileID: 21300000, guid: b25914d14c287db45baee8a2f911981e, type: 3}
   Home: {fileID: 21300000, guid: 4352d9bd310d96449a892a713ce836a7, type: 3}
   ArrowPrev: {fileID: 21300000, guid: 3c7b7dbd2f2f1c843be0e2b20d389420, type: 3}
   ArrowNext: {fileID: 21300000, guid: e8e66426748412e41bf4761017df677e, type: 3}

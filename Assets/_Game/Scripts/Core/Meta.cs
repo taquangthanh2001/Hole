@@ -29,10 +29,14 @@ namespace HoleGame
             new Skin("Rainbow",   Color.white,                   5000, true),
         };
 
-        public enum Upgrade { StartSize, Speed, Time }
+        /// <summary>
+        /// Upgrades make the power-ups picked up during a match stronger; they never change the hole's base stats
+        /// (every match starts at size 1, base speed, base time).
+        /// </summary>
+        public enum Upgrade { SpeedBoost, Magnet, TimeBonus }
         public const int UpgradeCount = 3;
-        static readonly int[] MaxLevel = { 3, 5, 5 };
-        static readonly string[] UpgradeNames = { "Start Size", "Speed", "Extra Time" };
+        static readonly int[] MaxLevel = { 5, 5, 5 };
+        static readonly string[] UpgradeNames = { "Speed Boost", "Magnet", "Time Bonus" };
 
         const string KeyCoins = "hole.coins";
         const string KeySkin = "hole.skin";
@@ -99,7 +103,7 @@ namespace HoleGame
         public static int Cost(Upgrade u)
         {
             int l = Level(u);
-            return u == Upgrade.StartSize ? new[] { 400, 900, 1800, 0 }[l] : 150 + l * 150;
+            return 150 + l * 150;
         }
 
         public static bool BuyUpgrade(Upgrade u)
@@ -115,14 +119,18 @@ namespace HoleGame
 
         public static string Describe(Upgrade u, int level) => u switch
         {
-            Upgrade.StartSize => $"Size {1 + level}",
-            Upgrade.Speed => $"+{level * 4}%",
-            _ => $"+{level * 10}s",
+            Upgrade.SpeedBoost => $"{SpeedBoostSeconds(level):0.#}s",
+            Upgrade.Magnet => $"{MagnetSeconds(level):0.#}s",
+            _ => $"+{TimeBonusSeconds(level):0}s",
         };
 
-        public static int StartSizeBonus => Level(Upgrade.StartSize);
-        public static float SpeedBonus => 1f + Level(Upgrade.Speed) * 0.04f;
-        public static float TimeBonus => Level(Upgrade.Time) * 10f;
+        // Power-up strength by upgrade level (PowerUps holds the level 0 values).
+        public static float SpeedBoostSeconds(int level) => PowerUps.SpeedDuration + level * 1.5f;
+        public static float MagnetSeconds(int level) => PowerUps.MagnetDuration + level * 1.5f;
+        public static float TimeBonusSeconds(int level) => PowerUps.TimeBonus + level * 2f;
+        public static float SpeedBoostSeconds() => SpeedBoostSeconds(Level(Upgrade.SpeedBoost));
+        public static float MagnetSeconds() => MagnetSeconds(Level(Upgrade.Magnet));
+        public static float TimeBonusSeconds() => TimeBonusSeconds(Level(Upgrade.TimeBonus));
 
         // ---------------------------------------------------------------- daily reward
 

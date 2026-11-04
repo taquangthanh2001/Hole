@@ -474,7 +474,7 @@ namespace HoleGame
                     }
                     break;
             }
-            m_timeLeft = m_matchTime = RoundSeconds + Meta.TimeBonus;
+            m_timeLeft = m_matchTime = RoundSeconds;
             m_almostShown = m_halfwayShown = m_goalShown = m_warn30Shown = false;
             m_combo = 0;
             m_endless = PlayerPrefs.GetInt(KeyEndless, 0) == 1;
@@ -499,9 +499,8 @@ namespace HoleGame
                 hint = "<color=#7CFF4F>Welcome back!</color> " + (hint ?? $"Get <color=#7CFF4F>{m_goal} points</color>!");
             }
 
-            var player = m_holes.SpawnHole(true, 0, 1 + Meta.StartSizeBonus);
+            var player = m_holes.SpawnHole(true, 0, 1);
             if (resume != null) RestoreHole(player, resume.Player);
-            player.SpeedMultiplier = Meta.SpeedBonus;
             player.OnAte += OnPlayerAte;
             player.OnSwallowed += OnPlayerSwallowed;
             HoleWake.Attach(player);
@@ -795,7 +794,7 @@ namespace HoleGame
             var brain = p.GetComponent<BotBrain>();
             if (on && !brain) p.gameObject.AddComponent<BotBrain>().Init(p, m_holes, 1f);
             if (!on && brain) Destroy(brain);
-            if (!on) p.SpeedMultiplier = Meta.SpeedBonus;
+            if (!on) p.SpeedMultiplier = 1f;
         }
 
         public void DebugPlay(int index)
@@ -871,8 +870,8 @@ namespace HoleGame
             else m_hud.SetScore(player.Score, m_goal);
 
             // Active power-ups and the rainbow skin.
-            m_hud.SetBoost(PowerType.Speed, Mathf.Max(0f, player.SpeedBoostUntil - Time.time) / PowerUps.SpeedDuration);
-            m_hud.SetBoost(PowerType.Magnet, Mathf.Max(0f, player.MagnetUntil - Time.time) / PowerUps.MagnetDuration);
+            m_hud.SetBoost(PowerType.Speed, Mathf.Max(0f, player.SpeedBoostUntil - Time.time) / Meta.SpeedBoostSeconds());
+            m_hud.SetBoost(PowerType.Magnet, Mathf.Max(0f, player.MagnetUntil - Time.time) / Meta.MagnetSeconds());
             if (Meta.Skins[Meta.SelectedSkin].Rainbow) player.SetColor(Meta.SkinColor(Meta.SelectedSkin, Time.time));
             if (m_combo > 0 && Time.time - m_lastSwallowTime > ComboWindow) m_combo = 0;
 
@@ -975,10 +974,11 @@ namespace HoleGame
             if (!player || m_state != State.Playing) return;
             switch (type)
             {
-                case PowerType.Speed: player.SpeedBoostUntil = Time.time + PowerUps.SpeedDuration; break;
-                case PowerType.Magnet: player.MagnetUntil = Time.time + PowerUps.MagnetDuration; break;
+                // Shop upgrades make the pickups last longer / give more time.
+                case PowerType.Speed: player.SpeedBoostUntil = Time.time + Meta.SpeedBoostSeconds(); break;
+                case PowerType.Magnet: player.MagnetUntil = Time.time + Meta.MagnetSeconds(); break;
                 case PowerType.Grow: player.ForceLevel(player.SizeLevel + 1); break;
-                case PowerType.Time: m_timeLeft += PowerUps.TimeBonus; m_matchTime += PowerUps.TimeBonus; break;
+                case PowerType.Time: m_timeLeft += Meta.TimeBonusSeconds(); m_matchTime += Meta.TimeBonusSeconds(); break;
             }
             m_overlay.Popup(pos + Vector3.up * 2f, PowerUps.TypeNames[(int)type], PowerUps.TypeColors[(int)type], 1.6f);
             Sfx?.SizeUp();
