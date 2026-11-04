@@ -35,6 +35,20 @@ namespace HoleGame.EditorTools
         [MenuItem("Tools/Hole Game/Model Test/Optimize New Neon Meshes")]
         public static void BuildMissing() => Build(true);
 
+        /// <summary>
+        /// Same copies but with every triangle of the pack (no simplification), to judge the full-detail look in the
+        /// game; Optimize Neon Meshes puts the low-poly copies back.
+        /// </summary>
+        [MenuItem("Tools/Hole Game/Model Test/Full Detail Neon Meshes")]
+        public static void BuildFull()
+        {
+            s_fullDetail = true;
+            try { Build(false); }
+            finally { s_fullDetail = false; }
+        }
+
+        static bool s_fullDetail;
+
         static void Build(bool onlyMissing)
         {
             if (!AssetDatabase.IsValidFolder(OutDir)) AssetDatabase.CreateFolder(NeonImportSettings.Root, "Optimized");
@@ -44,6 +58,7 @@ namespace HoleGame.EditorTools
                 string group = path.Substring(NeonImportSettings.Root.Length + 1).Split('/')[0];
                 if (!Targets.TryGetValue(group, out int target)) continue;
                 if (ModelTargets.TryGetValue(Path.GetFileNameWithoutExtension(path), out int own)) target = own;
+                if (s_fullDetail) target = int.MaxValue;
                 var meshes = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Mesh>().ToList();
                 for (int i = 0; i < meshes.Count; i++)
                 {

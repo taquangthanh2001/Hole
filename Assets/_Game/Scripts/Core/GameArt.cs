@@ -57,6 +57,9 @@ namespace HoleGame
         public Sprite GlowRays;
         public Sprite RingGlow;
         public Material ParticleMaterial;
+        [Header("Rigged Neon characters (Assets/Art/NeonToytown/Rigged)")]
+        public Mesh BoyMesh;
+        public Mesh PoliceOfficerMesh;
         [Header("Map (filled by the Neon build)")]
         public Mesh SeaWallMesh;     // 2 m quay railing segment, pivot bottom-centre, length along X
         public Material SeaWallMaterial;

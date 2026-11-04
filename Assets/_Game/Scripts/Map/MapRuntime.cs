@@ -23,10 +23,112 @@ namespace HoleGame
         public readonly List<List<Vector3>> CarPaths = new List<List<Vector3>>();
         public readonly List<List<Vector3>> CharacterPaths = new List<List<Vector3>>();
 
+        /// <summary>
+        /// Largest footprint (m, mean of the two ground sides) a small Neon model may have. The model swap fitted
+        /// these to whatever large original had no match (fountains, market stalls, lifeguard towers, rocks, dumpsters),
+        /// which made bushes and planters 4-5 times their size; anything bigger is shrunk back to this.
+        /// </summary>
+        static readonly Dictionary<string, float> s_maxFootprint = new Dictionary<string, float>
+        {
+            { "Neon_bush", 2.2f }, { "Neon_flower_planter", 1.6f }, { "Neon_trash_can", 1.1f }, { "Neon_hydrant", 0.9f },
+            { "Neon_bench", 2.2f }, { "Neon_hotdog_cart", 2.6f }, { "Neon_cone_barrier", 1f },
+            { "Neon_oak_tree", 4.5f }, { "Neon_pine_tree", 4.5f },
+        };
+
+        /// <summary>
+        /// The rigged Neon people (Neon_boy, Neon_police_officer) lost their mesh in the level scenes when the rigged
+        /// meshes were rebuilt (the scenes kept {fileID: 0}): without it they are invisible and the People goal icon
+        /// is blank. Puts the rigged mesh back on every one that has none.
+        /// </summary>
+        static void FixCharacterMeshes(Scene scene)
+        {
+            var art = GameArt.I;
+            int fixedCount = 0, mismatched = 0;
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var smr in root.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                {
+                    if (smr.sharedMesh) continue;
+                    var mesh = smr.name == "Neon_boy" ? art.BoyMesh : smr.name == "Neon_police_officer" ? art.PoliceOfficerMesh : null;
+                    if (!mesh) continue;
+                    if (smr.bones.Length != mesh.bindposeCount) mismatched++;
+                    smr.sharedMesh = mesh;
+                    smr.localBounds = mesh.bounds;
+                    fixedCount++;
+                }
+            if (fixedCount > 0) Debug.Log($"[Map] put the rigged mesh back on {fixedCount} characters" + (mismatched > 0 ? $" ({mismatched} with a different bone count)" : ""));
+        }
+
+        static Mesh s_seaQuad;
+
+        /// <summary>
+        /// 15 level scenes kept their WaterPlane with the water material but lost its mesh ({fileID: 0}): no sea was
+        /// drawn, so the land floated over the camera's clear colour and the quay / sea walls built along the coast
+        /// hung in the air. The water shader shades by world position, so a big flat quad is all it needs.
+        /// </summary>
+        static void FixWaterPlanes(Scene scene)
+        {
+            int fixedCount = 0;
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var mr in root.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    if (!mr.sharedMaterial || mr.sharedMaterial.shader.name != "Hole/Water") continue;
+                    if (!mr.TryGetComponent<MeshFilter>(out var mf) || mf.sharedMesh) continue;
+                    if (!s_seaQuad)
+                    {
+                        const float h = 800f;
+                        s_seaQuad = new Mesh { name = "SeaQuad" };
+                        s_seaQuad.vertices = new[] { new Vector3(-h, 0, -h), new Vector3(-h, 0, h), new Vector3(h, 0, h), new Vector3(h, 0, -h) };
+                        s_seaQuad.uv = new[] { Vector2.zero, Vector2.up, Vector2.one, Vector2.right };
+                        s_seaQuad.normals = new[] { Vector3.up, Vector3.up, Vector3.up, Vector3.up };
+                        s_seaQuad.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+                        s_seaQuad.RecalculateBounds();
+                    }
+                    mf.sharedMesh = s_seaQuad;
+                    fixedCount++;
+                }
+            if (fixedCount > 0) Debug.Log($"[Map] water plane without a mesh: gave {fixedCount} a sea quad");
+        }
+
+        static void ClampOversizedProp(Transform root)
+        {
+            foreach (Transform model in root)
+            {
+                if (!s_maxFootprint.TryGetValue(model.name, out float max)) continue;
+                var renderers = model.GetComponentsInChildren<Renderer>();
+                if (renderers.Length == 0) continue;
+                var b = RendererBounds(renderers);
+                float footprint = (b.size.x + b.size.z) * 0.5f;
+                if (footprint <= max) continue;
+                // Shrink about the base centre, so it still stands where the big one stood.
+                var basePoint = new Vector3(b.center.x, b.min.y, b.center.z);
+                model.localScale *= max / footprint;
+                var nb = RendererBounds(renderers);
+                model.position += basePoint - new Vector3(nb.center.x, nb.min.y, nb.center.z);
+                nb = RendererBounds(renderers);
+                // The swap fitted the root's box collider to the big model: fit it to the new size.
+                foreach (var box in root.GetComponents<BoxCollider>())
+                {
+                    box.center = root.InverseTransformPoint(nb.center);
+                    var size = root.InverseTransformVector(nb.size);
+                    box.size = new Vector3(Mathf.Abs(size.x), Mathf.Abs(size.y), Mathf.Abs(size.z));
+                }
+                Physics.SyncTransforms();
+            }
+        }
+
+        static Bounds RendererBounds(Renderer[] renderers)
+        {
+            var b = renderers[0].bounds;
+            foreach (var r in renderers) b.Encapsulate(r.bounds);
+            return b;
+        }
+
         public static MapRuntime Build(Scene scene, Material[] vatMaterials = null)
         {
             var map = new MapRuntime();
             map.FixVertexAnimations(scene, vatMaterials);
+            FixCharacterMeshes(scene);
+            FixWaterPlanes(scene);
             map.Setup(scene);
             return map;
         }
@@ -200,6 +302,7 @@ namespace HoleGame
                             r.gameObject.layer = GameLayers.Ground;
                         }
                     }
+                    ClampOversizedProp(rb.transform);
                     if (!rb.TryGetComponent<Edible>(out var e)) e = rb.gameObject.AddComponent<Edible>();
                     e.Init(rb);
                     Edibles.Add(e);

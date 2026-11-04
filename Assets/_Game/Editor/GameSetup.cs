@@ -105,6 +105,8 @@ namespace HoleGame.EditorTools
             art.VibrateOff = UiSprite("ui_tile_vibrate_off", 0);
             art.Settings = UiSprite("ui_round_settings", 0);
             art.ShopButton = UiSprite("ui_round_shop", 0);
+            art.BoyMesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/Art/NeonToytown/Rigged/boy_rigged.asset");
+            art.PoliceOfficerMesh = AssetDatabase.LoadAssetAtPath<Mesh>("Assets/Art/NeonToytown/Rigged/police_officer_rigged.asset");
             art.HoleSkins = new[] { "skin_neon", "skin_slime", "skin_donut", "skin_royal" }.Select(HoleSkinSprite).Where(s => s).ToArray();
             const string skinMatPath = Root + "/Resources/HoleSkinRim.mat";
             var skinMat = AssetDatabase.LoadAssetAtPath<Material>(skinMatPath);

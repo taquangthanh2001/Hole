@@ -297,6 +297,77 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_state.txt", sb.ToString());
         }
 
+        /// <summary>
+        /// Level check appended to Temp/level_audit.txt: eat goals (and whether their icon rendered), Neon models
+        /// placed far bigger than the other copies of the same model on the map, edible count, render stats.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Audit Current Level")]
+        static void AuditLevel()
+        {
+            var gm = GameManager.Instance;
+            if (!gm || gm.DebugHoles.Map == null) return;
+            var map = gm.DebugHoles.Map;
+            var sb = new StringBuilder();
+            sb.AppendLine($"=== {gm.DebugLevelName}: {map.Edibles.Count} edibles, tris {UnityStats.triangles / 1000}k, batches {UnityStats.batches}");
+            var goals = gm.DebugEatGoals;
+            if (goals != null)
+                foreach (var g in goals)
+                    sb.AppendLine($"  goal {g.Kind} x{g.Target}: icon {(g.Icon ? $"{IconCoverage(g.Icon, $"Temp/levels/icon_{gm.DebugLevelName.Split(' ')[0]}_{g.Kind}.png") * 100f:0}% drawn" : "MISSING")}");
+            else sb.AppendLine($"  goal: {gm.DebugGoal} points");
+            foreach (var grp in map.Edibles.Where(e => e && e.NeonModel != null).GroupBy(e => e.NeonModel))
+            {
+                var metrics = grp.Select(e => e.Metric).OrderBy(m => m).ToList();
+                float median = metrics[metrics.Count / 2];
+                var big = grp.Where(e => e.Metric > median * 2f && e.Metric > 1.5f).ToList();
+                if (big.Count == 0) continue;
+                sb.AppendLine($"  OVERSIZED {grp.Key}: {big.Count} of {metrics.Count} (median {median:0.0} m, max {metrics[metrics.Count - 1]:0.0} m) e.g. {PathOf(big[0].transform)}");
+            }
+            File.AppendAllText("Temp/level_audit.txt", sb.ToString());
+        }
+
+        [MenuItem("Tools/Hole Dev/Debug People Icon")]
+        static void DebugPeopleIcon()
+        {
+            var e = EatGoals.Sample(EatKind.People);
+            var sb = new StringBuilder();
+            sb.AppendLine($"sample {(e ? PathOf(e.transform) : "null")} active={(e ? e.gameObject.activeInHierarchy : false)} bounds={(e ? e.WorldBounds().ToString() : "")}");
+            if (e)
+                foreach (var r in e.GetComponentsInChildren<Renderer>(true))
+                {
+                    var mesh = r is SkinnedMeshRenderer smr ? smr.sharedMesh : r.GetComponent<MeshFilter>() ? r.GetComponent<MeshFilter>().sharedMesh : null;
+                    sb.AppendLine($"  {r.GetType().Name} {r.name} enabled={r.enabled} active={r.gameObject.activeInHierarchy} layer={r.gameObject.layer} mesh={(mesh ? mesh.name + " v" + mesh.vertexCount : "null")} mat={(r.sharedMaterial ? r.sharedMaterial.name + " / " + r.sharedMaterial.shader.name : "null")} bounds={r.bounds.size} scale={r.transform.lossyScale}");
+                }
+            File.WriteAllText("Temp/people_icon.txt", sb.ToString());
+        }
+
+        /// <summary>Share of the icon's pixels that are not transparent; also saves it as a PNG.</summary>
+        static float IconCoverage(Sprite icon, string path)
+        {
+            var src = icon.texture;
+            var rt = RenderTexture.GetTemporary(src.width, src.height, 0, RenderTextureFormat.ARGB32);
+            Graphics.Blit(src, rt);
+            var prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(src.width, src.height, TextureFormat.RGBA32, false);
+            tex.ReadPixels(new Rect(0, 0, src.width, src.height), 0, 0);
+            tex.Apply();
+            RenderTexture.active = prev;
+            RenderTexture.ReleaseTemporary(rt);
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
+            File.WriteAllBytes(path, tex.EncodeToPNG());
+            int drawn = tex.GetPixels32().Count(c => c.a > 40);
+            Object.DestroyImmediate(tex);
+            return drawn / (float)(src.width * src.height);
+        }
+
+        /// <summary>Game view render stats of the last frame (triangles, batches, SetPass) appended to Temp/render_stats.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Render Stats")]
+        static void DumpRenderStats()
+        {
+            var label = File.Exists("Temp/dev_label.txt") ? File.ReadAllText("Temp/dev_label.txt").Trim() : "";
+            File.AppendAllText("Temp/render_stats.txt", $"{label}: tris {UnityStats.triangles / 1000}k  verts {UnityStats.vertices / 1000}k  batches {UnityStats.batches}  setpass {UnityStats.setPassCalls}  frame {UnityStats.frameTime * 1000f:0.0} ms  render {UnityStats.renderTime * 1000f:0.0} ms" + "\n");
+        }
+
         [MenuItem("Tools/Hole Dev/Dump Rendering")]
         static void DumpRendering()
         {

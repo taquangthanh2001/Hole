@@ -788,6 +788,8 @@ namespace HoleGame
         public bool IsReady => m_state != State.Boot && m_state != State.Loading;
         public HoleManager DebugHoles => m_holes;
         public int DebugGoal => m_goal;
+        public List<EatGoal> DebugEatGoals => m_eatGoals;
+        public string DebugLevelName => m_def != null ? $"L{m_selected + 1} {m_def.DisplayName} ({m_def.SceneName})" : "-";
         public float DebugTimeLeft => m_timeLeft;
         public Vector2? DebugInputOverride { get; set; }
         /// <summary>Calibration runs: replaces the level goal so a match always lasts the full timer.</summary>
