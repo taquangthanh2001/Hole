@@ -18,8 +18,8 @@ namespace HoleGame
     /// </summary>
     public class PerfMonitor : MonoBehaviour
     {
-        /// <summary>Turn off before shipping.</summary>
-        public const bool Show = true;
+        /// <summary>FPS overlay and perf CSV. Off for the normal game; set true for a performance test build.</summary>
+        public static bool Show = false;
 
         public static PerfMonitor I { get; private set; }
 
