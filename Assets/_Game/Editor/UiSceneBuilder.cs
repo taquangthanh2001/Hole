@@ -84,6 +84,7 @@ namespace HoleGame.EditorTools
             if (coins) Skin(coins.transform.parent.GetComponent<Image>(), art.Counter);
             Arrow(Get<Button>(home, "m_prevButton"), art.ArrowPrev);
             Arrow(Get<Button>(home, "m_nextButton"), art.ArrowNext);
+            HideLevelBrowse(home);
             // Sound and vibration live in Settings now: the old corner toggle goes.
             var sound = Get<Button>(home, "m_soundButton");
             if (sound)
@@ -145,6 +146,22 @@ namespace HoleGame.EditorTools
             Set(extras, "m_shop", shop);
             Set(extras, "m_settings", settingsPopup);
             Set(extras, "m_daily", dailyPopup);
+        }
+
+        /// <summary>Home shows only the current level and PLAY / CONTINUE: no level dots, no browse arrows.</summary>
+        static void HideLevelBrowse(HomeScreen home)
+        {
+            foreach (var field in new[] { "m_prevButton", "m_nextButton", "m_dotsRoot" })
+                if (Get<Component>(home, field) is Component c) c.gameObject.SetActive(false);
+        }
+
+        [MenuItem("Tools/Hole Game/Hide Level Browse On Home")]
+        static void HideLevelBrowseInGameScene()
+        {
+            var scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
+            HideLevelBrowse(Find<HomeScreen>());
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
         }
 
         static void Arrow(Button button, Sprite sprite)

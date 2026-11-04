@@ -46,6 +46,12 @@ MonoBehaviour:
   Home: {fileID: 21300000, guid: 4352d9bd310d96449a892a713ce836a7, type: 3}
   ArrowPrev: {fileID: 21300000, guid: 3c7b7dbd2f2f1c843be0e2b20d389420, type: 3}
   ArrowNext: {fileID: 21300000, guid: e8e66426748412e41bf4761017df677e, type: 3}
+  HoleSkins:
+  - {fileID: 21300000, guid: d41f1427826ccca40b5c2728d1d2795c, type: 3}
+  - {fileID: 21300000, guid: 7df1296fb4276c44da24c5b8ecf35c7c, type: 3}
+  - {fileID: 21300000, guid: dda94ce42cef6804dbbb59f2d1205d2a, type: 3}
+  - {fileID: 21300000, guid: ede1e4cd865ef764bb319275da18bfc2, type: 3}
+  HoleSkinMaterial: {fileID: 2100000, guid: f0158646a0c6417438cf3b4655410cba, type: 2}
   PowerSpeed: {fileID: 21300000, guid: e2392415cec357e45a222e0b2a6cda8f, type: 2}
   PowerGrow: {fileID: 21300000, guid: 0bfe1354303edbb48aee64721e192c90, type: 2}
   PowerMagnet: {fileID: 21300000, guid: cc87a62e80c745e4ea094b8e00436554, type: 2}

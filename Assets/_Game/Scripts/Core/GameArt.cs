@@ -44,6 +44,9 @@ namespace HoleGame
         public Sprite Home;
         public Sprite ArrowPrev;
         public Sprite ArrowNext;
+        [Header("Hole skins (textured rims, Assets/Art/Generated/Skins)")]
+        public Sprite[] HoleSkins;
+        public Material HoleSkinMaterial;
         [Header("Power-ups")]
         public Sprite PowerSpeed;
         public Sprite PowerGrow;
@@ -57,6 +60,14 @@ namespace HoleGame
         [Header("Map (filled by the Neon build)")]
         public Mesh SeaWallMesh;     // 2 m quay railing segment, pivot bottom-centre, length along X
         public Material SeaWallMaterial;
+
+        /// <summary>The rim art of a skin by its sprite name, or null.</summary>
+        public Sprite HoleSkin(string name)
+        {
+            if (string.IsNullOrEmpty(name) || HoleSkins == null) return null;
+            foreach (var s in HoleSkins) if (s && s.name == name) return s;
+            return null;
+        }
 
         static GameArt s_instance;
         public static GameArt I

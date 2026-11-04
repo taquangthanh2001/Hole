@@ -118,7 +118,13 @@ namespace HoleGame
             m_leaderboard = LiveLeaderboard.Create(m_hudRoot.transform);
             m_powerUps = new GameObject("PowerUps").AddComponent<PowerUps>();
             m_powerUps.Collected += OnPowerUp;
-            Meta.Changed += () => { if (m_state == State.Home) RefreshHome(); };
+            Meta.Changed += () =>
+            {
+                if (m_state != State.Home) return;
+                RefreshHome();
+                // A skin bought or equipped in the shop shows on the hole waiting behind Home.
+                m_holes.ApplyPlayerSkin();
+            };
 
             m_home.OnPlay += () => { Sfx?.Click(); StartMatch(); };
             m_home.OnSound += () => { if (Sfx) { Sfx.Muted = !Sfx.Muted; Sfx.Click(); } RefreshHome(); };

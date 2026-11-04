@@ -8,10 +8,11 @@ namespace HoleGame
     /// </summary>
     public static class Meta
     {
+        /// <summary>A hole skin: a rim colour, or a textured rim (Art = sprite name in GameArt.HoleSkins) whose Color tints the hole's inside.</summary>
         public struct Skin
         {
-            public string Name; public Color Color; public int Price; public bool Rainbow;
-            public Skin(string name, Color color, int price, bool rainbow = false) { Name = name; Color = color; Price = price; Rainbow = rainbow; }
+            public string Name; public Color Color; public int Price; public bool Rainbow; public string Art;
+            public Skin(string name, Color color, int price, bool rainbow = false, string art = null) { Name = name; Color = color; Price = price; Rainbow = rainbow; Art = art; }
         }
 
         public static readonly Skin[] Skins =
@@ -27,6 +28,11 @@ namespace HoleGame
             new Skin("Shadow",    new Color(0.25f, 0.22f, 0.35f), 1500),
             new Skin("Gold",      new Color(1f, 0.72f, 0.2f),    2500),
             new Skin("Rainbow",   Color.white,                   5000, true),
+            // Textured rims (Assets/Art/Generated/Skins, from the concepts in Assets/Templates).
+            new Skin("Neon Classic", new Color(0.1f, 0.75f, 1f),  1000, art: "skin_neon"),
+            new Skin("Toxic Slime",  new Color(0.55f, 1f, 0.1f),  2000, art: "skin_slime"),
+            new Skin("Candy Donut",  new Color(1f, 0.45f, 0.7f),  3000, art: "skin_donut"),
+            new Skin("Royal Gold",   new Color(1f, 0.75f, 0.2f),  4000, art: "skin_royal"),
         };
 
         /// <summary>

@@ -63,8 +63,21 @@ namespace HoleGame
             visual.Build(hole.Color, m_maskShader, m_interiorShader, m_rimShader);
             hole.Init(Map, visual, PickSpawnPoint(), startLevel);
             Holes.Add(hole);
-            if (isPlayer) Player = hole;
+            if (isPlayer)
+            {
+                Player = hole;
+                ApplyPlayerSkin();
+            }
             return hole;
+        }
+
+        /// <summary>The equipped shop skin on the player's hole: rim colour, or the textured rim of skins with art.</summary>
+        public void ApplyPlayerSkin()
+        {
+            if (!Player) return;
+            var skin = Meta.Skins[Meta.SelectedSkin];
+            Player.SetColor(Meta.SkinColor(Meta.SelectedSkin, Time.time));
+            Player.SetSkin(GameArt.I.HoleSkin(skin.Art), GameArt.I.HoleSkinMaterial);
         }
 
         public void Clear()

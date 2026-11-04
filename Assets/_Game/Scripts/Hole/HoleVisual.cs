@@ -13,7 +13,11 @@ namespace HoleGame
         const float Depth = 6f;       // interior tube depth at unit radius
         const float RimWidth = 0.22f; // thick glossy band + restrained outer glow
 
-        static Mesh s_disc, s_tube, s_ring;
+        static Mesh s_disc, s_tube, s_ring, s_skinQuad;
+        /// <summary>Half size of the skin quad at unit radius: the ring textures put the opening at 72% of their width (a hair inside the hole edge).</summary>
+        const float SkinHalfSize = 1.35f;
+        Material m_skinMat;
+        GameObject m_glowRim, m_skinRim;
 
         Transform m_scaled;
         Material m_interiorMat, m_rimMat;
@@ -48,6 +52,7 @@ namespace HoleGame
             var rim = CreatePart("Rim", s_ring, m_rimMat);
             rim.transform.localPosition = new Vector3(0, 0.16f, 0);
             m_rim = rim.transform;
+            m_glowRim = rim;
 
             // Wall colliders: separate unscaled root so box sizes stay sane.
             m_wallRoot = new GameObject("Walls").transform;
@@ -72,6 +77,34 @@ namespace HoleGame
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             mr.receiveShadows = false;
             return go;
+        }
+
+        /// <summary>
+        /// Textured rim (shop skin) instead of the coloured glow ring, or back to the glow ring with no art.
+        /// The hole itself does not change.
+        /// </summary>
+        public void SetSkin(Sprite art, Material template)
+        {
+            if (m_skinRim) Destroy(m_skinRim);
+            if (m_skinMat) Destroy(m_skinMat);
+            m_skinRim = null;
+            m_skinMat = null;
+            m_glowRim.SetActive(!art || !template);
+            m_rim = m_glowRim.transform;
+            if (!art || !template) return;
+            if (!s_skinQuad)
+            {
+                float h = SkinHalfSize;
+                s_skinQuad = new Mesh { name = "HoleSkinQuad" };
+                s_skinQuad.vertices = new[] { new Vector3(-h, 0, -h), new Vector3(-h, 0, h), new Vector3(h, 0, h), new Vector3(h, 0, -h) };
+                s_skinQuad.uv = new[] { new Vector2(0, 0), new Vector2(0, 1), new Vector2(1, 1), new Vector2(1, 0) };
+                s_skinQuad.triangles = new[] { 0, 1, 2, 0, 2, 3 };
+                s_skinQuad.RecalculateBounds();
+            }
+            m_skinMat = new Material(template) { mainTexture = art.texture };
+            m_skinRim = CreatePart("SkinRim", s_skinQuad, m_skinMat);
+            m_skinRim.transform.localPosition = new Vector3(0, 0.16f, 0);
+            m_rim = m_skinRim.transform;
         }
 
         public void SetRadius(float r, float groundY)
@@ -118,6 +151,7 @@ namespace HoleGame
             float pulse = Mathf.Sin(t * Mathf.PI);        // 0 -> 1 -> 0
             if (m_rim) m_rim.localScale = Vector3.one * (1f + 0.08f * pulse);
             m_rimMat.SetColor("_Color", Color.Lerp(m_color, Color.white, pulse * 0.4f));
+            if (m_skinMat) m_skinMat.SetFloat("_Flash", pulse);
             if (m_flash <= 0f) enabled = false;
         }
 

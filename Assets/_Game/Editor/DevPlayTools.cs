@@ -58,6 +58,9 @@ namespace HoleGame.EditorTools
         [MenuItem("Tools/Hole Dev/Give Player 100 Points")]
         static void Give() { var p = GameManager.Instance ? GameManager.Instance.DebugHoles.Player : null; if (p) p.AddPoints(100); }
 
+        [MenuItem("Tools/Hole Dev/Add 5000 Coins")]
+        static void AddCoins() => Meta.Coins += 5000;
+
         [MenuItem("Tools/Hole Dev/Teleport Under Big Object")]
         static void Teleport()
         {

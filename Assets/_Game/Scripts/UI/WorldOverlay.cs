@@ -204,9 +204,8 @@ namespace HoleGame
                 m_sizeText.color = Color.white;
                 m_sizeText.enableVertexGradient = true;
                 m_sizeText.colorGradient = new VertexGradient(SizeTop, SizeTop, SizeBottom, SizeBottom);
-                // Own material instance: dark outline like the cartoon lettering in the reference.
-                m_sizeText.outlineWidth = 0.22f;
-                m_sizeText.outlineColor = new Color32(90, 40, 10, 255);
+                // Outline and shadow come from the template's shared material (navy, Docs/ArtStyle.md). Setting
+                // outlineWidth here made a material instance on a text that is not awake yet and threw.
             }
             m_sizeText.text = $"Size {level}";
             m_sizeText.gameObject.SetActive(true);
@@ -394,8 +393,6 @@ namespace HoleGame
             t.alignment = TextAlignmentOptions.Center;
             t.color = color;
             t.alpha = 1f;
-            t.outlineWidth = 0.18f;
-            t.outlineColor = new Color32(20, 20, 30, 255);
         }
 
         static Sprite s_chevron;

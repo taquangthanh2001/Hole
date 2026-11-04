@@ -94,17 +94,23 @@ namespace HoleGame
         {
             var art = GameArt.I;
             const int cols = 4;
-            const float w = 220f, h = 280f;
+            const float w = 220f, h = 250f;
             for (int i = 0; i < Meta.Skins.Length; i++)
             {
                 float x = (i % cols - (cols - 1) * 0.5f) * (w + 12f);
-                float y = 380f - (i / cols) * (h + 18f);
+                float y = 380f - (i / cols) * (h + 12f);
                 var frame = UIKit.Image("Card" + i, m_skinsPage, art.ButtonCream, Color.white, new Vector2(x, y), new Vector2(w, h), true);
-                // Preview: dark hole inside the coloured glowing rim.
-                var ring = UIKit.Image("Ring", frame.transform, art.RingGlow, Meta.Skins[i].Color, new Vector2(0, 50), new Vector2(150, 150));
-                UIKit.Image("Hole", frame.transform, art.Circle, new Color(0.02f, 0.02f, 0.06f), new Vector2(0, 50), new Vector2(100, 100));
-                UIKit.Text("Name", frame.transform, Meta.Skins[i].Name, 30, UIKit.TextBrown, new Vector2(0, -42), new Vector2(w, 40), 0f);
-                var btn = UIKit.Button("Buy", frame.transform, art.ButtonGreen, "", new Vector2(0.5f, 0.5f), new Vector2(0, -100), new Vector2(w - 20f, 74), 30, null);
+                // Preview: dark hole inside the coloured glowing rim, or inside the skin's textured rim.
+                var skinArt = art.HoleSkin(Meta.Skins[i].Art);
+                var ring = skinArt
+                    ? UIKit.Image("Ring", frame.transform, skinArt, Color.white, new Vector2(0, 45), new Vector2(150, 150))
+                    : UIKit.Image("Ring", frame.transform, art.RingGlow, Meta.Skins[i].Color, new Vector2(0, 45), new Vector2(140, 140));
+                UIKit.Image("Hole", frame.transform, art.Circle, new Color(0.02f, 0.02f, 0.06f), new Vector2(0, 45), new Vector2(skinArt ? 104 : 92, skinArt ? 104 : 92));
+                var nameText = UIKit.Text("Name", frame.transform, Meta.Skins[i].Name, 28, UIKit.TextBrown, new Vector2(0, -42), new Vector2(w - 16f, 38), 0f);
+                nameText.enableAutoSizing = true;
+                nameText.fontSizeMin = 18f;
+                nameText.fontSizeMax = 28f;
+                var btn = UIKit.Button("Buy", frame.transform, art.ButtonGreen, "", new Vector2(0.5f, 0.5f), new Vector2(0, -92), new Vector2(w - 20f, 66), 30, null);
                 var label = UIKit.Text("Label", btn.transform, "", 30, Color.white, new Vector2(16, 3), new Vector2(w, 60));
                 var icon = UIKit.Image("Coin", btn.transform, art.Coin, Color.white, new Vector2(-62, 3), new Vector2(40, 40)).gameObject;
                 m_cards.Add(new SkinCard { Index = i, Ring = ring, Frame = frame, Button = btn, Label = label, PriceIcon = icon });

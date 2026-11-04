@@ -105,6 +105,15 @@ namespace HoleGame.EditorTools
             art.VibrateOff = UiSprite("ui_tile_vibrate_off", 0);
             art.Settings = UiSprite("ui_round_settings", 0);
             art.ShopButton = UiSprite("ui_round_shop", 0);
+            art.HoleSkins = new[] { "skin_neon", "skin_slime", "skin_donut", "skin_royal" }.Select(HoleSkinSprite).Where(s => s).ToArray();
+            const string skinMatPath = Root + "/Resources/HoleSkinRim.mat";
+            var skinMat = AssetDatabase.LoadAssetAtPath<Material>(skinMatPath);
+            if (!skinMat)
+            {
+                skinMat = new Material(Shader.Find("HoleGame/HoleSkinRim"));
+                AssetDatabase.CreateAsset(skinMat, skinMatPath);
+            }
+            art.HoleSkinMaterial = skinMat;
             art.Home = UiSprite("ui_round_home", 0);
             art.ArrowPrev = UiSprite("ui_round_prev", 0);
             art.ArrowNext = UiSprite("ui_round_next", 0);
@@ -141,6 +150,24 @@ namespace HoleGame.EditorTools
             EditorUtility.SetDirty(art);
             AssetDatabase.SaveAssets();
             Debug.Log("[GameSetup] GameArt ready: " + path);
+        }
+
+        /// <summary>A hole skin rim (Assets/Art/Generated/Skins): sprite for the shop, mipmapped texture for the world.</summary>
+        static Sprite HoleSkinSprite(string name)
+        {
+            string path = $"Assets/Art/Generated/Skins/{name}.png";
+            if (AssetImporter.GetAtPath(path) is TextureImporter ti &&
+                (ti.textureType != TextureImporterType.Sprite || !ti.mipmapEnabled || ti.wrapMode != TextureWrapMode.Clamp))
+            {
+                ti.textureType = TextureImporterType.Sprite;
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.mipmapEnabled = true;
+                ti.wrapMode = TextureWrapMode.Clamp;
+                ti.alphaIsTransparency = true;
+                ti.maxTextureSize = 1024;
+                ti.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         /// <summary>A UI theme PNG (Assets/Art/Generated/UI) imported as a sprite with the same 9-slice border on every side.</summary>

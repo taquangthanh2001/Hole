@@ -49,6 +49,9 @@ namespace HoleGame
 
         public void FlashGrowth() => m_visual.Flash();
 
+        /// <summary>Textured rim of a shop skin (null: the coloured glow ring).</summary>
+        public void SetSkin(Sprite art, Material template) => m_visual.SetSkin(art, template);
+
         public void SetColor(Color c)
         {
             Color = c;
