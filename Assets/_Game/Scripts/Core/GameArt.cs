@@ -13,10 +13,15 @@ namespace HoleGame
         public TMP_FontAsset Font;
         [Header("Panels & buttons")]
         public Sprite Pill;          // dark rounded 9-slice (HUD element)
-        public Sprite Panel;         // blue panel
+        public Sprite Panel;         // popup body: cream with a blue frame
+        public Sprite Header;        // blue title ribbon on top of a popup
         public Sprite ButtonGreen;
-        public Sprite ButtonBlue;
+        public Sprite ButtonBlue;    // cyan
         public Sprite ButtonRed;
+        public Sprite ButtonCream;
+        public Sprite Counter;       // blue capsule with a navy inside (coins, level, timer)
+        public Sprite BarFrame;      // blue frame of a progress bar
+        public Sprite TimerBadge;    // round clock badge with a yellow ring
         public Sprite Circle;
         [Header("Icons")]
         public Sprite Coin;

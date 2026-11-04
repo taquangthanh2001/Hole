@@ -30,8 +30,6 @@ namespace HoleGame
             m_playButton.onClick.AddListener(() => OnPlay?.Invoke());
             m_prevButton.onClick.AddListener(() => OnBrowse?.Invoke(-1));
             m_nextButton.onClick.AddListener(() => OnBrowse?.Invoke(+1));
-            StyleArrow(m_prevButton, GameArt.I.ArrowPrev);
-            StyleArrow(m_nextButton, GameArt.I.ArrowNext);
             if (m_soundButton)
             {
                 m_soundButton.onClick.AddListener(() => OnSound?.Invoke());
@@ -46,23 +44,6 @@ namespace HoleGame
                     if (shadow) shadow.gameObject.SetActive(false);
                 }
             }
-        }
-
-        /// <summary>Round arrow art (Assets/Art/Generated) on the level browse buttons instead of the "&lt;" / "&gt;" blocks.</summary>
-        static void StyleArrow(Button button, Sprite sprite)
-        {
-            if (!sprite) return;
-            var rt = (RectTransform)button.transform;
-            rt.sizeDelta = new Vector2(130, 130);
-            var img = button.GetComponent<Image>();
-            img.sprite = sprite;
-            img.type = Image.Type.Simple;
-            img.preserveAspect = true;
-            img.color = Color.white;
-            foreach (Transform child in rt) child.gameObject.SetActive(false);
-            var colors = button.colors;
-            colors.disabledColor = new Color(0.6f, 0.6f, 0.7f, 0.4f);
-            button.colors = colors;
         }
 
         void Update()

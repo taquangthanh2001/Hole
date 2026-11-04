@@ -16,67 +16,22 @@ namespace HoleGame
         [SerializeField] TMP_Text m_primaryLabel;
         [SerializeField] Button m_home;
         [SerializeField] UIConfetti m_confetti;
+        [Header("Stars above the title, coin rays, loss progress bar")]
+        [SerializeField] Image[] m_stars = new Image[3];
+        [SerializeField] RectTransform m_rays;
+        [SerializeField] RectTransform m_progressRoot;
+        [SerializeField] RectTransform m_progressFill;
+        [SerializeField] TMP_Text m_progressText;
 
         public event Action OnPrimary;
         public event Action OnHome;
 
-        // Built at runtime: star row above the title, rotating rays behind the coin reward, darker backdrop panel.
-        readonly Image[] m_stars = new Image[3];
-        RectTransform m_rays;
-        Image m_backdrop;
-        RectTransform m_progressRoot, m_progressFill;
-        TMP_Text m_progressText;
         Coroutine m_routine;
 
         void Awake()
         {
             m_primary.onClick.AddListener(() => OnPrimary?.Invoke());
             m_home.onClick.AddListener(() => OnHome?.Invoke());
-            BuildExtras();
-        }
-
-        void BuildExtras()
-        {
-            var art = GameArt.I;
-            // Longer titles ("Goal Reached!", "#4 Place") shrink to fit the panel instead of spilling past it.
-            m_title.rectTransform.sizeDelta = new Vector2(860f, m_title.rectTransform.sizeDelta.y);
-            m_title.fontSizeMax = m_title.fontSize;
-            m_title.fontSizeMin = m_title.fontSize * 0.5f;
-            m_title.enableAutoSizing = true;
-            m_title.textWrappingMode = TextWrappingModes.NoWrap;
-            // A solid panel behind the content so the 3D scene does not cut through the result.
-            m_backdrop = UIKit.Image("Backdrop", transform, art.Panel, new Color(0.16f, 0.12f, 0.36f, 0.94f), new Vector2(0, 30), new Vector2(960, 1260), true);
-            m_backdrop.transform.SetSiblingIndex(0); // behind everything, confetti included
-
-            var stars = UIKit.Rect("Stars", transform, new Vector2(0.5f, 0.5f), new Vector2(0, 590), new Vector2(600, 200));
-            for (int i = 0; i < 3; i++)
-            {
-                float x = (i - 1) * 190f;
-                float y = i == 1 ? 30f : 0f;
-                float s = i == 1 ? 190f : 150f;
-                UIKit.Image("Empty" + i, stars, art.StarEmpty, new Color(1, 1, 1, 0.55f), new Vector2(x, y), new Vector2(s, s));
-                m_stars[i] = UIKit.Image("Star" + i, stars, art.Star, Color.white, new Vector2(x, y), new Vector2(s, s));
-            }
-
-            // Loss: how close the run came to the goal (fills the empty middle of the panel).
-            m_progressRoot = UIKit.Rect("GoalProgress", transform, new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(720, 76));
-            UIKit.Image("Back", m_progressRoot, art.Pill, new Color(0.05f, 0.04f, 0.14f, 0.9f), Vector2.zero, new Vector2(720, 76), true);
-            m_progressFill = UIKit.Image("Fill", m_progressRoot, art.Pill, new Color(1f, 0.55f, 0.35f), Vector2.zero, Vector2.zero, true).rectTransform;
-            m_progressFill.anchorMin = Vector2.zero;
-            m_progressFill.pivot = new Vector2(0f, 0.5f);
-            m_progressFill.offsetMin = new Vector2(8f, 8f);
-            m_progressText = UIKit.Text("Percent", m_progressRoot, "0%", 40, Color.white, Vector2.zero, new Vector2(700, 70));
-            m_progressRoot.gameObject.SetActive(false);
-
-            if (m_rewardRoot && art.GlowRays)
-            {
-                var rays = UIKit.Image("Rays", m_rewardRoot.transform.parent, art.GlowRays, new Color(1f, 0.85f, 0.3f, 0.55f), Vector2.zero, new Vector2(620, 620));
-                m_rays = rays.rectTransform;
-                var rr = (RectTransform)m_rewardRoot.transform;
-                m_rays.anchorMin = m_rays.anchorMax = rr.anchorMin;
-                m_rays.anchoredPosition = rr.anchoredPosition;
-                m_rays.SetSiblingIndex(m_rewardRoot.transform.GetSiblingIndex());
-            }
         }
 
         /// <summary>Show the result. stars: 0 on a loss, 1..3 on a win. goalProgress (0..1, loss only) draws a bar of how close it was.</summary>

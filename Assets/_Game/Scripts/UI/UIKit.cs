@@ -11,7 +11,21 @@ namespace HoleGame
     /// </summary>
     public static class UIKit
     {
-        public static readonly Color32 Outline = new Color32(24, 16, 47, 255);
+        // Typography (Docs/ArtStyle.md): white face, dark navy outline, deep navy shadow under it; warm brown on cream.
+        public static readonly Color32 Outline = new Color32(0x20, 0x24, 0x5C, 255);
+        public static readonly Color32 Shadow = new Color32(0x11, 0x19, 0x4D, 255);
+        /// <summary>Text on the cream popup body (UI theme).</summary>
+        public static readonly Color TextBrown = new Color32(0x94, 0x60, 0x39, 255);
+
+        /// <summary>Cream popup with a blue title ribbon across its top edge; returns the body to put content on.</summary>
+        public static RectTransform Popup(string name, Transform parent, string title, Vector2 pos, Vector2 size)
+        {
+            var art = GameArt.I;
+            var body = Image(name, parent, art.Panel, Color.white, pos, size, true).rectTransform;
+            var header = Image("Header", body, art.Header, Color.white, new Vector2(0, size.y * 0.5f - 20f), new Vector2(size.x - 40f, 150f), true);
+            Text("Title", header.transform, title, 76, Color.white, new Vector2(0, 6), new Vector2(size.x - 80f, 110f), 0.3f);
+            return body;
+        }
 
         public static RectTransform Rect(string name, Transform parent, Vector2 anchor, Vector2 pos, Vector2 size)
         {
@@ -43,7 +57,22 @@ namespace HoleGame
             img.raycastTarget = false;
             if (sliced && sprite && sprite.border != Vector4.zero) img.type = UnityEngine.UI.Image.Type.Sliced;
             else img.preserveAspect = !sliced;
+            FitSlices(img);
             return img;
+        }
+
+        /// <summary>
+        /// A 9-slice image drawn smaller than its sprite's borders gets its corners squashed on one axis only (round
+        /// caps turn into flat ovals). Scales the borders down evenly instead, so the caps keep their shape.
+        /// Re-run it (Tools/Hole Game/Fit UI Slices) after resizing a sliced image in the scene.
+        /// </summary>
+        public static void FitSlices(Image img)
+        {
+            if (!img || !img.sprite || img.type != UnityEngine.UI.Image.Type.Sliced) return;
+            var b = img.sprite.border;
+            var size = img.rectTransform.rect.size;
+            if (size.x <= 0f || size.y <= 0f) return;
+            img.pixelsPerUnitMultiplier = Mathf.Max(1f, (b.y + b.w) / size.y, (b.x + b.z) / size.x);
         }
 
         public static TextMeshProUGUI Text(string name, Transform parent, string text, float size, Color color, Vector2 pos, Vector2 box, float outline = 0.25f)
@@ -75,6 +104,11 @@ namespace HoleGame
             m.SetFloat(ShaderUtilities.ID_OutlineWidth, width);
             m.SetColor(ShaderUtilities.ID_OutlineColor, Outline);
             m.EnableKeyword(ShaderUtilities.Keyword_Outline);
+            m.SetColor(ShaderUtilities.ID_UnderlayColor, Shadow);
+            m.SetFloat(ShaderUtilities.ID_UnderlayOffsetY, -0.7f);
+            m.SetFloat(ShaderUtilities.ID_UnderlayDilate, width * 2f);
+            m.SetFloat(ShaderUtilities.ID_UnderlaySoftness, 0f);
+            m.EnableKeyword(ShaderUtilities.Keyword_Underlay);
             s_outlined[(font, width)] = m;
             return m;
         }
@@ -88,6 +122,7 @@ namespace HoleGame
             img.color = tint ?? Color.white;
             if (sprite && sprite.border != Vector4.zero) img.type = UnityEngine.UI.Image.Type.Sliced;
             else img.preserveAspect = false;
+            FitSlices(img);
             var btn = rt.gameObject.AddComponent<Button>();
             var colors = btn.colors;
             colors.pressedColor = new Color(0.82f, 0.82f, 0.82f);

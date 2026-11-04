@@ -76,12 +76,18 @@ namespace HoleGame.EditorTools
                 art = ScriptableObject.CreateInstance<GameArt>();
                 AssetDatabase.CreateAsset(art, path);
             }
-            art.Font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset") ?? TMP_Settings.defaultFontAsset;
+            art.Font = (UiFontSetup.Font ?? AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset")) ?? TMP_Settings.defaultFontAsset;
             art.Pill = LoadSprite("Assets/Sprite/panel_hud_element_9s.asset");
-            art.Panel = LoadSprite("Assets/Sprite/Panel.asset");
-            art.ButtonGreen = LoadSprite("Assets/Sprite/button_rectangle_thick_green.asset") ?? LoadSprite("Assets/Sprite/button_green.asset");
-            art.ButtonBlue = LoadSprite("Assets/Sprite/button_blue_small_9s.asset");
-            art.ButtonRed = LoadSprite("Assets/Sprite/button_rectangle_thick_red.asset");
+            // UI theme (Assets/Art/Generated/UI, made with the image generator from Assets/Templates): 9-slice borders in px.
+            art.Panel = UiSprite("ui_panel", 80);
+            art.Header = UiSprite("ui_header", 64);
+            art.ButtonGreen = UiSprite("ui_btn_green", 86);
+            art.ButtonBlue = UiSprite("ui_btn_cyan", 80);
+            art.ButtonRed = UiSprite("ui_btn_red", 78);
+            art.ButtonCream = UiSprite("ui_btn_cream", 70);
+            art.Counter = UiSprite("ui_pill", 86);
+            art.BarFrame = UiSprite("ui_bar", 44);
+            art.TimerBadge = UiSprite("ui_timer", 0);
             art.Circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
             art.Coin = LoadSprite("Assets/Sprite/Currency_Icon_Coins.asset");
             art.CoinBig = LoadSprite("Assets/Sprite/Currency_Icon_Coins_Big.asset") ?? art.Coin;
@@ -89,18 +95,18 @@ namespace HoleGame.EditorTools
             art.StarEmpty = LoadSprite("Assets/Sprite/star_empty.asset");
             art.Shop = LoadSprite("Assets/Sprite/Icon_Store.asset");
             art.Lock = LoadSprite("Assets/Sprite/Icon_Lock.asset");
-            art.Close = LoadSprite("Assets/Sprite/close_button_red.asset") ?? LoadSprite("Assets/Sprite/Icon_Close.asset");
+            art.Close = UiSprite("ui_round_close", 0);
             art.Check = LoadSprite("Assets/Sprite/Check.asset");
             art.Gift = LoadSprite("Assets/Sprite/Gift_Box_256x256.asset");
             art.Medals = new[] { LoadSprite("Assets/Sprite/Icon_Medal_Gold.asset"), LoadSprite("Assets/Sprite/Icon_Medal_silver.asset"), LoadSprite("Assets/Sprite/Icon_Medal_Bronze.asset") };
-            art.SoundOn = GeneratedSprite("btn_sound_on");
-            art.SoundOff = GeneratedSprite("btn_sound_off");
-            art.VibrateOn = GeneratedSprite("btn_vibrate_on");
-            art.VibrateOff = GeneratedSprite("btn_vibrate_off");
-            art.Settings = GeneratedSprite("btn_settings");
-            art.Home = GeneratedSprite("btn_home");
-            art.ArrowPrev = GeneratedSprite("btn_prev");
-            art.ArrowNext = GeneratedSprite("btn_next");
+            art.SoundOn = UiSprite("ui_tile_sound_on", 0);
+            art.SoundOff = UiSprite("ui_tile_sound_off", 0);
+            art.VibrateOn = UiSprite("ui_tile_vibrate_on", 0);
+            art.VibrateOff = UiSprite("ui_tile_vibrate_off", 0);
+            art.Settings = UiSprite("ui_round_settings", 0);
+            art.Home = UiSprite("ui_round_home", 0);
+            art.ArrowPrev = UiSprite("ui_round_prev", 0);
+            art.ArrowNext = UiSprite("ui_round_next", 0);
             art.PowerSpeed = LoadSprite("Assets/Sprite/Icon_PowerUps_Cheats.asset");
             art.PowerGrow = LoadSprite("Assets/Sprite/tutorial_arrow_cf.asset");
             art.PowerMagnet = LoadSprite("Assets/Sprite/daily_mission_icon_size.asset");
@@ -134,6 +140,24 @@ namespace HoleGame.EditorTools
             EditorUtility.SetDirty(art);
             AssetDatabase.SaveAssets();
             Debug.Log("[GameSetup] GameArt ready: " + path);
+        }
+
+        /// <summary>A UI theme PNG (Assets/Art/Generated/UI) imported as a sprite with the same 9-slice border on every side.</summary>
+        static Sprite UiSprite(string name, int border)
+        {
+            string path = $"Assets/Art/Generated/UI/{name}.png";
+            var b = new Vector4(border, border, border, border);
+            if (AssetImporter.GetAtPath(path) is TextureImporter ti &&
+                (ti.textureType != TextureImporterType.Sprite || ti.mipmapEnabled || ti.spriteBorder != b))
+            {
+                ti.textureType = TextureImporterType.Sprite;
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.mipmapEnabled = false;
+                ti.alphaIsTransparency = true;
+                ti.spriteBorder = b;
+                ti.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
         /// <summary>A PNG made with the image generator (Assets/Art/Generated), imported as a UI sprite.</summary>
@@ -405,7 +429,7 @@ namespace HoleGame.EditorTools
         {
             var bgSprite = GeneratedSprite("loading_bg");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-            s_font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset");
+            s_font = (UiFontSetup.Font ?? AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset"));
             if (!s_font) s_font = TMP_Settings.defaultFontAsset;
             var barBack = LoadSprite("Assets/Sprite/bar_dark_rounded_back_9s_CoreAndFeel.asset");
             var barFill = LoadSprite("Assets/Sprite/bar_fill_green_9s.asset");
@@ -499,7 +523,7 @@ namespace HoleGame.EditorTools
             if (!levels) levels = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
             Debug.Log($"[GameSetup] Building scene with level db: {(levels ? levels.Levels.Count + " levels" : "NULL")}");
             EnsureFolder(Root + "/Scenes");
-            s_font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset");
+            s_font = (UiFontSetup.Font ?? AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset"));
             if (!s_font) s_font = TMP_Settings.defaultFontAsset;
             s_rounded = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
             s_circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
@@ -508,7 +532,7 @@ namespace HoleGame.EditorTools
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             // NewScene unloads unused assets, so re-fetch everything loaded before it.
             levels = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsPath);
-            s_font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset");
+            s_font = (UiFontSetup.Font ?? AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/MonoBehaviour/FNT_Default.asset"));
             if (!s_font) s_font = TMP_Settings.defaultFontAsset;
 
             // Camera
@@ -583,6 +607,9 @@ namespace HoleGame.EditorTools
                 .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<Material>)
                 .Where(m => m && m.IsKeywordEnabled("_MS_USE_VAT")).Cast<Object>().ToArray());
 
+            UiSceneBuilder.Build(home, hud, result);
+            UiSceneBuilder.FitSlices(scene);
+            UiFontSetup.ApplyTo(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
         }
 

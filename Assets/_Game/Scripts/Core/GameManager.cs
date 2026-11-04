@@ -118,7 +118,6 @@ namespace HoleGame
             m_leaderboard = LiveLeaderboard.Create(m_hudRoot.transform);
             m_powerUps = new GameObject("PowerUps").AddComponent<PowerUps>();
             m_powerUps.Collected += OnPowerUp;
-            HomeExtras.Attach(m_home, m_home.transform.parent);
             Meta.Changed += () => { if (m_state == State.Home) RefreshHome(); };
 
             m_home.OnPlay += () => { Sfx?.Click(); StartMatch(); };
@@ -145,7 +144,7 @@ namespace HoleGame
                 StartCoroutine(HomeRoutine());
             };
             m_holes.OnHoleKilled += HandleKill;
-            m_hud.AddHomeButton(OpenPause);
+            m_hud.HomeButton.onClick.AddListener(OpenPause);
             GameAnalytics.Init();
             GameAnalytics.UpdateUserProperties(m_unlocked + 1);
         }

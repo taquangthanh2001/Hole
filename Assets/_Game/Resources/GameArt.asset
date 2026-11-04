@@ -12,12 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0604996f325777e4ab81f0df2c9b536a, type: 3}
   m_Name: GameArt
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.GameArt
-  Font: {fileID: 11400000, guid: 30f4507f508081f4682600ffa7d060d4, type: 2}
+  Font: {fileID: 11400000, guid: 577d9e2278f155448b4736a40c95270c, type: 2}
   Pill: {fileID: 21300000, guid: ed407724cbb635c4d981e23a477cebc3, type: 2}
-  Panel: {fileID: 21300000, guid: 2a6ca76ba929e67429bbcb89a8600b59, type: 2}
-  ButtonGreen: {fileID: 21300000, guid: 6c72b45b81e5c5242873e6ea765904bd, type: 2}
-  ButtonBlue: {fileID: 21300000, guid: 8fbf7ba6e3fc59649bd9fe7953ca1f36, type: 2}
-  ButtonRed: {fileID: 21300000, guid: 2ed88c10d6dbbde4d833c59c991fabbd, type: 2}
+  Panel: {fileID: 21300000, guid: be28183d33162b448bfb5b21c24bbc7c, type: 3}
+  Header: {fileID: 21300000, guid: 085af2c066bf01541b51faaa757e79c0, type: 3}
+  ButtonGreen: {fileID: 21300000, guid: 58b375ac559e6e34a93cd69c8d4142a4, type: 3}
+  ButtonBlue: {fileID: 21300000, guid: 7d794d000a4eb8f43b802c784327a1e3, type: 3}
+  ButtonRed: {fileID: 21300000, guid: 44507a010cd754e409e220b0fcb0b17a, type: 3}
+  ButtonCream: {fileID: 21300000, guid: 1a3b704634512f04f9ec04cb90ed0767, type: 3}
+  Counter: {fileID: 21300000, guid: bc49a1f4631fb1842bde39843d53e247, type: 3}
+  BarFrame: {fileID: 21300000, guid: 69a1f613b4f73b14a86ef6bf7bf573f8, type: 3}
+  TimerBadge: {fileID: 21300000, guid: 29d8e4e555e538746b316aadd3c554e0, type: 3}
   Circle: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   Coin: {fileID: 21300000, guid: e8b4740038256bd489563c59d2cdfeab, type: 2}
   CoinBig: {fileID: 21300000, guid: d64f033dec5bcb5499d3e23ce9cda673, type: 2}
@@ -25,21 +30,21 @@ MonoBehaviour:
   StarEmpty: {fileID: 21300000, guid: 21d4790ca80a07245a6521448a2d22d1, type: 2}
   Shop: {fileID: 21300000, guid: 213c18b24df175c4498f9399e66e6a2b, type: 2}
   Lock: {fileID: 21300000, guid: 4852469c04f4e4c42a591b957113db3b, type: 2}
-  Close: {fileID: 21300000, guid: 25b235ea6025df04ab436cf328dac3ee, type: 2}
+  Close: {fileID: 21300000, guid: 180ade6150d5b6149ac63a794a81a46a, type: 3}
   Check: {fileID: 21300000, guid: 73b27a018023205478b22838d233349b, type: 2}
   Gift: {fileID: 21300000, guid: 3db57f982ce3ab24ab4424dced2bdbc4, type: 2}
   Medals:
   - {fileID: 21300000, guid: 27ebdcf2a733f604db7c005633a31d77, type: 2}
   - {fileID: 21300000, guid: 06c1fc22c5a429a4d9e6d90d4f69b05f, type: 2}
   - {fileID: 21300000, guid: ca0da03261ec0994ab58b9b22eb28ea3, type: 2}
-  SoundOn: {fileID: 21300000, guid: 536f85c5d824abc49a0580655e2de474, type: 3}
-  SoundOff: {fileID: 21300000, guid: 5697eb6d2fc57c2478117ccffb5b1bef, type: 3}
-  VibrateOn: {fileID: 21300000, guid: 5519437b44646a1479edde9ac125fe04, type: 3}
-  VibrateOff: {fileID: 21300000, guid: 1b5b9f0ec0cfb9443b93b8263b9479d3, type: 3}
-  Settings: {fileID: 21300000, guid: 89fc6bca177e4434da2a2c9c8aa5e940, type: 3}
-  Home: {fileID: 21300000, guid: 3b7a4636c50d03a4183a5e2853c7c5fe, type: 3}
-  ArrowPrev: {fileID: 21300000, guid: 2956d023329596344a6d05c723c3232b, type: 3}
-  ArrowNext: {fileID: 21300000, guid: 62bf85df79c9c9d40b021aa55eefdaed, type: 3}
+  SoundOn: {fileID: 21300000, guid: 7557418690cda2a498a5a6ec8a23c859, type: 3}
+  SoundOff: {fileID: 21300000, guid: f71421a5568fd574c9a4c82898a0b69d, type: 3}
+  VibrateOn: {fileID: 21300000, guid: 54ef9f5457dfdc64fa7025ef66509a32, type: 3}
+  VibrateOff: {fileID: 21300000, guid: 531098f44fd15364491223f7c6453e45, type: 3}
+  Settings: {fileID: 21300000, guid: d6e74de5894a85d43b988a61b7e0d863, type: 3}
+  Home: {fileID: 21300000, guid: 4352d9bd310d96449a892a713ce836a7, type: 3}
+  ArrowPrev: {fileID: 21300000, guid: 3c7b7dbd2f2f1c843be0e2b20d389420, type: 3}
+  ArrowNext: {fileID: 21300000, guid: e8e66426748412e41bf4761017df677e, type: 3}
   PowerSpeed: {fileID: 21300000, guid: e2392415cec357e45a222e0b2a6cda8f, type: 2}
   PowerGrow: {fileID: 21300000, guid: 0bfe1354303edbb48aee64721e192c90, type: 2}
   PowerMagnet: {fileID: 21300000, guid: cc87a62e80c745e4ea094b8e00436554, type: 2}
