@@ -397,27 +397,26 @@ namespace HoleGame
                 }
             }
 #endif
-            // First map load: the wipe starts closed and opens on Home.
-            m_transition.SetClosed(WipeTitle(m_selected), WipeSubtitle(m_selected));
-            yield return HomeRoutine();
+            // First map load: the Loading screen is on top until Home is ready, no wipe.
+            yield return HomeRoutine(false);
         }
 
         // ---------------------------------------------------------------- flow
 
         /// <summary>Home over the live match of the selected level: map loaded, holes spawned and waiting, no joystick.</summary>
-        IEnumerator HomeRoutine()
+        IEnumerator HomeRoutine(bool wipe = true)
         {
             if (m_state == State.Loading) yield break;
             m_state = State.Loading;
             m_holes.Running = false;
-            yield return m_transition.Close(WipePoint(), WipeTitle(m_selected), WipeSubtitle(m_selected));
+            if (wipe) yield return m_transition.Close(WipePoint(), WipeTitle(m_selected), WipeSubtitle(m_selected));
             m_result.Hide();
             m_hudRoot.SetActive(false);
             yield return PrepareMatch(m_selected, ResumeFor(m_selected));
             m_state = State.Home;
             RefreshHome();
             GameAnalytics.Screen("home");
-            yield return m_transition.Open(WipePoint());
+            if (wipe) yield return m_transition.Open(WipePoint());
         }
 
         /// <summary>Result NEXT / RETRY: a fresh match straight away (no Home in between).</summary>

@@ -176,6 +176,17 @@ namespace HoleGame.EditorTools
             AssetDatabase.ImportPackage(path, false);
         }
 
+        /// <summary>Play as the build starts, from the Loading scene, whatever scene is open.</summary>
+        [MenuItem("Tools/Hole Dev/Play From Loading")]
+        static void PlayFromLoading()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/_Game/Scenes/Loading.unity");
+            EditorApplication.isPlaying = true;
+        }
+
+        [MenuItem("Tools/Hole Dev/Play From Open Scene")]
+        static void PlayFromOpenScene() => UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null;
+
         [MenuItem("Tools/Hole Dev/Slow Popups On")]
         static void SlowPopupsOn() => DG.Tweening.DOTween.unscaledTimeScale = 0.04f;
 

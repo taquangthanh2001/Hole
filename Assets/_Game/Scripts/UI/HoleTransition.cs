@@ -122,17 +122,6 @@ namespace HoleGame
             Busy = false;
         }
 
-        /// <summary>Covers the screen at once (first load), with the title.</summary>
-        public void SetClosed(string title, string subtitle)
-        {
-            gameObject.SetActive(true);
-            m_radius = 0f;
-            m_center = ScreenPoint(null);
-            Apply();
-            IsClosed = true;
-            SetText(title, subtitle);
-        }
-
         /// <summary>Grows the opening from <paramref name="center"/> until the screen is clear, then hides.</summary>
         public IEnumerator Open(Vector2 center)
         {
