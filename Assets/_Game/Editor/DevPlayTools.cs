@@ -167,6 +167,12 @@ namespace HoleGame.EditorTools
         [MenuItem("Tools/Hole Dev/Calibration Goal Off")]
         static void CalibOff() => GameManager.DebugGoalOverride = null;
 
+        [MenuItem("Tools/Hole Dev/End Match Lose")]
+        static void EndLose() => GameManager.Instance?.DebugEnd(false);
+
+        [MenuItem("Tools/Hole Dev/End Match Win")]
+        static void EndWin() => GameManager.Instance?.DebugEnd(true);
+
         [MenuItem("Tools/Hole Dev/Time Scale 3x")]
         static void Fast() => Time.timeScale = 3f;
 

@@ -805,6 +805,12 @@ namespace HoleGame
             if (!on) p.SpeedMultiplier = 1f;
         }
 
+        /// <summary>Ends the running match now as a win or a loss (Tools/Hole Dev/End Match).</summary>
+        public void DebugEnd(bool win)
+        {
+            if (m_state == State.Playing) StartCoroutine(EndRoutine(win));
+        }
+
         public void DebugPlay(int index)
         {
             m_selected = Mathf.Clamp(index, 0, m_levels.Levels.Count - 1);

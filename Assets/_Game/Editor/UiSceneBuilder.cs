@@ -59,6 +59,50 @@ namespace HoleGame.EditorTools
             Debug.Log($"[UiScene] {scene.path}: {n} sliced images refitted");
         }
 
+        /// <summary>Only the result screen's HOME button (the rest of the scene UI is left as it is).</summary>
+        [MenuItem("Tools/Hole Game/Fix Result Home Button")]
+        static void FixResultHomeInScene()
+        {
+            var scene = EditorSceneManager.OpenScene(GameScenePath, OpenSceneMode.Single);
+            var result = Find<ResultScreen>();
+            if (!result) { Debug.LogError("[UiScene] no ResultScreen"); return; }
+            StyleResultHome(Get<Button>(result, "m_home"));
+            UiFontSetup.ApplyTo(scene);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("[UiScene] result HOME button restyled");
+        }
+
+        /// <summary>
+        /// Result HOME: cyan pill under RETRY with the house icon left of the label. Drops the old "Shadow" child
+        /// that stuck out under the button as a grey bar.
+        /// </summary>
+        static void StyleResultHome(Button homeButton)
+        {
+            var art = GameArt.I;
+            var rt = (RectTransform)homeButton.transform;
+            Remove(rt, "Shadow", "Icon");
+            Skin(homeButton.image, art.ButtonBlue);
+            rt.sizeDelta = new Vector2(460, 150);
+            var icon = UIKit.Image("Icon", rt, art.Home, Color.white, new Vector2(-150, 4), new Vector2(104, 104));
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            var label = rt.Find("Label") ? rt.Find("Label").GetComponent<TMP_Text>() : null;
+            if (label)
+            {
+                label.text = "HOME";
+                label.fontSize = 64;
+                label.enableAutoSizing = false;
+                label.alignment = TextAlignmentOptions.Center;
+                var lr = label.rectTransform;
+                lr.anchorMin = lr.anchorMax = Center;
+                lr.sizeDelta = new Vector2(300, 130);
+                lr.anchoredPosition = new Vector2(46, 6);
+                label.transform.SetAsLastSibling();
+            }
+            EditorUtility.SetDirty(homeButton.gameObject);
+        }
+
         static T Find<T>() where T : Object => Object.FindFirstObjectByType<T>(FindObjectsInactive.Include);
 
         public static void Build(HomeScreen home, GameHUD hud, ResultScreen result)
@@ -248,9 +292,7 @@ namespace HoleGame.EditorTools
             var primary = Get<Button>(result, "m_primary");
             Skin(primary.image, art.ButtonGreen);
             ((RectTransform)primary.transform).sizeDelta = new Vector2(620, 200);
-            var homeButton = Get<Button>(result, "m_home");
-            Skin(homeButton.image, art.ButtonBlue);
-            ((RectTransform)homeButton.transform).sizeDelta = new Vector2(420, 150);
+            StyleResultHome(Get<Button>(result, "m_home"));
             var rewardRoot = Get<GameObject>(result, "m_rewardRoot");
             if (rewardRoot) Skin(rewardRoot.GetComponent<Image>(), art.Counter);
 
