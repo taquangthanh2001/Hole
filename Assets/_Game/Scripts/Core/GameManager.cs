@@ -19,10 +19,10 @@ namespace HoleGame
         [SerializeField] LevelDatabase m_levels;
         [Header("Scene refs")]
         [SerializeField] HoleManager m_holes;
-        [SerializeField] FollowCamera m_camera;
+        [SerializeField] HoleCameraController m_camera;
         [SerializeField] GameHUD m_hud;
         [SerializeField] WorldOverlay m_overlay;
-        [SerializeField] FloatingJoystick m_joystick;
+        [SerializeField] MobileJoystick m_joystick;
         [SerializeField] HomeScreen m_home;
         [SerializeField] ResultScreen m_result;
         [SerializeField] GameObject m_hudRoot;
@@ -152,6 +152,11 @@ namespace HoleGame
             m_holes.OnHoleKilled += HandleKill;
             m_hud.HomeButton.onClick.AddListener(OpenPause);
             m_transition = HoleTransition.Create(transform);
+            var movement = gameObject.AddComponent<HoleMovementController>();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            GameplayCalibrationPanel.Create(gameObject, m_joystick, movement, m_camera);
+            GameplayDebugOverlay.Create(gameObject, m_joystick, m_camera);
+#endif
             GameAnalytics.Init();
             GameAnalytics.UpdateUserProperties(m_unlocked + 1);
         }
@@ -877,7 +882,7 @@ namespace HoleGame
             if (kb.sqrMagnitude > 0.01f) input = kb.normalized;
             if (DebugInputOverride.HasValue) input = DebugInputOverride.Value;
             if (!player.GetComponent<BotBrain>())
-                player.MoveInput = player.Alive ? input : Vector2.zero;
+                player.MoveInput = player.Alive ? HoleMovementController.ToGround(input) : Vector2.zero;
 
             if (!m_endless)
             {
@@ -992,7 +997,7 @@ namespace HoleGame
             else Haptics.Play(Haptics.Strength.Light);
             if (e.IsGolden)
             {
-                m_overlay.Popup(at + Vector3.forward * h.Radius, "GOLD x" + Edible.GoldenMultiplier, Edible.GoldColor, 1.4f);
+                m_overlay.Popup(at + HoleCameraController.ScreenUp * h.Radius, "GOLD x" + Edible.GoldenMultiplier, Edible.GoldColor, 1.4f);
                 Sfx?.Coin();
             }
 
@@ -1002,7 +1007,7 @@ namespace HoleGame
             {
                 int bonus = ComboBonus * (m_combo / ComboStep);
                 h.AddScore(bonus, 0);
-                m_overlay.Popup(at + Vector3.forward * (h.Radius + 1.5f), $"COMBO x{m_combo}  +{bonus}", new Color(1f, 0.55f, 0.2f), 1.5f);
+                m_overlay.Popup(at + HoleCameraController.ScreenUp * (h.Radius + 1.5f), $"COMBO x{m_combo}  +{bonus}", new Color(1f, 0.55f, 0.2f), 1.5f);
                 Haptics.Play(Haptics.Strength.Medium);
             }
         }

@@ -297,7 +297,7 @@ namespace HoleGame.EditorTools
             pipeline.supportsHDR = false;
             pipeline.msaaSampleCount = 2;
             pipeline.renderScale = 1f;
-            pipeline.shadowDistance = 60f; // FollowCamera retunes it to the zoom at runtime
+            pipeline.shadowDistance = 60f; // HoleCameraController retunes it to the zoom at runtime
             pipeline.shadowCascadeCount = 1;
             pipeline.supportsCameraDepthTexture = false;
             pipeline.supportsCameraOpaqueTexture = false;
@@ -571,11 +571,11 @@ namespace HoleGame.EditorTools
             var cam = camGo.AddComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0.22f, 0.42f, 0.78f);
-            cam.fieldOfView = 42f;
+            cam.fieldOfView = 75f;
             cam.nearClipPlane = 0.5f;
             cam.farClipPlane = 600f;
             camGo.AddComponent<UniversalAdditionalCameraData>();
-            var follow = camGo.AddComponent<FollowCamera>();
+            var follow = camGo.AddComponent<HoleCameraController>();
             camGo.AddComponent<OccluderFader>();
             camGo.transform.position = new Vector3(0, 30, -20);
             camGo.transform.rotation = Quaternion.Euler(56, 0, 0);
@@ -643,7 +643,7 @@ namespace HoleGame.EditorTools
             EditorSceneManager.SaveScene(scene, ScenePath);
         }
 
-        static (GameObject, GameHUD, WorldOverlay, FloatingJoystick) BuildHUD(RectTransform parent)
+        static (GameObject, GameHUD, WorldOverlay, MobileJoystick) BuildHUD(RectTransform parent)
         {
             var root = Stretch("HUD", parent);
             var hud = root.gameObject.AddComponent<GameHUD>();
@@ -652,11 +652,11 @@ namespace HoleGame.EditorTools
             var area = Stretch("JoystickArea", root);
             var areaImg = area.gameObject.AddComponent<Image>();
             areaImg.color = new Color(0, 0, 0, 0);
-            var stickBase = LoadSprite("Assets/Sprite/joystick_base_CoreAndFeel.asset") ?? s_circle;
-            var stickKnob = LoadSprite("Assets/Sprite/joystick_CoreAndFeel.asset") ?? s_circle;
-            var baseRt = ImageRect("Base", area, stickBase, new Color(1, 1, 1, 0.52f), new Vector2(0, -620), new Vector2(270, 270));
-            var knob = ImageRect("Knob", baseRt, stickKnob, Color.white, Vector2.zero, new Vector2(138, 138));
-            var joystick = area.gameObject.AddComponent<FloatingJoystick>();
+            var stickBase = LoadSprite(ReferenceControlsSetup.RingSprite) ?? s_circle;
+            var stickKnob = LoadSprite(ReferenceControlsSetup.KnobSprite) ?? s_circle;
+            var baseRt = ImageRect("Base", area, stickBase, Color.white, new Vector2(0, -620), new Vector2(320, 320));
+            var knob = ImageRect("Knob", baseRt, stickKnob, Color.white, Vector2.zero, new Vector2(190, 190));
+            var joystick = area.gameObject.AddComponent<MobileJoystick>();
             SetRef(joystick, "m_base", baseRt);
             SetRef(joystick, "m_knob", knob);
 

@@ -187,6 +187,32 @@ namespace HoleGame.EditorTools
         [MenuItem("Tools/Hole Dev/Play From Open Scene")]
         static void PlayFromOpenScene() => UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene = null;
 
+        /// <summary>Temp/dev_stick.txt: "down x y", "drag x y" or "up", in screen fractions. Sends the same events a finger does.</summary>
+        [MenuItem("Tools/Hole Dev/Stick Event From File")]
+        static void StickEvent()
+        {
+            var stick = Object.FindFirstObjectByType<MobileJoystick>(FindObjectsInactive.Exclude);
+            if (!stick) { Debug.LogWarning("[Dev] no active joystick"); return; }
+            var parts = File.ReadAllText("Temp/dev_stick.txt").Trim().Split(' ');
+            var data = new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current) { pointerId = 0 };
+            if (parts.Length == 3)
+                data.position = new Vector2(float.Parse(parts[1], System.Globalization.CultureInfo.InvariantCulture) * Screen.width, float.Parse(parts[2], System.Globalization.CultureInfo.InvariantCulture) * Screen.height);
+            if (parts[0] == "down") stick.OnPointerDown(data);
+            else if (parts[0] == "drag") stick.OnDrag(data);
+            else stick.OnPointerUp(data);
+        }
+
+        /// <summary>Hole on screen, stick output and speed, to Temp/dev_view.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump View")]
+        static void DumpView()
+        {
+            var gm = GameManager.Instance;
+            var hole = gm.DebugHoles.Player;
+            var stick = Object.FindFirstObjectByType<MobileJoystick>(FindObjectsInactive.Include);
+            var v = Camera.main.WorldToViewportPoint(hole.Position);
+            File.WriteAllText("Temp/dev_view.txt", $"view {v.x:F3} {v.y:F3} speed {hole.Velocity.magnitude:F2} vel {hole.Velocity:F2} stick {stick.Direction:F2} held {stick.Held} screenRight {HoleCameraController.ScreenRight:F2} screenUp {HoleCameraController.ScreenUp:F2}");
+        }
+
         [MenuItem("Tools/Hole Dev/Slow Popups On")]
         static void SlowPopupsOn() => DG.Tweening.DOTween.unscaledTimeScale = 0.04f;
 

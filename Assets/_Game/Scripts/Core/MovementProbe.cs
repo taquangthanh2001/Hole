@@ -119,7 +119,9 @@ namespace HoleGame
                 var p = m_hole.Position;
                 var d = new Vector2(p.x - last.x, p.z - last.z);
                 last = p;
-                var vel = d / Mathf.Max(Time.deltaTime, 1e-4f);
+                // Along the screen axes, the same axes as the stick.
+                var ground = new Vector3(d.x, 0f, d.y) / Mathf.Max(Time.deltaTime, 1e-4f);
+                var vel = new Vector2(Vector3.Dot(ground, HoleCameraController.ScreenRight), Vector3.Dot(ground, HoleCameraController.ScreenUp));
                 var view = View();
                 track?.Add(t + Time.deltaTime, vel, d.magnitude, view, m_rest);
                 m_csv.Append(string.Format(Inv, "{0},{1},{2:0.000},{3:0.00},{4:0.00},{5:0.000},{6:0.000},{7:0.000},{8:0},{9:0.0000},{10:0.0000}\n",

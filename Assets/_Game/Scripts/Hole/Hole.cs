@@ -80,10 +80,14 @@ namespace HoleGame
 
         // The camera pulls back ~14 m per metre of radius, so a big hole needs more world speed not to feel sluggish on screen.
         // 1.8 per metre: at size 8 the hole still crosses ~1.8 of its own widths a second (1.3 gave 1.6, it felt heavy).
-        public float MoveSpeed => (5.8f + Radius * 1.8f) * SpeedMultiplier * (SpeedBoosted ? SpeedBoostFactor : 1f);
+        public float MoveSpeed => (5.8f + Radius * 1.8f) * SpeedScale * SpeedMultiplier * (SpeedBoosted ? SpeedBoostFactor : 1f);
 
         /// <summary>Seconds to reach full speed / to stop: a short ramp instead of instant start and stop.</summary>
-        const float AccelTime = 0.1f, StopTime = 0.07f;
+        public static float AccelTime = 0.1f, StopTime = 0.07f;
+        /// <summary>Seconds to swing to a heading that turns back against the current motion.</summary>
+        public static float TurnTime = 0.1f;
+        /// <summary>Top speed of all holes (HoleMovementController).</summary>
+        public static float SpeedScale = 0.85f;
         Vector3 m_velocity;
         /// <summary>Current ground velocity from the stick (the camera leads with it).</summary>
         public Vector3 Velocity => Alive ? m_velocity : Vector3.zero;
@@ -97,8 +101,8 @@ namespace HoleGame
             var input = Vector2.ClampMagnitude(MoveInput, 1f);
             var cur = m_body.position;
             var target = new Vector3(input.x, 0, input.y) * MoveSpeed;
-            float rampTime = target.sqrMagnitude >= m_velocity.sqrMagnitude ? AccelTime : StopTime;
-            m_velocity = Vector3.MoveTowards(m_velocity, target, MoveSpeed / rampTime * Time.fixedDeltaTime);
+            float rampTime = target == Vector3.zero ? StopTime : Vector3.Dot(target, m_velocity) < 0f ? TurnTime : AccelTime;
+            m_velocity = Vector3.MoveTowards(m_velocity, target, MoveSpeed / Mathf.Max(rampTime, 0.001f) * Time.fixedDeltaTime);
             var step = m_velocity * Time.fixedDeltaTime;
             // ponytail: free roaming - only the map bounds limit movement, no walk-grid edge block.
             var pos = m_map.Clamp(cur + step, 0f);

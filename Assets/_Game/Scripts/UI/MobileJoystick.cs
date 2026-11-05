@@ -1,76 +1,141 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 
 namespace HoleGame
 {
-    /// <summary>Joystick that appears where the finger touches down. Put it on a full-screen transparent Image.</summary>
-    public class FloatingJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+    public enum JoystickMode
     {
+        /// <summary>Stays at its rest place: the touch only moves the handle.</summary>
+        Fixed,
+        /// <summary>Base jumps to the touch and stays there until release.</summary>
+        Floating,
+        /// <summary>Base jumps to the touch and is pulled along when the finger passes the ring (reference video).</summary>
+        Dynamic,
+    }
+
+    /// <summary>
+    /// Virtual joystick on a full-screen transparent Image (uGUI pointer events, so touch and Editor mouse both work).
+    /// One finger at a time; other fingers are ignored. See Docs/GameplayReconstruction/JoystickCamera/Analysis.md.
+    /// </summary>
+    public class MobileJoystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+    {
+        const int NoPointer = int.MinValue;
+
         [SerializeField] RectTransform m_base;
         [SerializeField] RectTransform m_knob;
-        [SerializeField] float m_range = 110f;
-        [Tooltip("Share of the range that already gives full speed: a short drag is enough to run.")]
-        [SerializeField, Range(0.2f, 1f)] float m_fullSpeedAt = 0.45f;
-        const float DeadZone = 0.12f;
+        [Header("Behaviour")]
+        public JoystickMode Mode = JoystickMode.Dynamic;
+        [Tooltip("Handle travel in canvas units (the ring's radius).")]
+        [FormerlySerializedAs("m_range")] public float Radius = 149f;
+        [Tooltip("Share of the travel that gives no input.")]
+        [Range(0f, 0.5f)] public float DeadZone = 0.08f;
+        [Tooltip("Off: any travel past the dead zone is full speed (reference). On: speed grows with travel.")]
+        public bool Analog;
+        [Tooltip("Handle travel per unit of finger travel.")]
+        [Range(0.5f, 2f)] public float HandleSensitivity = 1f;
+        [Tooltip("Seconds of smoothing on the output; 0 = none (reference shows no need for it).")]
+        [Range(0f, 0.3f)] public float InputSmoothing;
+        [Header("Rest")]
+        [Tooltip("Keep the stick on screen while nobody touches it (reference).")]
+        public bool ShowAtRest = true;
+        [Tooltip("Rest place in screen fractions, from the bottom left.")]
+        public Vector2 RestViewport = new Vector2(0.5f, 0.25f);
 
+        /// <summary>The value the game reads: length 0..1, no faster on diagonals.</summary>
         public Vector2 Direction { get; private set; }
-        public bool Held { get; private set; }
+        /// <summary>Handle offset over the radius, before the dead zone.</summary>
+        public Vector2 RawVector { get; private set; }
+        public bool Held => m_pointer != NoPointer;
 
-        RectTransform m_area;
         Canvas m_canvas;
-        Vector2 m_restPos;
+        Vector2 m_target;
+        int m_pointer = NoPointer;
 
         void Awake()
         {
-            m_area = (RectTransform)transform;
             m_canvas = GetComponentInParent<Canvas>();
-            m_restPos = m_base.anchoredPosition;
             ResetStick();
         }
 
         void OnDisable() => ResetStick();
 
+        // A touch that ends while the app is away never sends its up event.
+        void OnApplicationFocus(bool focused) { if (!focused) ResetStick(); }
+
         public void ResetStick()
         {
-            Held = false;
-            Direction = Vector2.zero;
+            m_pointer = NoPointer;
+            Direction = m_target = RawVector = Vector2.zero;
             if (!m_base) return;
-            m_base.anchoredPosition = m_restPos;
+            m_base.anchoredPosition = RestPosition();
             m_knob.anchoredPosition = Vector2.zero;
-            m_base.gameObject.SetActive(false);
+            m_base.gameObject.SetActive(ShowAtRest);
+        }
+
+        Vector2 RestPosition()
+        {
+            var size = ((RectTransform)m_base.parent).rect.size;
+            return new Vector2((RestViewport.x - 0.5f) * size.x, (RestViewport.y - 0.5f) * size.y);
         }
 
         public void OnPointerDown(PointerEventData e)
         {
-            Held = true;
+            if (Held) return;
+            m_pointer = e.pointerId;
             m_base.gameObject.SetActive(true);
+            if (Mode == JoystickMode.Fixed)
+            {
+                m_base.anchoredPosition = RestPosition();
+                Move(e);
+                return;
+            }
             var parent = (RectTransform)m_base.parent;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, e.position, Cam, out var local);
             // Keep the whole stick on screen.
-            var half = parent.rect.size * 0.5f - m_base.rect.size * 0.5f - Vector2.one * 12f;
+            var half = parent.rect.size * 0.5f - Vector2.one * (Radius + 12f);
             local.x = Mathf.Clamp(local.x, -half.x, half.x);
             local.y = Mathf.Clamp(local.y, -half.y, half.y);
             m_base.anchoredPosition = local;
             m_knob.anchoredPosition = Vector2.zero;
-            Direction = Vector2.zero;
+            RawVector = m_target = Vector2.zero;
         }
 
         public void OnDrag(PointerEventData e)
         {
+            if (e.pointerId == m_pointer) Move(e);
+        }
+
+        public void OnPointerUp(PointerEventData e)
+        {
+            if (e.pointerId == m_pointer) ResetStick();
+        }
+
+        void Move(PointerEventData e)
+        {
             RectTransformUtility.ScreenPointToLocalPointInRectangle(m_base, e.position, Cam, out var local);
-            // Dragging past the ring pulls the base along, so turning back is instant instead of crossing the whole ring.
-            if (local.magnitude > m_range)
+            local *= HandleSensitivity;
+            float radius = Mathf.Max(1f, Radius);
+            if (local.magnitude > radius)
             {
-                var excess = local - local.normalized * m_range;
-                m_base.anchoredPosition += excess;
+                var excess = local - local.normalized * radius;
+                // Dragging past the ring pulls the base along, so turning back is instant instead of crossing the ring.
+                if (Mode == JoystickMode.Dynamic) m_base.anchoredPosition += excess / HandleSensitivity;
                 local -= excess;
             }
             m_knob.anchoredPosition = local;
-            float m = local.magnitude / m_range;
-            Direction = m < DeadZone ? Vector2.zero : local.normalized * Mathf.Clamp01(Mathf.InverseLerp(DeadZone, m_fullSpeedAt, m));
+            RawVector = local / radius;
+            float m = RawVector.magnitude;
+            if (m < DeadZone) m_target = Vector2.zero;
+            else m_target = RawVector.normalized * (Analog ? Mathf.InverseLerp(DeadZone, 1f, m) : 1f);
+            if (InputSmoothing <= 0f) Direction = m_target;
         }
 
-        public void OnPointerUp(PointerEventData e) => ResetStick();
+        void Update()
+        {
+            if (InputSmoothing > 0f)
+                Direction = Vector2.Lerp(Direction, m_target, 1f - Mathf.Exp(-Time.unscaledDeltaTime / InputSmoothing));
+        }
 
         Camera Cam => m_canvas && m_canvas.renderMode != RenderMode.ScreenSpaceOverlay ? m_canvas.worldCamera : null;
     }

@@ -247,7 +247,7 @@ namespace HoleGame
                 else
                 {
                     // Just above the far rim; pops in big, settles, drifts up a little and fades at the end.
-                    var sp = m_cam.WorldToScreenPoint(m_sizeHole.Position + Vector3.forward * m_sizeHole.Radius);
+                    var sp = m_cam.WorldToScreenPoint(m_sizeHole.Position + HoleCameraController.ScreenUp * m_sizeHole.Radius);
                     ((RectTransform)m_sizeText.transform).anchoredPosition = ScreenToLocal(sp) + Vector2.up * (70f + 30f * t);
                     float s = t < 0.12f ? Mathf.Lerp(0.4f, 1.25f, t / 0.12f) : t < 0.22f ? Mathf.Lerp(1.25f, 1f, (t - 0.12f) / 0.1f) : 1f;
                     m_sizeText.transform.localScale = Vector3.one * s;
@@ -480,7 +480,7 @@ namespace HoleGame
                 var l = m_labels[i];
                 var h = l.Hole;
                 bool alive = h && h.Alive;
-                var sp = alive ? m_cam.WorldToScreenPoint(h.Position + Vector3.back * (h.Radius * 1.12f + 0.5f)) : Vector3.zero;
+                var sp = alive ? m_cam.WorldToScreenPoint(h.Position - HoleCameraController.ScreenUp * (h.Radius * 1.12f + 0.5f)) : Vector3.zero;
                 // The top fifth holds the HUD and leaderboard: hide name tags there instead of drawing over them.
                 bool onScreen = alive && sp.z > 0 && sp.x > 0 && sp.x < Screen.width && sp.y > 0 && sp.y < Screen.height * 0.8f;
                 l.Root.gameObject.SetActive(onScreen);
