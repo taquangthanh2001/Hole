@@ -1,6 +1,10 @@
 {
   "dependencies": {
     "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
+    "com.google.firebase.analytics": "https://github.com/namtuoc91/unity-firebase-upm.git#release/analytics",
+    "com.google.firebase.app": "https://github.com/namtuoc91/unity-firebase-upm.git#release/app",
+    "com.google.firebase.crashlytics": "https://github.com/namtuoc91/unity-firebase-upm.git#release/crashlytics",
+    "com.google.firebase.remote-config": "https://github.com/namtuoc91/unity-firebase-upm.git#release/remote-config",
     "com.raccoon.adpack": "https://github.com/raccoon-studio-tripglobal/raccoon-ads-kit.git#beta_test",
     "com.unity.2d.common": "12.0.1",
     "com.unity.addressables": "2.8.0",
@@ -10,6 +14,7 @@
     "com.unity.inputsystem": "1.18.0",
     "com.unity.localization": "1.5.8",
     "com.unity.mathematics": "1.3.3",
+    "com.unity.mobile.android-logcat": "1.4.7",
     "com.unity.nuget.newtonsoft-json": "3.2.2",
     "com.unity.purchasing": "5.4.4",
     "com.unity.render-pipelines.core": "17.3.0",
@@ -50,11 +55,7 @@
     "com.unity.modules.video": "1.0.0",
     "com.unity.modules.vr": "1.0.0",
     "com.unity.modules.wind": "1.0.0",
-    "com.unity.modules.xr": "1.0.0",
-    "com.google.firebase.app": "https://github.com/namtuoc91/unity-firebase-upm.git#release/app",
-    "com.google.firebase.analytics": "https://github.com/namtuoc91/unity-firebase-upm.git#release/analytics",
-    "com.google.firebase.remote-config": "https://github.com/namtuoc91/unity-firebase-upm.git#release/remote-config",
-    "com.google.firebase.crashlytics": "https://github.com/namtuoc91/unity-firebase-upm.git#release/crashlytics"
+    "com.unity.modules.xr": "1.0.0"
   },
   "scopedRegistries": [
     {

@@ -40,10 +40,13 @@ namespace HoleGame
             FirebaseService.WhenReady(() =>
             {
                 s_ready = true;
-                foreach (var e in s_queue) FirebaseAnalytics.LogEvent(e.Name, e.Args);
+                // Copies: a failing call clears the queues while they are being sent.
+                var queued = s_queue.ToArray();
+                var props = new List<KeyValuePair<string, string>>(s_pendingProps);
                 s_queue.Clear();
-                foreach (var kv in s_pendingProps) FirebaseAnalytics.SetUserProperty(kv.Key, kv.Value);
                 s_pendingProps.Clear();
+                foreach (var e in queued) Send(e.Name, e.Args);
+                foreach (var kv in props) SendProperty(kv.Key, kv.Value);
             });
 #endif
         }
@@ -55,10 +58,39 @@ namespace HoleGame
 #if UNITY_EDITOR
             Debug.Log($"[Analytics] {name} {text}");
 #else
-            if (s_ready) FirebaseAnalytics.LogEvent(name, args);
-            else s_queue.Add((name, args, text));
+            if (s_ready) Send(name, args);
+            // Firebase may never come up (no network, bad config): keep only the first events.
+            else if (!s_failed && s_queue.Count < 200) s_queue.Add((name, args, text));
 #endif
         }
+
+#if !UNITY_EDITOR
+        /// <summary>Set when a Firebase call throws (e.g. the app could not be created): analytics stops, the game never breaks over it.</summary>
+        static bool s_failed;
+
+        static void Send(string name, Parameter[] args)
+        {
+            if (s_failed) return;
+            try { FirebaseAnalytics.LogEvent(name, args); }
+            catch (System.Exception e) { Fail(e); }
+        }
+
+        static void SendProperty(string name, string value)
+        {
+            if (s_failed) return;
+            try { FirebaseAnalytics.SetUserProperty(name, value); }
+            catch (System.Exception e) { Fail(e); }
+        }
+
+        static void Fail(System.Exception e)
+        {
+            s_failed = true;
+            s_ready = false;
+            s_queue.Clear();
+            s_pendingProps.Clear();
+            Debug.LogError("[Analytics] Firebase call failed, analytics off for this session: " + e.Message);
+        }
+#endif
 
         /// <summary>Builds the event from name/value pairs: ints and floats go as numbers, the rest as text.</summary>
         static void Event(string name, params object[] kv)
@@ -88,8 +120,8 @@ namespace HoleGame
 #if UNITY_EDITOR
             Debug.Log($"[Analytics] user {name}={value}");
 #else
-            if (s_ready) FirebaseAnalytics.SetUserProperty(name, value);
-            else s_pendingProps[name] = value;
+            if (s_ready) SendProperty(name, value);
+            else if (!s_failed) s_pendingProps[name] = value;
 #endif
         }
 

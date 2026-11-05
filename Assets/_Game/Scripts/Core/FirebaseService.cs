@@ -22,16 +22,33 @@ namespace HoleGame
 #else
             Firebase.Extensions.TaskExtension.ContinueWithOnMainThread(Firebase.FirebaseApp.CheckAndFixDependenciesAsync(), task =>
             {
-                if (task.Result != Firebase.DependencyStatus.Available)
+                if (task.IsFaulted || task.IsCanceled || task.Result != Firebase.DependencyStatus.Available)
                 {
-                    Debug.LogError("[Firebase] unavailable: " + task.Result);
+                    Debug.LogError("[Firebase] unavailable: " + (task.IsFaulted ? task.Exception?.ToString() : task.Result.ToString()));
                     return;
                 }
-                Firebase.Crashlytics.Crashlytics.ReportUncaughtExceptionsAsFatal = true;
+                // The app can still fail to start (no google-services config for this package in the build):
+                // then Firebase stays off and the game plays on without it.
+                try
+                {
+                    if (Firebase.FirebaseApp.DefaultInstance == null) throw new Exception("no default app");
+                    Firebase.Crashlytics.Crashlytics.ReportUncaughtExceptionsAsFatal = true;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError("[Firebase] app creation failed, running without Firebase: " + e.Message);
+                    return;
+                }
                 Ready = true;
                 Debug.Log("[Firebase] ready");
-                s_onReady?.Invoke();
+                var callbacks = s_onReady;
                 s_onReady = null;
+                if (callbacks != null)
+                    foreach (Action cb in callbacks.GetInvocationList())
+                    {
+                        try { cb(); }
+                        catch (Exception e) { Debug.LogError("[Firebase] ready callback failed: " + e); }
+                    }
             });
 #endif
         }
@@ -39,8 +56,9 @@ namespace HoleGame
         /// <summary>Runs the action now if Firebase is ready, otherwise as soon as it is.</summary>
         public static void WhenReady(Action action)
         {
-            if (Ready) action();
-            else s_onReady += action;
+            if (!Ready) { s_onReady += action; return; }
+            try { action(); }
+            catch (Exception e) { Debug.LogError("[Firebase] callback failed: " + e); }
         }
     }
 }
