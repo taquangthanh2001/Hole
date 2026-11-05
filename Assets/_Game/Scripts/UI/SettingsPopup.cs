@@ -23,14 +23,14 @@ namespace HoleGame
         {
             GameAnalytics.Screen("settings");
             if (m_version) m_version.text = "Version " + Application.version;
-            gameObject.SetActive(true);
+            PopupFx.Of(this).Show();
             Refresh();
         }
 
         public void Close()
         {
             AudioManager.Instance?.Click();
-            gameObject.SetActive(false);
+            PopupFx.Of(this).Hide();
         }
 
         public void Refresh()

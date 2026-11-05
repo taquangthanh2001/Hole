@@ -167,6 +167,46 @@ namespace HoleGame.EditorTools
         [MenuItem("Tools/Hole Dev/Calibration Goal Off")]
         static void CalibOff() => GameManager.DebugGoalOverride = null;
 
+        /// <summary>Imports DOTween from the local Asset Store cache without the import dialog.</summary>
+        [MenuItem("Tools/Hole Dev/Import DOTween")]
+        static void ImportDoTween()
+        {
+            var path = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData),
+                "Unity/Asset Store-5.x/Demigiant/Editor ExtensionsAnimation/DOTween HOTween v2.unitypackage");
+            AssetDatabase.ImportPackage(path, false);
+        }
+
+        [MenuItem("Tools/Hole Dev/Slow Popups On")]
+        static void SlowPopupsOn() => DG.Tweening.DOTween.unscaledTimeScale = 0.04f;
+
+        [MenuItem("Tools/Hole Dev/Slow Popups Off")]
+        static void SlowPopupsOff() => DG.Tweening.DOTween.unscaledTimeScale = 1f;
+
+        /// <summary>Every popup's on-screen state to Temp/popup_state.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Popups")]
+        static void DumpPopups()
+        {
+            var sb = new StringBuilder();
+            sb.Append("timeScale=").Append(Time.timeScale).Append(' ').Append(GameManager.Instance ? GameManager.Instance.DebugState : "-").Append('\n');
+            foreach (var fx in Resources.FindObjectsOfTypeAll<PopupFx>())
+            {
+                if (!fx.gameObject.scene.IsValid()) continue;
+                var group = fx.GetComponent<CanvasGroup>();
+                var content = fx.transform.Find("PopupContent");
+                sb.Append(fx.name).Append(" active=").Append(fx.gameObject.activeInHierarchy).Append(" hiding=").Append(fx.Hiding)
+                    .Append(" alpha=").Append(group ? group.alpha.ToString("F2") : "-")
+                    .Append(" scale=").Append(content ? content.localScale.x.ToString("F2") : "-")
+                    .Append(" raycasts=").Append(group && group.blocksRaycasts).Append('\n');
+            }
+            File.WriteAllText("Temp/popup_state.txt", sb.ToString());
+        }
+
+        [MenuItem("Tools/Hole Dev/Slow Wipe On")]
+        static void SlowWipeOn() => HoleTransition.DebugSlow = 20f;
+
+        [MenuItem("Tools/Hole Dev/Slow Wipe Off")]
+        static void SlowWipeOff() => HoleTransition.DebugSlow = 1f;
+
         [MenuItem("Tools/Hole Dev/End Match Lose")]
         static void EndLose() => GameManager.Instance?.DebugEnd(false);
 

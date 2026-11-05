@@ -37,7 +37,7 @@ namespace HoleGame
         /// <summary>Show the result. stars: 0 on a loss, 1..3 on a win. goalProgress (0..1, loss only) draws a bar of how close it was.</summary>
         public void Show(bool win, string subtitle, int reward, int stars = 0, string titleOverride = null, float goalProgress = -1f)
         {
-            gameObject.SetActive(true);
+            PopupFx.Of(this).Show();
             m_progressRoot.gameObject.SetActive(!win && goalProgress >= 0f);
             SetProgress(0f);
             m_title.text = titleOverride ?? (win ? "Well Done!" : "Time's Up!");
@@ -137,7 +137,8 @@ namespace HoleGame
         public void Hide()
         {
             if (m_confetti) m_confetti.Stop();
-            gameObject.SetActive(false);
+            // Called behind the level wipe or at start up: nothing to animate.
+            PopupFx.Of(this).HideNow();
         }
     }
 }

@@ -45,7 +45,7 @@ namespace HoleGame
 
         public void Open()
         {
-            gameObject.SetActive(true);
+            PopupFx.Of(this).Show();
             transform.SetAsLastSibling();
             ShowTab(true);
             Refresh();
@@ -55,7 +55,7 @@ namespace HoleGame
         public void Close()
         {
             AudioManager.Instance?.Click();
-            gameObject.SetActive(false);
+            PopupFx.Of(this).Hide();
         }
 
         void OnEnable() => Meta.Changed += Refresh;

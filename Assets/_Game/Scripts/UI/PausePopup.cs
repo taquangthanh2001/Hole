@@ -22,9 +22,9 @@ namespace HoleGame
         {
             m_onResume = resume;
             m_onHome = home;
-            gameObject.SetActive(true);
+            PopupFx.Of(this).Show();
         }
 
-        public void Hide() => gameObject.SetActive(false);
+        public void Hide(Action done = null) => PopupFx.Of(this).Hide(done);
     }
 }

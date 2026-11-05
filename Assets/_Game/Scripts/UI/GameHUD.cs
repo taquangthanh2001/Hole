@@ -56,7 +56,7 @@ namespace HoleGame
         /// <summary>Pause popup over the match: keep playing, or leave to Home (the match is saved).</summary>
         public void ShowPause(System.Action resume, System.Action home) => m_pause.Show(resume, home);
 
-        public void HidePause() => m_pause.Hide();
+        public void HidePause(System.Action done = null) => m_pause.Hide(done);
 
         public void Begin(string levelName, int goal, string goalHint = null)
         {

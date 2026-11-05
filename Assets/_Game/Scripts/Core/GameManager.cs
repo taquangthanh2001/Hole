@@ -151,6 +151,7 @@ namespace HoleGame
             };
             m_holes.OnHoleKilled += HandleKill;
             m_hud.HomeButton.onClick.AddListener(OpenPause);
+            m_transition = HoleTransition.Create(transform);
             GameAnalytics.Init();
             GameAnalytics.UpdateUserProperties(m_unlocked + 1);
         }
@@ -330,17 +331,20 @@ namespace HoleGame
             m_hud.ShowPause(ClosePause, QuitToHome);
         }
 
-        void ClosePause()
+        void ClosePause() => ClosePause(null);
+
+        void ClosePause(System.Action hidden)
         {
             Sfx?.Click();
             m_paused = false;
             Time.timeScale = 1f;
-            m_hud.HidePause();
+            m_hud.HidePause(hidden);
         }
 
         void QuitToHome()
         {
-            ClosePause();
+            // The HUD goes once the popup has animated out, unless CONTINUE already brought the match back.
+            ClosePause(() => { if (m_state != State.Playing) m_hudRoot.SetActive(false); });
             if (m_state != State.Playing) return;
             var player = m_holes.Player;
             SaveMatch();
@@ -350,13 +354,27 @@ namespace HoleGame
             m_joystick.ResetStick();
             if (player) player.MoveInput = Vector2.zero;
             // The match stays on screen as it is, frozen behind Home: CONTINUE picks it up with no reload.
-            m_hudRoot.SetActive(false);
             m_prepared = true;
             m_preparedResume = m_resume;
             m_state = State.Home;
             RefreshHome();
             GameAnalytics.Screen("home");
         }
+
+        // ---------------------------------------------------------------- level change wipe
+
+        HoleTransition m_transition;
+
+        /// <summary>Where the wipe closes and opens: on the player's hole, or the screen centre without one.</summary>
+        Vector2 WipePoint()
+        {
+            var player = m_holes.Player;
+            return HoleTransition.ScreenPoint(player ? player.Position : (Vector3?)null);
+        }
+
+        string WipeTitle(int index) => $"LEVEL {index + 1}";
+
+        string WipeSubtitle(int index) => m_levels.Levels[index].DisplayName;
 
         IEnumerator Start()
         {
@@ -379,6 +397,8 @@ namespace HoleGame
                 }
             }
 #endif
+            // First map load: the wipe starts closed and opens on Home.
+            m_transition.SetClosed(WipeTitle(m_selected), WipeSubtitle(m_selected));
             yield return HomeRoutine();
         }
 
@@ -388,23 +408,29 @@ namespace HoleGame
         IEnumerator HomeRoutine()
         {
             if (m_state == State.Loading) yield break;
+            m_state = State.Loading;
+            m_holes.Running = false;
+            yield return m_transition.Close(WipePoint(), WipeTitle(m_selected), WipeSubtitle(m_selected));
             m_result.Hide();
             m_hudRoot.SetActive(false);
-            m_holes.Running = false;
             yield return PrepareMatch(m_selected, ResumeFor(m_selected));
             m_state = State.Home;
             RefreshHome();
             GameAnalytics.Screen("home");
+            yield return m_transition.Open(WipePoint());
         }
 
         /// <summary>Result NEXT / RETRY: a fresh match straight away (no Home in between).</summary>
         IEnumerator PlayRoutine(int index)
         {
             if (m_state == State.Loading) yield break;
+            m_state = State.Loading;
+            yield return m_transition.Close(WipePoint(), WipeTitle(index), WipeSubtitle(index));
             m_home.Hide();
             m_result.Hide();
             yield return PrepareMatch(index, null);
             StartMatch();
+            yield return m_transition.Open(WipePoint());
         }
 
         void RefreshHome()
@@ -571,7 +597,7 @@ namespace HoleGame
             m_preparedResume = null;
             if (resume == null) DropSave();
             var player = m_holes.Player;
-            m_home.Hide();
+            m_home.Hide(true);
             m_result.Hide();
             m_hudRoot.SetActive(true);
             m_joystick.ResetStick();

@@ -23,7 +23,7 @@ namespace HoleGame
             m_day.text = $"Day {day + 1}  -  come back tomorrow for more!";
             m_amount.text = "+" + reward;
             m_openedAt = Time.unscaledTime;
-            gameObject.SetActive(true);
+            PopupFx.Of(this).Show();
         }
 
         void Claim()
@@ -31,7 +31,7 @@ namespace HoleGame
             Meta.ClaimDaily();
             AudioManager.Instance?.Coin();
             Haptics.Play(Haptics.Strength.Heavy);
-            gameObject.SetActive(false);
+            PopupFx.Of(this).Hide();
         }
 
         void Update()

@@ -63,7 +63,9 @@ namespace HoleGame
                 img.type = Image.Type.Simple;
                 img.color = Color.white;
             }
-            gameObject.SetActive(true);
+            // Show runs on every refresh (coins, skin): the entrance only when Home was not on screen.
+            var fx = PopupFx.Of(this);
+            if (!fx.Visible) fx.Show();
             m_levelText.text = $"LEVEL {selected + 1}";
             m_mapText.text = mapName;
             m_coinsText.text = coins.ToString();
@@ -94,6 +96,12 @@ namespace HoleGame
             if (label) label.text = text;
         }
 
-        public void Hide() => gameObject.SetActive(false);
+        /// <summary>animated: leaving for the match in front of the player; otherwise behind the wipe.</summary>
+        public void Hide(bool animated = false)
+        {
+            var fx = PopupFx.Of(this);
+            if (animated) fx.Hide();
+            else fx.HideNow();
+        }
     }
 }
