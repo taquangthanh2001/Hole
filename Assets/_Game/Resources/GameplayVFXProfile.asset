@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8527ec1e86c202e48b34295e6720198a, type: 3}
+  m_Name: GameplayVFXProfile
+  m_EditorClassIdentifier: Assembly-CSharp::HoleGame.GameplayVFXProfile
+  Intro:
+    Enabled: 1
+    RiseSeconds: 0.45
+    HoldSeconds: 0.3
+    FlySeconds: 2.1
+    DistanceScale: 4
+    PitchOffset: 18
+    Curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.5
+        inSlope: 2.2
+        outSlope: 2.2
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  Swallow:
+    Small:
+      TipSeconds: 0.04
+      Acceleration: 60
+      Centering: 9
+      TipSpeed: 120
+      MaxTipAngle: 45
+    Medium:
+      TipSeconds: 0.12
+      Acceleration: 35
+      Centering: 6
+      TipSpeed: 160
+      MaxTipAngle: 70
+    Vehicle:
+      TipSeconds: 0.25
+      Acceleration: 30
+      Centering: 5
+      TipSpeed: 130
+      MaxTipAngle: 60
+    Building:
+      TipSeconds: 0.35
+      Acceleration: 12
+      Centering: 2.5
+      TipSpeed: 70
+      MaxTipAngle: 45
+  Score:
+    LifeSeconds: 0.65
+    PopScale: 1.25
+    PopShare: 0.18
+    Rise: 75
+    FadeShare: 0.4
+  SizeUp:
+    Punch: 0.28
+    PunchRiseSeconds: 0.2
+    PunchSettleSeconds: 0.33
+    GlowSeconds: 0.5
+    TextSeconds: 0.7
+  Occlusion:
+    Alpha: 0.35
+    FadeSeconds: 0.2
+    RestoreSeconds: 0.3
+  Feedback:
+    CameraShake: 0
+    ComboPopup: 0
+    DirectionArrow: 1

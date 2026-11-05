@@ -47,6 +47,10 @@ namespace HoleGame
 
         public Hole Target { get; set; }
 
+        /// <summary>Set by the level intro: 1 and 0 are the gameplay view.</summary>
+        public float DistanceScale { get; set; } = 1f;
+        public float PitchOffset { get; set; }
+
         /// <summary>Ground direction that reads as "up" on screen. Use it to place things above or below a hole on screen.</summary>
         public static Vector3 ScreenUp { get; private set; } = Vector3.forward;
         /// <summary>Ground direction that reads as "right" on screen.</summary>
@@ -88,6 +92,7 @@ namespace HoleGame
         /// <summary>Short positional shake (big swallow, kill, being eaten). Stronger calls override weaker ones.</summary>
         public void Shake(float strength, float duration = 0.25f)
         {
+            if (!GameplayVFXProfile.I.Feedback.CameraShake) return;
             if (strength < m_shake * (1f - m_shakeTime / Mathf.Max(m_shakeDuration, 0.01f))) return;
             m_shake = strength;
             m_shakeDuration = duration;
@@ -134,12 +139,12 @@ namespace HoleGame
         void Apply()
         {
             if (m_camera) m_camera.fieldOfView = FieldOfView;
-            var rot = Quaternion.Euler(Pitch, Yaw, 0f);
+            var rot = Quaternion.Euler(Pitch + PitchOffset, Yaw, 0f);
             // The ray through the screen target: the focus sits on it, at the zoom distance.
             float tan = Mathf.Tan(FieldOfView * 0.5f * Mathf.Deg2Rad);
             float aspect = m_camera ? m_camera.aspect : 0.5f;
             var ray = new Vector3((ScreenTarget.x * 2f - 1f) * tan * aspect, (ScreenTarget.y * 2f - 1f) * tan, 1f);
-            var pos = m_focus - rot * ray * m_distance;
+            var pos = m_focus - rot * ray * (m_distance * DistanceScale);
             if (m_shake > 0f && m_shakeTime < m_shakeDuration)
             {
                 m_shakeTime += Time.unscaledDeltaTime;

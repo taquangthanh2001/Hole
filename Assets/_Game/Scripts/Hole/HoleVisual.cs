@@ -109,7 +109,8 @@ namespace HoleGame
 
         public void SetRadius(float r, float groundY)
         {
-            m_scaled.localScale = new Vector3(r, 1, r);
+            m_radius = r;
+            ApplyScale();
             m_interiorMat.SetFloat("_GroundY", groundY);
             m_interiorMat.SetFloat("_FadeDepth", 0.6f + r * 0.9f);
             if (Mathf.Abs(r - m_builtRadius) < 0.02f) return;
@@ -139,7 +140,23 @@ namespace HoleGame
         public void Flash()
         {
             m_flash = 1f;
+            m_punchTime = 0f;
             enabled = true;
+        }
+
+        float m_radius = 1f;
+        float m_punchTime = float.MaxValue;
+
+        /// <summary>The look only: swallowing and the walls below ground use the real radius.</summary>
+        void ApplyScale()
+        {
+            var s = GameplayVFXProfile.I.SizeUp;
+            float k = 1f;
+            if (m_punchTime < s.PunchRiseSeconds) k += s.Punch * Mathf.Sin(m_punchTime / s.PunchRiseSeconds * Mathf.PI * 0.5f);
+            else if (m_punchTime < s.PunchRiseSeconds + s.PunchSettleSeconds)
+                k += s.Punch * (1f - Mathf.SmoothStep(0f, 1f, (m_punchTime - s.PunchRiseSeconds) / s.PunchSettleSeconds));
+            float r = m_radius * k;
+            m_scaled.localScale = new Vector3(r, 1, r);
         }
 
         void Awake() => enabled = false;
@@ -152,7 +169,11 @@ namespace HoleGame
             if (m_rim) m_rim.localScale = Vector3.one * (1f + 0.08f * pulse);
             m_rimMat.SetColor("_Color", Color.Lerp(m_color, Color.white, pulse * 0.4f));
             if (m_skinMat) m_skinMat.SetFloat("_Flash", pulse);
-            if (m_flash <= 0f) enabled = false;
+            var size = GameplayVFXProfile.I.SizeUp;
+            bool punching = m_punchTime < size.PunchRiseSeconds + size.PunchSettleSeconds;
+            m_punchTime += Time.deltaTime;
+            ApplyScale();
+            if (m_flash <= 0f && !punching) enabled = false;
         }
 
         public void SetColor(Color color)

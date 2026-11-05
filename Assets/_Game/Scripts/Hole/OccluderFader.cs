@@ -82,7 +82,9 @@ namespace HoleGame
                 if (r && !m_faded.ContainsKey(r)) Begin(r);
             if (m_faded.Count == 0) return;
 
-            float step = (1f - Alpha) * Time.deltaTime / Mathf.Max(0.01f, FadeSeconds);
+            var occlusion = GameplayVFXProfile.I.Occlusion;
+            Alpha = occlusion.Alpha;
+            float range = (1f - Alpha) * Time.deltaTime;
             m_tmp.Clear();
             foreach (var kv in m_faded)
             {
@@ -95,7 +97,7 @@ namespace HoleGame
                     if (target >= 1f) m_tmp.Add(r); // left the way before it started fading
                     continue;
                 }
-                f.Alpha = Mathf.MoveTowards(f.Alpha, target, step);
+                f.Alpha = Mathf.MoveTowards(f.Alpha, target, range / Mathf.Max(0.01f, target < f.Alpha ? occlusion.FadeSeconds : occlusion.RestoreSeconds));
                 if (f.Alpha >= 1f) m_tmp.Add(r);
                 else Apply(r, f);
             }

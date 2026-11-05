@@ -16,7 +16,7 @@ namespace HoleGame
         [SerializeField] RectTransform m_arrowTemplate;   // Image pointing up
 
         class Label { public RectTransform Root; public TMP_Text Name, Size; public Image Fill; public Hole Hole; }
-        class PopupItem { public TMP_Text Text; public Vector3 World; public float Start; public float Life; }
+        class PopupItem { public TMP_Text Text; public Vector3 World; public float Scale; public float Start; public float Life; }
         class IconItem { public Image Image; public Vector3 World; public float Start; public float Life; public float Size; }
         class RiseItem { public Image Image; public Hole Hole; public Vector2 Offset; public float Start, Delay, Life, Size; public Color Color; }
 
@@ -161,7 +161,7 @@ namespace HoleGame
             t.text = text;
             t.color = color;
             t.transform.localScale = Vector3.one * scale;
-            m_popups.Add(new PopupItem { Text = t, World = world, Start = Time.time, Life = 0.9f });
+            m_popups.Add(new PopupItem { Text = t, World = world, Start = Time.time, Life = GameplayVFXProfile.I.Score.LifeSeconds, Scale = scale });
         }
 
         /// <summary>A sprite that pops in at a world point and fades (e.g. the skull inside a hole after a kill).</summary>
@@ -188,7 +188,7 @@ namespace HoleGame
 
         // ---- Size-up (reference video): big gold "Size N" over the hole + soft arrows floating up behind it ----
 
-        public const float SizeUpLife = 1.3f;
+        static float SizeUpLife => GameplayVFXProfile.I.SizeUp.TextSeconds;
         static readonly Color SizeTop = new Color(1f, 0.93f, 0.3f), SizeBottom = new Color(1f, 0.55f, 0.12f);
         static readonly Color[] ArrowColors = { new Color(0.8f, 1f, 0.35f, 0.95f), new Color(0.55f, 0.88f, 1f, 0.9f) };
 
@@ -236,6 +236,35 @@ namespace HoleGame
                     Size = Random.Range(75f, 110f) * (i == 2 ? 1.3f : 1f), Color = ArrowColors[i % 2],
                 });
             }
+        }
+
+        Image m_directionArrow;
+
+        /// <summary>Beside the rim of the player's hole, pointing where it is heading. Fades out when it stops.</summary>
+        void UpdateDirectionArrow()
+        {
+            var p = m_manager.Player;
+            bool show = GameplayVFXProfile.I.Feedback.DirectionArrow && p && p.Alive && p.Velocity.sqrMagnitude > 0.25f;
+            if (!m_directionArrow)
+            {
+                if (!show) return;
+                var go = new GameObject("DirectionArrow", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(m_rect, false);
+                m_directionArrow = go.GetComponent<Image>();
+                m_directionArrow.raycastTarget = false;
+                m_directionArrow.sprite = ArrowSprite();
+                m_directionArrow.rectTransform.sizeDelta = new Vector2(56f, 56f);
+            }
+            m_directionArrow.gameObject.SetActive(show);
+            if (!show) return;
+            var dir = p.Velocity.normalized;
+            var from = m_cam.WorldToScreenPoint(p.Position + dir * (p.Radius * 1.22f));
+            var to = m_cam.WorldToScreenPoint(p.Position + dir * (p.Radius * 1.22f + 1f));
+            var rt = m_directionArrow.rectTransform;
+            rt.anchoredPosition = ScreenToLocal(from);
+            var sd = to - from;
+            rt.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(sd.y, sd.x) * Mathf.Rad2Deg - 90f);
+            m_directionArrow.color = p.Color;
         }
 
         void UpdateSizeUp()
@@ -473,6 +502,7 @@ namespace HoleGame
         void LateUpdate()
         {
             if (!m_cam || m_manager == null) return;
+            UpdateDirectionArrow();
             var rect = m_rect.rect;
 
             for (int i = 0; i < m_labels.Count; i++)
@@ -548,9 +578,14 @@ namespace HoleGame
                     continue;
                 }
                 var sp = m_cam.WorldToScreenPoint(p.World);
-                var local = ScreenToLocal(sp) + Vector2.up * (40f + 90f * t);
+                var score = GameplayVFXProfile.I.Score;
+                float eased = 1f - (1f - t) * (1f - t) * (1f - t);
+                var local = ScreenToLocal(sp) + Vector2.up * (40f + score.Rise * eased);
                 ((RectTransform)p.Text.transform).anchoredPosition = local;
-                p.Text.alpha = t < 0.7f ? 1f : 1f - (t - 0.7f) / 0.3f;
+                float pop = t < score.PopShare ? Mathf.Lerp(score.PopScale, 1f, t / Mathf.Max(0.01f, score.PopShare)) : 1f;
+                p.Text.transform.localScale = Vector3.one * (p.Scale * pop);
+                float fadeFrom = 1f - score.FadeShare;
+                p.Text.alpha = t < fadeFrom ? 1f : 1f - (t - fadeFrom) / Mathf.Max(0.01f, score.FadeShare);
             }
         }
 

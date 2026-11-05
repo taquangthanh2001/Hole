@@ -9,7 +9,8 @@ namespace HoleGame
     public class SizeUpGlow : MonoBehaviour
     {
         public static Color GlowColor = new Color(1f, 0.9f, 0.6f);
-        public const float Life = 0.8f, Peak = 1.1f;
+        public const float Peak = 1.1f;
+        static float Life => GameplayVFXProfile.I.SizeUp.GlowSeconds;
 
         static Material s_mat;
         static readonly int s_color = Shader.PropertyToID("_Color");

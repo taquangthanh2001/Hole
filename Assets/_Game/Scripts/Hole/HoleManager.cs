@@ -190,7 +190,6 @@ namespace HoleGame
         readonly HashSet<Edible> m_fallingSet = new HashSet<Edible>();
 
         /// <summary>Seconds of free physics (tipping over the rim) before the scripted drop takes over.</summary>
-        const float TipTime = 0.3f;
 
         void ResolveFalling()
         {
@@ -214,6 +213,7 @@ namespace HoleGame
                 {
                     if (!owner) owner = NearestHole(b.center);
                     if (owner) owner.Consume(e);
+                    SwallowEventDispatcher.RaiseCompleted(e, owner, age);
                     e.MarkEaten();
                     m_falling.RemoveAt(i);
                     m_fallingSet.Remove(e);
@@ -225,7 +225,7 @@ namespace HoleGame
                 float dist = to.magnitude;
 
                 // After a short tip-over on the rim, drag it straight down: swallowed whole, never stuck.
-                if (e.Sinking || (age > TipTime && owner.Alive))
+                if (e.Sinking || (age > GameplayVFXProfile.I.Swallow.For(e.SwallowKind).TipSeconds && owner.Alive))
                 {
                     e.SinkStep(owner.Position, Time.fixedDeltaTime);
                     continue;

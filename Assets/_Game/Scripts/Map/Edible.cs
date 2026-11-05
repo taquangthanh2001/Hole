@@ -85,6 +85,22 @@ namespace HoleGame
 
         static readonly string[] s_singleBuildings = { "Neon_house", "Neon_cafe", "Neon_shop", "Neon_gas_station" };
 
+        static readonly string[] s_vehicles = { "Neon_sedan", "Neon_taxi", "Neon_van", "Neon_bus", "Neon_police", "Neon_fire_truck" };
+
+        /// <summary>Which drop this object gets (GameplayVFXProfile).</summary>
+        public SwallowClass SwallowKind
+        {
+            get
+            {
+                if (IsBuilding) return SwallowClass.Building;
+                if (System.Array.IndexOf(s_vehicles, NeonModel) >= 0) return SwallowClass.Vehicle;
+                return Metric < SmallSwallowMetric ? SwallowClass.Small : SwallowClass.Medium;
+            }
+        }
+
+        /// <summary>Under this size an object counts as small: people, hydrants, flowers.</summary>
+        const float SmallSwallowMetric = 1.2f;
+
         /// <summary>A whole one-piece building (towers are swallowed floor by floor and do not count).</summary>
         public bool IsSingleBuilding => IsBuilding && System.Array.IndexOf(s_singleBuildings, NeonModel) >= 0;
 
@@ -227,6 +243,7 @@ namespace HoleGame
                 foreach (var a in GetComponentsInChildren<Animator>())
                     if (a.runtimeAnimatorController && a.isHuman) CharacterAnimationSet.Apply(a, CharacterAnimationSet.Pick(set.Fall));
             FallingStarted?.Invoke(this);
+            SwallowEventDispatcher.RaiseStarted(this, hole);
         }
 
         public void StopFalling()
@@ -260,24 +277,23 @@ namespace HoleGame
                 m_sinking = true;
                 Body.isKinematic = true;
             }
-            m_sinkSpeed += SinkAcceleration * dt;
+            var profile = GameplayVFXProfile.I.Swallow.For(SwallowKind);
+            m_sinkSpeed += profile.Acceleration * dt;
             var pos = Body.position;
             var b = WorldBounds();
             var toCenter = holeCenter - b.center;
             toCenter.y = 0f;
-            pos += toCenter * Mathf.Min(1f, SinkCentering * dt);
+            pos += toCenter * Mathf.Min(1f, profile.Centering * dt);
             pos.y -= m_sinkSpeed * dt;
             Body.MovePosition(pos);
 
             // Tip over towards the middle of the hole like it fell off the rim.
-            if (toCenter.sqrMagnitude > 0.01f && Vector3.Angle(transform.up, Vector3.up) < 70f)
+            if (toCenter.sqrMagnitude > 0.01f && Vector3.Angle(transform.up, Vector3.up) < profile.MaxTipAngle)
             {
                 var axis = Vector3.Cross(Vector3.up, toCenter.normalized);
-                Body.MoveRotation(Quaternion.AngleAxis(SinkTipSpeed * dt, axis) * Body.rotation);
+                Body.MoveRotation(Quaternion.AngleAxis(profile.TipSpeed * dt, axis) * Body.rotation);
             }
         }
-
-        public static float SinkAcceleration = 45f, SinkCentering = 6f, SinkTipSpeed = 160f;
 
         public void MarkEaten()
         {

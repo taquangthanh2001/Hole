@@ -1,4 +1,5 @@
 using System.Collections;
+using DG.Tweening;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -126,7 +127,12 @@ namespace HoleGame
                 m_holes.ApplyPlayerSkin();
             };
 
-            m_home.OnPlay += () => { Sfx?.Click(); StartMatch(); };
+            m_home.OnPlay += () =>
+            {
+                Sfx?.Click();
+                if (m_preparedResume == null && GameplayVFXProfile.I.Intro.Enabled) StartCoroutine(IntroFromHome());
+                else StartMatch();
+            };
             m_home.OnSound += () => { if (Sfx) { Sfx.Muted = !Sfx.Muted; Sfx.Click(); } RefreshHome(); };
             m_home.OnBrowse += d =>
             {
@@ -153,7 +159,9 @@ namespace HoleGame
             m_hud.HomeButton.onClick.AddListener(OpenPause);
             m_transition = HoleTransition.Create(transform);
             var movement = gameObject.AddComponent<HoleMovementController>();
+            m_intro = m_camera.gameObject.AddComponent<GameplayIntroCameraController>();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+            gameObject.AddComponent<GameplayVFXDebugPanel>();
             GameplayCalibrationPanel.Create(gameObject, m_joystick, movement, m_camera);
             GameplayDebugOverlay.Create(gameObject, m_joystick, m_camera);
 #endif
@@ -409,6 +417,18 @@ namespace HoleGame
         // ---------------------------------------------------------------- flow
 
         /// <summary>Home over the live match of the selected level: map loaded, holes spawned and waiting, no joystick.</summary>
+        GameplayIntroCameraController m_intro;
+
+        /// <summary>PLAY on a new match: Home goes, the view rises and flies back in, then the match starts.</summary>
+        IEnumerator IntroFromHome()
+        {
+            m_state = State.Loading;
+            m_home.Hide(true);
+            yield return m_intro.Play(true);
+            m_state = State.Home;
+            StartMatch();
+        }
+
         IEnumerator HomeRoutine(bool wipe = true)
         {
             if (m_state == State.Loading) yield break;
@@ -433,8 +453,21 @@ namespace HoleGame
             m_home.Hide();
             m_result.Hide();
             yield return PrepareMatch(index, null);
-            StartMatch();
-            yield return m_transition.Open(WipePoint());
+            if (GameplayVFXProfile.I.Intro.Enabled)
+            {
+                // Still behind the wipe, so the jump to the aerial view does not show. The fly-in runs as it opens.
+                m_state = State.Loading;
+                m_intro.JumpToAerial();
+                StartCoroutine(m_transition.Open(WipePoint()));
+                yield return m_intro.Play(false);
+                m_state = State.Home;
+                StartMatch();
+            }
+            else
+            {
+                StartMatch();
+                yield return m_transition.Open(WipePoint());
+            }
         }
 
         void RefreshHome()
@@ -545,6 +578,7 @@ namespace HoleGame
                 if (m_state != State.Playing) return;
                 // Reference video: gold "Size N" + rising arrows, a warm glow blooming round the rim, sparkles.
                 m_overlay.SizeUp(h, lvl);
+                SwallowEventDispatcher.RaiseSizeUp(h, lvl);
                 h.FlashGrowth();
                 SizeUpGlow.Play(h);
                 Fx.I.Ring(h.Position, Color.Lerp(h.Color, SizeUpGlow.GlowColor, 0.6f), h.Radius, 32, 7f + h.Radius);
@@ -592,6 +626,13 @@ namespace HoleGame
             m_state = State.Home;
         }
 
+        void FadeInHud()
+        {
+            if (!m_hudRoot.TryGetComponent<CanvasGroup>(out var group)) group = m_hudRoot.AddComponent<CanvasGroup>();
+            group.alpha = 0f;
+            DG.Tweening.DOTween.To(() => group.alpha, v => group.alpha = v, 1f, 0.35f).SetUpdate(true).SetLink(m_hudRoot);
+        }
+
         /// <summary>PLAY / CONTINUE: the match behind Home starts where it stands, joystick and HUD on.</summary>
         void StartMatch()
         {
@@ -612,6 +653,8 @@ namespace HoleGame
             Sfx?.PlayMusic(true);
             m_holes.Running = true;
             m_state = State.Playing;
+            FadeInHud();
+            SwallowEventDispatcher.RaiseGameplayStarted();
             PerfMonitor.Playing = true;
             m_matchFrames = 0;
             m_matchStartReal = Time.realtimeSinceStartup;
@@ -1009,7 +1052,7 @@ namespace HoleGame
             {
                 int bonus = ComboBonus * (m_combo / ComboStep);
                 h.AddScore(bonus, 0);
-                m_overlay.Popup(at + HoleCameraController.ScreenUp * (h.Radius + 1.5f), $"COMBO x{m_combo}  +{bonus}", new Color(1f, 0.55f, 0.2f), 1.5f);
+                if (GameplayVFXProfile.I.Feedback.ComboPopup) m_overlay.Popup(at + HoleCameraController.ScreenUp * (h.Radius + 1.5f), $"COMBO x{m_combo}  +{bonus}", new Color(1f, 0.55f, 0.2f), 1.5f);
             }
         }
 

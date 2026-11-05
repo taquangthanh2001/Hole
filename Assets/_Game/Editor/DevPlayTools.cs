@@ -213,6 +213,34 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_view.txt", $"view {v.x:F3} {v.y:F3} speed {hole.Velocity.magnitude:F2} vel {hole.Velocity:F2} stick {stick.Direction:F2} held {stick.Held} screenRight {HoleCameraController.ScreenRight:F2} screenUp {HoleCameraController.ScreenUp:F2}");
         }
 
+        /// <summary>Measured fall times per object class, to Temp/fall_times.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Fall Times")]
+        static void DumpFallTimes() => File.WriteAllText("Temp/fall_times.txt", GameplayVFXDebugPanel.FallReport());
+
+        /// <summary>Saves the profile with its defaults as an asset, editable in the Inspector.</summary>
+        [MenuItem("Tools/Hole Game/Create VFX Profile")]
+        static void CreateVfxProfile()
+        {
+            const string path = "Assets/_Game/Resources/GameplayVFXProfile.asset";
+            if (AssetDatabase.LoadAssetAtPath<GameplayVFXProfile>(path)) return;
+            AssetDatabase.CreateAsset(ScriptableObject.CreateInstance<GameplayVFXProfile>(), path);
+            AssetDatabase.SaveAssets();
+        }
+
+        [MenuItem("Tools/Hole Dev/Time Scale 0.1x")]
+        static void VerySlow() => Time.timeScale = 0.1f;
+
+        /// <summary>How the open map's objects are classed for the swallow animation, to Temp/swallow_kinds.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Swallow Kinds")]
+        static void DumpSwallowKinds()
+        {
+            var rows = Object.FindObjectsByType<Edible>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .GroupBy(e => (e.SwallowKind, e.NeonModel ?? e.name))
+                .OrderBy(g => g.Key.SwallowKind).ThenByDescending(g => g.Count())
+                .Select(g => $"{g.Key.SwallowKind}\t{g.Key.Item2}\t{g.Count()}\tmetric {g.Average(x => x.Metric):0.0}");
+            File.WriteAllLines("Temp/swallow_kinds.txt", rows);
+        }
+
         [MenuItem("Tools/Hole Dev/Slow Popups On")]
         static void SlowPopupsOn() => DG.Tweening.DOTween.unscaledTimeScale = 0.04f;
 
