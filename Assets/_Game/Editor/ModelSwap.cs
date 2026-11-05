@@ -686,7 +686,8 @@ namespace HoleGame.EditorTools
                 mat = new Material(Shader.Find("Hole/Master Shader"));
                 AssetDatabase.CreateAsset(mat, path);
             }
-            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>($"{s_theme.Root}/{model}_albedo.png");
+            // Models rebuilt by NeonBakeMeshes have UVs for their own texture only.
+            var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(NeonOptimizeMeshes.BakedTexturePath(Path.GetFileName(model)) ?? $"{s_theme.Root}/{model}_albedo.png");
             if (!tex) Debug.LogError($"[{s_theme.Name}] Missing albedo for {model}");
             mat.SetColor("_Color", Color.white);
             mat.SetTexture("_MainTex", tex);

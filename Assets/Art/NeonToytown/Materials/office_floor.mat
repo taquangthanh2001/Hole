@@ -29,7 +29,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 42ea97bd433333f4abd84b640d6e46fc, type: 3}
+        m_Texture: {fileID: 2800000, guid: fc5525f9395fca547ba0794d338d1c42, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Matcap:

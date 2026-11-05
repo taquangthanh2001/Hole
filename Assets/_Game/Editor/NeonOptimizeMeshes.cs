@@ -10,7 +10,9 @@ namespace HoleGame.EditorTools
     /// <summary>
     /// Low-poly copies of the Neon Toytown meshes (UnityMeshSimplifier, quadric edge collapse), saved as
     /// Assets/Art/NeonToytown/Optimized/&lt;model&gt;.asset. ModelSwap uses them instead of the FBX meshes.
-    /// The pack ships 2-16k triangles per model; at this game's camera distance ~600-2000 look the same.
+    /// The pack ships 2-16k triangles per model. Budget from a Redmi Note 12 (Adreno 610): 60 fps holds up to about
+    /// 750k triangles on screen, full detail reached 1.3M at 33 fps and lower. Models the player looks at keep about half
+    /// of their triangles and their UV seams (cutting seams is what made them look jagged); what repeats a lot stays low.
     /// </summary>
     public static class NeonOptimizeMeshes
     {
@@ -19,14 +21,30 @@ namespace HoleGame.EditorTools
         /// <summary>Target triangles per model group (first folder under the pack root).</summary>
         static readonly Dictionary<string, int> Targets = new Dictionary<string, int>
         {
-            { "Buildings", 2000 }, { "Vehicles", 1200 }, { "Props", 500 }, { "Nature", 600 }, { "Characters", 900 },
+            { "Buildings", 3500 }, { "Vehicles", 2500 }, { "Props", 1000 }, { "Nature", 1500 }, { "Characters", 900 },
         };
 
-        /// <summary>Per-model targets: floor modules are stacked up to 8 high and the sea wall repeats every 2 m of coast.</summary>
+        /// <summary>Per-model targets.</summary>
         static readonly Dictionary<string, int> ModelTargets = new Dictionary<string, int>
         {
-            { "apartment_floor", 700 }, { "office_floor", 700 }, { "seawall", 160 },
+            { "bush", 800 },
         };
+
+        /// <summary>
+        /// Floor modules are stacked up to 8 high and the sea wall repeats every 2 m of coast: together 60-80% of a map's
+        /// triangles. These get a new shape and texture (NeonBakeMeshes): target triangles, texture size.
+        /// </summary>
+        static readonly Dictionary<string, (int target, int texture)> Baked = new Dictionary<string, (int, int)>
+        {
+            { "apartment_floor", (900, 1024) }, { "office_floor", (900, 1024) }, { "seawall", (600, 512) },
+        };
+
+        /// <summary>The texture made for a baked model, or null when the model uses the pack's own.</summary>
+        public static string BakedTexturePath(string modelName)
+        {
+            string path = $"{OutDir}/{modelName}_baked.png";
+            return Baked.ContainsKey(modelName) && File.Exists(path) ? path : null;
+        }
 
         [MenuItem("Tools/Hole Game/Model Test/Optimize Neon Meshes")]
         public static void Build() => Build(false);
@@ -59,6 +77,8 @@ namespace HoleGame.EditorTools
                 if (!Targets.TryGetValue(group, out int target)) continue;
                 if (ModelTargets.TryGetValue(Path.GetFileNameWithoutExtension(path), out int own)) target = own;
                 if (s_fullDetail) target = int.MaxValue;
+                string modelName = Path.GetFileNameWithoutExtension(path);
+                bool bake = !s_fullDetail && Baked.ContainsKey(modelName);
                 var meshes = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Mesh>().ToList();
                 for (int i = 0; i < meshes.Count; i++)
                 {
@@ -68,8 +88,15 @@ namespace HoleGame.EditorTools
                     string outPath = $"{OutDir}/{name}.asset";
                     if (onlyMissing && AssetDatabase.LoadAssetAtPath<Mesh>(outPath)) continue;
                     Mesh result;
-                    if (tris <= target) result = Object.Instantiate(src);
+                    if (bake)
+                    {
+                        string texPath = $"{OutDir}/{modelName}_baked.png";
+                        result = NeonBakeMeshes.Bake(src, Path.ChangeExtension(path, null) + "_albedo.png", Baked[modelName].target, Baked[modelName].texture, texPath, report);
+                        UseTexture(modelName, texPath, Baked[modelName].texture);
+                    }
+                    else if (tris <= target) result = Object.Instantiate(src);
                     else result = Simplify(src, tris, target);
+                    if (s_fullDetail && Baked.ContainsKey(modelName)) UseTexture(modelName, Path.ChangeExtension(path, null) + "_albedo.png", 0);
                     result.name = name;
                     result.RecalculateBounds();
                     var existing = AssetDatabase.LoadAssetAtPath<Mesh>(outPath);
@@ -84,14 +111,53 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/neon_optimize.txt", string.Join("\n", report));
         }
 
+        /// <summary>Points the model's material at this texture; size above 0 imports a new texture at that size.</summary>
+        static void UseTexture(string modelName, string texPath, int size)
+        {
+            AssetDatabase.ImportAsset(texPath, ImportAssetOptions.ForceSynchronousImport);
+            if (size > 0 && AssetImporter.GetAtPath(texPath) is TextureImporter ti)
+            {
+                ti.textureType = TextureImporterType.Default;
+                ti.sRGBTexture = true;
+                ti.mipmapEnabled = true;
+                ti.alphaIsTransparency = false;
+                ti.alphaSource = TextureImporterAlphaSource.None;
+                ti.wrapMode = TextureWrapMode.Clamp;
+                ti.maxTextureSize = size;
+                ti.textureCompression = TextureImporterCompression.Compressed;
+                ti.SaveAndReimport();
+            }
+            var mat = AssetDatabase.LoadAssetAtPath<Material>($"{NeonImportSettings.Root}/Materials/{modelName}.mat");
+            if (!mat) { Debug.LogError($"[Neon] no material for {modelName}"); return; }
+            mat.SetTexture("_MainTex", AssetDatabase.LoadAssetAtPath<Texture2D>(texPath));
+            EditorUtility.SetDirty(mat);
+        }
+
+        /// <summary>
+        /// Two passes: as far as it goes with the UV seams kept, then seams may go too for what is left. The AI-made UVs
+        /// are cut into hundreds of islands, so keeping every seam alone stops well above the target on most models.
+        /// </summary>
         static Mesh Simplify(Mesh src, int tris, int target)
+        {
+            var kept = Simplify(src, tris, target, true);
+            int left = Triangles(kept);
+            if (left <= target * 1.05f) return kept;
+            var result = Simplify(kept, left, target, false);
+            Object.DestroyImmediate(kept);
+            if (Triangles(result) <= target * 1.05f) return result;
+            // Very low targets (floor modules, sea wall) stall after the first pass: straight from the source reaches them.
+            Object.DestroyImmediate(result);
+            return Simplify(src, tris, target, false);
+        }
+
+        static Mesh Simplify(Mesh src, int tris, int target, bool keepSeams)
         {
             var simplifier = new MeshSimplifier
             {
                 SimplificationOptions = new SimplificationOptions
                 {
                     PreserveBorderEdges = false,
-                    PreserveUVSeamEdges = false,  // AI-made UVs are cut into hundreds of islands: keeping every seam blocks most of the reduction
+                    PreserveUVSeamEdges = keepSeams,
                     PreserveUVFoldoverEdges = false,
                     PreserveSurfaceCurvature = false,
                     EnableSmartLink = true,
