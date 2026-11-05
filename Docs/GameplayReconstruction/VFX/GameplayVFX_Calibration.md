@@ -6,14 +6,14 @@ Edit `Assets/_Game/Resources/GameplayVFXProfile.asset` in the Inspector, or use 
 
 Seconds from the start of a fall until the object is gone, player's hole, Editor, autopilot. Read them with F4 or `Tools/Hole Dev/Dump Fall Times` (`Temp/fall_times.txt`).
 
-| Class | Target | Median | 90th percentile | Samples |
+| Class | Before | Now, median | Now, 90th percentile | Samples |
 |---|---|---|---|---|
-| Small | 0.12 to 0.25 | 0.24 | 0.28 | 14 |
-| Medium | 0.3 to 0.6 | 0.48 | 0.68 | 48 |
-| Vehicle | 0.5 to 0.9 | 0.56 | 0.66 | 8 |
-| Building | 0.9 to 1.7 | 1.34 | 1.54 | 16 |
+| Small | 0.24 | 0.14 | 0.14 | 3 |
+| Medium | 0.48 | 0.34 | 0.36 | 18 |
+| Vehicle | 0.56 | 0.30 | 0.30 | 6 |
+| Building | 1.34 | 0.62 | 0.68 | 33 |
 
-An earlier run with 31 building samples gave a median of 1.44 s. Falls also end after 3 s at most.
+The owner asked for falls about twice as fast as the first version, so these sit below the brief's starting ranges on purpose. The medium class moved between 0.24 and 0.34 across runs, depending on what the autopilot ate. Samples for small objects and vehicles are few. Falls also end after 3 s at most.
 
 ## What to change
 

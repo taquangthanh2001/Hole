@@ -54,28 +54,28 @@ MonoBehaviour:
       m_RotationOrder: 4
   Swallow:
     Small:
-      TipSeconds: 0.04
-      Acceleration: 60
-      Centering: 9
-      TipSpeed: 120
+      TipSeconds: 0.02
+      Acceleration: 300
+      Centering: 18
+      TipSpeed: 240
       MaxTipAngle: 45
     Medium:
-      TipSeconds: 0.12
-      Acceleration: 35
-      Centering: 6
-      TipSpeed: 160
+      TipSeconds: 0.06
+      Acceleration: 140
+      Centering: 12
+      TipSpeed: 320
       MaxTipAngle: 70
     Vehicle:
-      TipSeconds: 0.25
-      Acceleration: 30
-      Centering: 5
-      TipSpeed: 130
+      TipSeconds: 0.12
+      Acceleration: 200
+      Centering: 10
+      TipSpeed: 260
       MaxTipAngle: 60
     Building:
-      TipSeconds: 0.35
-      Acceleration: 12
-      Centering: 2.5
-      TipSpeed: 70
+      TipSeconds: 0.18
+      Acceleration: 70
+      Centering: 5
+      TipSpeed: 140
       MaxTipAngle: 45
   Score:
     LifeSeconds: 0.65

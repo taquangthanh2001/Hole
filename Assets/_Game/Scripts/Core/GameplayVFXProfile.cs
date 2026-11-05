@@ -33,10 +33,10 @@ namespace HoleGame
         [Serializable]
         public class SwallowSettings
         {
-            public SwallowProfile Small = new SwallowProfile { TipSeconds = 0.04f, Acceleration = 60f, Centering = 9f, TipSpeed = 120f, MaxTipAngle = 45f };
-            public SwallowProfile Medium = new SwallowProfile { TipSeconds = 0.12f, Acceleration = 35f, Centering = 6f, TipSpeed = 160f, MaxTipAngle = 70f };
-            public SwallowProfile Vehicle = new SwallowProfile { TipSeconds = 0.25f, Acceleration = 30f, Centering = 5f, TipSpeed = 130f, MaxTipAngle = 60f };
-            public SwallowProfile Building = new SwallowProfile { TipSeconds = 0.35f, Acceleration = 12f, Centering = 2.5f, TipSpeed = 70f, MaxTipAngle = 45f };
+            public SwallowProfile Small = new SwallowProfile { TipSeconds = 0.02f, Acceleration = 300f, Centering = 18f, TipSpeed = 240f, MaxTipAngle = 45f };
+            public SwallowProfile Medium = new SwallowProfile { TipSeconds = 0.06f, Acceleration = 140f, Centering = 12f, TipSpeed = 320f, MaxTipAngle = 70f };
+            public SwallowProfile Vehicle = new SwallowProfile { TipSeconds = 0.12f, Acceleration = 200f, Centering = 10f, TipSpeed = 260f, MaxTipAngle = 60f };
+            public SwallowProfile Building = new SwallowProfile { TipSeconds = 0.18f, Acceleration = 70f, Centering = 5f, TipSpeed = 140f, MaxTipAngle = 45f };
             public SwallowProfile For(SwallowClass kind) => kind switch
             {
                 SwallowClass.Small => Small,

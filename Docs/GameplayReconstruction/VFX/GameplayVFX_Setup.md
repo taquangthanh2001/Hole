@@ -22,7 +22,7 @@ The project already had most of these systems, so they were extended instead of 
 | `MultiSwallowFeedbackController` | `GameManager.OnPlayerSwallowed` | Combo popup off by default, bonus points stay. |
 | `HUDFeedbackController` | `GameHUD` | HUD fades in at match start. |
 | `CameraOcclusionController` | `OccluderFader` | Alpha, fade and restore from the profile. |
-| Direction arrow | `WorldOverlay.UpdateDirectionArrow` | New, in the hole's colour. |
+| Direction arrow | `Hole/HoleDirectionArrow.cs` | New. An arrowhead with a hollow back on the ground outside the rim, shaped after `Assets/Templates/Screenshot 2026-11-05 174144.png`, in the hole's colour, growing with the hole. |
 
 ## Flow
 

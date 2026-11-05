@@ -238,35 +238,6 @@ namespace HoleGame
             }
         }
 
-        Image m_directionArrow;
-
-        /// <summary>Beside the rim of the player's hole, pointing where it is heading. Fades out when it stops.</summary>
-        void UpdateDirectionArrow()
-        {
-            var p = m_manager.Player;
-            bool show = GameplayVFXProfile.I.Feedback.DirectionArrow && p && p.Alive && p.Velocity.sqrMagnitude > 0.25f;
-            if (!m_directionArrow)
-            {
-                if (!show) return;
-                var go = new GameObject("DirectionArrow", typeof(RectTransform), typeof(Image));
-                go.transform.SetParent(m_rect, false);
-                m_directionArrow = go.GetComponent<Image>();
-                m_directionArrow.raycastTarget = false;
-                m_directionArrow.sprite = ArrowSprite();
-                m_directionArrow.rectTransform.sizeDelta = new Vector2(56f, 56f);
-            }
-            m_directionArrow.gameObject.SetActive(show);
-            if (!show) return;
-            var dir = p.Velocity.normalized;
-            var from = m_cam.WorldToScreenPoint(p.Position + dir * (p.Radius * 1.22f));
-            var to = m_cam.WorldToScreenPoint(p.Position + dir * (p.Radius * 1.22f + 1f));
-            var rt = m_directionArrow.rectTransform;
-            rt.anchoredPosition = ScreenToLocal(from);
-            var sd = to - from;
-            rt.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(sd.y, sd.x) * Mathf.Rad2Deg - 90f);
-            m_directionArrow.color = p.Color;
-        }
-
         void UpdateSizeUp()
         {
             if (m_sizeText && m_sizeText.gameObject.activeSelf)
@@ -502,7 +473,6 @@ namespace HoleGame
         void LateUpdate()
         {
             if (!m_cam || m_manager == null) return;
-            UpdateDirectionArrow();
             var rect = m_rect.rect;
 
             for (int i = 0; i < m_labels.Count; i++)

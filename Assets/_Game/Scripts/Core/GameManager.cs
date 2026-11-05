@@ -573,6 +573,7 @@ namespace HoleGame
             player.OnAte += OnPlayerAte;
             player.OnSwallowed += OnPlayerSwallowed;
             HoleWake.Attach(player);
+            HoleDirectionArrow.Attach(player);
             player.OnSizeUp += (h, lvl) =>
             {
                 if (m_state != State.Playing) return;
