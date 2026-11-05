@@ -145,7 +145,7 @@ namespace HoleGame
     public class ButtonPop : MonoBehaviour, UnityEngine.EventSystems.IPointerDownHandler, UnityEngine.EventSystems.IPointerUpHandler
     {
         float m_target = 1f, m_scale = 1f;
-        public void OnPointerDown(UnityEngine.EventSystems.PointerEventData e) { m_target = 0.92f; Haptics.Play(Haptics.Strength.Light); }
+        public void OnPointerDown(UnityEngine.EventSystems.PointerEventData e) { m_target = 0.92f; }
         public void OnPointerUp(UnityEngine.EventSystems.PointerEventData e) { m_target = 1.06f; Invoke(nameof(Settle), 0.08f); }
         void Settle() => m_target = 1f;
         void OnDisable() { m_target = m_scale = 1f; transform.localScale = Vector3.one; }

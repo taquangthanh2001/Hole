@@ -164,7 +164,6 @@ namespace HoleGame
             else if (Meta.BuySkin(i))
             {
                 AudioManager.Instance?.Coin();
-                Haptics.Play(Haptics.Strength.Medium);
             }
             else Deny(m_cards[i].Button.transform);
         }
@@ -174,14 +173,12 @@ namespace HoleGame
             if (Meta.BuyUpgrade(u))
             {
                 AudioManager.Instance?.Coin();
-                Haptics.Play(Haptics.Strength.Medium);
             }
             else Deny(m_rows[(int)u].Button.transform);
         }
 
         void Deny(Transform t)
         {
-            Haptics.Play(Haptics.Strength.Light);
             if (m_deny) m_deny.localPosition -= new Vector3(m_denyX, 0f, 0f);
             m_denyX = 0f;
             m_deny = t;

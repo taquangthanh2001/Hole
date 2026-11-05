@@ -83,6 +83,11 @@ namespace HoleGame
         /// <summary>The Neon models that are buildings (a tree or bench filed under the map's "Buildings" section is not).</summary>
         static readonly string[] s_neonBuildings = { "Neon_apartment", "Neon_office", "Neon_house", "Neon_cafe", "Neon_shop", "Neon_gas_station", "Neon_apartment_floor", "Neon_office_floor" };
 
+        static readonly string[] s_singleBuildings = { "Neon_house", "Neon_cafe", "Neon_shop", "Neon_gas_station" };
+
+        /// <summary>A whole one-piece building (towers are swallowed floor by floor and do not count).</summary>
+        public bool IsSingleBuilding => IsBuilding && System.Array.IndexOf(s_singleBuildings, NeonModel) >= 0;
+
         /// <summary>The swapped-in Neon model under this edible, if any (its name says what the object is).</summary>
         public string NeonModel
         {

@@ -554,7 +554,7 @@ namespace HoleGame
                     var at = h.Position + new Vector3(Mathf.Cos(a), 0.3f, Mathf.Sin(a)) * h.Radius * Random.Range(1.05f, 1.5f);
                     Fx.I.Burst(at, SizeUpGlow.GlowColor, 1, 1.5f, 0.35f + h.Radius * 0.08f, 0.8f);
                 }
-                Haptics.Play(Haptics.Strength.Medium);
+                Haptics.Play("size up");
                 Sfx?.SizeUp();
                 GameAnalytics.SizeUp(m_selected + 1, AnalyticsMode, lvl, MatchElapsed);
             };
@@ -721,7 +721,6 @@ namespace HoleGame
             int stars = win ? StarsFor(player) : 0;
 
             if (win) Sfx?.Win(); else Sfx?.Lose();
-            Haptics.Play(win ? Haptics.Strength.Heavy : Haptics.Strength.Medium);
             if (win)
             {
                 m_hud.ShowBanner(m_mode == LevelMode.Battle ? "VICTORY!" : "LEVEL COMPLETE!", 1.4f);
@@ -891,7 +890,6 @@ namespace HoleGame
                 if (m_timeLeft <= 10f && Mathf.CeilToInt(m_timeLeft) != before && m_timeLeft > 0f)
                 {
                     Sfx?.Tick();
-                    Haptics.Play(Haptics.Strength.Light);
                 }
                 if (!m_warn30Shown && m_timeLeft <= 30f && m_matchTime > 45f)
                 {
@@ -950,7 +948,7 @@ namespace HoleGame
                 m_goalDoneFraction = m_matchTime > 0f ? m_timeLeft / m_matchTime : 0f;
                 m_hud.ShowBanner("GOAL! KEEP EATING!", 1.6f);
                 Sfx?.Win();
-                Haptics.Play(Haptics.Strength.Heavy);
+                Haptics.Play("goal");
                 GameAnalytics.GoalReached(m_selected + 1, AnalyticsMode, MatchElapsed, player.SizeLevel);
             }
             if (m_endless) return;
@@ -969,6 +967,10 @@ namespace HoleGame
             m_overlay.Popup(pos, "+" + points, Color.white, points >= 10 ? 1.3f : 1f);
             Sfx?.Swallow(points);
         }
+
+        /// <summary>Several houses in a row buzz once a second at most.</summary>
+        const float BuildingHapticGap = 1f;
+        float m_nextBuildingHaptic;
 
         /// <summary>Juice for every object the player swallows: sparkles, haptics, shake for big ones, golden popups, combos.</summary>
         void OnPlayerSwallowed(Hole h, Edible e)
@@ -989,12 +991,12 @@ namespace HoleGame
             bool big = size >= h.Radius * 1.1f || e.IsBuilding && size > 3f;
             var at = new Vector3(h.Position.x, m_holes.Map.GroundY + 0.3f, h.Position.z);
             Fx.I.Burst(at, e.IsGolden ? Edible.GoldColor : h.Color, big ? 18 : 5, big ? 9f : 5f, big ? 0.9f : 0.5f);
-            if (big)
+            if (e.IsSingleBuilding && Time.unscaledTime >= m_nextBuildingHaptic)
             {
+                m_nextBuildingHaptic = Time.unscaledTime + BuildingHapticGap;
                 m_camera.Shake(0.25f + Mathf.Min(size, 12f) * 0.03f, 0.3f);
-                Haptics.Play(Haptics.Strength.Medium);
+                Haptics.Play("building " + e.NeonModel);
             }
-            else Haptics.Play(Haptics.Strength.Light);
             if (e.IsGolden)
             {
                 m_overlay.Popup(at + HoleCameraController.ScreenUp * h.Radius, "GOLD x" + Edible.GoldenMultiplier, Edible.GoldColor, 1.4f);
@@ -1008,7 +1010,6 @@ namespace HoleGame
                 int bonus = ComboBonus * (m_combo / ComboStep);
                 h.AddScore(bonus, 0);
                 m_overlay.Popup(at + HoleCameraController.ScreenUp * (h.Radius + 1.5f), $"COMBO x{m_combo}  +{bonus}", new Color(1f, 0.55f, 0.2f), 1.5f);
-                Haptics.Play(Haptics.Strength.Medium);
             }
         }
 
@@ -1026,7 +1027,7 @@ namespace HoleGame
             }
             m_overlay.Popup(pos + Vector3.up * 2f, PowerUps.TypeNames[(int)type], PowerUps.TypeColors[(int)type], 1.6f);
             Sfx?.SizeUp();
-            Haptics.Play(Haptics.Strength.Medium);
+            Haptics.Play("power-up");
         }
 
         const float SoloShare = 0.6f;
@@ -1053,13 +1054,12 @@ namespace HoleGame
                 Fx.I.Ring(victim.Position, victim.Color, victim.Radius + 0.5f, 36, 10f);
                 Fx.I.Burst(victim.Position + Vector3.up * 0.3f, victim.Color, 30, 10f, 1f);
                 m_camera.Shake(0.7f, 0.4f);
-                Haptics.Play(Haptics.Strength.Heavy);
+                Haptics.Play("kill");
                 Sfx?.Kill();
             }
             else if (victim.IsPlayer)
             {
                 m_camera.Shake(1f, 0.5f);
-                Haptics.Play(Haptics.Strength.Heavy);
                 Sfx?.Eaten();
                 m_hud.ShowBanner($"Eaten by {killer.DisplayName}!", 1.8f);
                 m_deaths++;

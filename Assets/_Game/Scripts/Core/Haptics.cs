@@ -3,12 +3,15 @@ using UnityEngine;
 namespace HoleGame
 {
     /// <summary>
-    /// Short vibration pulses. Android uses VibrationEffect (duration + amplitude); other platforms only
-    /// get the strong pulse through Handheld.Vibrate. Rate limited so a swallow burst does not buzz constantly.
+    /// One short medium pulse, for the moments that earn it: size up, power-up, kill, a whole building, goal reached.
+    /// Android uses VibrationEffect (duration + amplitude), iOS Handheld.Vibrate. Settings turns it off (Meta.HapticsOn).
     /// </summary>
     public static class Haptics
     {
-        public enum Strength { Light, Medium, Heavy }
+        const long PulseMs = 28;
+        const int PulseAmplitude = 140;
+        /// <summary>Two events at the same moment (Grow power-up and its size up) give one pulse.</summary>
+        const float MinGap = 0.1f;
 
         static float s_next;
 
@@ -31,28 +34,28 @@ namespace HoleGame
         }
 #endif
 
-        public static void Play(Strength strength)
+        /// <param name="reason">Goes to the log (logcat on a phone), so a pulse can be traced to what caused it.</param>
+        public static void Play(string reason)
         {
             if (!Meta.HapticsOn || Time.unscaledTime < s_next) return;
-            s_next = Time.unscaledTime + (strength == Strength.Light ? 0.08f : 0.15f);
+            s_next = Time.unscaledTime + MinGap;
+            Debug.Log("[Haptics] " + reason);
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {
-                long ms = strength == Strength.Light ? 12 : strength == Strength.Medium ? 28 : 60;
-                int amp = strength == Strength.Light ? 60 : strength == Strength.Medium ? 140 : 255;
                 var v = Vibrator;
                 if (v == null) return;
                 if (s_sdk >= 26)
                 {
                     using var effect = new AndroidJavaClass("android.os.VibrationEffect");
-                    using var e = effect.CallStatic<AndroidJavaObject>("createOneShot", ms, amp);
+                    using var e = effect.CallStatic<AndroidJavaObject>("createOneShot", PulseMs, PulseAmplitude);
                     v.Call("vibrate", e);
                 }
-                else v.Call("vibrate", ms);
+                else v.Call("vibrate", PulseMs);
             }
             catch (System.Exception) { }
-#elif UNITY_IOS || UNITY_ANDROID
-            if (strength == Strength.Heavy) Handheld.Vibrate();
+#elif UNITY_IOS && !UNITY_EDITOR
+            Handheld.Vibrate();
 #endif
         }
 

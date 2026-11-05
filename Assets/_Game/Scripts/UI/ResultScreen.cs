@@ -88,7 +88,6 @@ namespace HoleGame
                     if (!s) continue;
                     s.gameObject.SetActive(true);
                     AudioManager.Instance?.SizeUp();
-                    Haptics.Play(Haptics.Strength.Medium);
                     yield return Pop(s.transform, 0.3f, 2.2f);
                 }
                 if (reward > 0)
@@ -108,7 +107,6 @@ namespace HoleGame
                         yield return null;
                     }
                     m_reward.text = "+" + reward;
-                    Haptics.Play(Haptics.Strength.Light);
                     yield return Pop(m_rewardRoot.transform, 0.25f, 1.2f);
                 }
             }

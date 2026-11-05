@@ -30,7 +30,6 @@ namespace HoleGame
         {
             Meta.ClaimDaily();
             AudioManager.Instance?.Coin();
-            Haptics.Play(Haptics.Strength.Heavy);
             PopupFx.Of(this).Hide();
         }
 

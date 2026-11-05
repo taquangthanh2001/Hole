@@ -116,7 +116,6 @@ namespace HoleGame
             m_radius = 0f;
             Apply();
             IsClosed = true;
-            Haptics.Play(Haptics.Strength.Light);
             SetText(title, subtitle);
             yield return Pop(m_textRoot, 0.25f);
             Busy = false;

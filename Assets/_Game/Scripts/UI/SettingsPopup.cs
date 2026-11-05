@@ -53,7 +53,6 @@ namespace HoleGame
         {
             Meta.HapticsOn = !Meta.HapticsOn;
             AudioManager.Instance?.Click();
-            Haptics.Play(Haptics.Strength.Medium);
             Refresh();
         }
     }
