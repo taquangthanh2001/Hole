@@ -67,8 +67,38 @@ namespace HoleGame
             public float PunchRiseSeconds = 0.2f;
             public float PunchSettleSeconds = 0.33f;
             [Tooltip("Seconds of the glow around the rim.")]
-            public float GlowSeconds = 0.5f;
-            public float TextSeconds = 0.7f;
+            public float GlowSeconds = 0.7f;
+            [Tooltip("Brightness of the glow around the rim.")]
+            public float GlowPeak = 1.7f;
+            public float TextSeconds = 1f;
+            [Tooltip("Seconds of the ring that spreads out from the hole.")]
+            public float ShockwaveSeconds = 0.55f;
+            [Tooltip("Where the ring ends, in hole radii.")]
+            public float ShockwaveReach = 3.2f;
+            public float ShockwaveBrightness = 2.2f;
+        }
+
+        [Serializable]
+        public class ChewSettings
+        {
+            public bool Enabled = true;
+            [Tooltip("How far the hole's look squashes with each swallow. Its real size does not change.")]
+            public float Amount = 0.09f;
+            public float Seconds = 0.26f;
+        }
+
+        [Serializable]
+        public class BuildingShakeSettings
+        {
+            public bool Enabled = true;
+            [Header("2 sizes short")]
+            public float LightMove = 0.03f;
+            public float LightTilt = 0.4f;
+            public float LightRate = 11f;
+            [Header("1 size short")]
+            public float HardMove = 0.1f;
+            public float HardTilt = 1.3f;
+            public float HardRate = 17f;
         }
 
         [Serializable]
@@ -94,6 +124,8 @@ namespace HoleGame
         public SwallowSettings Swallow = new SwallowSettings();
         public ScoreSettings Score = new ScoreSettings();
         public SizeUpSettings SizeUp = new SizeUpSettings();
+        public ChewSettings Chew = new ChewSettings();
+        public BuildingShakeSettings BuildingShake = new BuildingShakeSettings();
         public OcclusionSettings Occlusion = new OcclusionSettings();
         public FeedbackSettings Feedback = new FeedbackSettings();
 

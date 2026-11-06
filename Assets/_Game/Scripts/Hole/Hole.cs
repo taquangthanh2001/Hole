@@ -32,6 +32,9 @@ namespace HoleGame
         public float SizeProgress => Mathf.InverseLerp(XpForLevel(SizeLevel), XpForLevel(SizeLevel + 1), Xp);
         /// <summary>Largest edible footprint this hole can swallow.</summary>
         public float Capacity => Radius * 2f * 0.95f;
+
+        /// <summary>What a hole of this size can swallow once fully grown.</summary>
+        public static float CapacityForLevel(int level) => RadiusForLevel(level) * 2f * 0.95f;
         public Vector3 Position => transform.position;
 
         public event Action<Hole, int, Vector3> OnAte;        // hole, score gained, world pos
@@ -131,7 +134,11 @@ namespace HoleGame
                 var rb = m_overlap[i].attachedRigidbody;
                 if (!rb || !m_map.ByBody.TryGetValue(rb, out var e)) continue;
                 if (e.Current == Edible.State.Falling || e.Current == Edible.State.Eaten) continue;
-                if (e.SwallowSize > Capacity) continue;
+                if (e.SwallowSize > Capacity)
+                {
+                    if (IsPlayer && e.IsBuilding && e.Current == Edible.State.Idle) BuildingShaker.Report(e, this);
+                    continue;
+                }
 
                 var b = e.WorldBounds();
                 if (b.min.y > m_map.GroundY + 1.5f && e.Current == Edible.State.Idle) continue; // floating upper floors wait for support
@@ -148,6 +155,7 @@ namespace HoleGame
             var p = e.WorldBounds().center;
             AddScore(e.Score, e.Points);
             OnAte?.Invoke(this, e.Score, new Vector3(p.x, m_map.GroundY, p.z));
+            if (IsPlayer) m_visual.Chew();
             OnSwallowed?.Invoke(this, e);
         }
 

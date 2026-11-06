@@ -241,6 +241,37 @@ namespace HoleGame.EditorTools
             File.WriteAllLines("Temp/swallow_kinds.txt", rows);
         }
 
+        /// <summary>Temp/dev_size.txt: the player's size. Also reports trembling buildings to Temp/dev_shake.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Force Size From File")]
+        static void ForceSize() => GameManager.Instance.DebugHoles.Player.ForceLevel(int.Parse(File.ReadAllText("Temp/dev_size.txt").Trim()));
+
+        [MenuItem("Tools/Hole Dev/Dump Building Shake")]
+        static void DumpShake()
+        {
+            var player = GameManager.Instance.DebugHoles.Player;
+            var visual = player.transform.Find("Visual").localScale;
+            File.WriteAllText("Temp/dev_shake.txt", $"1 size short: {BuildingShaker.Count(1)}, 2 sizes short: {BuildingShaker.Count(2)}, player size {player.SizeLevel}, mouth {visual.x / player.Radius:F3} x {visual.z / player.Radius:F3}, chew clips {Resources.LoadAll<AudioClip>("Sfx/Chew").Length}");
+        }
+
+        /// <summary>Puts the hole right beside the nearest building 1 or 2 sizes out of reach, and reports that building.</summary>
+        [MenuItem("Tools/Hole Dev/Teleport Beside Building")]
+        static void TeleportBeside()
+        {
+            var hm = GameManager.Instance.DebugHoles;
+            var p = hm.Player;
+            var building = hm.Map.Edibles.Where(e => e && e.Current == Edible.State.Idle && e.IsBuilding && e.SwallowSize > p.Capacity && e.SwallowSize <= Hole.CapacityForLevel(p.SizeLevel + 2))
+                .OrderBy(e => (e.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
+            if (!building) { File.WriteAllText("Temp/dev_shake_target.txt", "none"); return; }
+            var b = building.WorldBounds();
+            var to = (p.Position - b.center); to.y = 0f;
+            var dir = to.sqrMagnitude > 0.01f ? to.normalized : Vector3.back;
+            var at = b.center + dir * (Mathf.Max(b.extents.x, b.extents.z) + p.Radius + 0.5f);
+            at.y = p.Position.y;
+            p.transform.position = at;
+            p.GetComponent<Rigidbody>().position = at;
+            File.WriteAllText("Temp/dev_shake_target.txt", $"{building.NeonModel} needs {building.SwallowSize:F2}, hole holds {p.Capacity:F2}");
+        }
+
         [MenuItem("Tools/Hole Dev/Slow Popups On")]
         static void SlowPopupsOn() => DG.Tweening.DOTween.unscaledTimeScale = 0.04f;
 

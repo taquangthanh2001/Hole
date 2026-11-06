@@ -199,7 +199,7 @@ namespace HoleGame
             {
                 m_sizeText = Instantiate(m_popupTemplate, m_popupTemplate.transform.parent);
                 m_sizeText.name = "SizeUpText";
-                m_sizeText.fontSize = m_popupTemplate.fontSize * 1.7f;
+                m_sizeText.fontSize = m_popupTemplate.fontSize * 2.4f;
                 m_sizeText.fontStyle |= FontStyles.Bold;
                 m_sizeText.color = Color.white;
                 m_sizeText.enableVertexGradient = true;
@@ -251,7 +251,7 @@ namespace HoleGame
                     ((RectTransform)m_sizeText.transform).anchoredPosition = ScreenToLocal(sp) + Vector2.up * (70f + 30f * t);
                     float s = t < 0.12f ? Mathf.Lerp(0.4f, 1.25f, t / 0.12f) : t < 0.22f ? Mathf.Lerp(1.25f, 1f, (t - 0.12f) / 0.1f) : 1f;
                     m_sizeText.transform.localScale = Vector3.one * s;
-                    m_sizeText.alpha = t < 0.75f ? 1f : 1f - (t - 0.75f) / 0.25f;
+                    m_sizeText.alpha = t < 0.8f ? 1f : 1f - (t - 0.8f) / 0.2f;
                 }
             }
 
@@ -269,7 +269,7 @@ namespace HoleGame
                 if (t < 0f) { r.Image.enabled = false; continue; }
                 r.Image.enabled = true;
                 var h = r.Hole;
-                var world = h.Position + new Vector3(r.Offset.x, 0f, 0.35f + r.Offset.y) * h.Radius;
+                var world = h.Position + (HoleCameraController.ScreenRight * r.Offset.x + HoleCameraController.ScreenUp * (0.35f + r.Offset.y)) * h.Radius;
                 float ease = 1f - (1f - t) * (1f - t);
                 r.Image.rectTransform.anchoredPosition = ScreenToLocal(m_cam.WorldToScreenPoint(world)) + Vector2.up * (20f + 150f * ease);
                 r.Image.rectTransform.sizeDelta = Vector2.one * r.Size;

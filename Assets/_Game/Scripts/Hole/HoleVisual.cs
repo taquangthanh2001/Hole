@@ -144,8 +144,19 @@ namespace HoleGame
             enabled = true;
         }
 
+        /// <summary>The mouth squashes and bounces back with each swallow (the player's hole).</summary>
+        public void Chew()
+        {
+            if (!GameplayVFXProfile.I.Chew.Enabled) return;
+            // A chew already under way keeps going unless it is past its first bounce: no jitter in a fast burst.
+            if (m_chewTime < GameplayVFXProfile.I.Chew.Seconds * 0.5f) return;
+            m_chewTime = 0f;
+            enabled = true;
+        }
+
         float m_radius = 1f;
         float m_punchTime = float.MaxValue;
+        float m_chewTime = float.MaxValue;
 
         /// <summary>The look only: swallowing and the walls below ground use the real radius.</summary>
         void ApplyScale()
@@ -156,7 +167,16 @@ namespace HoleGame
             else if (m_punchTime < s.PunchRiseSeconds + s.PunchSettleSeconds)
                 k += s.Punch * (1f - Mathf.SmoothStep(0f, 1f, (m_punchTime - s.PunchRiseSeconds) / s.PunchSettleSeconds));
             float r = m_radius * k;
-            m_scaled.localScale = new Vector3(r, 1, r);
+            float x = 1f, z = 1f;
+            var chew = GameplayVFXProfile.I.Chew;
+            if (m_chewTime < chew.Seconds)
+            {
+                float t = m_chewTime / chew.Seconds;
+                float squash = Mathf.Sin(t * Mathf.PI * 2f) * (1f - t) * chew.Amount;
+                x = 1f + squash;
+                z = 1f - squash * 0.7f;
+            }
+            m_scaled.localScale = new Vector3(r * x, 1, r * z);
         }
 
         void Awake() => enabled = false;
@@ -171,9 +191,11 @@ namespace HoleGame
             if (m_skinMat) m_skinMat.SetFloat("_Flash", pulse);
             var size = GameplayVFXProfile.I.SizeUp;
             bool punching = m_punchTime < size.PunchRiseSeconds + size.PunchSettleSeconds;
+            bool chewing = m_chewTime < GameplayVFXProfile.I.Chew.Seconds;
             m_punchTime += Time.deltaTime;
+            m_chewTime += Time.deltaTime;
             ApplyScale();
-            if (m_flash <= 0f && !punching) enabled = false;
+            if (m_flash <= 0f && !punching && !chewing) enabled = false;
         }
 
         public void SetColor(Color color)

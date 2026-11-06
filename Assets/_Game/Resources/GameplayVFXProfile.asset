@@ -87,8 +87,8 @@ MonoBehaviour:
     Punch: 0.28
     PunchRiseSeconds: 0.2
     PunchSettleSeconds: 0.33
-    GlowSeconds: 0.5
-    TextSeconds: 0.7
+    GlowSeconds: 0.7
+    TextSeconds: 1
   Occlusion:
     Alpha: 0.35
     FadeSeconds: 0.2
