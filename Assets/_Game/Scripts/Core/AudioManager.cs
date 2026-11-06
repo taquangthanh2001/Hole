@@ -66,36 +66,16 @@ namespace HoleGame
             s.PlayOneShot(clip, volume * m_sfxVolume);
         }
 
-        AudioClip[] m_chew;
-
         public void Swallow(int points)
         {
             // Many small items can drop in the same frame: cap the rate and vary the pitch.
             if (Time.unscaledTime - m_lastSwallow < 0.05f) return;
-            Chew();
             m_swallowBurst = Time.unscaledTime - m_lastSwallow < 0.4f ? m_swallowBurst + 1 : 0;
             m_lastSwallow = Time.unscaledTime;
             if (points >= 12 && m_swallowBig) Play(m_swallowBig, 0.9f, Random.Range(0.95f, 1.05f));
             else if (m_swallowSmall != null && m_swallowSmall.Length > 0)
                 Play(m_swallowSmall[Random.Range(0, m_swallowSmall.Length)], 0.6f, Mathf.Min(1f + m_swallowBurst * 0.04f, 1.4f));
         }
-
-        /// <summary>Cartoon chomp (Resources/Sfx/Chew). At most about six a second, so a burst stays a chew and not a buzz.</summary>
-        void Chew()
-        {
-            if (Time.unscaledTime - m_lastChew < ChewGap) return;
-            m_chew ??= Resources.LoadAll<AudioClip>("Sfx/Chew");
-            if (m_chew.Length == 0) return;
-            m_lastChew = Time.unscaledTime;
-            int next = Random.Range(0, m_chew.Length);
-            if (next == m_lastChewClip) next = (next + 1) % m_chew.Length;
-            m_lastChewClip = next;
-            Play(m_chew[next], ChewVolume, Random.Range(0.92f, 1.1f));
-        }
-
-        const float ChewGap = 0.16f, ChewVolume = 0.85f;
-        float m_lastChew = -1f;
-        int m_lastChewClip = -1;
 
         public void SizeUp() => Play(m_sizeUp, 0.8f);
         public void Kill() => Play(m_kill, 1f);
@@ -105,5 +85,23 @@ namespace HoleGame
         public void Click() => Play(m_click, 0.7f);
         public void Tick() => Play(m_tick, 0.6f);
         public void Coin() => Play(m_coin, 0.8f);
+
+        AudioClip m_gold;
+        bool m_goldLoaded;
+        float m_lastGold = -1f;
+        const float GoldGap = 0.12f, GoldVolume = 0.7f;
+
+        /// <summary>A golden item swallowed: a soft bell (Resources/Sfx/gold_pickup). Several at once ring as one.</summary>
+        public void Gold()
+        {
+            if (Time.unscaledTime - m_lastGold < GoldGap) return;
+            m_lastGold = Time.unscaledTime;
+            if (!m_goldLoaded)
+            {
+                m_gold = Resources.Load<AudioClip>("Sfx/gold_pickup");
+                m_goldLoaded = true;
+            }
+            Play(m_gold, GoldVolume);
+        }
     }
 }

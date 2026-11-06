@@ -52,6 +52,8 @@ namespace HoleGame
         public void Init(Rigidbody rb)
         {
             Body = rb;
+            // Some map pieces come with a damping of 100: they would sink through the air at a tenth of a metre a second.
+            rb.linearDamping = Mathf.Min(rb.linearDamping, MaxLinearDamping);
             m_colliders = System.Array.FindAll(GetComponentsInChildren<Collider>(true), c => c.attachedRigidbody == rb || c.GetComponentInParent<Rigidbody>() == rb);
             if (m_colliders.Length == 0)
             {
@@ -211,15 +213,55 @@ namespace HoleGame
             // Once a loose piece has landed and stopped, freeze it again: holes too small to eat it
             // (and things falling past it) must not push it around.
             if (Current != State.Loose) { enabled = false; return; }
+            // Off the land and into nowhere: nothing can reach it any more and it would fall for ever.
+            if (Body.position.y < LostBelow)
+            {
+                MarkEaten();
+                return;
+            }
             bool still = Body.linearVelocity.sqrMagnitude < 0.04f && Body.angularVelocity.sqrMagnitude < 0.04f;
             m_restTime = still ? m_restTime + Time.fixedDeltaTime : 0f;
             if (m_restTime > 0.5f)
             {
+                // What held it up may have just been swallowed: it only looks still because physics put it to sleep
+                // while it was resting, and a body asleep does not notice its support going.
+                if (!HasSupport())
+                {
+                    m_restTime = 0f;
+                    Body.WakeUp();
+                    Group?.ReleaseAbove(this);
+                    SupportLost?.Invoke(this);
+                    return;
+                }
                 Body.isKinematic = true;
                 Current = State.Idle;
                 m_boundsValid = false;
                 enabled = false;
             }
+        }
+
+        const float LostBelow = -50f;
+        const float MaxLinearDamping = 1f;
+
+        /// <summary>
+        /// A piece found itself unsupported. What stands on it has to go too: a frozen piece resting on top pins it in
+        /// the air, while that one still counts this one as its support.
+        /// </summary>
+        public static event System.Action<Edible> SupportLost;
+
+        static readonly Collider[] s_supportHits = new Collider[16];
+
+        /// <summary>Anything other than this object right under its bottom face.</summary>
+        public bool HasSupport()
+        {
+            var b = WorldBounds();
+            var probe = new Vector3(b.center.x, b.min.y - 0.3f, b.center.z);
+            var half = new Vector3(b.extents.x * 0.6f, 0.3f, b.extents.z * 0.6f);
+            int mask = ~(1 << GameLayers.InHole);
+            int n = Physics.OverlapBoxNonAlloc(probe, half, s_supportHits, Quaternion.identity, mask, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < n; i++)
+                if (s_supportHits[i].attachedRigidbody != Body) return true;
+            return false;
         }
 
         public void StartFalling(Hole hole)
@@ -237,6 +279,7 @@ namespace HoleGame
             Body.interpolation = RigidbodyInterpolation.Interpolate;
             Body.WakeUp();
             if (wasIdle && Group != null) Group.WakeAll();
+            Group?.ReleaseAbove(this);
             // People flail while they drop.
             var set = CharacterAnimationSet.Current;
             if (set)
@@ -309,6 +352,14 @@ namespace HoleGame
     {
         public readonly List<Edible> Members = new List<Edible>();
         bool m_woken;
+
+        /// <summary>The first wake only happens once and settled floors freeze again: each floor taken out frees those above it.</summary>
+        public void ReleaseAbove(Edible below)
+        {
+            float y = below.WorldBounds().center.y;
+            foreach (var e in Members)
+                if (e && e != below && e.Current == Edible.State.Idle && e.WorldBounds().center.y > y) e.MakeLoose();
+        }
 
         public void WakeAll()
         {

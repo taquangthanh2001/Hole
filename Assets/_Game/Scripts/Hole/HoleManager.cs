@@ -140,8 +140,58 @@ namespace HoleGame
             ListPool.Release(ready);
         }
 
-        void OnEnable() => Edible.FallingStarted += Track;
-        void OnDisable() => Edible.FallingStarted -= Track;
+        void OnEnable()
+        {
+            Edible.FallingStarted += Track;
+            Edible.SupportLost += ReleaseStackAbove;
+        }
+
+        void OnDisable()
+        {
+            Edible.FallingStarted -= Track;
+            Edible.SupportLost -= ReleaseStackAbove;
+        }
+
+        // ---------------------------------------------------------------- nothing stays up in the air
+
+        const float RaisedAbove = 1f;
+        const float SweepInterval = 0.1f;
+        const int SweepBatch = 40;
+
+        /// <summary>Everything standing above the ground. A hole skips raised items, so one left floating could never be eaten.</summary>
+        readonly List<Edible> m_raised = new List<Edible>();
+        MapRuntime m_raisedMap;
+        int m_sweepIndex;
+        int m_sweepLeft;
+        float m_nextSweep;
+
+        /// <summary>A few items a step, one full round after anything was swallowed and one at the start of a map.</summary>
+        void SweepFloating()
+        {
+            if (m_raisedMap != Map)
+            {
+                m_raisedMap = Map;
+                m_raised.Clear();
+                foreach (var e in Map.Edibles)
+                    if (e && e.WorldBounds().min.y > Map.GroundY + RaisedAbove) m_raised.Add(e);
+                m_sweepIndex = 0;
+                m_sweepLeft = m_raised.Count;
+            }
+            if (m_sweepLeft <= 0 || m_raised.Count == 0 || Time.time < m_nextSweep) return;
+            m_nextSweep = Time.time + SweepInterval;
+            for (int n = 0; n < SweepBatch && m_sweepLeft > 0 && m_raised.Count > 0; n++, m_sweepLeft--)
+            {
+                if (m_sweepIndex >= m_raised.Count) m_sweepIndex = 0;
+                var e = m_raised[m_sweepIndex];
+                if (!e || e.Current == Edible.State.Eaten)
+                {
+                    m_raised.RemoveAt(m_sweepIndex);
+                    continue;
+                }
+                m_sweepIndex++;
+                if (e.Current == Edible.State.Idle && e.WorldBounds().min.y > Map.GroundY + RaisedAbove && !e.HasSupport()) e.MakeLoose();
+            }
+        }
 
         void Track(Edible e)
         {
@@ -160,6 +210,7 @@ namespace HoleGame
         void ReleaseStackAbove(Edible start)
         {
             if (Map == null) return;
+            m_sweepLeft = m_raised.Count;
             m_stackQueue.Clear();
             m_stackSeen.Clear();
             m_stackQueue.Enqueue(start);
@@ -177,10 +228,11 @@ namespace HoleGame
                 {
                     var rb = m_stackHits[i].attachedRigidbody;
                     if (!rb || !Map.ByBody.TryGetValue(rb, out var above) || !m_stackSeen.Add(above)) continue;
-                    if (above.Current != Edible.State.Idle) continue;
+                    if (above.Current == Edible.State.Eaten) continue;
                     var ab = above.WorldBounds();
                     // On top (pieces of ripped stacks often overlap the one below): starts clearly higher. Neighbours standing beside it start at the same height.
                     if (ab.min.y < b.min.y + 0.3f || ab.center.y < b.center.y + 0.3f) continue;
+                    // A piece already moving still holds up whatever is on it: keep going up through it.
                     above.MakeLoose();
                     m_stackQueue.Enqueue(above);
                 }
@@ -193,6 +245,7 @@ namespace HoleGame
 
         void ResolveFalling()
         {
+            SweepFloating();
             float g = Map.GroundY;
             for (int i = m_falling.Count - 1; i >= 0; i--)
             {

@@ -156,7 +156,7 @@ namespace HoleGame
                 StartCoroutine(HomeRoutine());
             };
             m_holes.OnHoleKilled += HandleKill;
-            m_hud.HomeButton.onClick.AddListener(OpenPause);
+            m_hud.HomeButton.onClick.AddListener(QuitToHome);
             m_transition = HoleTransition.Create(transform);
             var movement = gameObject.AddComponent<HoleMovementController>();
             m_intro = m_camera.gameObject.AddComponent<GameplayIntroCameraController>();
@@ -356,8 +356,6 @@ namespace HoleGame
 
         void QuitToHome()
         {
-            // The HUD goes once the popup has animated out, unless CONTINUE already brought the match back.
-            ClosePause(() => { if (m_state != State.Playing) m_hudRoot.SetActive(false); });
             if (m_state != State.Playing) return;
             var player = m_holes.Player;
             SaveMatch();
@@ -370,6 +368,9 @@ namespace HoleGame
             m_prepared = true;
             m_preparedResume = m_resume;
             m_state = State.Home;
+            // After the state change: with no popup open the callback runs at once. From the pause popup the HUD goes
+            // once it has animated out, unless CONTINUE already brought the match back.
+            ClosePause(() => { if (m_state != State.Playing) m_hudRoot.SetActive(false); });
             RefreshHome();
             GameAnalytics.Screen("home");
         }
@@ -884,6 +885,8 @@ namespace HoleGame
             if (m_state == State.Playing) StartCoroutine(EndRoutine(win));
         }
 
+        public int DebugLevelCount => m_levels.Levels.Count;
+
         public void DebugPlay(int index)
         {
             m_selected = Mathf.Clamp(index, 0, m_levels.Levels.Count - 1);
@@ -1044,7 +1047,7 @@ namespace HoleGame
             if (e.IsGolden)
             {
                 m_overlay.Popup(at + HoleCameraController.ScreenUp * h.Radius, "GOLD x" + Edible.GoldenMultiplier, Edible.GoldColor, 1.4f);
-                Sfx?.Coin();
+                Sfx?.Gold();
             }
 
             m_combo = Time.time - m_lastSwallowTime <= ComboWindow ? m_combo + 1 : 1;

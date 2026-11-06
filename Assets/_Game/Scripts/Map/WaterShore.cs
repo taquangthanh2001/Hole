@@ -36,6 +36,7 @@ namespace HoleGame
             if (map == null || map.LandCells == null) return;
             bool sea = HasSea(map);
             Sea = sea;
+            if (sea) RaiseDeepSea(map, UnityEngine.SceneManagement.SceneManager.GetActiveScene());
             Debug.Log($"[WaterShore] {map.LandWidth}x{map.LandHeight} land cells, sea={sea}");
             if (sea) BuildQuay(map);
 
@@ -159,6 +160,22 @@ namespace HoleGame
         /// <summary>The quay rises a little above the ground (a kerb), so the coast reads as a solid edge even
         /// where the sea is only 0.3 m under the ground.</summary>
         const float Rise = 0.3f, QuayDepth = 4f;
+        /// <summary>The edible railing along the coast. Off: a map on the sea reads as an open island.</summary>
+        public static bool SeaWallRailing = false;
+        /// <summary>The sea sits just under the ground on every map; further down, a gap opens under the quay.</summary>
+        const float SeaBelowGround = 0.2f, DeepestSea = 1f;
+
+        static void RaiseDeepSea(MapRuntime map, UnityEngine.SceneManagement.Scene scene)
+        {
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    if (!r.sharedMaterial || r.sharedMaterial.shader.name != "Hole/Water") continue;
+                    var t = r.transform;
+                    float y = r.bounds.center.y;
+                    if (y < map.GroundY - DeepestSea) t.position += Vector3.up * (map.GroundY - SeaBelowGround - y);
+                }
+        }
         static Material s_body;
 
         static bool HasSea(MapRuntime map)
@@ -266,7 +283,7 @@ namespace HoleGame
             mr.sharedMaterial = s_body;
             mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             Debug.Log($"[WaterShore] quay wall: {verts.Count / 12} segments");
-            BuildSeaWall(map, runs, top);
+            if (SeaWallRailing) BuildSeaWall(map, runs, top);
         }
 
         /// <summary>Sea wall segments shorter than this are not placed (1 m steps of a diagonal coast).</summary>

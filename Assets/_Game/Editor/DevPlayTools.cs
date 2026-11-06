@@ -250,7 +250,7 @@ namespace HoleGame.EditorTools
         {
             var player = GameManager.Instance.DebugHoles.Player;
             var visual = player.transform.Find("Visual").localScale;
-            File.WriteAllText("Temp/dev_shake.txt", $"1 size short: {BuildingShaker.Count(1)}, 2 sizes short: {BuildingShaker.Count(2)}, player size {player.SizeLevel}, mouth {visual.x / player.Radius:F3} x {visual.z / player.Radius:F3}, chew clips {Resources.LoadAll<AudioClip>("Sfx/Chew").Length}");
+            File.WriteAllText("Temp/dev_shake.txt", $"1 size short: {BuildingShaker.Count(1)}, 2 sizes short: {BuildingShaker.Count(2)}, player size {player.SizeLevel}, mouth {visual.x / player.Radius:F3} x {visual.z / player.Radius:F3}");
         }
 
         /// <summary>Puts the hole right beside the nearest building 1 or 2 sizes out of reach, and reports that building.</summary>
@@ -270,6 +270,116 @@ namespace HoleGame.EditorTools
             p.transform.position = at;
             p.GetComponent<Rigidbody>().position = at;
             File.WriteAllText("Temp/dev_shake_target.txt", $"{building.NeonModel} needs {building.SwallowSize:F2}, hole holds {p.Capacity:F2}");
+        }
+
+        static EdibleGroup s_testTower;
+
+        /// <summary>
+        /// Swallows the lowest remaining floor of one tower, the way a hole under it would, and appends every floor's
+        /// state and height to Temp/tower_test.txt. Run it again after the tower settles to take the next floor.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Tower Test Step")]
+        static void TowerTestStep()
+        {
+            var hm = GameManager.Instance.DebugHoles;
+            if (s_testTower == null)
+            {
+                s_testTower = hm.Map.Edibles.Where(e => e && e.IsBuilding && e.Group != null && e.Group.Members.Count >= 4 && e.Current == Edible.State.Idle)
+                    .OrderBy(e => (e.WorldBounds().center - hm.Player.Position).sqrMagnitude).Select(e => e.Group).FirstOrDefault();
+                File.WriteAllText("Temp/tower_test.txt", "");
+            }
+            if (s_testTower == null) { File.AppendAllText("Temp/tower_test.txt", "no tower\n"); return; }
+            var left = s_testTower.Members.Where(m => m && m.Current != Edible.State.Eaten && m.Current != Edible.State.Falling).OrderBy(m => m.WorldBounds().min.y).ToList();
+            if (left.Count > 0)
+            {
+                var c = left[0].WorldBounds().center;
+                var at = new Vector3(c.x, hm.Player.Position.y, c.z);
+                hm.Player.transform.position = at;
+                hm.Player.GetComponent<Rigidbody>().position = at;
+                left[0].StartFalling(hm.Player);
+            }
+            File.AppendAllText("Temp/tower_test.txt", "swallowed the lowest, floors left " + (left.Count - 1) + "\n");
+        }
+
+        [MenuItem("Tools/Hole Dev/Tower Test Report")]
+        static void TowerTestReport()
+        {
+            var g = GameManager.Instance.DebugHoles.Map.GroundY;
+            foreach (var m in s_testTower.Members.Where(x => x && x.Current != Edible.State.Eaten).OrderBy(x => x.WorldBounds().min.y))
+            {
+                var col = m.GetComponent<Collider>();
+                var rend = m.GetComponentInChildren<Renderer>();
+                var model = rend ? rend.transform : null;
+                File.AppendAllText("Temp/tower_test.txt", $"  {m.Current} body bottom {(col ? col.bounds.min.y - g : 0f):F2}, picture bottom {(rend ? rend.bounds.min.y - g : 0f):F2}, model local {(m.transform.childCount > 0 ? m.transform.GetChild(0).localPosition : Vector3.zero):F2}\n");
+            }
+        }
+
+        /// <summary>Puts the hole beside a tower at the size that makes it tremble, to run the swallow after a tremble.</summary>
+        [MenuItem("Tools/Hole Dev/Tower Test Tremble")]
+        static void TowerTestTremble()
+        {
+            var hm = GameManager.Instance.DebugHoles;
+            var p = hm.Player;
+            var e = hm.Map.Edibles.Where(x => x && x.IsBuilding && x.Group != null && x.Group.Members.Count >= 4 && x.Current == Edible.State.Idle && x.SwallowSize < 12f)
+                .OrderBy(x => (x.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
+            if (!e) { File.WriteAllText("Temp/tower_test.txt", "no tower\n"); return; }
+            s_testTower = e.Group;
+            int level = 1;
+            while (Hole.CapacityForLevel(level) < e.SwallowSize) level++;
+            s_testSwallowLevel = level;
+            p.ForceLevel(level - 1);
+            var b = e.WorldBounds();
+            var at = new Vector3(b.center.x, p.Position.y, b.min.z - p.Radius - 0.5f);
+            p.transform.position = at;
+            p.GetComponent<Rigidbody>().position = at;
+            File.WriteAllText("Temp/tower_test.txt", $"tower {e.NeonModel} needs {e.SwallowSize:F2}, trembling at size {level - 1}\n");
+        }
+
+        static int s_testSwallowLevel;
+
+        /// <summary>Grows to the size that can swallow the tower, right where the hole stands.</summary>
+        [MenuItem("Tools/Hole Dev/Tower Test Grow")]
+        static void TowerTestGrow()
+        {
+            var p = GameManager.Instance.DebugHoles.Player;
+            p.ForceLevel(s_testSwallowLevel);
+            File.AppendAllText("Temp/tower_test.txt", $"grown to {s_testSwallowLevel}, trembling now: {BuildingShaker.Count(1)}\n");
+        }
+
+        [MenuItem("Tools/Hole Dev/Tower Test Reset")]
+        static void TowerTestReset() => s_testTower = null;
+
+        /// <summary>The open map's water, walls and ground heights, to Temp/dev_water.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Water And Walls")]
+        static void DumpWater()
+        {
+            var map = GameManager.Instance.DebugHoles.Map;
+            var sb = new StringBuilder($"{GameManager.Instance.DebugLevelName} ground {map.GroundY:F2}\n");
+            foreach (var mr in Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                if (!mr.sharedMaterial) continue;
+                bool water = mr.sharedMaterial.shader.name == "Hole/Water";
+                bool wall = mr.name.StartsWith("Quay") || mr.name.ToLowerInvariant().Contains("wall") && !mr.name.StartsWith("SeaWall_");
+                if (!water && !wall) continue;
+                var mf = mr.GetComponent<MeshFilter>();
+                sb.AppendLine($"{(water ? "water" : "wall")} {mr.name} active {mr.gameObject.activeInHierarchy} enabled {mr.enabled} mesh {(mf && mf.sharedMesh ? mf.sharedMesh.name : "NONE")} y {mr.bounds.min.y:F2}..{mr.bounds.max.y:F2} size {mr.bounds.size:F0}");
+            }
+            sb.AppendLine("sea wall pieces " + map.Edibles.Count(e => e && e.name.StartsWith("SeaWall_")));
+            File.WriteAllText("Temp/dev_water.txt", sb.ToString());
+        }
+
+        /// <summary>Temp/dev_audit.txt: first and last level index, or all levels without the file.</summary>
+        [MenuItem("Tools/Hole Dev/Swallow Audit")]
+        static void SwallowAudit()
+        {
+            int first = 0, last = int.MaxValue;
+            if (File.Exists("Temp/dev_audit.txt"))
+            {
+                var parts = File.ReadAllText("Temp/dev_audit.txt").Trim().Split(' ');
+                first = int.Parse(parts[0]);
+                last = int.Parse(parts[1]);
+            }
+            LevelSwallowAudit.Run(first, last);
         }
 
         [MenuItem("Tools/Hole Dev/Slow Popups On")]
