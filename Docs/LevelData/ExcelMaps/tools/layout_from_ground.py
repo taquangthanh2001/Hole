@@ -119,20 +119,62 @@ def ok_px(px, py, margin=6, on_road=False):
 # 1) Factories, then warehouses on the pads (doors on the band side, which is the top of the pad in the render).
 # Edge wall as single bricks just inside the shore: item level 1, eaten from the first size.
 BRICK = SIZES['wall_straight']
-# The shore line, smoothed (the pixel outline zigzags), then cut into equal pieces of about BRICK metres: each piece
-# spans exactly from one cut to the next (plus 4 % so the joints close), so the wall runs unbroken around the island.
-_c, _ = cv2.findContours(land.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-_ring = max(_c, key=len)[:, 0, :].astype(float)
-_k = 9; _pad = np.concatenate([_ring[-3 * _k:], _ring, _ring[:3 * _k]])
-_g = np.exp(-.5 * (np.arange(-3 * _k, 3 * _k + 1) / _k) ** 2); _g /= _g.sum()
-_ring = np.stack([np.convolve(_pad[:, i], _g, 'valid') for i in range(2)], 1)
-# Inset: the wall stands just inside the shore.
+# The shore line is the ground model's own top outline (its UVs map straight onto this picture, turned 180 degrees).
+# Sides longer than STRAIGHT_SIDE metres are laid as one exact straight line (the model's edge wobbles by up to
+# ~0.6 m there); the rounded parts keep every vertex of the model. Each piece of the line is moved 0.6 m inland,
+# then the line is walked and cut into equal pieces of about BRICK metres (plus 4 % so the joints close).
+STRAIGHT_SIDE = 15.0
+def _mesh_outline_px():
+    import struct
+    from collections import Counter
+    raw = open('Assets/Art/map01_khu_cong_nghiep/background/background_no_wall.glb', 'rb').read()
+    n_ = struct.unpack_from('<I', raw, 12)[0]; js = json.loads(raw[20:20 + n_]); bs = 20 + n_ + 8
+    def acc(i):
+        a = js['accessors'][i]; v = js['bufferViews'][a['bufferView']]
+        comp = {5126: '<f4', 5123: '<u2', 5125: '<u4'}[a['componentType']]; k = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3}[a['type']]
+        arr = np.frombuffer(raw, comp, a['count'] * k, bs + v.get('byteOffset', 0) + a.get('byteOffset', 0))
+        return arr.reshape(-1, k) if k > 1 else arr
+    pr = js['meshes'][0]['primitives'][0]
+    P = acc(pr['attributes']['POSITION']); UV = acc(pr['attributes']['TEXCOORD_0']); I = acc(pr['indices']).reshape(-1, 3)
+    top = P[:, 1].max() - .25 * np.ptp(P[:, 1])
+    key = lambda i: (round(float(P[i, 0]), 4), round(float(P[i, 2]), 4))
+    E = Counter()
+    for t in I:
+        if all(P[t, 1] > top):
+            for a_, b_ in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])): E[tuple(sorted((key(a_), key(b_))))] += 1
+    adj = {}
+    for (a_, b_), c in E.items():
+        if c == 1: adj.setdefault(a_, []).append(b_); adj.setdefault(b_, []).append(a_)
+    start = next(iter(adj)); loop, prev, cur = [start], None, start
+    while True:
+        nxt = [q for q in adj[cur] if q != prev]; prev, cur = cur, nxt[0]
+        if cur == start: break
+        loop.append(cur)
+    uvof = {}
+    for i in range(len(P)): uvof.setdefault(key(i), UV[i])
+    uv = np.array([uvof[q] for q in loop])
+    return np.c_[W * (1 - uv[:, 0]), H * (1 - uv[:, 1])]
+_out = _mesh_outline_px()
+_simple = cv2.approxPolyDP(_out.astype(np.float32).reshape(-1, 1, 2), 4, True)[:, 0, :]
+_idx = [int(np.argmin(np.hypot(*(_out - q).T))) for q in _simple]
+_line = []                                           # (a, b) pieces of the shore, in order
+for _k in range(len(_idx)):
+    i0, i1 = _idx[_k], _idx[(_k + 1) % len(_idx)]
+    if math.dist(_out[i0], _out[i1]) * mpp > STRAIGHT_SIDE: _line.append((_out[i0], _out[i1]))
+    else:
+        seq = [(_out[(i0 + m) % len(_out)]) for m in range(((i1 - i0) % len(_out)) + 1)]
+        _line += list(zip(seq[:-1], seq[1:]))
 _inset = .6 / mpp
-_d = np.roll(_ring, -1, 0) - np.roll(_ring, 1, 0); _d /= np.maximum(np.linalg.norm(_d, axis=1, keepdims=True), 1e-6)
-_n = np.stack([-_d[:, 1], _d[:, 0]], 1)
-_probe = (_ring + _n * 8).astype(int).clip(0, [W - 1, H - 1])
-_sign = np.where(land[_probe[:, 1], _probe[:, 0]], 1.0, -1.0)[:, None]
-_ring = _ring + _n * _sign * _inset
+_pts = []
+for a_, b_ in _line:
+    t_ = b_ - a_; L_ = np.linalg.norm(t_)
+    if L_ < 1e-6: continue
+    t_ = t_ / L_; n_ = np.array([-t_[1], t_[0]])
+    pr_ = ((a_ + b_) / 2 + n_ * 6).astype(int)
+    if not (0 <= pr_[0] < W and 0 <= pr_[1] < H and land[pr_[1], pr_[0]]): n_ = -n_
+    for f in np.arange(0, L_, .5): _pts.append(a_ + t_ * f + n_ * _inset)
+_ring = np.array(_pts)
+print('shore sides', len(_idx), 'straight', sum(1 for k in range(len(_idx)) if math.dist(_out[_idx[k]], _out[_idx[(k + 1) % len(_idx)]]) * mpp > STRAIGHT_SIDE))
 # Cut by straight distance (the shore line still wiggles a little, so cutting by distance along it would leave short
 # pieces): every piece is the same length, chosen so the last one closes the ring at that length too.
 def _walk(T):
