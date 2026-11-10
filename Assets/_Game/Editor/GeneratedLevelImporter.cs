@@ -58,6 +58,17 @@ namespace HoleGame.EditorTools
             public string id, prefabId, type, kind;
             public int level;
             public float x, z, yaw, radius, length, width;
+            // Optional: 1-based index into GenLevel.routes (0 = stands still) and the route point it starts on.
+            public int route, routeStart;
+            public float routeYaw;
+        }
+
+        [Serializable]
+        class GenRoute
+        {
+            public float[] x, z;
+            public float speed;
+            public bool loop;
         }
 
         [Serializable]
@@ -73,6 +84,7 @@ namespace HoleGame.EditorTools
             public string groundModel, wallModel, seaMaterial;
             public float groundSize, groundYaw, groundSurface, seaY;
             public float[] wallX, wallZ, wallYaw, wallLength;
+            public GenRoute[] routes;
         }
 
         [MenuItem("Tools/Hole Game/Generated Levels/Import All (Variant A)")]
@@ -224,6 +236,16 @@ namespace HoleGame.EditorTools
                 var body = root.AddComponent<Rigidbody>();
                 body.isKinematic = true;
                 root.AddComponent<ItemLevelTag>().Level = it.level;
+                if (it.route > 0 && level.routes != null && it.route <= level.routes.Length)
+                {
+                    var r = level.routes[it.route - 1];
+                    var rider = root.AddComponent<RouteRider>();
+                    for (int k = 0; k < r.x.Length; k++) rider.Points.Add(new Vector3(r.x[k], 0f, r.z[k]));
+                    rider.StartIndex = it.routeStart;
+                    rider.Speed = r.speed;
+                    rider.Loop = r.loop;
+                    rider.YawOffset = it.routeYaw;
+                }
 
                 bool round = it.kind == "circle";
                 // A built model (Assets/Art/<map>/Built/<id>/<id>.prefab, largest side 1 m) scaled to the Excel footprint.
@@ -461,6 +483,15 @@ namespace HoleGame.EditorTools
         }
 
         /// <summary>While playing: puts the player's hole at Temp/generated_teleport.txt ("x z"), e.g. at a reward zone.</summary>
+        [MenuItem("Tools/Hole Dev/Generated Levels/Dump Movers")]
+        static void DumpMovers()
+        {
+            var sb = new StringBuilder();
+            foreach (var m in Object.FindObjectsByType<PathMover>(FindObjectsSortMode.None))
+                sb.AppendLine($"{m.name} at {m.transform.position:F1} speed {m.CurrentSpeed:F1} blocked by {m.BlockedBy}");
+            File.WriteAllText("Temp/movers.txt", sb.ToString());
+        }
+
         [MenuItem("Tools/Hole Dev/Generated Levels/Teleport Player From File")]
         static void Teleport()
         {

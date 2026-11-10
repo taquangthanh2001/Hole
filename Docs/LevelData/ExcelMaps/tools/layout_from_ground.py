@@ -42,7 +42,7 @@ LOTS = [(280, 60, 540, 90, 'vertical'), (1780, 90, 110, 420, 'horizontal'), (184
 YARDS = [(70, 235, 200, 155), (40, 525, 150, 260), (320, 525, 70, 220), (820, 520, 70, 195), (1245, 470, 165, 215),
          (1750, 565, 75, 230), (1830, 805, 160, 190), (1490, 1170, 160, 120), (980, 1440, 110, 170), (1790, 1870, 170, 120)]
 STALLS = [(300, 55, 540, 95, 'v'), (1415, 60, 80, 75, 'v'), (1880, 95, 90, 440, 'h'), (430, 530, 80, 265, 'h'),
-          (910, 515, 75, 210, 'h'), (10, 815, 75, 145, 'h'), (1000, 1140, 120, 80, 'v'), (1440, 1070, 110, 90, 'v'),
+          (910, 515, 75, 210, 'h'), (10, 815, 75, 145, 'h'), (1440, 1070, 110, 90, 'v'),
           (1390, 1200, 80, 170, 'h'), (1950, 1100, 80, 640, 'h'), (1135, 1615, 85, 180, 'h'),
           (50, 430, 75, 75, 'h'), (655, 810, 95, 160, 'h')]
 slots['lots'] = [dict(x=x, y=y, w=w, h=h, area=w * h, stripes='horizontal' if o == 'h' else 'vertical') for x, y, w, h, o in STALLS]
@@ -192,7 +192,50 @@ for _i in range(_count):
     if put('wall_straight', m_[0], m_[1], -math.degrees(math.atan2(t_[1], t_[0])), r=.3, check=False):
         wall_len[len(placed) - 1] = round(math.hypot(*t_) * mpp * 1.04, 2); bricks += 1
 print('wall bricks', bricks)
+# No building may reach onto the road (1 m clear): slide a pad the least distance that clears it (keeping off the
+# tree dots), or make the warehouse smaller when no slide of up to 6 m does.
+ROAD_CLEAR = 1.0
+_road_u8 = road.astype(np.uint8)
+def _square_hits_road(cx, cy, half):
+    m = half + ROAD_CLEAR / mpp
+    x0, y0, x1, y1 = int(max(0, cx - m)), int(max(0, cy - m)), int(min(W, cx + m)), int(min(H, cy + m))
+    return _road_u8[y0:y1, x0:x1].any()
+def _covers_spot(cx, cy, half):
+    return any(abs(sx - cx) < half + 4 and abs(sy - cy) < half + 4 for sx, sy in _spots)
+def clear_of_road(q):
+    cx, cy, half = q['x'] + q['w'] / 2, q['y'] + q['h'] / 2, q['w'] * WAREHOUSE_FILL / 2
+    if not _square_hits_road(cx, cy, half): return 'ok'
+    for d in range(2, int(6 / mpp), 2):
+        for ang in range(0, 360, 15):
+            nx_, ny_ = cx + d * math.cos(math.radians(ang)), cy + d * math.sin(math.radians(ang))
+            if not _square_hits_road(nx_, ny_, half) and not _covers_spot(nx_, ny_, half):
+                q['x'] += nx_ - cx; q['y'] += ny_ - cy; return f'moved {d * mpp:.1f} m'
+    w0 = q['w']
+    while q['w'] > w0 * .7 and _square_hits_road(cx, cy, q['w'] * WAREHOUSE_FILL / 2): q['w'] -= 2
+    q['x'] = cx - q['w'] / 2; q['h'] = q['w']; q['y'] = cy - q['h'] / 2
+    return f'smaller {w0 * mpp * WAREHOUSE_FILL:.1f} -> {q["w"] * mpp * WAREHOUSE_FILL:.1f} m'
+# Factories too: the nearest spot (up to 20 m away) where the whole 30 m square is clear of the road, the tree dots,
+# the warehouse pads and the shore.
+_fh = SIZES['factory_building_01'] / mpp / 2
+def _factory_ok(cx, cy):
+    if _square_hits_road(cx, cy, _fh) or _covers_spot(cx, cy, _fh - 4): return False
+    if not (0 <= cx - _fh and cx + _fh < W and 0 <= cy - _fh and cy + _fh < H): return False
+    if edge_far[int(cy - _fh):int(cy + _fh), int(cx - _fh):int(cx + _fh)].min() * mpp < 2.5: return False
+    return not any(abs(cx - (q['x'] + q['w'] / 2)) < _fh + q['w'] * WAREHOUSE_FILL / 2 and abs(cy - (q['y'] + q['h'] / 2)) < _fh + q['w'] * WAREHOUSE_FILL / 2 for q in pads)
+for k_, (fx, fy) in enumerate(FACTORIES):
+    if _factory_ok(fx, fy): continue
+    best = None
+    for d in range(2, int(20 / mpp), 3):
+        for ang in range(0, 360, 10):
+            nx_, ny_ = fx + d * math.cos(math.radians(ang)), fy + d * math.sin(math.radians(ang))
+            if _factory_ok(nx_, ny_): best = (nx_, ny_); break
+        if best: break
+    if best: FACTORIES[k_] = best; print('  factory', (fx, fy), 'moved', round(math.dist(best, (fx, fy)) * mpp, 1), 'm')
+    else: print('  factory', (fx, fy), 'NO clear spot')
 for fx, fy in FACTORIES: put('factory_building_01', fx, fy, 0, r=SIZES['factory_building_01'] * .5, check=False)
+for q in pads:
+    r_ = clear_of_road(q)
+    if r_ != 'ok': print('  warehouse at', int(q['x'] + q['w'] / 2), int(q['y'] + q['h'] / 2), r_)
 for p in pads:
     put('warehouse_01', p['x'] + p['w'] / 2, p['y'] + p['h'] / 2, WAREHOUSE_YAW, r=p['w'] * mpp * WAREHOUSE_FILL * .5, check=False)
     p['size'] = p['w'] * mpp * WAREHOUSE_FILL
@@ -219,7 +262,7 @@ for cy in range(EXTRA_PX // 2 + 10, H - EXTRA_PX // 2, 12):
     for cx in range(EXTRA_PX // 2 + 10, W - EXTRA_PX // 2, 12):
         x0, y0, x1, y1 = cx - EXTRA_PX // 2, cy - EXTRA_PX // 2, cx + EXTRA_PX // 2, cy + EXTRA_PX // 2
         if not land[y0:y1, x0:x1].all() or edge_far[cy, cx] < EXTRA_PX * .75: continue
-        if road_far[y0:y1, x0:x1].min() < 6 or _grass[y0:y1, x0:x1].mean() > .08 or _busy[y0:y1, x0:x1].any(): continue
+        if road_far[y0:y1, x0:x1].min() * mpp < ROAD_CLEAR + .6 or _grass[y0:y1, x0:x1].mean() > .08 or _busy[y0:y1, x0:x1].any(): continue
         _cands.append((cx, cy))
 rng.shuffle(_cands)
 extra = 0
@@ -234,6 +277,82 @@ for cx, cy in _cands:
         pads.append(dict(x=cx - EXTRA_PX / 2, y=cy - EXTRA_PX / 2, w=EXTRA_PX, h=EXTRA_PX, size=EXTRA_PX * mpp * WAREHOUSE_FILL)); extra += 1
 print('extra warehouses on open concrete', extra, 'candidates', len(_cands))
 
+# 1c) Vehicles that drive (Excel marks trucks and forklifts as moving). They are taken from the Excel counts, so the
+# totals stay the same. Trucks are 7 m wide on an 11 m road, two cannot pass: trucks go one way round the road
+# loop; each dead-end branch gets one forklift driving to its end and back, stopping short of the junction.
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from road_graph import centre, arms
+MOVING_TRUCKS = 4
+# Extra turn so the nose leads: both models face the far end of their long side (cab, forks).
+DRIVE_YAW = dict(semi_truck_01=180.0, forklift_01=180.0)
+cxs, cys, half, road_m = centre(road.astype(np.uint8) * 255)
+arm = np.array([arms(road_m, x, y, max(45, half[y, x] * 2.2)) for x, y in zip(cxs, cys)])
+_cc, _hier = cv2.findContours(road_m, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+_holes = [c for c, h_ in zip(_cc, _hier[0]) if h_[3] >= 0 and cv2.contourArea(c) > 20000]
+routes, movers = [], []                               # routes: (pixel points, speed m/s, loop); movers: (model, route, start)
+def _resample(pts, step_m, closed):
+    pts = np.asarray(pts, float)
+    if closed: pts = np.vstack([pts, pts[:1]])
+    seg = np.linalg.norm(np.diff(pts, axis=0), axis=1); cum = np.concatenate([[0], np.cumsum(seg)])
+    n = max(2, int(cum[-1] * mpp // step_m))
+    out = [pts[min(np.searchsorted(cum, t, 'right') - 1, len(seg) - 1)] + (pts[min(np.searchsorted(cum, t, 'right'), len(pts) - 1)] - pts[min(np.searchsorted(cum, t, 'right') - 1, len(seg) - 1)]) * ((t - cum[min(np.searchsorted(cum, t, 'right') - 1, len(seg) - 1)]) / max(seg[min(np.searchsorted(cum, t, 'right') - 1, len(seg) - 1)], 1e-6)) for t in np.linspace(0, cum[-1], n, endpoint=not closed)]
+    return np.array(out)
+def _smooth(pts, k, closed):
+    pts = np.asarray(pts, float)
+    if len(pts) < 2 * k + 1: return pts
+    g = np.exp(-.5 * (np.arange(-2 * k, 2 * k + 1) / k) ** 2); g /= g.sum()
+    if closed:
+        pad = np.vstack([pts[-2 * k:], pts, pts[:2 * k]])
+        return np.stack([np.convolve(pad[:, i], g, 'valid') for i in range(2)], 1)
+    pad = np.vstack([np.repeat(pts[:1], 2 * k, 0), pts, np.repeat(pts[-1:], 2 * k, 0)])
+    return np.stack([np.convolve(pad[:, i], g, 'valid') for i in range(2)], 1)
+loop_band = np.zeros((H, W), np.uint8)
+for hole in _holes:
+    inner = np.zeros((H, W), np.uint8); cv2.drawContours(inner, [hole], -1, 1, -1)
+    d_in = cv2.distanceTransform(1 - inner, cv2.DIST_L2, 5)
+    # The road's middle: the centre-line pixels that ring this loop (within a road width of its inside), chained
+    # nearest to nearest into one closed line.
+    hw = float(np.median([half[y, x] for x, y in zip(cxs, cys) if 0 < d_in[y, x] < 120]))
+    sel = np.array([0 < d_in[y, x] < hw * 1.6 for x, y in zip(cxs, cys)])
+    P_ = np.stack([cxs[sel], cys[sel]], 1).astype(float)
+    used = np.zeros(len(P_), bool); cur = 0; chain = [P_[0]]; used[0] = True
+    while True:
+        d_ = np.hypot(P_[:, 0] - P_[cur, 0], P_[:, 1] - P_[cur, 1]); d_[used] = 1e9
+        j = int(d_.argmin())
+        if d_[j] > 6: break
+        used[j] = True; cur = j; chain.append(P_[j])
+    line = _smooth(chain, 6, True)
+    line = _resample(line, 4.0, True)
+    routes.append((line, 5.5, True))
+    loop_band |= ((d_in < 2 * hw + 12 / mpp)).astype(np.uint8)
+    for k in range(MOVING_TRUCKS): movers.append(('semi_truck_01', len(routes), k * len(line) // MOVING_TRUCKS))
+# Branches: centre-line pixels outside the loop's road, at least 14 m from any junction, long enough to drive.
+junc = np.stack([cxs[arm >= 3], cys[arm >= 3]], 1).astype(float)
+keep = np.zeros((H, W), np.uint8)
+for x, y, a in zip(cxs, cys, arm):
+    if a <= 2 and not loop_band[y, x] and (not len(junc) or np.hypot(junc[:, 0] - x, junc[:, 1] - y).min() * mpp > 14): keep[y, x] = 1
+nb_, lab_, st_, _ = cv2.connectedComponentsWithStats(keep, connectivity=8)
+for i in range(1, nb_):
+    ys_, xs_ = np.nonzero(lab_ == i)
+    if len(xs_) * mpp < 30: continue
+    # Order the pixels from one end: breadth-first from the pixel farthest from the middle.
+    pts = set(zip(xs_.tolist(), ys_.tolist()))
+    far = max(pts, key=lambda q: (q[0] - xs_.mean()) ** 2 + (q[1] - ys_.mean()) ** 2)
+    order, seen, frontier = [far], {far}, [far]
+    while frontier:
+        nxt = []
+        for qx, qy in frontier:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    q = (qx + dx, qy + dy)
+                    if q in pts and q not in seen: seen.add(q); nxt.append(q); order.append(q)
+        frontier = nxt
+    line = _resample(_smooth(order, 6, False), 4.0, False)
+    routes.append((line, 3.0, False))
+    movers.append(('forklift_01', len(routes), 0))
+print('routes', [(('loop' if r[2] else 'branch'), round(len(r[0]) * 4.0)) for r in routes], 'movers', len(movers))
+for m_, _, _ in movers: COUNTS[m_] -= 1                # the parked / standing ones are fewer by as many
+
 # 2) Trucks only in the striped lots, one truck per stall, never on the road. Lots read by hand from the stall
 # marks of the ground (x, y, w, h in pixels; 'h' = marks run across the picture, so trucks lie across too and stack
 # down the lot; 'v' = marks run up and down, trucks stand upright and stack across).
@@ -246,14 +365,17 @@ for x, y, w, h, o in STALLS:
     for k in range(n):
         if trucks >= COUNTS['semi_truck_01']: break
         px, py = (x + w / 2, y + start + k * pitch) if o == 'h' else (x + start + k * pitch, y + h / 2)
-        # A long truck can stick out past a lot at the shore: slide it along its length until both ends stand on
-        # land, clear of the edge wall (2 m).
+        # A long truck can stick out past a lot: slide it along its length until both ends stand on land, clear of
+        # the edge wall (2 m) and of the road (1.5 m, the driving trucks pass there).
         ax, ay = (1, 0) if o == 'h' else (0, 1); half_len = truck_len / 2 / mpp
         for _ in range(60):
             ends = [(px + sgn * half_len * ax, py + sgn * half_len * ay) for sgn in (-1, 1)]
             far = [edge_far[int(min(H - 1, max(0, ey))), int(min(W - 1, max(0, ex)))] for ex, ey in ends]
-            if min(far) * mpp >= 2.0: break
-            sgn = 1 if far[0] < far[1] else -1
+            rfar = [road_far[int(min(H - 1, max(0, ey))), int(min(W - 1, max(0, ex)))] for ex, ey in ends]
+            if min(far) * mpp >= 2.0 and min(rfar) * mpp >= 1.5: break
+            # Away from whichever is closer: the shore or the road.
+            k0, k1 = min(far[0] * mpp - 2.0, rfar[0] * mpp - 1.5), min(far[1] * mpp - 2.0, rfar[1] * mpp - 1.5)
+            sgn = 1 if k0 < k1 else -1
             px += sgn * ax * 2; py += sgn * ay * 2
         if land[int(py), int(px)] and put('semi_truck_01', px, py, 0 if o == 'h' else 90, r=truck_w * .5): trucks += 1
         else:
@@ -298,13 +420,9 @@ for k in order:
 # 6) Speed bumps (placed before the people so the driveway mouths are still free).
 # 6a) On the road only a few: full lines across the road (pieces end to end), evenly spread, away from junctions and
 #     dead ends. 6b) The rest lie in rows across the mouths of the driveways, where a lot or yard opens onto the road.
-import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from road_graph import centre, arms
 ROAD_BUMPS = 35                                    # about this many of the Excel count go on the road
 BUMP = SIZES['speed_bump_01']
 bumps = 0
-cxs, cys, half, road_m = centre(road.astype(np.uint8) * 255)
-arm = np.array([arms(road_m, x, y, max(45, half[y, x] * 2.2)) for x, y in zip(cxs, cys)])
 junc = np.stack([cxs[arm >= 3], cys[arm >= 3]], 1).astype(float); dead = np.stack([cxs[arm == 1], cys[arm == 1]], 1).astype(float)
 def _far(pts, x, y): return np.hypot(pts[:, 0] - x, pts[:, 1] - y).min() * mpp if len(pts) else 1e9
 cand = [(x, y) for x, y, a in zip(cxs, cys, arm) if a == 2 and _far(junc, x, y) > 30 and _far(dead, x, y) > 14]
@@ -457,6 +575,12 @@ for q in door_pads * 3:
     lift(cx, top - rng.uniform(6, 10) / mpp, 90)
 print('forklifts', lifts, 'workers', workers)
 
+# The moving vehicles, on their route start points (on the road, nothing else stands there).
+for m_, ri, st in movers:
+    line = routes[ri - 1][0]; a_, b_ = line[st], line[(st + 1) % len(line)]
+    put(m_, a_[0], a_[1], -math.degrees(math.atan2(b_[1] - a_[1], b_[0] - a_[0])), r=SIZES[m_] * .3, check=False)
+    placed[-1]['route'] = ri; placed[-1]['routeStart'] = int(st)
+    COUNTS[m_] += 1
 counts = {}
 for p in placed: counts[p['model']] = counts.get(p['model'], 0) + 1
 print('placed', counts)
@@ -517,7 +641,7 @@ for n, p in enumerate(sorted(placed, key=lambda p: (LEVEL[p['model']], p['x'], p
     if p['model'] == 'warehouse_01':
         pad = min(pads, key=lambda q: math.dist(world(q['x'] + q['w'] / 2, q['y'] + q['h'] / 2), (p['x'], p['z'])))
         s = round(pad['size'], 2)
-    items.append(dict(id=f'item_{n:05d}', prefabId=p['model'], type=TYPE[p['model']], level=LEVEL[p['model']], x=p['x'], z=p['z'], yaw=p['yaw'], kind='rect', radius=0.0, length=s, width=s))
+    items.append(dict(id=f'item_{n:05d}', prefabId=p['model'], type=TYPE[p['model']], level=LEVEL[p['model']], x=p['x'], z=p['z'], yaw=p['yaw'], kind='rect', radius=0.0, length=s, width=s, route=p.get('route', 0), routeStart=p.get('routeStart', 0), routeYaw=DRIVE_YAW.get(p['model'], 0.0) if p.get('route') else 0.0))
 ys, xs = np.nonzero(land)
 spawn = world(float(np.median(xs[ys > H * .8])), float(H * .93))
 bots = [world(*c) for c in ((400, 500), (1500, 400), (1300, 1500))]
@@ -528,6 +652,7 @@ level = dict(mapId='Map 1', theme='Khu công nghiệp', scene='L_Map1', variant=
              tileZ=strips['z'], tileX0=strips['x0'], tileX1=strips['x1'], tileKind=[0] * len(strips['z']), palette=[.6, .6, .6],
              groundModel='background_no_wall', groundSize=round(max(map_w, map_d), 2), groundYaw=180.0, wallModel='', seaMaterial='Assets/Material/Water_CityRevised.mat', groundSurface=round(ground_surface, 5), seaY=sea_y,
              wallX=[w[0] for w in wall_rows], wallZ=[w[1] for w in wall_rows], wallYaw=[w[2] for w in wall_rows], wallLength=[w[3] for w in wall_rows],
+             routes=[dict(x=[round(world(*q)[0], 2) for q in r[0]], z=[round(world(*q)[1], 2) for q in r[0]], speed=r[1], loop=r[2]) for r in routes],
              items=items)
 json.dump(level, open(os.path.join(OUT, 'unity_level.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 
@@ -545,5 +670,9 @@ for idx, p in enumerate(placed):
     box = cv2.boxPoints(((px, py), (L, L * RATIO[p['model']]), math.degrees(a_)))
     if p['model'] in ('warehouse_01', 'factory_building_01'): cv2.polylines(chk, [box.astype(np.int32)], True, col[p['model']], 3)
     else: cv2.fillPoly(chk, [box.astype(np.int32)], col[p['model']])
+for line, _, closed in routes:
+    cv2.polylines(chk, [line.astype(np.int32)], closed, (0, 140, 255) if closed else (255, 255, 0), 3)
+    for a_, b_ in list(zip(line[:-1], line[1:]))[::8]:
+        cv2.arrowedLine(chk, tuple(a_.astype(int)), tuple((a_ + (b_ - a_) * 3).astype(int)), (0, 0, 255), 3, tipLength=.6)
 cv2.imwrite(os.path.join(OUT, 'layout_on_ground.png'), chk)
 print('walls', len(wall_rows), 'strips', len(strips['z']))

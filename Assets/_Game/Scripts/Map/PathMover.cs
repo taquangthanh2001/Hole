@@ -21,6 +21,11 @@ namespace HoleGame
         bool m_brake;
         float m_blockedFor;
         static readonly RaycastHit[] s_hits = new RaycastHit[16];
+        /// <summary>What stopped it last (for the dev dump), empty while driving.</summary>
+        public string BlockedBy { get; private set; } = "";
+        public float CurrentSpeed => m_current;
+        /// <summary>On a route of its own (a road kept clear): wait only for other movers, not for what stands by the road.</summary>
+        public bool OnlyMovers { get; set; }
 
         /// <summary>
         /// Something solid right in front (building, prop, another car or person)? Movers never drive through things.
@@ -36,13 +41,18 @@ namespace HoleGame
             float dist = Mathf.Max(0.1f, half - r + 0.4f + m_speed * 0.2f);
             int n = Physics.SphereCastNonAlloc(origin, r, dir, s_hits, dist, 1 << GameLayers.OnGround, QueryTriggerInteraction.Ignore);
             bool blocked = false;
+            BlockedBy = "";
             for (int i = 0; i < n; i++)
             {
                 var hit = s_hits[i];
                 var rb = hit.collider.attachedRigidbody;
                 if (rb == m_body) continue;
                 if (hit.distance <= 0f && hit.point == Vector3.zero) continue; // already overlapping at start: ignore
+                if (OnlyMovers && !(rb && rb.GetComponent<PathMover>())) continue;
+                // Low things on the road (speed bumps, kerb pieces) are driven over, not waited for.
+                if (hit.collider.bounds.max.y < b.min.y + 0.6f) continue;
                 blocked = true;
+                BlockedBy = (rb ? rb.name : hit.collider.name) + " @" + hit.point.ToString("F1");
                 if (rb && rb.GetComponent<PathMover>()) byMover = true;
             }
             return blocked;
@@ -129,8 +139,9 @@ namespace HoleGame
             {
                 m_current = 0f;
                 m_blockedFor += Time.fixedDeltaTime;
-                // Face to face on a back-and-forth route: turn around instead of waiting forever.
-                if (byMover && !m_loop && m_blockedFor > 2.5f)
+                // On a back-and-forth route: turn around instead of waiting forever (face to face with another
+                // mover, or a route that runs up against something).
+                if (!m_loop && m_blockedFor > 2.5f)
                 {
                     m_dir = -m_dir;
                     m_index = Mathf.Clamp(m_index + m_dir, 0, m_points.Count - 1);

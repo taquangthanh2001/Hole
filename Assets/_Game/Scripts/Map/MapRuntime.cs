@@ -517,6 +517,26 @@ namespace HoleGame
             SpawnMovers(CarPaths, vehicles, 22f, 5.5f, 4);
             SpawnMovers(CharacterPaths, people, 9f, 1.4f, 5);
             SpawnDesignedRoutes(vehicles, people);
+            StartRouteRiders();
+        }
+
+        /// <summary>Placed items that carry their own route (generated levels) start driving it.</summary>
+        void StartRouteRiders()
+        {
+            int started = 0;
+            foreach (var rider in Arena.GetComponentsInChildren<RouteRider>(true))
+            {
+                if (rider.Points.Count < 2 || !rider.TryGetComponent<Edible>(out var e) || !e.Body) continue;
+                var pts = new List<Vector3>(rider.Points.Count);
+                foreach (var p in rider.Points) pts.Add(new Vector3(p.x, GroundY, p.z));
+                var mover = rider.gameObject.AddComponent<PathMover>();
+                mover.Init(e, pts, rider.Speed * Random.Range(0.95f, 1.05f), rider.StartIndex, ForwardYawOffset(rider.transform) + rider.YawOffset,
+                    rider.Loop, null, rider.BrakeForHoles);
+                mover.OnlyMovers = true;   // its road is kept clear: only other movers stop it
+                started++;
+                m_movers++;
+            }
+            if (started > 0) Debug.Log($"[MapRuntime] {started} placed items drive their own routes");
         }
 
         /// <summary>Routes drawn in the Level Designer: evenly spread movers with the route's own settings.</summary>

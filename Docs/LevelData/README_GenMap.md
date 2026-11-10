@@ -38,6 +38,12 @@ Excel là nguồn sự thật: không tự đổi số lượng, kích thước 
 - Tường quanh mép là **từng đoạn tường rời** (mảnh `wall_straight` dài 6 m, cao như model tường, item level 1, không tính vào kích thước hố cỡ 1), đặt sát mép trong của đảo, hố cỡ 1 nuốt được. Gạch không tính vào số lượng trong Excel.
 - Model nền không phẳng: mặt đất game đặt ngang độ cao phổ biến của mặt nền, mặt biển thấp hơn chỗ thấp nhất của mặt nền (script tự tính).
 
+### 2.2c Xe chạy trên đường (từ 2026-11-10)
+- Loại có cột "Di chuyển = Có" trong Excel (xe tải, xe nâng) có một số chiếc chạy trên đường. Xe chạy **lấy từ chính số lượng Excel**, bãi đỗ và cửa kho bớt đi đúng số đó, nên tổng không đổi.
+- Xe tải rộng gần bằng đường nên **chạy một chiều quanh vòng đường khép kín**, theo đường tim. Mỗi nhánh cụt có một xe nâng chạy tới cuối rồi quay lại, dừng cách ngã ba 14 m.
+- Xe chạy chỉ dừng nhường xe khác và hố ăn được nó, không dừng vì vật bên lề. Xe đỗ phải cách mép đường ít nhất 1,5 m.
+- Tuyến lưu trong `unity_level.json` (`routes`; mỗi item có `route`, `routeStart`, `routeYaw`). Importer gắn `RouteRider` cho item, game gắn `PathMover` khi vào màn.
+
 ### 2.3 Ngưỡng kiểm tra (đọc trong `report.json` và `ClusterReport.md`)
 | Chỉ số | Ngưỡng |
 |---|---|
