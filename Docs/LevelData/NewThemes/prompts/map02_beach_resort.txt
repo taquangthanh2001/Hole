@@ -1,0 +1,22 @@
+$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+SUBJECT: "Beach Resort", an original continuous miniature world. Warm pale sand with pebble paths, palm patches and a decorative shallow turquoise lagoon strip along one edge. Architecture: rounded beach buildings with striped awnings. Details: palm trees and small wooden jetties. Main landmark: a curved coral-roof resort hotel with teal glass.
+
+LAYOUT: the whole map is one single flat rectangle, 160 by 130 m, with straight edges and no notches, divided into connected regions. Sunny Beach (50 by 130 m rectangle): shells, balls and sun loungers; Boat Landing (50 by 130 m rectangle): banana boats, speedboats and lifeguard huts; Resort Garden (60 by 130 m rectangle): cafes and the resort hotel. Boat Landing lies to the right of Sunny Beach, joined by a wide open connection; Resort Garden lies to the right of Boat Landing, joined by a wide open connection. The player start is a clear open area in Sunny Beach near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.
+
+OBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:
+1. seashell, 0.3 m: small pink spiral shell.
+2. beach ball, 0.6 m: striped glossy beach ball.
+3. beach chair, 2 m: striped folding sun lounger.
+4. banana boat, 2.8 m: plump yellow inflatable boat.
+5. speedboat, 4.2 m: white and red rounded speedboat on sand.
+6. lifeguard tower, 5.3 m: small hut on yellow stilts with a ladder.
+7. beach cafe, 7.6 m: small cafe with a striped awning.
+8. resort hotel, 12.5 m: curved multi-storey hotel, tall but compact.
+Small objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Resort Garden.
+
+COLOUR: warm sand, coral, sunny yellow and turquoise. LIGHT: soft bright daylight and soft shadows. MOOD: sunny, relaxed and playful.
+
+CAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.

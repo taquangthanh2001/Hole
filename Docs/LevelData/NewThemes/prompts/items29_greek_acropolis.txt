@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Greek Acropolis". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. olive branch (0.4 m): small stylised green branch with little fruit.
+2. amphora (0.9 m): two-handled terracotta vase with a simple pattern band.
+3. marble bust (1.6 m): small friendly white marble bust on a plinth.
+4. olive tree (2.6 m): short twisted tree with round silvery canopy.
+5. horse chariot (4.2 m): small gold chariot with a stocky white horse.
+6. white house (6 m): whitewashed home with a round blue dome.
+7. marble colonnade (9 m): short roofed colonnade of white columns.
+8. grand temple (12.5 m): compact columned temple with blue pediment, about 18 m tall.
+
+Consistent materials and palette: marble white, aegean blue, olive green and gold. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

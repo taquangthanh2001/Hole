@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Winter Town". The whole playable land is a near circle, about 193 by 179 m, one continuous piece. Ground: clean white snow with cleared pale stone streets, a small frozen pond and soft drifts. Architecture: snow-roofed timber houses with warm windows. Details: lanterns and snowy hedges. Landmark: a red and white snowy town hall with a golden dome.
+
+REGIONS: Phố tuyết is a region of snowballs, gifts, snowmen and sleds; Quảng trường đông is a region of market stalls, cabins and the town hall. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. snowball, 0.3 m footprint, small round white snowball: 240 in the level.
+2. gift box, 0.7 m footprint, red gift box with a gold ribbon: 200 in the level.
+3. snowman, 1.8 m footprint, round snowman with a red hat: 140 in the level.
+4. wooden sled, 2.6 m footprint, small wooden sled with red runners: 100 in the level.
+5. snow pine tree, 5 m footprint, layered pine with thick snow: 60 in the level.
+6. winter market stall, 7 m footprint, striped snowy stall: 40 in the level.
+7. winter cabin, 12 m footprint, timber cabin with a thick snow roof: 18 in the level.
+8. winter town hall, 14 m footprint, domed snowy hall, compact: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: white snow, icy blue, warm wood, festive red and gold. MOOD: cosy, festive and bright.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

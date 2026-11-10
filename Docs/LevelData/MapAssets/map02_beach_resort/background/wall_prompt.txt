@@ -1,0 +1,14 @@
+$imagegen Create one 3D model reference sheet of a MODULAR BORDER WALL for a casual mobile 3D game level, theme "Beach Resort". The attached image shows the level's ground: the wall must match its border colours and materials (the rim around the island) and the theme (rounded beach buildings with striped awnings; palette warm sand, coral, sunny yellow and turquoise).
+
+Show these wall modules, all the same height and thickness, so they join seamlessly in a row around the island:
+1. a straight wall segment,
+2. a 90-degree outer corner,
+3. a gently curved segment (for round coastlines),
+4. a short end post / joint pillar.
+Show each module in two views side by side: front view and three-quarter view from above. Low wall, about knee height compared with the level's small props, rounded beveled top, flat bottom that sits on the ground, clean straight ends for joining.
+
+Clean flat light-grey background, soft even studio light, soft contact shadow, modules clearly separated, no environment.
+
+STYLE: GLOSSY TOY CASUAL 3D, stylized low-to-mid-poly, rounded beveled shapes, smooth plastic-like materials, soft daylight, clean mobile rendering, suitable as a reference for 3D modelling.
+
+Do NOT include: text, labels, numbers, logos, grids, arrows, measurement lines, other objects, photorealism.

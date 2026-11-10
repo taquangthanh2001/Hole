@@ -61,7 +61,9 @@ namespace HoleGame
             hole.DisplayName = isPlayer ? "You" : BotNames[(m_nameStart + index) % BotNames.Length];
             var visual = go.AddComponent<HoleVisual>();
             visual.Build(hole.Color, m_maskShader, m_interiorShader, m_rimShader);
-            hole.Init(Map, visual, PickSpawnPoint(), startLevel);
+            var start = isPlayer && Map.PlayerStart.HasValue ? Map.PlayerStart.Value
+                : !isPlayer && index < Map.BotStarts.Count ? Map.BotStarts[index] : PickSpawnPoint();
+            hole.Init(Map, visual, start, startLevel);
             Holes.Add(hole);
             if (isPlayer)
             {
@@ -290,7 +292,7 @@ namespace HoleGame
                 if (!owner.Alive || (dist > reach + e.Metric * 0.5f && b.min.y > g - 0.3f))
                 {
                     // Hole moved away before it dropped: put it back on the ground (or hand it to another hole).
-                    var other = HoleContaining(b.center, e.SwallowSize);
+                    var other = HoleContaining(b.center, e);
                     if (other) e.TransferOwner(other);
                     else
                     {
@@ -322,11 +324,11 @@ namespace HoleGame
             return best;
         }
 
-        Hole HoleContaining(Vector3 p, float metric)
+        Hole HoleContaining(Vector3 p, Edible e)
         {
             foreach (var h in Holes)
             {
-                if (!h.Alive || metric > h.Capacity) continue;
+                if (!h.Alive || !h.CanSwallow(e)) continue;
                 var d = h.Position - p;
                 d.y = 0;
                 if (d.magnitude < h.Radius) return h;

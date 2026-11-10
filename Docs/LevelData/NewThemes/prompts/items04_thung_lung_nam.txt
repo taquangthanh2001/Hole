@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Mushroom Valley". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. small mushroom (0.4 m): small red-spotted mushroom.
+2. flower cluster (0.8 m): bunch of pink wildflowers.
+3. small reptile (1.7 m): cute small pink lizard.
+4. fantasy tree (3 m): pink fluffy round tree.
+5. large reptile (4.3 m): friendly chubby violet reptile with yellow spikes.
+6. mushroom hut (5.4 m): small spotted mushroom house.
+7. forest cottage (7.9 m): cream cottage with a violet roof.
+8. mushroom castle (12.5 m): mushroom-roof castle, tall but compact.
+
+Consistent materials and palette: fresh green, pink, violet and cream. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

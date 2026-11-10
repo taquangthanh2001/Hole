@@ -113,6 +113,7 @@ namespace HoleGame
             m_selected = m_unlocked;
             m_resume = MatchSave.Load();
             if (m_resume != null && (m_resume.Level < 0 || m_resume.Level > m_unlocked)) DropSave();
+            if (m_resume != null && NoResumeInEditor) DropSave();
             if (m_resume != null) m_selected = m_resume.Level;
 
             // Runtime-built additions: live ranking in the HUD, power-ups, shop / daily reward on Home.
@@ -213,8 +214,17 @@ namespace HoleGame
         }
 
         /// <summary>Writes the running match so Home can offer CONTINUE (app to background or closed, HOME from pause).</summary>
+        /// <summary>Editor only (Tools/Hole Dev/No Continue In Editor): every Play starts a fresh match, no CONTINUE.</summary>
+        public const string NoResumeKey = "hole.dev.noResume";
+#if UNITY_EDITOR
+        static bool NoResumeInEditor => UnityEditor.EditorPrefs.GetBool(NoResumeKey, false);
+#else
+        static bool NoResumeInEditor => false;
+#endif
+
         void SaveMatch()
         {
+            if (NoResumeInEditor) return;
             var player = m_holes.Player;
             if (m_state != State.Playing || m_map == null || !player) return;
             var save = new MatchSave
@@ -686,6 +696,7 @@ namespace HoleGame
             m_map = null;
             WaterShore.Clear();
             NightMode.Clear();
+            LevelGrowth.Clear();
 
             var def = m_levels.Levels[index];
             var op = SceneManager.LoadSceneAsync(def.SceneName, LoadSceneMode.Additive);
@@ -700,6 +711,8 @@ namespace HoleGame
             if (def.FreeRoam) m_map.EnableFreeRoam();
             WaterShore.Apply(m_map);
             NightMode.Apply(m_map, m_camera.GetComponent<Camera>(), def.Night);
+            // Before any hole exists: on generated levels the hole sizes come from the item levels.
+            LevelGrowth.Apply(m_map);
             m_holes.Setup(m_map);
             EnsureSunShadows();
             m_loadedLevel = index;

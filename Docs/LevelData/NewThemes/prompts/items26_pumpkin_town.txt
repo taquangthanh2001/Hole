@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Pumpkin Town". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. wrapped candy (0.4 m): small colourful wrapped candy.
+2. mini pumpkin (0.9 m): tiny round orange pumpkin.
+3. friendly cat (1.5 m): chubby smiling purple cat.
+4. hay stack (2.6 m): round golden hay pile with a small pumpkin.
+5. harvest cart (4.2 m): little wooden cart loaded with pumpkins.
+6. crooked cottage (6.2 m): small crooked cottage with a violet roof.
+7. witch hat hall (9 m): round hall with a tall pointed violet roof.
+8. pumpkin house (12.5 m): huge smiling pumpkin house, about 18 m tall.
+
+Consistent materials and palette: pumpkin orange, soft purple, golden leaf and moss green. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

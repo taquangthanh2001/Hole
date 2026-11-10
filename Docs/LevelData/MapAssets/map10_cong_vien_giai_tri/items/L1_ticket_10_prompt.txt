@@ -1,0 +1,10 @@
+$imagegen Create one 3D model turnaround reference sheet of a single object for a casual mobile 3D game, theme "Amusement Park".
+
+OBJECT: ticket (item level 1 of 8, Vé trò chơi): small bright ride ticket with no writing. Footprint about 0.2 m across, with the same proportions as in the sheet.
+The first attached image is the theme's eight-object sheet: this object is number 1 there (counting left to right, top row first). Keep exactly that design, colours and details; do not redesign it. The second image shows the rendering style.
+
+Show the SAME object four times in one row, same size and scale, evenly spaced, each view clearly separated: front view, side view, back view, and three-quarter view from above. Clean flat light-grey background, soft even studio light, soft contact shadow under each view, no environment.
+
+STYLE: GLOSSY TOY CASUAL 3D, stylized low-to-mid-poly, rounded beveled shapes, smooth plastic-like materials, palette candy pink, turquoise, sunny yellow and red, clear silhouette, suitable as a reference for 3D modelling.
+
+Do NOT include: text, labels, numbers, logos, grids, arrows, measurement lines, other objects, photorealism.

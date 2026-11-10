@@ -1,0 +1,19 @@
+$imagegen Create one wide 16:9 concept illustration of a full level for a casual mobile 3D hole-swallowing game. The first attached image is the exact top-down plan: keep its silhouette (an L shape), its district colours, its road network and the positions of its large blocks. The second attached image is the exact look of the eight objects: use those designs, do not redesign them. The third image shows the rendering style. GLOSSY TOY CASUAL 3D: stylized low-to-mid-poly models, rounded beveled shapes, soft plastic-like materials, smooth gradients, bright cohesive palette, clear silhouettes, toy-like proportions, soft ambient light and subtle ambient occlusion, clean mobile rendering, no heavy specular or noise.
+
+Theme "Industrial Zone". Ground: mid-grey asphalt yards and pale concrete pads with wide lane-marked roads and small green strips. Paths: asphalt roads with lane markings. Architecture: rounded warehouses with roller doors and sawtooth factory roofs. Palette: asphalt grey, safety yellow, orange and teal.
+
+DISTRICTS: Đường logistics (cổng vào, đường vận chuyển); Khu bốc dỡ (xe nâng và xe tải chờ hàng); Bãi container (container xếp theo khối); Khu nhà kho (nhà kho xếp thành dãy); Tổ hợp nhà máy (nhà máy chính). Landmark: a big sawtooth-roof factory with striped chimneys and soft white steam in the last district, a smaller twin in the district beside it. Objects form purposeful groups (rows along roads, aligned blocks, clusters), with open plazas and dense reward clusters alternating.
+
+OBJECT COUNTS in the plan (an illustration need not match exactly):
+1. factory worker: 200
+2. speed bump: 180
+3. roadside tree: 140
+4. forklift: 110
+5. shipping container: 80
+6. semi truck: 60
+7. warehouse: 28
+8. factory building: 2
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees down, entire map visible.
+
+Do NOT include: HUD, UI, text, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism.

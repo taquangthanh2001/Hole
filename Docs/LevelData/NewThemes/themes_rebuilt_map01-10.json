@@ -1,0 +1,2356 @@
+[
+ {
+  "n": 1,
+  "slug": "khu_cong_nghiep",
+  "vi": "Khu công nghiệp",
+  "en": "Industrial Zone",
+  "layout": "R1",
+  "density": 2.6,
+  "l8": 1,
+  "l7": 6,
+  "concept": "Một khu công nghiệp đồ chơi tươi sáng, xe tải chạy giữa các nhà kho.",
+  "landmark_vi": "Nhà máy mái răng cưa có ống khói",
+  "landmark_en": "a big sawtooth-roof factory with striped chimneys and soft white steam",
+  "palette_vi": "Xám nhựa đường, vàng an toàn, cam, xanh ngọc",
+  "palette_en": "asphalt grey, safety yellow, orange and teal",
+  "features": "Đường kẻ vạch, bãi container, ống khói",
+  "ground": "mid-grey asphalt yards and pale concrete pads with wide lane-marked roads and small green strips",
+  "arch": "rounded warehouses with roller doors and sawtooth factory roofs",
+  "extras": "yellow bay lines and tidy hedges",
+  "mood": "sunny, busy and friendly",
+  "orig_sizes": [
+   1.7,
+   2.0,
+   3.0,
+   3.2,
+   6.1,
+   12.0,
+   18.0,
+   30.0
+  ],
+  "whole": [
+   150,
+   150
+  ],
+  "row": 6,
+  "items_out": [
+   {
+    "model": "factory_worker_01",
+    "vi": "công nhân, bảo vệ",
+    "size": 1.7,
+    "type": "Người",
+    "moving": "Có",
+    "desc": "small round worker in bright overalls and a hard hat",
+    "qty": 226,
+    "level": 1,
+    "region": "Cổng khu"
+   },
+   {
+    "model": "speed_bump_01",
+    "vi": "gờ giảm tốc",
+    "size": 2.0,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "chunky yellow and black road bump",
+    "qty": 158,
+    "level": 2,
+    "region": "Cổng khu"
+   },
+   {
+    "model": "roadside_tree_01",
+    "vi": "cây",
+    "size": 3.0,
+    "type": "Cây",
+    "moving": "Không",
+    "desc": "round green tree on a short trunk",
+    "qty": 94,
+    "level": 3,
+    "region": "Bãi hàng"
+   },
+   {
+    "model": "forklift_01",
+    "vi": "Xe nâng",
+    "size": 3.1,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "chunky yellow forklift with a small crate",
+    "qty": 53,
+    "level": 4,
+    "region": "Bãi hàng"
+   },
+   {
+    "model": "shipping_container_01",
+    "vi": "Thùng container",
+    "size": 4.7,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "rounded red, blue or green container with no writing",
+    "qty": 32,
+    "level": 5,
+    "region": "Bãi hàng"
+   },
+   {
+    "model": "semi_truck_01",
+    "vi": "container, xe đầu kéo",
+    "size": 7.1,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "stubby truck with a container trailer",
+    "qty": 15,
+    "level": 6,
+    "region": "Bãi hàng"
+   },
+   {
+    "model": "warehouse_01",
+    "vi": "nhà kho",
+    "size": 9.1,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "arched-roof warehouse with roller doors",
+    "qty": 6,
+    "level": 7,
+    "region": "Bãi hàng"
+   },
+   {
+    "model": "factory_building_01",
+    "vi": "nhà máy, nhà xưởng",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "sawtooth factory with chimneys and pipes, tall but compact",
+    "qty": 1,
+    "level": 8,
+    "region": "Khu nhà xưởng"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Cổng khu",
+    "en": "Entry Gate",
+    "desc": "workers, speed bumps and trees along wide roads",
+    "x": 0,
+    "z": 0,
+    "w": 150,
+    "d": 50,
+    "area": 7500,
+    "items": 304,
+    "footprint": 1531.68,
+    "share": 0.5196581196581197,
+    "links": [
+     [
+      "Bãi hàng",
+      150
+     ]
+    ],
+    "alloc": [
+     153,
+     88,
+     40,
+     15,
+     6,
+     2,
+     0,
+     0
+    ]
+   },
+   {
+    "vi": "Bãi hàng",
+    "en": "Cargo Yard",
+    "desc": "forklifts, containers and trucks",
+    "x": 0,
+    "z": 50,
+    "w": 150,
+    "d": 50,
+    "area": 7500,
+    "items": 229,
+    "footprint": 2092.54,
+    "share": 0.39145299145299145,
+    "links": [
+     [
+      "Cổng khu",
+      150
+     ],
+     [
+      "Khu nhà xưởng",
+      150
+     ]
+    ],
+    "alloc": [
+     67,
+     62,
+     45,
+     28,
+     17,
+     7,
+     3,
+     0
+    ]
+   },
+   {
+    "vi": "Khu nhà xưởng",
+    "en": "Factory Row",
+    "desc": "warehouses and the big factory",
+    "x": 0,
+    "z": 100,
+    "w": 150,
+    "d": 50,
+    "area": 7500,
+    "items": 52,
+    "footprint": 1132.3899999999999,
+    "share": 0.08888888888888889,
+    "links": [
+     [
+      "Bãi hàng",
+      150
+     ]
+    ],
+    "alloc": [
+     6,
+     8,
+     9,
+     10,
+     9,
+     6,
+     3,
+     1
+    ]
+   }
+  ],
+  "area": 22500,
+  "total": 585,
+  "density_real": 2.6,
+  "reached_now": 19,
+  "reach_now": false,
+  "g_needed": 2.6,
+  "reached_at_g": 21,
+  "map_id": "Map 1",
+  "scene": "L_Map1",
+  "skill": 0.18,
+  "coins": 40,
+  "bots": 2,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Industrial Zone\", an original continuous miniature world. Mid-grey asphalt yards and pale concrete pads with wide lane-marked roads and small green strips. Architecture: rounded warehouses with roller doors and sawtooth factory roofs. Details: yellow bay lines and tidy hedges. Main landmark: a big sawtooth-roof factory with striped chimneys and soft white steam.\n\nLAYOUT: the whole map is one single flat rectangle, 150 by 150 m, with straight edges and no notches, divided into connected regions. Entry Gate (150 by 50 m rectangle): workers, speed bumps and trees along wide roads; Cargo Yard (150 by 50 m rectangle): forklifts, containers and trucks; Factory Row (150 by 50 m rectangle): warehouses and the big factory. Cargo Yard lies behind Entry Gate, joined by a wide open connection; Factory Row lies behind Cargo Yard, joined by a wide open connection. The player start is a clear open area in Entry Gate near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. factory worker, 1.7 m: small round worker in bright overalls and a hard hat.\n2. speed bump, 2 m: chunky yellow and black road bump.\n3. roadside tree, 3 m: round green tree on a short trunk.\n4. forklift, 3.1 m: chunky yellow forklift with a small crate.\n5. shipping container, 4.7 m: rounded red, blue or green container with no writing.\n6. semi truck, 7.1 m: stubby truck with a container trailer.\n7. warehouse, 9.1 m: arched-roof warehouse with roller doors.\n8. factory building, 12.5 m: sawtooth factory with chimneys and pipes, tall but compact.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Factory Row.\n\nCOLOUR: asphalt grey, safety yellow, orange and teal. LIGHT: soft bright daylight and soft shadows. MOOD: sunny, busy and friendly.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Industrial Zone\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. factory worker (1.7 m): small round worker in bright overalls and a hard hat.\n2. speed bump (2 m): chunky yellow and black road bump.\n3. roadside tree (3 m): round green tree on a short trunk.\n4. forklift (3.1 m): chunky yellow forklift with a small crate.\n5. shipping container (4.7 m): rounded red, blue or green container with no writing.\n6. semi truck (7.1 m): stubby truck with a container trailer.\n7. warehouse (9.1 m): arched-roof warehouse with roller doors.\n8. factory building (12.5 m): sawtooth factory with chimneys and pipes, tall but compact.\n\nConsistent materials and palette: asphalt grey, safety yellow, orange and teal. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 2,
+  "slug": "beach_resort",
+  "vi": "Bãi biển nghỉ dưỡng",
+  "en": "Beach Resort",
+  "layout": "R2",
+  "density": 2.6,
+  "l8": 1,
+  "l7": 6,
+  "concept": "Một khu nghỉ dưỡng biển rực nắng với ghế nằm, ca nô và khách sạn cong.",
+  "landmark_vi": "Khách sạn nghỉ dưỡng cong",
+  "landmark_en": "a curved coral-roof resort hotel with teal glass",
+  "palette_vi": "Vàng cát, san hô, vàng nắng, xanh ngọc",
+  "palette_en": "warm sand, coral, sunny yellow and turquoise",
+  "features": "Bãi cát, cọ, đầm nước nông",
+  "ground": "warm pale sand with pebble paths, palm patches and a decorative shallow turquoise lagoon strip along one edge",
+  "arch": "rounded beach buildings with striped awnings",
+  "extras": "palm trees and small wooden jetties",
+  "mood": "sunny, relaxed and playful",
+  "orig_sizes": [
+   0.3,
+   0.6,
+   2.0,
+   2.8,
+   5.0,
+   7.0,
+   12.0,
+   25.0
+  ],
+  "whole": [
+   160,
+   130
+  ],
+  "row": 7,
+  "items_out": [
+   {
+    "model": "seashell_02",
+    "vi": "Vỏ sò",
+    "size": 0.3,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "small pink spiral shell",
+    "qty": 208,
+    "level": 1,
+    "region": "Bãi tắm"
+   },
+   {
+    "model": "beach_ball_02",
+    "vi": "Bóng bãi biển",
+    "size": 0.6,
+    "type": "Đồ vật",
+    "moving": "Có",
+    "desc": "striped glossy beach ball",
+    "qty": 146,
+    "level": 2,
+    "region": "Bãi tắm"
+   },
+   {
+    "model": "beach_chair_02",
+    "vi": "Ghế nằm tắm nắng",
+    "size": 2.0,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "striped folding sun lounger",
+    "qty": 87,
+    "level": 3,
+    "region": "Bến thuyền"
+   },
+   {
+    "model": "banana_boat_02",
+    "vi": "thuyền chuối",
+    "size": 2.8,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "plump yellow inflatable boat",
+    "qty": 49,
+    "level": 4,
+    "region": "Bến thuyền"
+   },
+   {
+    "model": "speedboat_02",
+    "vi": "xe ca nô",
+    "size": 4.2,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "white and red rounded speedboat on sand",
+    "qty": 30,
+    "level": 5,
+    "region": "Bến thuyền"
+   },
+   {
+    "model": "lifeguard_tower_02",
+    "vi": "Chòi cứu hộ",
+    "size": 5.3,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "small hut on yellow stilts with a ladder",
+    "qty": 14,
+    "level": 6,
+    "region": "Khu khách sạn"
+   },
+   {
+    "model": "beach_cafe_02",
+    "vi": "Quán cà phê ven biển",
+    "size": 7.6,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "small cafe with a striped awning",
+    "qty": 6,
+    "level": 7,
+    "region": "Khu khách sạn"
+   },
+   {
+    "model": "resort_hotel_02",
+    "vi": "Khách sạn nghỉ dưỡng",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "curved multi-storey hotel, tall but compact",
+    "qty": 1,
+    "level": 8,
+    "region": "Khu khách sạn"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Bãi tắm",
+    "en": "Sunny Beach",
+    "desc": "shells, balls and sun loungers",
+    "x": 0,
+    "z": 0,
+    "w": 50,
+    "d": 130,
+    "area": 6500,
+    "items": 276,
+    "footprint": 411.45,
+    "share": 0.5101663585951941,
+    "links": [
+     [
+      "Bến thuyền",
+      130
+     ]
+    ],
+    "alloc": [
+     140,
+     80,
+     36,
+     14,
+     5,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "vi": "Bến thuyền",
+    "en": "Boat Landing",
+    "desc": "banana boats, speedboats and lifeguard huts",
+    "x": 50,
+    "z": 0,
+    "w": 50,
+    "d": 130,
+    "area": 6500,
+    "items": 208,
+    "footprint": 934.76,
+    "share": 0.3844731977818854,
+    "links": [
+     [
+      "Bãi tắm",
+      130
+     ],
+     [
+      "Khu khách sạn",
+      130
+     ]
+    ],
+    "alloc": [
+     62,
+     57,
+     41,
+     25,
+     15,
+     6,
+     2,
+     0
+    ]
+   },
+   {
+    "vi": "Khu khách sạn",
+    "en": "Resort Garden",
+    "desc": "cafes and the resort hotel",
+    "x": 100,
+    "z": 0,
+    "w": 60,
+    "d": 130,
+    "area": 7800,
+    "items": 57,
+    "footprint": 882.5,
+    "share": 0.10536044362292052,
+    "links": [
+     [
+      "Bến thuyền",
+      130
+     ]
+    ],
+    "alloc": [
+     6,
+     9,
+     10,
+     10,
+     10,
+     7,
+     4,
+     1
+    ]
+   }
+  ],
+  "area": 20800,
+  "total": 541,
+  "density_real": 2.6009615384615383,
+  "reached_now": 14,
+  "reach_now": false,
+  "g_needed": 1.45,
+  "reached_at_g": 21,
+  "map_id": "Map 2",
+  "scene": "L_Map2",
+  "skill": 0.2,
+  "coins": 45,
+  "bots": 2,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Beach Resort\", an original continuous miniature world. Warm pale sand with pebble paths, palm patches and a decorative shallow turquoise lagoon strip along one edge. Architecture: rounded beach buildings with striped awnings. Details: palm trees and small wooden jetties. Main landmark: a curved coral-roof resort hotel with teal glass.\n\nLAYOUT: the whole map is one single flat rectangle, 160 by 130 m, with straight edges and no notches, divided into connected regions. Sunny Beach (50 by 130 m rectangle): shells, balls and sun loungers; Boat Landing (50 by 130 m rectangle): banana boats, speedboats and lifeguard huts; Resort Garden (60 by 130 m rectangle): cafes and the resort hotel. Boat Landing lies to the right of Sunny Beach, joined by a wide open connection; Resort Garden lies to the right of Boat Landing, joined by a wide open connection. The player start is a clear open area in Sunny Beach near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. seashell, 0.3 m: small pink spiral shell.\n2. beach ball, 0.6 m: striped glossy beach ball.\n3. beach chair, 2 m: striped folding sun lounger.\n4. banana boat, 2.8 m: plump yellow inflatable boat.\n5. speedboat, 4.2 m: white and red rounded speedboat on sand.\n6. lifeguard tower, 5.3 m: small hut on yellow stilts with a ladder.\n7. beach cafe, 7.6 m: small cafe with a striped awning.\n8. resort hotel, 12.5 m: curved multi-storey hotel, tall but compact.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Resort Garden.\n\nCOLOUR: warm sand, coral, sunny yellow and turquoise. LIGHT: soft bright daylight and soft shadows. MOOD: sunny, relaxed and playful.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Beach Resort\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. seashell (0.3 m): small pink spiral shell.\n2. beach ball (0.6 m): striped glossy beach ball.\n3. beach chair (2 m): striped folding sun lounger.\n4. banana boat (2.8 m): plump yellow inflatable boat.\n5. speedboat (4.2 m): white and red rounded speedboat on sand.\n6. lifeguard tower (5.3 m): small hut on yellow stilts with a ladder.\n7. beach cafe (7.6 m): small cafe with a striped awning.\n8. resort hotel (12.5 m): curved multi-storey hotel, tall but compact.\n\nConsistent materials and palette: warm sand, coral, sunny yellow and turquoise. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 3,
+  "slug": "dao_nui_lua",
+  "vi": "Đảo núi lửa",
+  "en": "Volcano Land",
+  "layout": "R3",
+  "density": 2.5,
+  "l8": 1,
+  "l7": 5,
+  "concept": "Một vùng đất núi lửa thân thiện với dòng dung nham trang trí và pháo đài đá.",
+  "landmark_vi": "Pháo đài núi lửa",
+  "landmark_en": "a purple stone fortress with glowing lava windows, a small volcano behind it",
+  "palette_vi": "Cam dung nham, tím xám, đỏ, vàng",
+  "palette_en": "lava orange and yellow against cool purple-grey rock",
+  "features": "Khe dung nham viền đá, đá phát sáng, tháp canh gỗ",
+  "ground": "flat purple-grey ash ground with pale stone paths and thin decorative glowing lava streams with stone rims",
+  "arch": "carved stone shrines and timber watchtowers",
+  "extras": "a low rounded volcano cone at one back corner as distant scenery",
+  "mood": "warm, adventurous and never scary",
+  "orig_sizes": [
+   0.4,
+   0.9,
+   1.8,
+   3.0,
+   5.0,
+   8.0,
+   14.0,
+   28.0
+  ],
+  "whole": [
+   170,
+   140
+  ],
+  "row": 8,
+  "items_out": [
+   {
+    "model": "volcanic_crystal_03",
+    "vi": "Tinh thể núi lửa",
+    "size": 0.4,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "small glowing orange crystal cluster",
+    "qty": 231,
+    "level": 1,
+    "region": "Bãi tro"
+   },
+   {
+    "model": "lava_rock_03",
+    "vi": "Đá dung nham nhỏ",
+    "size": 0.9,
+    "type": "Đá",
+    "moving": "Không",
+    "desc": "dark rock with glowing cracks",
+    "qty": 161,
+    "level": 2,
+    "region": "Bãi tro"
+   },
+   {
+    "model": "charred_log_03",
+    "vi": "Khúc gỗ cháy",
+    "size": 1.8,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "burnt log with ember cracks",
+    "qty": 95,
+    "level": 3,
+    "region": "Đá nóng"
+   },
+   {
+    "model": "volcanic_boulder_03",
+    "vi": "Tảng đá núi lửa",
+    "size": 3.0,
+    "type": "Đá",
+    "moving": "Không",
+    "desc": "big rounded purple boulder",
+    "qty": 54,
+    "level": 4,
+    "region": "Đá nóng"
+   },
+   {
+    "model": "wooden_coffin_03",
+    "vi": "quan tài gỗ",
+    "size": 4.2,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "toy-like wooden casket with brass studs",
+    "qty": 33,
+    "level": 5,
+    "region": "Đá nóng"
+   },
+   {
+    "model": "tribal_watchtower_03",
+    "vi": "Tháp canh bộ lạc",
+    "size": 5.6,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "wooden tower with a red peaked roof and a ladder",
+    "qty": 15,
+    "level": 6,
+    "region": "Đá nóng"
+   },
+   {
+    "model": "volcano_shrine_03",
+    "vi": "Đền tế lửa",
+    "size": 8.0,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "stepped stone shrine with a lava bowl",
+    "qty": 5,
+    "level": 7,
+    "region": "Sân pháo đài"
+   },
+   {
+    "model": "volcano_fortress_03",
+    "vi": "Pháo đài núi lửa",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "round-towered purple fortress with lava glow",
+    "qty": 1,
+    "level": 8,
+    "region": "Sân pháo đài"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Bãi tro",
+    "en": "Ash Flats",
+    "desc": "crystals, small rocks and logs",
+    "x": 0,
+    "z": 0,
+    "w": 170,
+    "d": 45,
+    "area": 7650,
+    "items": 307,
+    "footprint": 498.85,
+    "share": 0.5159663865546219,
+    "links": [
+     [
+      "Đá nóng",
+      170
+     ]
+    ],
+    "alloc": [
+     156,
+     89,
+     40,
+     15,
+     6,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "vi": "Đá nóng",
+    "en": "Ember Rocks",
+    "desc": "boulders, coffins and watchtowers",
+    "x": 0,
+    "z": 45,
+    "w": 170,
+    "d": 45,
+    "area": 7650,
+    "items": 230,
+    "footprint": 1104.03,
+    "share": 0.3865546218487395,
+    "links": [
+     [
+      "Bãi tro",
+      170
+     ],
+     [
+      "Sân pháo đài",
+      170
+     ]
+    ],
+    "alloc": [
+     69,
+     63,
+     44,
+     28,
+     17,
+     7,
+     2,
+     0
+    ]
+   },
+   {
+    "vi": "Sân pháo đài",
+    "en": "Fortress Court",
+    "desc": "fire shrines and the fortress",
+    "x": 0,
+    "z": 90,
+    "w": 170,
+    "d": 50,
+    "area": 8500,
+    "items": 58,
+    "footprint": 887.06,
+    "share": 0.09747899159663866,
+    "links": [
+     [
+      "Đá nóng",
+      170
+     ]
+    ],
+    "alloc": [
+     6,
+     9,
+     11,
+     11,
+     10,
+     7,
+     3,
+     1
+    ]
+   }
+  ],
+  "area": 23800,
+  "total": 595,
+  "density_real": 2.5,
+  "reached_now": 15,
+  "reach_now": false,
+  "g_needed": 1.65,
+  "reached_at_g": 21,
+  "map_id": "Map 3",
+  "scene": "L_Map3",
+  "skill": 0.22,
+  "coins": 50,
+  "bots": 3,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Volcano Land\", an original continuous miniature world. Flat purple-grey ash ground with pale stone paths and thin decorative glowing lava streams with stone rims. Architecture: carved stone shrines and timber watchtowers. Details: a low rounded volcano cone at one back corner as distant scenery. Main landmark: a purple stone fortress with glowing lava windows, a small volcano behind it.\n\nLAYOUT: the whole map is one single flat rectangle, 170 by 140 m, with straight edges and no notches, divided into connected regions. Ash Flats (170 by 45 m rectangle): crystals, small rocks and logs; Ember Rocks (170 by 45 m rectangle): boulders, coffins and watchtowers; Fortress Court (170 by 50 m rectangle): fire shrines and the fortress. Ember Rocks lies behind Ash Flats, joined by a wide open connection; Fortress Court lies behind Ember Rocks, joined by a wide open connection. The player start is a clear open area in Ash Flats near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. volcanic crystal, 0.4 m: small glowing orange crystal cluster.\n2. lava rock, 0.9 m: dark rock with glowing cracks.\n3. charred log, 1.8 m: burnt log with ember cracks.\n4. volcanic boulder, 3 m: big rounded purple boulder.\n5. wooden coffin, 4.2 m: toy-like wooden casket with brass studs.\n6. tribal watchtower, 5.6 m: wooden tower with a red peaked roof and a ladder.\n7. volcano shrine, 8 m: stepped stone shrine with a lava bowl.\n8. volcano fortress, 12.5 m: round-towered purple fortress with lava glow.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Fortress Court.\n\nCOLOUR: lava orange and yellow against cool purple-grey rock. LIGHT: soft bright daylight and soft shadows. MOOD: warm, adventurous and never scary.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Volcano Land\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. volcanic crystal (0.4 m): small glowing orange crystal cluster.\n2. lava rock (0.9 m): dark rock with glowing cracks.\n3. charred log (1.8 m): burnt log with ember cracks.\n4. volcanic boulder (3 m): big rounded purple boulder.\n5. wooden coffin (4.2 m): toy-like wooden casket with brass studs.\n6. tribal watchtower (5.6 m): wooden tower with a red peaked roof and a ladder.\n7. volcano shrine (8 m): stepped stone shrine with a lava bowl.\n8. volcano fortress (12.5 m): round-towered purple fortress with lava glow.\n\nConsistent materials and palette: lava orange and yellow against cool purple-grey rock. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 4,
+  "slug": "thung_lung_nam",
+  "vi": "Thung lũng nấm",
+  "en": "Mushroom Valley",
+  "layout": "R4",
+  "density": 2.8,
+  "l8": 1,
+  "l7": 6,
+  "concept": "Một thung lũng cổ tích với nấm khổng lồ và bò sát dễ thương.",
+  "landmark_vi": "Lâu đài nấm",
+  "landmark_en": "a castle with pink spotted mushroom roofs",
+  "palette_vi": "Xanh lá, hồng, tím, kem",
+  "palette_en": "fresh green, pink, violet and cream",
+  "features": "Nấm đốm, suối nhỏ, cây hoa",
+  "ground": "soft bright green grass with winding pale dirt paths and little decorative streams",
+  "arch": "mushroom-cap roofs and cream walls",
+  "extras": "moss clumps and flower patches",
+  "mood": "magical, gentle and bright",
+  "orig_sizes": [
+   0.4,
+   0.8,
+   1.7,
+   3.0,
+   5.0,
+   7.0,
+   12.0,
+   23.0
+  ],
+  "whole": [
+   140,
+   140
+  ],
+  "row": 9,
+  "items_out": [
+   {
+    "model": "small_mushroom_04",
+    "vi": "Nấm nhỏ",
+    "size": 0.4,
+    "type": "Cây",
+    "moving": "Không",
+    "desc": "small red-spotted mushroom",
+    "qty": 213,
+    "level": 1,
+    "region": "Đồng hoa"
+   },
+   {
+    "model": "flower_cluster_04",
+    "vi": "Cụm hoa rừng",
+    "size": 0.8,
+    "type": "Cây",
+    "moving": "Không",
+    "desc": "bunch of pink wildflowers",
+    "qty": 148,
+    "level": 2,
+    "region": "Đồng hoa"
+   },
+   {
+    "model": "small_reptile_04",
+    "vi": "con bò sát",
+    "size": 1.7,
+    "type": "Động vật",
+    "moving": "Có",
+    "desc": "cute small pink lizard",
+    "qty": 88,
+    "level": 3,
+    "region": "Đồng hoa"
+   },
+   {
+    "model": "fantasy_tree_04",
+    "vi": "Cây cổ tích",
+    "size": 3.0,
+    "type": "Cây",
+    "moving": "Không",
+    "desc": "pink fluffy round tree",
+    "qty": 49,
+    "level": 4,
+    "region": "Đồng hoa"
+   },
+   {
+    "model": "large_reptile_04",
+    "vi": "con bò sát to hơn",
+    "size": 4.3,
+    "type": "Động vật",
+    "moving": "Có",
+    "desc": "friendly chubby violet reptile with yellow spikes",
+    "qty": 30,
+    "level": 5,
+    "region": "Làng nấm"
+   },
+   {
+    "model": "mushroom_hut_04",
+    "vi": "Nhà nấm",
+    "size": 5.4,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "small spotted mushroom house",
+    "qty": 14,
+    "level": 6,
+    "region": "Làng nấm"
+   },
+   {
+    "model": "forest_cottage_04",
+    "vi": "Nhà gỗ trong rừng",
+    "size": 7.9,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "cream cottage with a violet roof",
+    "qty": 6,
+    "level": 7,
+    "region": "Làng nấm"
+   },
+   {
+    "model": "mushroom_castle_04",
+    "vi": "Lâu đài nấm",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "mushroom-roof castle, tall but compact",
+    "qty": 1,
+    "level": 8,
+    "region": "Làng nấm"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Đồng hoa",
+    "en": "Flower Meadow",
+    "desc": "small mushrooms, flowers and lizards",
+    "x": 0,
+    "z": 0,
+    "w": 70,
+    "d": 140,
+    "area": 9800,
+    "items": 457,
+    "footprint": 966.16,
+    "share": 0.8324225865209471,
+    "links": [
+     [
+      "Làng nấm",
+      140
+     ]
+    ],
+    "alloc": [
+     205,
+     135,
+     71,
+     30,
+     12,
+     3,
+     1,
+     0
+    ]
+   },
+   {
+    "vi": "Làng nấm",
+    "en": "Mushroom Hamlet",
+    "desc": "huts, cottages and the castle",
+    "x": 70,
+    "z": 0,
+    "w": 70,
+    "d": 140,
+    "area": 9800,
+    "items": 92,
+    "footprint": 1351.6100000000001,
+    "share": 0.16757741347905283,
+    "links": [
+     [
+      "Đồng hoa",
+      140
+     ]
+    ],
+    "alloc": [
+     8,
+     13,
+     17,
+     19,
+     18,
+     11,
+     5,
+     1
+    ]
+   }
+  ],
+  "area": 19600,
+  "total": 549,
+  "density_real": 2.8010204081632653,
+  "reached_now": 15,
+  "reach_now": false,
+  "g_needed": 1.5,
+  "reached_at_g": 21,
+  "map_id": "Map 4",
+  "scene": "L_Map4",
+  "skill": 0.24,
+  "coins": 55,
+  "bots": 3,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Mushroom Valley\", an original continuous miniature world. Soft bright green grass with winding pale dirt paths and little decorative streams. Architecture: mushroom-cap roofs and cream walls. Details: moss clumps and flower patches. Main landmark: a castle with pink spotted mushroom roofs.\n\nLAYOUT: the whole map is one single flat rectangle, 140 by 140 m, with straight edges and no notches, divided into connected regions. Flower Meadow (70 by 140 m rectangle): small mushrooms, flowers and lizards; Mushroom Hamlet (70 by 140 m rectangle): huts, cottages and the castle. Mushroom Hamlet lies to the right of Flower Meadow, joined by a wide open connection. The player start is a clear open area in Flower Meadow near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. small mushroom, 0.4 m: small red-spotted mushroom.\n2. flower cluster, 0.8 m: bunch of pink wildflowers.\n3. small reptile, 1.7 m: cute small pink lizard.\n4. fantasy tree, 3 m: pink fluffy round tree.\n5. large reptile, 4.3 m: friendly chubby violet reptile with yellow spikes.\n6. mushroom hut, 5.4 m: small spotted mushroom house.\n7. forest cottage, 7.9 m: cream cottage with a violet roof.\n8. mushroom castle, 12.5 m: mushroom-roof castle, tall but compact.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Mushroom Hamlet.\n\nCOLOUR: fresh green, pink, violet and cream. LIGHT: soft bright daylight and soft shadows. MOOD: magical, gentle and bright.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Mushroom Valley\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. small mushroom (0.4 m): small red-spotted mushroom.\n2. flower cluster (0.8 m): bunch of pink wildflowers.\n3. small reptile (1.7 m): cute small pink lizard.\n4. fantasy tree (3 m): pink fluffy round tree.\n5. large reptile (4.3 m): friendly chubby violet reptile with yellow spikes.\n6. mushroom hut (5.4 m): small spotted mushroom house.\n7. forest cottage (7.9 m): cream cottage with a violet roof.\n8. mushroom castle (12.5 m): mushroom-roof castle, tall but compact.\n\nConsistent materials and palette: fresh green, pink, violet and cream. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 5,
+  "slug": "vuon_thu",
+  "vi": "Vườn thú",
+  "en": "Zoo",
+  "layout": "R5",
+  "density": 2.4,
+  "l8": 1,
+  "l7": 5,
+  "concept": "Một vườn thú rực rỡ với chuồng thoáng và lối đi rộng.",
+  "landmark_vi": "Nhà điều hành safari",
+  "landmark_en": "a large safari centre with bright curved orange and yellow roofs",
+  "palette_vi": "Xanh cỏ, gỗ ấm, vàng, cam safari",
+  "palette_en": "fresh green, warm wood, sunny yellow and safari orange",
+  "features": "Chuồng hàng rào thấp, ao nhỏ, lối đi cong",
+  "ground": "green lawns and pale paved visitor paths with low wooden fences and small ponds",
+  "arch": "rounded wooden shelters with curved roofs",
+  "extras": "hay piles and shade trees",
+  "mood": "lively, sunny and family-friendly",
+  "orig_sizes": [
+   0.5,
+   0.9,
+   1.5,
+   2.5,
+   5.0,
+   null,
+   7.0,
+   23.0
+  ],
+  "whole": [
+   150,
+   170
+  ],
+  "row": 10,
+  "items_out": [
+   {
+    "model": "feed_bucket_05",
+    "vi": "Xô thức ăn",
+    "size": 0.5,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "orange bucket with feed",
+    "qty": 239,
+    "level": 1,
+    "region": "Cổng vườn"
+   },
+   {
+    "model": "tortoise_05",
+    "vi": "Rùa cạn",
+    "size": 0.9,
+    "type": "Động vật",
+    "moving": "Có",
+    "desc": "small round tortoise",
+    "qty": 165,
+    "level": 2,
+    "region": "Cổng vườn"
+   },
+   {
+    "model": "flamingo_05",
+    "vi": "Chim hồng hạc",
+    "size": 1.5,
+    "type": "Động vật",
+    "moving": "Có",
+    "desc": "plump pink flamingo",
+    "qty": 98,
+    "level": 3,
+    "region": "Hồ chim"
+   },
+   {
+    "model": "zebra_05",
+    "vi": "Ngựa vằn",
+    "size": 2.5,
+    "type": "Động vật",
+    "moving": "Không",
+    "desc": "stocky cartoon zebra",
+    "qty": 55,
+    "level": 4,
+    "region": "Hồ chim"
+   },
+   {
+    "model": "elephant_05",
+    "vi": "Voi",
+    "size": 4.3,
+    "type": "Động vật",
+    "moving": "Không",
+    "desc": "chubby grey elephant",
+    "qty": 34,
+    "level": 5,
+    "region": "Đồng thảo nguyên"
+   },
+   {
+    "model": "animal_feed_cart_05",
+    "vi": "xe đẩy bán đồ ăn cho thú",
+    "size": 4.9,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "small orange cart with hay and vegetables",
+    "qty": 15,
+    "level": 6,
+    "region": "Đồng thảo nguyên"
+   },
+   {
+    "model": "animal_shelter_05",
+    "vi": "Nhà trú động vật",
+    "size": 5.4,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "curved roof wooden shelter",
+    "qty": 5,
+    "level": 7,
+    "region": "Đồng thảo nguyên"
+   },
+   {
+    "model": "zoo_safari_center_05",
+    "vi": "Nhà điều hành safari",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "broad curved-roof visitor centre",
+    "qty": 1,
+    "level": 8,
+    "region": "Khu safari"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Cổng vườn",
+    "en": "Zoo Gate",
+    "desc": "feed buckets and tortoises",
+    "x": 0,
+    "z": 0,
+    "w": 75,
+    "d": 85,
+    "area": 6375,
+    "items": 234,
+    "footprint": 316.74,
+    "share": 0.38235294117647056,
+    "links": [
+     [
+      "Hồ chim",
+      85
+     ],
+     [
+      "Đồng thảo nguyên",
+      75
+     ]
+    ],
+    "alloc": [
+     122,
+     67,
+     29,
+     11,
+     4,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "vi": "Hồ chim",
+    "en": "Bird Lagoon",
+    "desc": "flamingos and feed carts",
+    "x": 75,
+    "z": 0,
+    "w": 75,
+    "d": 85,
+    "area": 6375,
+    "items": 222,
+    "footprint": 611.37,
+    "share": 0.3627450980392157,
+    "links": [
+     [
+      "Cổng vườn",
+      85
+     ],
+     [
+      "Khu safari",
+      75
+     ]
+    ],
+    "alloc": [
+     85,
+     63,
+     38,
+     20,
+     11,
+     4,
+     1,
+     0
+    ]
+   },
+   {
+    "vi": "Đồng thảo nguyên",
+    "en": "Savanna",
+    "desc": "zebras and elephants",
+    "x": 0,
+    "z": 85,
+    "w": 75,
+    "d": 85,
+    "area": 6375,
+    "items": 118,
+    "footprint": 615.0,
+    "share": 0.19281045751633988,
+    "links": [
+     [
+      "Cổng vườn",
+      75
+     ],
+     [
+      "Khu safari",
+      85
+     ]
+    ],
+    "alloc": [
+     28,
+     29,
+     24,
+     17,
+     12,
+     6,
+     2,
+     0
+    ]
+   },
+   {
+    "vi": "Khu safari",
+    "en": "Safari Centre",
+    "desc": "shelters and the safari centre",
+    "x": 75,
+    "z": 85,
+    "w": 75,
+    "d": 85,
+    "area": 6375,
+    "items": 38,
+    "footprint": 505.40000000000003,
+    "share": 0.06209150326797386,
+    "links": [
+     [
+      "Hồ chim",
+      75
+     ],
+     [
+      "Đồng thảo nguyên",
+      85
+     ]
+    ],
+    "alloc": [
+     4,
+     6,
+     7,
+     7,
+     7,
+     4,
+     2,
+     1
+    ]
+   }
+  ],
+  "area": 25500,
+  "total": 612,
+  "density_real": 2.4,
+  "reached_now": 14,
+  "reach_now": false,
+  "g_needed": 1.4,
+  "reached_at_g": 21,
+  "map_id": "Map 5",
+  "scene": "L_Map5",
+  "skill": 0.26,
+  "coins": 60,
+  "bots": 4,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Zoo\", an original continuous miniature world. Green lawns and pale paved visitor paths with low wooden fences and small ponds. Architecture: rounded wooden shelters with curved roofs. Details: hay piles and shade trees. Main landmark: a large safari centre with bright curved orange and yellow roofs.\n\nLAYOUT: the whole map is one single flat rectangle, 150 by 170 m, with straight edges and no notches, divided into connected regions. Zoo Gate (75 by 85 m rectangle): feed buckets and tortoises; Bird Lagoon (75 by 85 m rectangle): flamingos and feed carts; Savanna (75 by 85 m rectangle): zebras and elephants; Safari Centre (75 by 85 m rectangle): shelters and the safari centre. Bird Lagoon lies to the right of Zoo Gate, joined by a wide open connection; Savanna lies behind Zoo Gate, joined by a wide open connection; Safari Centre lies behind Bird Lagoon, joined by a wide open connection; Safari Centre lies to the right of Savanna, joined by a wide open connection. The player start is a clear open area in Zoo Gate near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. feed bucket, 0.5 m: orange bucket with feed.\n2. tortoise, 0.9 m: small round tortoise.\n3. flamingo, 1.5 m: plump pink flamingo.\n4. zebra, 2.5 m: stocky cartoon zebra.\n5. elephant, 4.3 m: chubby grey elephant.\n6. animal feed cart, 4.9 m: small orange cart with hay and vegetables.\n7. animal shelter, 5.4 m: curved roof wooden shelter.\n8. zoo safari center, 12.5 m: broad curved-roof visitor centre.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Safari Centre.\n\nCOLOUR: fresh green, warm wood, sunny yellow and safari orange. LIGHT: soft bright daylight and soft shadows. MOOD: lively, sunny and family-friendly.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Zoo\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. feed bucket (0.5 m): orange bucket with feed.\n2. tortoise (0.9 m): small round tortoise.\n3. flamingo (1.5 m): plump pink flamingo.\n4. zebra (2.5 m): stocky cartoon zebra.\n5. elephant (4.3 m): chubby grey elephant.\n6. animal feed cart (4.9 m): small orange cart with hay and vegetables.\n7. animal shelter (5.4 m): curved roof wooden shelter.\n8. zoo safari center (12.5 m): broad curved-roof visitor centre.\n\nConsistent materials and palette: fresh green, warm wood, sunny yellow and safari orange. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 6,
+  "slug": "san_bay",
+  "vi": "Sân bay",
+  "en": "Airport",
+  "layout": "R6",
+  "density": 2.4,
+  "l8": 1,
+  "l7": 5,
+  "concept": "Một sân bay đồ chơi sạch sẽ, xe phục vụ chạy khắp sân đỗ.",
+  "landmark_vi": "Nhà ga cong",
+  "landmark_en": "a curved glass airport terminal beside a control tower",
+  "palette_vi": "Trắng, xanh ngọc, cam an toàn, xám",
+  "palette_en": "clean white, teal, safety orange and neutral grey",
+  "features": "Sân đỗ kẻ vạch, cọc tiêu, xe kéo",
+  "ground": "mid-grey apron and taxiway with simple white and yellow markings and small green strips",
+  "arch": "rounded white buildings with teal glass",
+  "extras": "yellow guide lines",
+  "mood": "clean, busy and cheerful",
+  "orig_sizes": [
+   0.6,
+   0.9,
+   2.0,
+   3.2,
+   9.0,
+   12.0,
+   18.0,
+   32.0
+  ],
+  "whole": [
+   180,
+   130
+  ],
+  "row": 11,
+  "items_out": [
+   {
+    "model": "traffic_cone_06",
+    "vi": "Cọc tiêu",
+    "size": 0.6,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "small orange and white cone",
+    "qty": 218,
+    "level": 1,
+    "region": "Bãi hành lý"
+   },
+   {
+    "model": "suitcase_06",
+    "vi": "Vali hành lý",
+    "size": 0.9,
+    "type": "Đồ vật",
+    "moving": "Có",
+    "desc": "bright hard-shell suitcase",
+    "qty": 152,
+    "level": 2,
+    "region": "Bãi hành lý"
+   },
+   {
+    "model": "luggage_cart_06",
+    "vi": "Xe đẩy hành lý",
+    "size": 2.0,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "open yellow baggage cart",
+    "qty": 90,
+    "level": 3,
+    "region": "Sân đỗ"
+   },
+   {
+    "model": "airport_tug_06",
+    "vi": "Xe kéo hành lý",
+    "size": 3.1,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "white tug with an orange beacon",
+    "qty": 51,
+    "level": 4,
+    "region": "Sân đỗ"
+   },
+   {
+    "model": "airport_shuttle_06",
+    "vi": "Xe buýt sân bay",
+    "size": 5.8,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "rounded white and teal bus",
+    "qty": 31,
+    "level": 5,
+    "region": "Sân đỗ"
+   },
+   {
+    "model": "boarding_stairs_06",
+    "vi": "Thang lên máy bay",
+    "size": 6.9,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "white truck with stairs",
+    "qty": 14,
+    "level": 6,
+    "region": "Sân đỗ"
+   },
+   {
+    "model": "control_tower_06",
+    "vi": "Tháp kiểm soát",
+    "size": 8.8,
+    "type": "Công trình",
+    "moving": "Không",
+    "desc": "slim white tower with a teal cab",
+    "qty": 5,
+    "level": 7,
+    "region": "Khu nhà ga"
+   },
+   {
+    "model": "airport_terminal_06",
+    "vi": "Nhà ga sân bay",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "curved glass terminal, compact",
+    "qty": 1,
+    "level": 8,
+    "region": "Khu nhà ga"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Bãi hành lý",
+    "en": "Baggage Apron",
+    "desc": "cones, suitcases and carts",
+    "x": 0,
+    "z": 0,
+    "w": 60,
+    "d": 130,
+    "area": 7800,
+    "items": 293,
+    "footprint": 667.73,
+    "share": 0.5213523131672598,
+    "links": [
+     [
+      "Sân đỗ",
+      130
+     ]
+    ],
+    "alloc": [
+     148,
+     85,
+     38,
+     15,
+     6,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "vi": "Sân đỗ",
+    "en": "Service Apron",
+    "desc": "tugs, shuttles and boarding stairs",
+    "x": 60,
+    "z": 0,
+    "w": 60,
+    "d": 130,
+    "area": 7800,
+    "items": 219,
+    "footprint": 1529.0500000000002,
+    "share": 0.3896797153024911,
+    "links": [
+     [
+      "Bãi hành lý",
+      130
+     ],
+     [
+      "Khu nhà ga",
+      130
+     ]
+    ],
+    "alloc": [
+     65,
+     59,
+     43,
+     27,
+     16,
+     7,
+     2,
+     0
+    ]
+   },
+   {
+    "vi": "Khu nhà ga",
+    "en": "Terminal Front",
+    "desc": "control tower and terminal",
+    "x": 120,
+    "z": 0,
+    "w": 60,
+    "d": 130,
+    "area": 7800,
+    "items": 50,
+    "footprint": 1107.76,
+    "share": 0.08896797153024912,
+    "links": [
+     [
+      "Sân đỗ",
+      130
+     ]
+    ],
+    "alloc": [
+     5,
+     8,
+     9,
+     9,
+     9,
+     6,
+     3,
+     1
+    ]
+   }
+  ],
+  "area": 23400,
+  "total": 562,
+  "density_real": 2.4017094017094016,
+  "reached_now": 16,
+  "reach_now": false,
+  "g_needed": 1.85,
+  "reached_at_g": 21,
+  "map_id": "Map 6",
+  "scene": "L_Map6",
+  "skill": 0.28,
+  "coins": 65,
+  "bots": 4,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Airport\", an original continuous miniature world. Mid-grey apron and taxiway with simple white and yellow markings and small green strips. Architecture: rounded white buildings with teal glass. Details: yellow guide lines. Main landmark: a curved glass airport terminal beside a control tower.\n\nLAYOUT: the whole map is one single flat rectangle, 180 by 130 m, with straight edges and no notches, divided into connected regions. Baggage Apron (60 by 130 m rectangle): cones, suitcases and carts; Service Apron (60 by 130 m rectangle): tugs, shuttles and boarding stairs; Terminal Front (60 by 130 m rectangle): control tower and terminal. Service Apron lies to the right of Baggage Apron, joined by a wide open connection; Terminal Front lies to the right of Service Apron, joined by a wide open connection. The player start is a clear open area in Baggage Apron near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. traffic cone, 0.6 m: small orange and white cone.\n2. suitcase, 0.9 m: bright hard-shell suitcase.\n3. luggage cart, 2 m: open yellow baggage cart.\n4. airport tug, 3.1 m: white tug with an orange beacon.\n5. airport shuttle, 5.8 m: rounded white and teal bus.\n6. boarding stairs, 6.9 m: white truck with stairs.\n7. control tower, 8.8 m: slim white tower with a teal cab.\n8. airport terminal, 12.5 m: curved glass terminal, compact.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Terminal Front.\n\nCOLOUR: clean white, teal, safety orange and neutral grey. LIGHT: soft bright daylight and soft shadows. MOOD: clean, busy and cheerful.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Airport\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. traffic cone (0.6 m): small orange and white cone.\n2. suitcase (0.9 m): bright hard-shell suitcase.\n3. luggage cart (2 m): open yellow baggage cart.\n4. airport tug (3.1 m): white tug with an orange beacon.\n5. airport shuttle (5.8 m): rounded white and teal bus.\n6. boarding stairs (6.9 m): white truck with stairs.\n7. control tower (8.8 m): slim white tower with a teal cab.\n8. airport terminal (12.5 m): curved glass terminal, compact.\n\nConsistent materials and palette: clean white, teal, safety orange and neutral grey. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 7,
+  "slug": "nong_trai",
+  "vi": "Nông trại",
+  "en": "Farm",
+  "layout": "R7",
+  "density": 2.6,
+  "l8": 1,
+  "l7": 6,
+  "concept": "Một nông trại xanh mát với ruộng kẻ sọc và bò sữa.",
+  "landmark_vi": "Nhà nông trại",
+  "landmark_en": "a large farmhouse with orange roof, beside red barns",
+  "palette_vi": "Xanh đồng cỏ, vàng lúa, đỏ chuồng, gỗ",
+  "palette_en": "fresh green, golden wheat, barn red and warm wood",
+  "features": "Ruộng sọc, hàng rào gỗ, ao nhỏ",
+  "ground": "green pasture with neat striped crop fields, pale dirt tracks and low wooden fences",
+  "arch": "red barns and white-trim farmhouses",
+  "extras": "small pond and hedges",
+  "mood": "warm, rural and cheerful",
+  "orig_sizes": [
+   0.2,
+   0.6,
+   1.5,
+   2.4,
+   4.5,
+   8.0,
+   13.0,
+   22.0
+  ],
+  "whole": [
+   160,
+   150
+  ],
+  "row": 12,
+  "items_out": [
+   {
+    "model": "apple_07",
+    "vi": "Quả táo",
+    "size": 0.2,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "small glossy red apple",
+    "qty": 243,
+    "level": 1,
+    "region": "Đồng táo"
+   },
+   {
+    "model": "milk_bucket_07",
+    "vi": "Xô sữa",
+    "size": 0.6,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "silver pail with milk",
+    "qty": 168,
+    "level": 2,
+    "region": "Đồng táo"
+   },
+   {
+    "model": "hay_bale_07",
+    "vi": "Kiện rơm",
+    "size": 1.5,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "round golden bale",
+    "qty": 100,
+    "level": 3,
+    "region": "Đồng cỏ"
+   },
+   {
+    "model": "dairy_cow_07",
+    "vi": "Bò sữa",
+    "size": 2.4,
+    "type": "Động vật",
+    "moving": "Có",
+    "desc": "chubby black and white cow",
+    "qty": 56,
+    "level": 4,
+    "region": "Đồng cỏ"
+   },
+   {
+    "model": "tractor_07",
+    "vi": "Máy kéo",
+    "size": 4.0,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "red tractor with big wheels",
+    "qty": 34,
+    "level": 5,
+    "region": "Đồng cỏ"
+   },
+   {
+    "model": "grain_silo_07",
+    "vi": "Tháp chứa ngũ cốc",
+    "size": 6.1,
+    "type": "Công trình",
+    "moving": "Không",
+    "desc": "metal silo with a yellow band",
+    "qty": 16,
+    "level": 6,
+    "region": "Đồng cỏ"
+   },
+   {
+    "model": "barn_07",
+    "vi": "Chuồng gia súc",
+    "size": 8.6,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "red barn with a grey roof",
+    "qty": 6,
+    "level": 7,
+    "region": "Đồng cỏ"
+   },
+   {
+    "model": "farmhouse_07",
+    "vi": "Nhà nông trại",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "cream farmhouse with orange roof",
+    "qty": 1,
+    "level": 8,
+    "region": "Sân trại"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Đồng táo",
+    "en": "Orchard Field",
+    "desc": "apples and milk buckets",
+    "x": 0,
+    "z": 0,
+    "w": 160,
+    "d": 50,
+    "area": 8000,
+    "items": 324,
+    "footprint": 397.15999999999997,
+    "share": 0.5192307692307693,
+    "links": [
+     [
+      "Đồng cỏ",
+      160
+     ]
+    ],
+    "alloc": [
+     165,
+     93,
+     42,
+     16,
+     6,
+     2,
+     0,
+     0
+    ]
+   },
+   {
+    "vi": "Đồng cỏ",
+    "en": "Pasture",
+    "desc": "hay bales, cows and tractors",
+    "x": 0,
+    "z": 50,
+    "w": 160,
+    "d": 50,
+    "area": 8000,
+    "items": 244,
+    "footprint": 1077.79,
+    "share": 0.391025641025641,
+    "links": [
+     [
+      "Đồng táo",
+      160
+     ],
+     [
+      "Sân trại",
+      160
+     ]
+    ],
+    "alloc": [
+     72,
+     66,
+     48,
+     30,
+     18,
+     7,
+     3,
+     0
+    ]
+   },
+   {
+    "vi": "Sân trại",
+    "en": "Farmstead",
+    "desc": "silos, barns and farmhouse",
+    "x": 0,
+    "z": 100,
+    "w": 160,
+    "d": 50,
+    "area": 8000,
+    "items": 56,
+    "footprint": 882.18,
+    "share": 0.08974358974358974,
+    "links": [
+     [
+      "Đồng cỏ",
+      160
+     ]
+    ],
+    "alloc": [
+     6,
+     9,
+     10,
+     10,
+     10,
+     7,
+     3,
+     1
+    ]
+   }
+  ],
+  "area": 24000,
+  "total": 624,
+  "density_real": 2.6,
+  "reached_now": 15,
+  "reach_now": false,
+  "g_needed": 1.6,
+  "reached_at_g": 21,
+  "map_id": "Map 7",
+  "scene": "L_Map7",
+  "skill": 0.3,
+  "coins": 70,
+  "bots": 5,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Farm\", an original continuous miniature world. Green pasture with neat striped crop fields, pale dirt tracks and low wooden fences. Architecture: red barns and white-trim farmhouses. Details: small pond and hedges. Main landmark: a large farmhouse with orange roof, beside red barns.\n\nLAYOUT: the whole map is one single flat rectangle, 160 by 150 m, with straight edges and no notches, divided into connected regions. Orchard Field (160 by 50 m rectangle): apples and milk buckets; Pasture (160 by 50 m rectangle): hay bales, cows and tractors; Farmstead (160 by 50 m rectangle): silos, barns and farmhouse. Pasture lies behind Orchard Field, joined by a wide open connection; Farmstead lies behind Pasture, joined by a wide open connection. The player start is a clear open area in Orchard Field near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. apple, 0.2 m: small glossy red apple.\n2. milk bucket, 0.6 m: silver pail with milk.\n3. hay bale, 1.5 m: round golden bale.\n4. dairy cow, 2.4 m: chubby black and white cow.\n5. tractor, 4 m: red tractor with big wheels.\n6. grain silo, 6.1 m: metal silo with a yellow band.\n7. barn, 8.6 m: red barn with a grey roof.\n8. farmhouse, 12.5 m: cream farmhouse with orange roof.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Farmstead.\n\nCOLOUR: fresh green, golden wheat, barn red and warm wood. LIGHT: soft bright daylight and soft shadows. MOOD: warm, rural and cheerful.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Farm\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. apple (0.2 m): small glossy red apple.\n2. milk bucket (0.6 m): silver pail with milk.\n3. hay bale (1.5 m): round golden bale.\n4. dairy cow (2.4 m): chubby black and white cow.\n5. tractor (4 m): red tractor with big wheels.\n6. grain silo (6.1 m): metal silo with a yellow band.\n7. barn (8.6 m): red barn with a grey roof.\n8. farmhouse (12.5 m): cream farmhouse with orange roof.\n\nConsistent materials and palette: fresh green, golden wheat, barn red and warm wood. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 8,
+  "slug": "thi_tran_mua_dong",
+  "vi": "Thị trấn mùa đông",
+  "en": "Winter Town",
+  "layout": "R8",
+  "density": 3.0,
+  "l8": 1,
+  "l7": 6,
+  "concept": "Một thị trấn tuyết ấm áp với chợ mùa đông và quà khắp phố.",
+  "landmark_vi": "Tòa thị chính tuyết",
+  "landmark_en": "a red and white snowy town hall with a golden dome",
+  "palette_vi": "Trắng tuyết, xanh băng, gỗ ấm, đỏ, vàng",
+  "palette_en": "white snow, icy blue, warm wood, festive red and gold",
+  "features": "Tuyết phủ mái, hồ băng, chợ sọc",
+  "ground": "clean white snow with cleared pale stone streets, a small frozen pond and soft drifts",
+  "arch": "snow-roofed timber houses with warm windows",
+  "extras": "lanterns and snowy hedges",
+  "mood": "cosy, festive and bright",
+  "orig_sizes": [
+   0.3,
+   0.7,
+   1.8,
+   2.6,
+   5.0,
+   7.0,
+   12.0,
+   24.0
+  ],
+  "whole": [
+   130,
+   130
+  ],
+  "row": 13,
+  "items_out": [
+   {
+    "model": "snowball_08",
+    "vi": "Quả cầu tuyết",
+    "size": 0.3,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "small round white snowball",
+    "qty": 195,
+    "level": 1,
+    "region": "Phố tuyết"
+   },
+   {
+    "model": "gift_box_08",
+    "vi": "Hộp quà",
+    "size": 0.7,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "red gift box with a gold ribbon",
+    "qty": 137,
+    "level": 2,
+    "region": "Phố tuyết"
+   },
+   {
+    "model": "snowman_08",
+    "vi": "Người tuyết",
+    "size": 1.8,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "round snowman with a red hat",
+    "qty": 81,
+    "level": 3,
+    "region": "Phố tuyết"
+   },
+   {
+    "model": "wooden_sled_08",
+    "vi": "Xe trượt tuyết gỗ",
+    "size": 2.6,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "small wooden sled with red runners",
+    "qty": 46,
+    "level": 4,
+    "region": "Phố tuyết"
+   },
+   {
+    "model": "snow_pine_tree_08",
+    "vi": "Cây thông phủ tuyết",
+    "size": 4.3,
+    "type": "Cây",
+    "moving": "Không",
+    "desc": "layered pine with thick snow",
+    "qty": 28,
+    "level": 5,
+    "region": "Quảng trường đông"
+   },
+   {
+    "model": "winter_market_stall_08",
+    "vi": "Quầy chợ mùa đông",
+    "size": 5.4,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "striped snowy stall",
+    "qty": 13,
+    "level": 6,
+    "region": "Quảng trường đông"
+   },
+   {
+    "model": "winter_cabin_08",
+    "vi": "Nhà gỗ tuyết",
+    "size": 7.8,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "timber cabin with a thick snow roof",
+    "qty": 6,
+    "level": 7,
+    "region": "Quảng trường đông"
+   },
+   {
+    "model": "winter_town_hall_08",
+    "vi": "Tòa thị chính tuyết",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "domed snowy hall, compact",
+    "qty": 1,
+    "level": 8,
+    "region": "Quảng trường đông"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Phố tuyết",
+    "en": "Snow Street",
+    "desc": "snowballs, gifts, snowmen and sleds",
+    "x": 0,
+    "z": 0,
+    "w": 65,
+    "d": 130,
+    "area": 8450,
+    "items": 421,
+    "footprint": 829.76,
+    "share": 0.8303747534516766,
+    "links": [
+     [
+      "Quảng trường đông",
+      130
+     ]
+    ],
+    "alloc": [
+     188,
+     125,
+     65,
+     28,
+     11,
+     3,
+     1,
+     0
+    ]
+   },
+   {
+    "vi": "Quảng trường đông",
+    "en": "Winter Square",
+    "desc": "market stalls, cabins and the town hall",
+    "x": 65,
+    "z": 0,
+    "w": 65,
+    "d": 130,
+    "area": 8450,
+    "items": 86,
+    "footprint": 1246.41,
+    "share": 0.16962524654832348,
+    "links": [
+     [
+      "Phố tuyết",
+      130
+     ]
+    ],
+    "alloc": [
+     7,
+     12,
+     16,
+     18,
+     17,
+     10,
+     5,
+     1
+    ]
+   }
+  ],
+  "area": 16900,
+  "total": 507,
+  "density_real": 3.0,
+  "reached_now": 14,
+  "reach_now": false,
+  "g_needed": 1.4,
+  "reached_at_g": 21,
+  "map_id": "Map 8",
+  "scene": "L_Map8",
+  "skill": 0.32,
+  "coins": 75,
+  "bots": 5,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Winter Town\", an original continuous miniature world. Clean white snow with cleared pale stone streets, a small frozen pond and soft drifts. Architecture: snow-roofed timber houses with warm windows. Details: lanterns and snowy hedges. Main landmark: a red and white snowy town hall with a golden dome.\n\nLAYOUT: the whole map is one single flat rectangle, 130 by 130 m, with straight edges and no notches, divided into connected regions. Snow Street (65 by 130 m rectangle): snowballs, gifts, snowmen and sleds; Winter Square (65 by 130 m rectangle): market stalls, cabins and the town hall. Winter Square lies to the right of Snow Street, joined by a wide open connection. The player start is a clear open area in Snow Street near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. snowball, 0.3 m: small round white snowball.\n2. gift box, 0.7 m: red gift box with a gold ribbon.\n3. snowman, 1.8 m: round snowman with a red hat.\n4. wooden sled, 2.6 m: small wooden sled with red runners.\n5. snow pine tree, 4.3 m: layered pine with thick snow.\n6. winter market stall, 5.4 m: striped snowy stall.\n7. winter cabin, 7.8 m: timber cabin with a thick snow roof.\n8. winter town hall, 12.5 m: domed snowy hall, compact.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Winter Square.\n\nCOLOUR: white snow, icy blue, warm wood, festive red and gold. LIGHT: soft bright daylight and soft shadows. MOOD: cosy, festive and bright.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Winter Town\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. snowball (0.3 m): small round white snowball.\n2. gift box (0.7 m): red gift box with a gold ribbon.\n3. snowman (1.8 m): round snowman with a red hat.\n4. wooden sled (2.6 m): small wooden sled with red runners.\n5. snow pine tree (4.3 m): layered pine with thick snow.\n6. winter market stall (5.4 m): striped snowy stall.\n7. winter cabin (7.8 m): timber cabin with a thick snow roof.\n8. winter town hall (12.5 m): domed snowy hall, compact.\n\nConsistent materials and palette: white snow, icy blue, warm wood, festive red and gold. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 9,
+  "slug": "lau_dai_co_tich",
+  "vi": "Lâu đài cổ tích",
+  "en": "Fairytale Castle",
+  "layout": "R9",
+  "density": 2.5,
+  "l8": 1,
+  "l7": 6,
+  "concept": "Một vương quốc cổ tích hồng rực với kho báu và đài phun nước.",
+  "landmark_vi": "Lâu đài cổ tích",
+  "landmark_en": "a pink fairytale castle with blue cone towers",
+  "palette_vi": "Hồng pastel, xanh hoàng gia, vàng, xanh lá",
+  "palette_en": "pastel pink, royal blue, gold and fresh green",
+  "features": "Đường đá, đài phun nước, tháp mái xanh",
+  "ground": "bright green lawns and pale cobblestone paths with flower beds and a decorative moat with wide stone bridges",
+  "arch": "pink stone towers with blue cones and gold trims",
+  "extras": "flower beds and low hedges",
+  "mood": "magical, royal and joyful",
+  "orig_sizes": [
+   0.3,
+   0.6,
+   1.5,
+   2.8,
+   5.0,
+   8.0,
+   14.0,
+   30.0
+  ],
+  "whole": [
+   150,
+   160
+  ],
+  "row": 14,
+  "items_out": [
+   {
+    "model": "gold_coin_09",
+    "vi": "Đồng xu vàng",
+    "size": 0.3,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "small stack of gold coins",
+    "qty": 233,
+    "level": 1,
+    "region": "Sân kho báu"
+   },
+   {
+    "model": "magic_potion_09",
+    "vi": "Bình thuốc phép",
+    "size": 0.6,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "round pink potion flask",
+    "qty": 162,
+    "level": 2,
+    "region": "Sân kho báu"
+   },
+   {
+    "model": "treasure_chest_09",
+    "vi": "Rương kho báu",
+    "size": 1.5,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "red and gold chest",
+    "qty": 96,
+    "level": 3,
+    "region": "Sân kho báu"
+   },
+   {
+    "model": "knight_statue_09",
+    "vi": "Tượng hiệp sĩ",
+    "size": 2.8,
+    "type": "Công trình",
+    "moving": "Không",
+    "desc": "silver knight on a plinth",
+    "qty": 54,
+    "level": 4,
+    "region": "Sân kho báu"
+   },
+   {
+    "model": "royal_carriage_09",
+    "vi": "Xe ngựa hoàng gia",
+    "size": 4.1,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "pink and gold carriage",
+    "qty": 33,
+    "level": 5,
+    "region": "Vườn hoàng gia"
+   },
+   {
+    "model": "castle_watchtower_09",
+    "vi": "Tháp canh lâu đài",
+    "size": 5.5,
+    "type": "Công trình",
+    "moving": "Không",
+    "desc": "stone tower with a blue cone",
+    "qty": 15,
+    "level": 6,
+    "region": "Vườn hoàng gia"
+   },
+   {
+    "model": "stone_fountain_09",
+    "vi": "bồn phun nước",
+    "size": 7.8,
+    "type": "Công trình",
+    "moving": "Không",
+    "desc": "gold-topped tiered fountain",
+    "qty": 6,
+    "level": 7,
+    "region": "Sân lâu đài"
+   },
+   {
+    "model": "fairytale_castle_09",
+    "vi": "Lâu đài cổ tích",
+    "size": 12.5,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "pink castle, tall but compact",
+    "qty": 1,
+    "level": 8,
+    "region": "Sân lâu đài"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Sân kho báu",
+    "en": "Treasure Court",
+    "desc": "coins, potions and chests",
+    "x": 0,
+    "z": 0,
+    "w": 150,
+    "d": 80,
+    "area": 12000,
+    "items": 399,
+    "footprint": 694.78,
+    "share": 0.665,
+    "links": [
+     [
+      "Vườn hoàng gia",
+      75
+     ],
+     [
+      "Sân lâu đài",
+      75
+     ]
+    ],
+    "alloc": [
+     188,
+     116,
+     57,
+     24,
+     10,
+     3,
+     1,
+     0
+    ]
+   },
+   {
+    "vi": "Vườn hoàng gia",
+    "en": "Royal Garden",
+    "desc": "statues, carriages and watchtowers",
+    "x": 0,
+    "z": 80,
+    "w": 75,
+    "d": 80,
+    "area": 6000,
+    "items": 159,
+    "footprint": 818.26,
+    "share": 0.265,
+    "links": [
+     [
+      "Sân kho báu",
+      75
+     ],
+     [
+      "Sân lâu đài",
+      80
+     ]
+    ],
+    "alloc": [
+     41,
+     41,
+     32,
+     22,
+     15,
+     6,
+     2,
+     0
+    ]
+   },
+   {
+    "vi": "Sân lâu đài",
+    "en": "Castle Yard",
+    "desc": "fountains and the castle",
+    "x": 75,
+    "z": 80,
+    "w": 75,
+    "d": 80,
+    "area": 6000,
+    "items": 42,
+    "footprint": 735.38,
+    "share": 0.07,
+    "links": [
+     [
+      "Sân kho báu",
+      75
+     ],
+     [
+      "Vườn hoàng gia",
+      80
+     ]
+    ],
+    "alloc": [
+     4,
+     5,
+     7,
+     8,
+     8,
+     6,
+     3,
+     1
+    ]
+   }
+  ],
+  "area": 24000,
+  "total": 600,
+  "density_real": 2.5,
+  "reached_now": 15,
+  "reach_now": false,
+  "g_needed": 1.6,
+  "reached_at_g": 21,
+  "map_id": "Map 9",
+  "scene": "L_Map9",
+  "skill": 0.34,
+  "coins": 80,
+  "bots": 6,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Fairytale Castle\", an original continuous miniature world. Bright green lawns and pale cobblestone paths with flower beds and a decorative moat with wide stone bridges. Architecture: pink stone towers with blue cones and gold trims. Details: flower beds and low hedges. Main landmark: a pink fairytale castle with blue cone towers.\n\nLAYOUT: the whole map is one single flat rectangle, 150 by 160 m, with straight edges and no notches, divided into connected regions. Treasure Court (150 by 80 m rectangle): coins, potions and chests; Royal Garden (75 by 80 m rectangle): statues, carriages and watchtowers; Castle Yard (75 by 80 m rectangle): fountains and the castle. Royal Garden lies behind Treasure Court, joined by a wide open connection; Castle Yard lies behind Treasure Court, joined by a wide open connection; Castle Yard lies to the right of Royal Garden, joined by a wide open connection. The player start is a clear open area in Treasure Court near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. gold coin, 0.3 m: small stack of gold coins.\n2. magic potion, 0.6 m: round pink potion flask.\n3. treasure chest, 1.5 m: red and gold chest.\n4. knight statue, 2.8 m: silver knight on a plinth.\n5. royal carriage, 4.1 m: pink and gold carriage.\n6. castle watchtower, 5.5 m: stone tower with a blue cone.\n7. stone fountain, 7.8 m: gold-topped tiered fountain.\n8. fairytale castle, 12.5 m: pink castle, tall but compact.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Castle Yard.\n\nCOLOUR: pastel pink, royal blue, gold and fresh green. LIGHT: soft bright daylight and soft shadows. MOOD: magical, royal and joyful.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Fairytale Castle\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. gold coin (0.3 m): small stack of gold coins.\n2. magic potion (0.6 m): round pink potion flask.\n3. treasure chest (1.5 m): red and gold chest.\n4. knight statue (2.8 m): silver knight on a plinth.\n5. royal carriage (4.1 m): pink and gold carriage.\n6. castle watchtower (5.5 m): stone tower with a blue cone.\n7. stone fountain (7.8 m): gold-topped tiered fountain.\n8. fairytale castle (12.5 m): pink castle, tall but compact.\n\nConsistent materials and palette: pastel pink, royal blue, gold and fresh green. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ },
+ {
+  "n": 10,
+  "slug": "cong_vien_giai_tri",
+  "vi": "Công viên giải trí",
+  "en": "Amusement Park",
+  "layout": "R10",
+  "density": 2.8,
+  "l8": 1,
+  "l7": 5,
+  "concept": "Một công viên giải trí sặc sỡ với đu quay và vòng quay khổng lồ.",
+  "landmark_vi": "Vòng quay khổng lồ",
+  "landmark_en": "a giant colourful ferris wheel",
+  "palette_vi": "Hồng kẹo, xanh ngọc, vàng, đỏ",
+  "palette_en": "candy pink, turquoise, sunny yellow and red",
+  "features": "Cờ dây, quảng trường hồng, gian trò chơi",
+  "ground": "pale paved plazas in soft colours with wide walkways and small green planters",
+  "arch": "candy-striped booths and rides",
+  "extras": "bunting strings with no writing",
+  "mood": "festive, bright and fun",
+  "orig_sizes": [
+   0.2,
+   0.5,
+   1.6,
+   2.0,
+   3.5,
+   6.0,
+   14.0,
+   28.0
+  ],
+  "whole": [
+   180,
+   140
+  ],
+  "row": 15,
+  "items_out": [
+   {
+    "model": "ticket_10",
+    "vi": "Vé trò chơi",
+    "size": 0.2,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "small bright ride ticket with no writing",
+    "qty": 275,
+    "level": 1,
+    "region": "Cổng công viên"
+   },
+   {
+    "model": "popcorn_bucket_10",
+    "vi": "Hộp bỏng ngô",
+    "size": 0.5,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "striped popcorn bucket",
+    "qty": 191,
+    "level": 2,
+    "region": "Cổng công viên"
+   },
+   {
+    "model": "food_cart_10",
+    "vi": "xe bán đồ ăn nhanh",
+    "size": 1.6,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "small cart with an awning",
+    "qty": 113,
+    "level": 3,
+    "region": "Phố ăn uống"
+   },
+   {
+    "model": "bumper_car_10",
+    "vi": "Xe điện đụng",
+    "size": 2.0,
+    "type": "Xe",
+    "moving": "Có",
+    "desc": "rounded bumper car",
+    "qty": 64,
+    "level": 4,
+    "region": "Phố ăn uống"
+   },
+   {
+    "model": "carousel_horse_10",
+    "vi": "Ngựa đu quay",
+    "size": 3.3,
+    "type": "Đồ vật",
+    "moving": "Không",
+    "desc": "white horse on a small round base",
+    "qty": 39,
+    "level": 5,
+    "region": "Khu trò chơi"
+   },
+   {
+    "model": "game_booth_10",
+    "vi": "Quầy trò chơi",
+    "size": 4.7,
+    "type": "Nhà",
+    "moving": "Không",
+    "desc": "striped game stall",
+    "qty": 18,
+    "level": 6,
+    "region": "Khu trò chơi"
+   },
+   {
+    "model": "carousel_10",
+    "vi": "Đu quay ngựa gỗ",
+    "size": 8.0,
+    "type": "Công trình",
+    "moving": "Không",
+    "desc": "striped carousel with horses",
+    "qty": 5,
+    "level": 7,
+    "region": "Khu trò chơi"
+   },
+   {
+    "model": "ferris_wheel_10",
+    "vi": "Vòng quay khổng lồ",
+    "size": 12.5,
+    "type": "Công trình",
+    "moving": "Không",
+    "desc": "colourful wheel on a compact base, about 28 m tall",
+    "qty": 1,
+    "level": 8,
+    "region": "Sân vòng quay"
+   }
+  ],
+  "regions_out": [
+   {
+    "vi": "Cổng công viên",
+    "en": "Park Gate",
+    "desc": "tickets and popcorn",
+    "x": 0,
+    "z": 0,
+    "w": 90,
+    "d": 70,
+    "area": 6300,
+    "items": 271,
+    "footprint": 240.47000000000003,
+    "share": 0.3838526912181303,
+    "links": [
+     [
+      "Phố ăn uống",
+      70
+     ],
+     [
+      "Khu trò chơi",
+      90
+     ]
+    ],
+    "alloc": [
+     141,
+     77,
+     34,
+     13,
+     5,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "vi": "Phố ăn uống",
+    "en": "Snack Alley",
+    "desc": "food carts and bumper cars",
+    "x": 90,
+    "z": 0,
+    "w": 90,
+    "d": 70,
+    "area": 6300,
+    "items": 254,
+    "footprint": 509.81,
+    "share": 0.3597733711048159,
+    "links": [
+     [
+      "Cổng công viên",
+      70
+     ],
+     [
+      "Sân vòng quay",
+      90
+     ]
+    ],
+    "alloc": [
+     97,
+     73,
+     44,
+     23,
+     12,
+     4,
+     1,
+     0
+    ]
+   },
+   {
+    "vi": "Khu trò chơi",
+    "en": "Games Corner",
+    "desc": "carousel horses and game booths",
+    "x": 0,
+    "z": 70,
+    "w": 90,
+    "d": 70,
+    "area": 6300,
+    "items": 136,
+    "footprint": 593.99,
+    "share": 0.19263456090651557,
+    "links": [
+     [
+      "Cổng công viên",
+      90
+     ],
+     [
+      "Sân vòng quay",
+      70
+     ]
+    ],
+    "alloc": [
+     32,
+     34,
+     27,
+     20,
+     14,
+     7,
+     2,
+     0
+    ]
+   },
+   {
+    "vi": "Sân vòng quay",
+    "en": "Wheel Plaza",
+    "desc": "carousels and the ferris wheel",
+    "x": 90,
+    "z": 70,
+    "w": 90,
+    "d": 70,
+    "area": 6300,
+    "items": 45,
+    "footprint": 558.34,
+    "share": 0.06373937677053824,
+    "links": [
+     [
+      "Phố ăn uống",
+      90
+     ],
+     [
+      "Khu trò chơi",
+      70
+     ]
+    ],
+    "alloc": [
+     5,
+     7,
+     8,
+     8,
+     8,
+     6,
+     2,
+     1
+    ]
+   }
+  ],
+  "area": 25200,
+  "total": 706,
+  "density_real": 2.8015873015873014,
+  "reached_now": 15,
+  "reach_now": false,
+  "g_needed": 1.5,
+  "reached_at_g": 21,
+  "map_id": "Map 10",
+  "scene": "L_Map10",
+  "skill": 0.36,
+  "coins": 85,
+  "bots": 6,
+  "time": 120,
+  "map_prompt": "$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nSUBJECT: \"Amusement Park\", an original continuous miniature world. Pale paved plazas in soft colours with wide walkways and small green planters. Architecture: candy-striped booths and rides. Details: bunting strings with no writing. Main landmark: a giant colourful ferris wheel.\n\nLAYOUT: the whole map is one single flat rectangle, 180 by 140 m, with straight edges and no notches, divided into connected regions. Park Gate (90 by 70 m rectangle): tickets and popcorn; Snack Alley (90 by 70 m rectangle): food carts and bumper cars; Games Corner (90 by 70 m rectangle): carousel horses and game booths; Wheel Plaza (90 by 70 m rectangle): carousels and the ferris wheel. Snack Alley lies to the right of Park Gate, joined by a wide open connection; Games Corner lies behind Park Gate, joined by a wide open connection; Wheel Plaza lies behind Snack Alley, joined by a wide open connection; Wheel Plaza lies to the right of Games Corner, joined by a wide open connection. The player start is a clear open area in Park Gate near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.\n\nOBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:\n1. ticket, 0.2 m: small bright ride ticket with no writing.\n2. popcorn bucket, 0.5 m: striped popcorn bucket.\n3. food cart, 1.6 m: small cart with an awning.\n4. bumper car, 2 m: rounded bumper car.\n5. carousel horse, 3.3 m: white horse on a small round base.\n6. game booth, 4.7 m: striped game stall.\n7. carousel, 8 m: striped carousel with horses.\n8. ferris wheel, 12.5 m: colourful wheel on a compact base, about 28 m tall.\nSmall objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Wheel Plaza.\n\nCOLOUR: candy pink, turquoise, sunny yellow and red. LIGHT: soft bright daylight and soft shadows. MOOD: festive, bright and fun.\n\nCAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.\n\nDo NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.\n",
+  "item_prompt": "$imagegen Create one model concept sheet for a casual mobile 3D game, theme \"Amusement Park\". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. \n\nShow exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:\n1. ticket (0.2 m): small bright ride ticket with no writing.\n2. popcorn bucket (0.5 m): striped popcorn bucket.\n3. food cart (1.6 m): small cart with an awning.\n4. bumper car (2 m): rounded bumper car.\n5. carousel horse (3.3 m): white horse on a small round base.\n6. game booth (4.7 m): striped game stall.\n7. carousel (8 m): striped carousel with horses.\n8. ferris wheel (12.5 m): colourful wheel on a compact base, about 28 m tall.\n\nConsistent materials and palette: candy pink, turquoise, sunny yellow and red. Suitable as references for 3D modelling.\n\nDo NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.\n"
+ }
+]

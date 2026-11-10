@@ -1,0 +1,22 @@
+$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+SUBJECT: "Greek Acropolis", an original continuous miniature world. Pale cream stone terraces with wide marble roads and small olive-green lawns. Architecture: white marble colonnades and whitewashed houses with round blue domes. Details: olive trees and terracotta planters. Main landmark: a grand white marble temple with blue-painted pediment and gold tips.
+
+LAYOUT: one continuous map made of connected rectangular regions with straight edges. Agora (90 by 90 m rectangle): amphorae, olives and stalls; White Terraces (90 by 90 m rectangle): whitewashed houses with blue domes; Temple Plateau (90 by 80 m rectangle): wide marble plateau with the grand temple. White Terraces lies to the right of Agora, joined by a wide open connection; Temple Plateau lies behind White Terraces, joined by a wide open connection. The player start is a clear open area in Agora near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.
+
+OBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:
+1. olive branch, 0.4 m: small stylised green branch with little fruit.
+2. amphora, 0.9 m: two-handled terracotta vase with a simple pattern band.
+3. marble bust, 1.6 m: small friendly white marble bust on a plinth.
+4. olive tree, 2.6 m: short twisted tree with round silvery canopy.
+5. horse chariot, 4.2 m: small gold chariot with a stocky white horse.
+6. white house, 6 m: whitewashed home with a round blue dome.
+7. marble colonnade, 9 m: short roofed colonnade of white columns.
+8. grand temple, 12.5 m: compact columned temple with blue pediment, about 18 m tall.
+Small objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Temple Plateau.
+
+COLOUR: marble white, aegean blue, olive green and gold. LIGHT: soft bright daylight and soft shadows. MOOD: bright, classical and elegant.
+
+CAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.

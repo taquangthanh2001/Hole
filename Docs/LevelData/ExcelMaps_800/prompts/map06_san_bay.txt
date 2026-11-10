@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Airport". The whole playable land is a rounded rectangle, about 268 by 222 m, one continuous piece. Ground: mid-grey apron and taxiway with simple white and yellow markings and small green strips. Architecture: rounded white buildings with teal glass. Details: yellow guide lines. Landmark: a curved glass airport terminal beside a control tower.
+
+REGIONS: Bãi hành lý is a region of cones, suitcases and carts; Sân đỗ is a region of tugs, shuttles and boarding stairs; Khu nhà ga is a region of control tower and terminal. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. traffic cone, 0.6 m footprint, small orange and white cone: 200 in the level.
+2. suitcase, 0.9 m footprint, bright hard-shell suitcase: 180 in the level.
+3. luggage cart, 2 m footprint, open yellow baggage cart: 140 in the level.
+4. airport tug, 3.2 m footprint, white tug with an orange beacon: 110 in the level.
+5. airport shuttle, 9 m footprint, rounded white and teal bus: 80 in the level.
+6. boarding stairs, 12 m footprint, white truck with stairs: 60 in the level.
+7. control tower, 18 m footprint, slim white tower with a teal cab: 28 in the level.
+8. airport terminal, 22 m footprint, curved glass terminal, compact: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: clean white, teal, safety orange and neutral grey. MOOD: clean, busy and cheerful.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

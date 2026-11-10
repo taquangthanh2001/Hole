@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Moon Colony". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. moon rock (0.4 m): small rounded pale grey rock with tiny craters.
+2. oxygen tank (0.9 m): chunky teal canister with an orange valve, lying on its side.
+3. space rover small (1.6 m): small round white robot on six fat wheels with a dish on top.
+4. supply pod (2.6 m): rounded orange capsule on stubby legs.
+5. moon buggy (4 m): open two-seat buggy with big soft tyres and a bright frame.
+6. habitat dome (6 m): small white base with a teal glass dome and a round door.
+7. research station (8.5 m): stacked rounded white modules with a big dish on the roof.
+8. launch tower (12.5 m): slim rocket and gantry on a compact pad, about 35 m tall.
+
+Consistent materials and palette: silver-grey, clean white, safety orange and teal. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

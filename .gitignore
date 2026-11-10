@@ -43,3 +43,7 @@ crashlytics-build.properties
 /Assets/HoleIO_Levels_Models~/
 /Assets/AddressableAssetsData/link.xml
 /Assets/AddressableAssetsData/link.xml.meta
+
+# Python caches of the level tools
+__pycache__/
+*.pyc

@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Beach Resort". The whole playable land is a wide crescent curving around open water, about 326 by 153 m, one continuous piece. Ground: warm pale sand with pebble paths, palm patches and a decorative shallow turquoise lagoon strip along one edge. Architecture: rounded beach buildings with striped awnings. Details: palm trees and small wooden jetties. Landmark: a curved coral-roof resort hotel with teal glass.
+
+REGIONS: Bãi tắm is a region of shells, balls and sun loungers; Bến thuyền is a region of banana boats, speedboats and lifeguard huts; Khu khách sạn is a region of cafes and the resort hotel. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. seashell, 0.3 m footprint, small pink spiral shell: 240 in the level.
+2. beach ball, 0.6 m footprint, striped glossy beach ball: 200 in the level.
+3. beach chair, 2 m footprint, striped folding sun lounger: 140 in the level.
+4. banana boat, 2.8 m footprint, plump yellow inflatable boat: 100 in the level.
+5. speedboat, 5 m footprint, white and red rounded speedboat on sand: 60 in the level.
+6. lifeguard tower, 7 m footprint, small hut on yellow stilts with a ladder: 40 in the level.
+7. beach cafe, 12 m footprint, small cafe with a striped awning: 18 in the level.
+8. resort hotel, 14 m footprint, curved multi-storey hotel, tall but compact: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: warm sand, coral, sunny yellow and turquoise. MOOD: sunny, relaxed and playful.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

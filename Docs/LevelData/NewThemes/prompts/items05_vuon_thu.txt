@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Zoo". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. feed bucket (0.5 m): orange bucket with feed.
+2. tortoise (0.9 m): small round tortoise.
+3. flamingo (1.5 m): plump pink flamingo.
+4. zebra (2.5 m): stocky cartoon zebra.
+5. elephant (4.3 m): chubby grey elephant.
+6. animal feed cart (4.9 m): small orange cart with hay and vegetables.
+7. animal shelter (5.4 m): curved roof wooden shelter.
+8. zoo safari center (12.5 m): broad curved-roof visitor centre.
+
+Consistent materials and palette: fresh green, warm wood, sunny yellow and safari orange. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

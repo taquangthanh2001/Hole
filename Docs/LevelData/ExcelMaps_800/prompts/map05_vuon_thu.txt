@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Zoo". The whole playable land is an oval, about 196 by 137 m, one continuous piece. Ground: green lawns and pale paved visitor paths with low wooden fences and small ponds. Architecture: rounded wooden shelters with curved roofs. Details: hay piles and shade trees. Landmark: a large safari centre with bright curved orange and yellow roofs.
+
+REGIONS: Cổng vườn is a region of feed buckets and tortoises; Hồ chim is a region of flamingos and feed carts; Đồng thảo nguyên is a region of zebras and elephants; Khu safari is a region of shelters and the safari centre. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. feed bucket, 0.5 m footprint, orange bucket with feed: 300 in the level.
+2. tortoise, 0.9 m footprint, small round tortoise: 220 in the level.
+3. flamingo, 1.5 m footprint, plump pink flamingo: 130 in the level.
+4. zebra, 2.5 m footprint, stocky cartoon zebra: 80 in the level.
+5. elephant, 5 m footprint, chubby grey elephant: 40 in the level.
+6. animal feed cart, 6 m footprint, small orange cart with hay and vegetables: 20 in the level.
+7. animal shelter, 7 m footprint, curved roof wooden shelter: 8 in the level.
+8. zoo safari center, 11 m footprint, broad curved-roof visitor centre: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: fresh green, warm wood, sunny yellow and safari orange. MOOD: lively, sunny and family-friendly.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

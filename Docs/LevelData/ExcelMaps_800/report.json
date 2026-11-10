@@ -1,0 +1,3375 @@
+{
+ "notes": [],
+ "maps": [
+  {
+   "id": "Map 1",
+   "theme": "Khu công nghiệp",
+   "scene": "L_Map1",
+   "excel_area": 52900,
+   "zones": 3,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "factory_worker_01",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "speed_bump_01",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "rounded_rect",
+     "area": 52900,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 185062022,
+      "ShapeSeed": 185062023,
+      "RegionSeed": 185062024,
+      "ItemPlacementSeed": 185062025,
+      "DecorationSeed": 185062026
+     },
+     "digest": "9cb5e94c21b96ffe",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "factory_worker_01",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "speed_bump_01",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "roadside_tree_01",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "forklift_01",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "shipping_container_01",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "semi_truck_01",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "warehouse_01",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "factory_building_01",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 18738,
+      "map_area_m2": 52900,
+      "walkable_ratio": 0.574,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.959,
+      "level1_near_spawn": 99,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 246,
+     "depth": 228,
+     "seconds": 4.9
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "rounded_rect",
+     "area": 52900,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 3719673572,
+      "ShapeSeed": 3719673573,
+      "RegionSeed": 3719673574,
+      "ItemPlacementSeed": 3719673575,
+      "DecorationSeed": 3719673576
+     },
+     "digest": "98f3b5efa78626cb",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "factory_worker_01",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "speed_bump_01",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "roadside_tree_01",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "forklift_01",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "shipping_container_01",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "semi_truck_01",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "warehouse_01",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "factory_building_01",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 18738,
+      "map_area_m2": 52900,
+      "walkable_ratio": 0.577,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.924,
+      "level1_near_spawn": 100,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 254,
+     "depth": 220,
+     "seconds": 3.0
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "L",
+     "area": 52900,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 3208283982,
+      "ShapeSeed": 3208283983,
+      "RegionSeed": 3208283984,
+      "ItemPlacementSeed": 3208283985,
+      "DecorationSeed": 3208283986
+     },
+     "digest": "935a0f21ce1ab7d7",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "factory_worker_01",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "speed_bump_01",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "roadside_tree_01",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "forklift_01",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "shipping_container_01",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "semi_truck_01",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "warehouse_01",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "factory_building_01",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 18738,
+      "map_area_m2": 52900,
+      "walkable_ratio": 0.569,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.935,
+      "level1_near_spawn": 86,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 267,
+     "depth": 270,
+     "seconds": 4.0
+    }
+   ],
+   "growth_all": {
+    "level": 48,
+    "capacity": 29.4,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 37,
+    "capacity": 22.9,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 18736,
+   "tris": 1180000,
+   "slug": "khu_cong_nghiep",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 2",
+   "theme": "Bãi biển nghỉ dưỡng",
+   "scene": "L_Map2",
+   "excel_area": 22100,
+   "zones": 3,
+   "qty": [
+    240,
+    200,
+    140,
+    100,
+    60,
+    40,
+    18,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "seashell_02",
+     "required": 30,
+     "available": 240,
+     "ok": true
+    },
+    {
+     "model": "beach_ball_02",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "crescent",
+     "area": 29092,
+     "fits_excel_area": false,
+     "excel_area_reason": "không đạt kiểm tra vị trí",
+     "seeds": {
+      "MapSeed": 3242229042,
+      "ShapeSeed": 3242229043,
+      "RegionSeed": 3242229044,
+      "ItemPlacementSeed": 3242229045,
+      "DecorationSeed": 3242229046
+     },
+     "digest": "138f61557db7bb0f",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "seashell_02",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "beach_ball_02",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "beach_chair_02",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "banana_boat_02",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "speedboat_02",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "lifeguard_tower_02",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "beach_cafe_02",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "resort_hotel_02",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6748,
+      "map_area_m2": 29092,
+      "walkable_ratio": 0.658,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.98,
+      "level1_near_spawn": 134,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 326,
+     "depth": 153,
+     "seconds": 29.7
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "oval",
+     "area": 22100,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2782432681,
+      "ShapeSeed": 2782432682,
+      "RegionSeed": 2782432683,
+      "ItemPlacementSeed": 2782432684,
+      "DecorationSeed": 2782432685
+     },
+     "digest": "a289ed2d3c76c1ee",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "seashell_02",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "beach_ball_02",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "beach_chair_02",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "banana_boat_02",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "speedboat_02",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "lifeguard_tower_02",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "beach_cafe_02",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "resort_hotel_02",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6748,
+      "map_area_m2": 22100,
+      "walkable_ratio": 0.561,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.945,
+      "level1_near_spawn": 149,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 193,
+     "depth": 146,
+     "seconds": 2.3
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "crescent",
+     "area": 37459,
+     "fits_excel_area": false,
+     "excel_area_reason": "không đạt kiểm tra vị trí",
+     "seeds": {
+      "MapSeed": 3403466276,
+      "ShapeSeed": 3403466277,
+      "RegionSeed": 3403466278,
+      "ItemPlacementSeed": 3403466279,
+      "DecorationSeed": 3403466280
+     },
+     "digest": "577b768155c18e56",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "seashell_02",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "beach_ball_02",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "beach_chair_02",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "banana_boat_02",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "speedboat_02",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "lifeguard_tower_02",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "beach_cafe_02",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "resort_hotel_02",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6748,
+      "map_area_m2": 37459,
+      "walkable_ratio": 0.732,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.996,
+      "level1_near_spawn": 108,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 359,
+     "depth": 183,
+     "seconds": 17.1
+    }
+   ],
+   "growth_all": {
+    "level": 30,
+    "capacity": 18.8,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 24,
+    "capacity": 15.3,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 6748,
+   "tris": 1040000,
+   "slug": "beach_resort",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 3",
+   "theme": "Đảo núi lửa",
+   "scene": "L_Map3",
+   "excel_area": 39900,
+   "zones": 3,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "volcanic_crystal_03",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "lava_rock_03",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "organic",
+     "area": 39900,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 3556643188,
+      "ShapeSeed": 3556643189,
+      "RegionSeed": 3556643190,
+      "ItemPlacementSeed": 3556643191,
+      "DecorationSeed": 3556643192
+     },
+     "digest": "05ec42290a3df184",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "volcanic_crystal_03",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "lava_rock_03",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "charred_log_03",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "volcanic_boulder_03",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "wooden_coffin_03",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "tribal_watchtower_03",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "volcano_shrine_03",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "volcano_fortress_03",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 12785,
+      "map_area_m2": 39900,
+      "walkable_ratio": 0.535,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.936,
+      "level1_near_spawn": 100,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 222,
+     "depth": 246,
+     "seconds": 5.2
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "circle",
+     "area": 39900,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 3860356633,
+      "ShapeSeed": 3860356634,
+      "RegionSeed": 3860356635,
+      "ItemPlacementSeed": 3860356636,
+      "DecorationSeed": 3860356637
+     },
+     "digest": "c142ba300d08df5e",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "volcanic_crystal_03",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "lava_rock_03",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "charred_log_03",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "volcanic_boulder_03",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "wooden_coffin_03",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "tribal_watchtower_03",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "volcano_shrine_03",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "volcano_fortress_03",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 12785,
+      "map_area_m2": 39900,
+      "walkable_ratio": 0.542,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.939,
+      "level1_near_spawn": 119,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 229,
+     "depth": 222,
+     "seconds": 3.0
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "lobed",
+     "area": 39900,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 893604660,
+      "ShapeSeed": 893604661,
+      "RegionSeed": 893604662,
+      "ItemPlacementSeed": 893604663,
+      "DecorationSeed": 893604664
+     },
+     "digest": "6b7ae1bbaa3a0301",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "volcanic_crystal_03",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "lava_rock_03",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "charred_log_03",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "volcanic_boulder_03",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "wooden_coffin_03",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "tribal_watchtower_03",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "volcano_shrine_03",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "volcano_fortress_03",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 12785,
+      "map_area_m2": 39900,
+      "walkable_ratio": 0.533,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.882,
+      "level1_near_spawn": 100,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 249,
+     "depth": 241,
+     "seconds": 2.7
+    }
+   ],
+   "growth_all": {
+    "level": 37,
+    "capacity": 22.9,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 29,
+    "capacity": 18.2,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 12783,
+   "tris": 967000,
+   "slug": "dao_nui_lua",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 4",
+   "theme": "Thung lũng nấm",
+   "scene": "L_Map4",
+   "excel_area": 22500,
+   "zones": 2,
+   "qty": [
+    240,
+    200,
+    140,
+    100,
+    60,
+    40,
+    18,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "small_mushroom_04",
+     "required": 30,
+     "available": 240,
+     "ok": true
+    },
+    {
+     "model": "flower_cluster_04",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "lobed",
+     "area": 22500,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2550275222,
+      "ShapeSeed": 2550275223,
+      "RegionSeed": 2550275224,
+      "ItemPlacementSeed": 2550275225,
+      "DecorationSeed": 2550275226
+     },
+     "digest": "b126e531d462d8d1",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "small_mushroom_04",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "flower_cluster_04",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "small_reptile_04",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "fantasy_tree_04",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "large_reptile_04",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_hut_04",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "forest_cottage_04",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_castle_04",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 7306,
+      "map_area_m2": 22500,
+      "walkable_ratio": 0.534,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.896,
+      "level1_near_spawn": 185,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 166,
+     "depth": 206,
+     "seconds": 5.3
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "oval",
+     "area": 21789,
+     "fits_excel_area": false,
+     "excel_area_reason": "không đạt kiểm tra vị trí",
+     "seeds": {
+      "MapSeed": 2516892744,
+      "ShapeSeed": 2516892745,
+      "RegionSeed": 2516892746,
+      "ItemPlacementSeed": 2516892747,
+      "DecorationSeed": 2516892748
+     },
+     "digest": "d06ab178ed5dc25d",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "small_mushroom_04",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "flower_cluster_04",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "small_reptile_04",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "fantasy_tree_04",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "large_reptile_04",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_hut_04",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "forest_cottage_04",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_castle_04",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 7306,
+      "map_area_m2": 21789,
+      "walkable_ratio": 0.533,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.896,
+      "level1_near_spawn": 189,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 177,
+     "depth": 157,
+     "seconds": 16.5
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "organic",
+     "area": 22500,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2311080440,
+      "ShapeSeed": 2311080441,
+      "RegionSeed": 2311080442,
+      "ItemPlacementSeed": 2311080443,
+      "DecorationSeed": 2311080444
+     },
+     "digest": "8f503456a9719d27",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "small_mushroom_04",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "flower_cluster_04",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "small_reptile_04",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "fantasy_tree_04",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "large_reptile_04",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_hut_04",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "forest_cottage_04",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_castle_04",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 7306,
+      "map_area_m2": 22500,
+      "walkable_ratio": 0.529,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.931,
+      "level1_near_spawn": 203,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 195,
+     "depth": 183,
+     "seconds": 2.5
+    }
+   ],
+   "growth_all": {
+    "level": 31,
+    "capacity": 19.4,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 24,
+    "capacity": 15.3,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 7305,
+   "tris": 1200000,
+   "slug": "thung_lung_nam",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 5",
+   "theme": "Vườn thú",
+   "scene": "L_Map5",
+   "excel_area": 21000,
+   "zones": 4,
+   "qty": [
+    300,
+    220,
+    130,
+    80,
+    40,
+    20,
+    8,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "feed_bucket_05",
+     "required": 30,
+     "available": 300,
+     "ok": true
+    },
+    {
+     "model": "tortoise_05",
+     "required": 30,
+     "available": 220,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "oval",
+     "area": 21000,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2548567052,
+      "ShapeSeed": 2548567053,
+      "RegionSeed": 2548567054,
+      "ItemPlacementSeed": 2548567055,
+      "DecorationSeed": 2548567056
+     },
+     "digest": "5d9771c9fbc0ee86",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "feed_bucket_05",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "tortoise_05",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "flamingo_05",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "zebra_05",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "elephant_05",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "animal_feed_cart_05",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "animal_shelter_05",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "zoo_safari_center_05",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2565,
+      "map_area_m2": 21000,
+      "walkable_ratio": 0.799,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.99,
+      "level1_near_spawn": 164,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 196,
+     "depth": 137,
+     "seconds": 2.4
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "rounded_rect",
+     "area": 21000,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2023488542,
+      "ShapeSeed": 2023488543,
+      "RegionSeed": 2023488544,
+      "ItemPlacementSeed": 2023488545,
+      "DecorationSeed": 2023488546
+     },
+     "digest": "4ccabc5d378ad78a",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "feed_bucket_05",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "tortoise_05",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "flamingo_05",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "zebra_05",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "elephant_05",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "animal_feed_cart_05",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "animal_shelter_05",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "zoo_safari_center_05",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2565,
+      "map_area_m2": 21000,
+      "walkable_ratio": 0.802,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.991,
+      "level1_near_spawn": 140,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 141,
+     "depth": 157,
+     "seconds": 1.3
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "lobed",
+     "area": 21000,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 3675487858,
+      "ShapeSeed": 3675487859,
+      "RegionSeed": 3675487860,
+      "ItemPlacementSeed": 3675487861,
+      "DecorationSeed": 3675487862
+     },
+     "digest": "1a0b0a275bae8b31",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "feed_bucket_05",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "tortoise_05",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "flamingo_05",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "zebra_05",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "elephant_05",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "animal_feed_cart_05",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "animal_shelter_05",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "zoo_safari_center_05",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2565,
+      "map_area_m2": 21000,
+      "walkable_ratio": 0.8,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.991,
+      "level1_near_spawn": 162,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 190,
+     "depth": 197,
+     "seconds": 3.7
+    }
+   ],
+   "growth_all": {
+    "level": 23,
+    "capacity": 14.7,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 18,
+    "capacity": 11.7,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 2564,
+   "tris": 808000,
+   "slug": "vuon_thu",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 6",
+   "theme": "Sân bay",
+   "scene": "L_Map6",
+   "excel_area": 56000,
+   "zones": 3,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "traffic_cone_06",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "suitcase_06",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "rounded_rect",
+     "area": 56000,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 860256643,
+      "ShapeSeed": 860256644,
+      "RegionSeed": 860256645,
+      "ItemPlacementSeed": 860256646,
+      "DecorationSeed": 860256647
+     },
+     "digest": "11d7219241d56947",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "traffic_cone_06",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "suitcase_06",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "luggage_cart_06",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "airport_tug_06",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "airport_shuttle_06",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "boarding_stairs_06",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "control_tower_06",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "airport_terminal_06",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 17774,
+      "map_area_m2": 56000,
+      "walkable_ratio": 0.556,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.973,
+      "level1_near_spawn": 95,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 268,
+     "depth": 222,
+     "seconds": 9.9
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "L",
+     "area": 56000,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2661958260,
+      "ShapeSeed": 2661958261,
+      "RegionSeed": 2661958262,
+      "ItemPlacementSeed": 2661958263,
+      "DecorationSeed": 2661958264
+     },
+     "digest": "df793245408ca7fc",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "traffic_cone_06",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "suitcase_06",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "luggage_cart_06",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "airport_tug_06",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "airport_shuttle_06",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "boarding_stairs_06",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "control_tower_06",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "airport_terminal_06",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 17774,
+      "map_area_m2": 56000,
+      "walkable_ratio": 0.561,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.933,
+      "level1_near_spawn": 105,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 272,
+     "depth": 269,
+     "seconds": 5.3
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "U",
+     "area": 56000,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 4020183768,
+      "ShapeSeed": 4020183769,
+      "RegionSeed": 4020183770,
+      "ItemPlacementSeed": 4020183771,
+      "DecorationSeed": 4020183772
+     },
+     "digest": "442c1f803579d9d2",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "traffic_cone_06",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "suitcase_06",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "luggage_cart_06",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "airport_tug_06",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "airport_shuttle_06",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "boarding_stairs_06",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "control_tower_06",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "airport_terminal_06",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 17774,
+      "map_area_m2": 56000,
+      "walkable_ratio": 0.553,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.937,
+      "level1_near_spawn": 85,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 274,
+     "depth": 275,
+     "seconds": 7.0
+    }
+   ],
+   "growth_all": {
+    "level": 48,
+    "capacity": 29.4,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 37,
+    "capacity": 22.9,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 17774,
+   "tris": 1460000,
+   "slug": "san_bay",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 7",
+   "theme": "Nông trại",
+   "scene": "L_Map7",
+   "excel_area": 37800,
+   "zones": 3,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "apple_07",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "milk_bucket_07",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "rounded_rect",
+     "area": 37800,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2701215843,
+      "ShapeSeed": 2701215844,
+      "RegionSeed": 2701215845,
+      "ItemPlacementSeed": 2701215846,
+      "DecorationSeed": 2701215847
+     },
+     "digest": "d8095c061e5ac559",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "apple_07",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "milk_bucket_07",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "hay_bale_07",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "dairy_cow_07",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "tractor_07",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "grain_silo_07",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "barn_07",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "farmhouse_07",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 10615,
+      "map_area_m2": 37800,
+      "walkable_ratio": 0.584,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.984,
+      "level1_near_spawn": 114,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 185,
+     "depth": 217,
+     "seconds": 6.6
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "oval",
+     "area": 37800,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2564768824,
+      "ShapeSeed": 2564768825,
+      "RegionSeed": 2564768826,
+      "ItemPlacementSeed": 2564768827,
+      "DecorationSeed": 2564768828
+     },
+     "digest": "43ece902fb7a4be2",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "apple_07",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "milk_bucket_07",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "hay_bale_07",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "dairy_cow_07",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "tractor_07",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "grain_silo_07",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "barn_07",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "farmhouse_07",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 10615,
+      "map_area_m2": 37800,
+      "walkable_ratio": 0.59,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.911,
+      "level1_near_spawn": 110,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 253,
+     "depth": 191,
+     "seconds": 6.4
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "organic",
+     "area": 37800,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 320596341,
+      "ShapeSeed": 320596342,
+      "RegionSeed": 320596343,
+      "ItemPlacementSeed": 320596344,
+      "DecorationSeed": 320596345
+     },
+     "digest": "940e7ed06fdb82dd",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "apple_07",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "milk_bucket_07",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "hay_bale_07",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "dairy_cow_07",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "tractor_07",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "grain_silo_07",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "barn_07",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "farmhouse_07",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 10615,
+      "map_area_m2": 37800,
+      "walkable_ratio": 0.583,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.955,
+      "level1_near_spawn": 97,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 239,
+     "depth": 226,
+     "seconds": 3.2
+    }
+   ],
+   "growth_all": {
+    "level": 35,
+    "capacity": 21.7,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 27,
+    "capacity": 17.0,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 10615,
+   "tris": 1134000,
+   "slug": "nong_trai",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 8",
+   "theme": "Thị trấn mùa đông",
+   "scene": "L_Map8",
+   "excel_area": 27200,
+   "zones": 2,
+   "qty": [
+    240,
+    200,
+    140,
+    100,
+    60,
+    40,
+    18,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "snowball_08",
+     "required": 30,
+     "available": 240,
+     "ok": true
+    },
+    {
+     "model": "gift_box_08",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "circle",
+     "area": 27200,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 1026802964,
+      "ShapeSeed": 1026802965,
+      "RegionSeed": 1026802966,
+      "ItemPlacementSeed": 1026802967,
+      "DecorationSeed": 1026802968
+     },
+     "digest": "d31a3cefe1be7931",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "snowball_08",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "gift_box_08",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "snowman_08",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "wooden_sled_08",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "snow_pine_tree_08",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "winter_market_stall_08",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "winter_cabin_08",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "winter_town_hall_08",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6876,
+      "map_area_m2": 27200,
+      "walkable_ratio": 0.64,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.983,
+      "level1_near_spawn": 176,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 193,
+     "depth": 179,
+     "seconds": 7.9
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "oval",
+     "area": 27200,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 799815641,
+      "ShapeSeed": 799815642,
+      "RegionSeed": 799815643,
+      "ItemPlacementSeed": 799815644,
+      "DecorationSeed": 799815645
+     },
+     "digest": "561a9ebe718f392e",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "snowball_08",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "gift_box_08",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "snowman_08",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "wooden_sled_08",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "snow_pine_tree_08",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "winter_market_stall_08",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "winter_cabin_08",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "winter_town_hall_08",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6876,
+      "map_area_m2": 27200,
+      "walkable_ratio": 0.648,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.953,
+      "level1_near_spawn": 185,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 205,
+     "depth": 169,
+     "seconds": 4.0
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "lobed",
+     "area": 27200,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 513379202,
+      "ShapeSeed": 513379203,
+      "RegionSeed": 513379204,
+      "ItemPlacementSeed": 513379205,
+      "DecorationSeed": 513379206
+     },
+     "digest": "3f54bc5c74b07ac0",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "snowball_08",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "gift_box_08",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "snowman_08",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "wooden_sled_08",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "snow_pine_tree_08",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "winter_market_stall_08",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "winter_cabin_08",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "winter_town_hall_08",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6876,
+      "map_area_m2": 27200,
+      "walkable_ratio": 0.641,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.983,
+      "level1_near_spawn": 166,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 224,
+     "depth": 220,
+     "seconds": 3.8
+    }
+   ],
+   "growth_all": {
+    "level": 30,
+    "capacity": 18.8,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 24,
+    "capacity": 15.3,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 6876,
+   "tris": 1130000,
+   "slug": "thi_tran_mua_dong",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 9",
+   "theme": "Lâu đài cổ tích",
+   "scene": "L_Map9",
+   "excel_area": 43700,
+   "zones": 3,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "gold_coin_09",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "magic_potion_09",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "circle",
+     "area": 43700,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 3240680952,
+      "ShapeSeed": 3240680953,
+      "RegionSeed": 3240680954,
+      "ItemPlacementSeed": 3240680955,
+      "DecorationSeed": 3240680956
+     },
+     "digest": "e3f3f559ee3bbfa1",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "gold_coin_09",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "magic_potion_09",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "treasure_chest_09",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "knight_statue_09",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "royal_carriage_09",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "castle_watchtower_09",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "stone_fountain_09",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "fairytale_castle_09",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 11947,
+      "map_area_m2": 43700,
+      "walkable_ratio": 0.597,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.983,
+      "level1_near_spawn": 103,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 236,
+     "depth": 237,
+     "seconds": 4.7
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "rounded_rect",
+     "area": 43700,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 3721720509,
+      "ShapeSeed": 3721720510,
+      "RegionSeed": 3721720511,
+      "ItemPlacementSeed": 3721720512,
+      "DecorationSeed": 3721720513
+     },
+     "digest": "ff4059b6b7a09a8f",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "gold_coin_09",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "magic_potion_09",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "treasure_chest_09",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "knight_statue_09",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "royal_carriage_09",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "castle_watchtower_09",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "stone_fountain_09",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "fairytale_castle_09",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 11947,
+      "map_area_m2": 43700,
+      "walkable_ratio": 0.608,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.968,
+      "level1_near_spawn": 109,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 213,
+     "depth": 217,
+     "seconds": 3.1
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "U",
+     "area": 43700,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 545337446,
+      "ShapeSeed": 545337447,
+      "RegionSeed": 545337448,
+      "ItemPlacementSeed": 545337449,
+      "DecorationSeed": 545337450
+     },
+     "digest": "049ad3f94b5e4b90",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "gold_coin_09",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "magic_potion_09",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "treasure_chest_09",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "knight_statue_09",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "royal_carriage_09",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "castle_watchtower_09",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "stone_fountain_09",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "fairytale_castle_09",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 11947,
+      "map_area_m2": 43700,
+      "walkable_ratio": 0.598,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.987,
+      "level1_near_spawn": 105,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 236,
+     "depth": 237,
+     "seconds": 2.9
+    }
+   ],
+   "growth_all": {
+    "level": 37,
+    "capacity": 22.9,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 29,
+    "capacity": 18.2,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 11947,
+   "tris": 1420000,
+   "slug": "lau_dai_co_tich",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  },
+  {
+   "id": "Map 10",
+   "theme": "Công viên giải trí",
+   "scene": "L_Map10",
+   "excel_area": 22100,
+   "zones": 4,
+   "qty": [
+    300,
+    220,
+    130,
+    80,
+    40,
+    20,
+    8,
+    2
+   ],
+   "total": 800,
+   "issues": [],
+   "goals": [
+    {
+     "model": "ticket_10",
+     "required": 30,
+     "available": 300,
+     "ok": true
+    },
+    {
+     "model": "popcorn_bucket_10",
+     "required": 30,
+     "available": 220,
+     "ok": true
+    }
+   ],
+   "variants": [
+    {
+     "variant": "A_Balanced",
+     "shape": "lobed",
+     "area": 22100,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2775943046,
+      "ShapeSeed": 2775943047,
+      "RegionSeed": 2775943048,
+      "ItemPlacementSeed": 2775943049,
+      "DecorationSeed": 2775943050
+     },
+     "digest": "d39d9df9e0e0df49",
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "ticket_10",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "popcorn_bucket_10",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "food_cart_10",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "bumper_car_10",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "carousel_horse_10",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "game_booth_10",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "carousel_10",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "ferris_wheel_10",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2299,
+      "map_area_m2": 22100,
+      "walkable_ratio": 0.813,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.999,
+      "level1_near_spawn": 131,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 214,
+     "depth": 172,
+     "seconds": 2.8
+    },
+    {
+     "variant": "B_Dense",
+     "shape": "circle",
+     "area": 22100,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 779097611,
+      "ShapeSeed": 779097612,
+      "RegionSeed": 779097613,
+      "ItemPlacementSeed": 779097614,
+      "DecorationSeed": 779097615
+     },
+     "digest": "731eae11a405820a",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "ticket_10",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "popcorn_bucket_10",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "food_cart_10",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "bumper_car_10",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "carousel_horse_10",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "game_booth_10",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "carousel_10",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "ferris_wheel_10",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2299,
+      "map_area_m2": 22100,
+      "walkable_ratio": 0.816,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.998,
+      "level1_near_spawn": 142,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 171,
+     "depth": 165,
+     "seconds": 2.7
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "U",
+     "area": 22100,
+     "fits_excel_area": true,
+     "excel_area_reason": null,
+     "seeds": {
+      "MapSeed": 2657336372,
+      "ShapeSeed": 2657336373,
+      "RegionSeed": 2657336374,
+      "ItemPlacementSeed": 2657336375,
+      "DecorationSeed": 2657336376
+     },
+     "digest": "cc7e4ced18cf8b33",
+     "reproducible": null,
+     "validation": {
+      "counts": [
+       {
+        "model": "ticket_10",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "popcorn_bucket_10",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "food_cart_10",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "bumper_car_10",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "carousel_horse_10",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "game_booth_10",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "carousel_10",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "ferris_wheel_10",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2299,
+      "map_area_m2": 22100,
+      "walkable_ratio": 0.813,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.998,
+      "level1_near_spawn": 151,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "width": 166,
+     "depth": 164,
+     "seconds": 1.4
+    }
+   ],
+   "growth_all": {
+    "level": 22,
+    "capacity": 14.1,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "growth_60": {
+    "level": 17,
+    "capacity": 11.1,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "footprint_m2": 2299,
+   "tris": 1190000,
+   "slug": "cong_vien_giai_tri",
+   "cost_needed": 3.0,
+   "reasons": [],
+   "pass": true
+  }
+ ]
+}

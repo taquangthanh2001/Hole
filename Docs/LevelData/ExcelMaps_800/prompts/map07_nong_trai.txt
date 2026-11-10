@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Farm". The whole playable land is a rounded rectangle, about 185 by 217 m, one continuous piece. Ground: green pasture with neat striped crop fields, pale dirt tracks and low wooden fences. Architecture: red barns and white-trim farmhouses. Details: small pond and hedges. Landmark: a large farmhouse with orange roof, beside red barns.
+
+REGIONS: Đồng táo is a region of apples and milk buckets; Đồng cỏ is a region of hay bales, cows and tractors; Sân trại is a region of silos, barns and farmhouse. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. apple, 0.2 m footprint, small glossy red apple: 200 in the level.
+2. milk bucket, 0.6 m footprint, silver pail with milk: 180 in the level.
+3. hay bale, 1.5 m footprint, round golden bale: 140 in the level.
+4. dairy cow, 2.4 m footprint, chubby black and white cow: 110 in the level.
+5. tractor, 4.5 m footprint, red tractor with big wheels: 80 in the level.
+6. grain silo, 8 m footprint, metal silo with a yellow band: 60 in the level.
+7. barn, 13 m footprint, red barn with a grey roof: 28 in the level.
+8. farmhouse, 16 m footprint, cream farmhouse with orange roof: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: fresh green, golden wheat, barn red and warm wood. MOOD: warm, rural and cheerful.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

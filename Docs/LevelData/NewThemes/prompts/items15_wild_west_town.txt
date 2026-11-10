@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Wild West Town". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. horseshoe (0.4 m): small chunky golden horseshoe.
+2. wooden barrel (1 m): round barrel with dark metal hoops.
+3. cactus (1.6 m): plump green cactus with two raised arms.
+4. tumble horse (2.6 m): friendly stocky brown horse with a saddle.
+5. covered wagon (4.2 m): wagon with a cream cloth canopy and big wheels.
+6. saloon (6.5 m): small false-front wooden bar with swing doors and no signage.
+7. train depot (9 m): long wooden station with a deep porch.
+8. water tower (12 m): round wooden tank on tall timber legs, about 24 m tall.
+
+Consistent materials and palette: terracotta, warm wood, golden sand and cactus green. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

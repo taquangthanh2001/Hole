@@ -64,8 +64,15 @@ namespace HoleGame
         /// <summary>XP to reach a size. x3 since rounds run 5 minutes on denser maps: at x1.5 autopilot outgrew Level 1 (size 29) and ate it all in ~90 s.</summary>
         public static float GrowthCost = 3f;
         /// <summary>The first sizes stay quick (the linear part costs half), so a round still starts fast.</summary>
-        public static int XpForLevel(int level) => Mathf.RoundToInt(GrowthCost * (1.2f * (level - 1) * (level - 1) + 0.5f * 3.5f * (level - 1)));
-        public static float RadiusForLevel(int level) => 0.9f + 0.31f * (level - 1);
+        public static int XpForLevel(int level) => LevelXp != null
+            ? LevelXp[Mathf.Clamp(level, 1, LevelXp.Length - 1)]
+            : Mathf.RoundToInt(GrowthCost * (1.2f * (level - 1) * (level - 1) + 0.5f * 3.5f * (level - 1)));
+        public static float RadiusForLevel(int level) => LevelRadii != null
+            ? LevelRadii[Mathf.Clamp(level, 1, LevelRadii.Length - 1)]
+            : 0.9f + 0.31f * (level - 1);
+        /// <summary>Set by LevelGrowth on generated levels (size k eats item level k); null on every other map.</summary>
+        public static float[] LevelRadii;
+        public static int[] LevelXp;
 
         public void Init(MapRuntime map, HoleVisual visual, Vector3 position, int startLevel)
         {
@@ -124,6 +131,12 @@ namespace HoleGame
             }
         }
 
+        /// <summary>
+        /// Generated levels: size k eats item levels 1..k only, whatever their footprint. Elsewhere the object must fit
+        /// the hole's capacity.
+        /// </summary>
+        public bool CanSwallow(Edible e) => e.ItemLevel > 0 && LevelGrowth.Active ? e.ItemLevel <= SizeLevel : e.SwallowSize <= Capacity;
+
         void GrabEdibles(Vector3 center)
         {
             // Magnet power-up: things that fit get pulled in from further away.
@@ -134,7 +147,7 @@ namespace HoleGame
                 var rb = m_overlap[i].attachedRigidbody;
                 if (!rb || !m_map.ByBody.TryGetValue(rb, out var e)) continue;
                 if (e.Current == Edible.State.Falling || e.Current == Edible.State.Eaten) continue;
-                if (e.SwallowSize > Capacity)
+                if (!CanSwallow(e))
                 {
                     if (IsPlayer && e.IsBuilding && e.Current == Edible.State.Idle) BuildingShaker.Report(e, this);
                     continue;

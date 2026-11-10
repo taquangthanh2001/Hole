@@ -1,0 +1,22 @@
+$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+SUBJECT: "Airport", an original continuous miniature world. Mid-grey apron and taxiway with simple white and yellow markings and small green strips. Architecture: rounded white buildings with teal glass. Details: yellow guide lines. Main landmark: a curved glass airport terminal beside a control tower.
+
+LAYOUT: the whole map is one single flat rectangle, 180 by 130 m, with straight edges and no notches, divided into connected regions. Baggage Apron (60 by 130 m rectangle): cones, suitcases and carts; Service Apron (60 by 130 m rectangle): tugs, shuttles and boarding stairs; Terminal Front (60 by 130 m rectangle): control tower and terminal. Service Apron lies to the right of Baggage Apron, joined by a wide open connection; Terminal Front lies to the right of Service Apron, joined by a wide open connection. The player start is a clear open area in Baggage Apron near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.
+
+OBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:
+1. traffic cone, 0.6 m: small orange and white cone.
+2. suitcase, 0.9 m: bright hard-shell suitcase.
+3. luggage cart, 2 m: open yellow baggage cart.
+4. airport tug, 3.1 m: white tug with an orange beacon.
+5. airport shuttle, 5.8 m: rounded white and teal bus.
+6. boarding stairs, 6.9 m: white truck with stairs.
+7. control tower, 8.8 m: slim white tower with a teal cab.
+8. airport terminal, 12.5 m: curved glass terminal, compact.
+Small objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Terminal Front.
+
+COLOUR: clean white, teal, safety orange and neutral grey. LIGHT: soft bright daylight and soft shadows. MOOD: clean, busy and cheerful.
+
+CAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.

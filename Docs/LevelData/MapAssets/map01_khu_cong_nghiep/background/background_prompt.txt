@@ -1,0 +1,17 @@
+$imagegen Create one wide 16:9 image of the EMPTY GROUND BASE of a casual mobile 3D game level, to be used as a reference for building the level's ground 3D model.
+
+The attached image is the full level with all its objects. Reproduce exactly the same island shape (the L-shaped platform), the same camera angle and framing, the same rendering style, and the same ground layout, but REMOVE EVERY OBJECT that stands on the ground: no warehouses, no factories, no trucks, no containers, no forklifts, no workers, no trees, no speed bumps, no barrels, no pipes, no cable reels, no crates, no hole.
+
+Keep only the flat ground surfaces, exactly where they are in the reference:
+- the thick rounded platform edge around the whole island (light grey kerb on the top edge, slightly darker side wall),
+- the winding dark asphalt roads with white dashed centre lines and their crossings, in the same places,
+- the pale concrete pads where the warehouse blocks and the factories stand, with thin yellow loading-bay lines in front of the doors,
+- the parking lots where the trucks are parked, with white parking stall lines,
+- the container yard areas, with faint painted grid lines,
+- the narrow pale sidewalks along the roads,
+- the green grass strips and the round green spots where the trees stand (as small round soil or grass patches, without the trees),
+- the small open plaza near the front where the player starts.
+
+STYLE: GLOSSY TOY CASUAL 3D, clean smooth materials, soft daylight, soft ambient occlusion only where the edge meets the ground, bright cohesive colours, plain soft blue background, high aerial three-quarter view as in the reference.
+
+Do NOT include: any object standing on the ground, shadows of removed objects, text, numbers, logos, UI, people, vehicles, buildings, photorealism.

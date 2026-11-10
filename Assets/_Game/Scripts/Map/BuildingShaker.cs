@@ -41,6 +41,12 @@ namespace HoleGame
         /// <summary>Sizes the hole still needs for this building, or 0 when it is further off than the shake covers.</summary>
         static int SizesShort(Edible e, Hole hole)
         {
+            // Generated levels: how many sizes the hole is from this item level.
+            if (e.ItemLevel > 0 && LevelGrowth.Active)
+            {
+                int gap = e.ItemLevel - hole.SizeLevel;
+                return gap >= 1 && gap <= MaxSizesShort ? gap : 0;
+            }
             for (int n = 1; n <= MaxSizesShort; n++)
                 if (Hole.CapacityForLevel(hole.SizeLevel + n) >= e.SwallowSize) return n;
             return 0;

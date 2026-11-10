@@ -1,0 +1,4269 @@
+{
+ "notes": [],
+ "source": "Docs/LevelData/LevelConfig_800item.xlsx",
+ "maps": [
+  {
+   "id": "Map 1",
+   "theme": "Khu công nghiệp",
+   "scene": "L_Map1",
+   "slug": "khu_cong_nghiep",
+   "excel_area": 52900,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "factory_worker_01",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "speed_bump_01",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 37,
+    "capacity": 22.9,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "L",
+     "ok": true,
+     "area": 52900,
+     "real_area": 52900,
+     "grew": 0,
+     "width": 267,
+     "depth": 270,
+     "zones": {
+      "dense": 0.405,
+      "moderate": 0.336,
+      "open": 0.26
+     },
+     "seeds": {
+      "MapSeed": 2991488785,
+      "ShapeSeed": 2991488786,
+      "RegionSeed": 2991488787,
+      "ItemPlacementSeed": 2991488788,
+      "DecorationSeed": 2991488789
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "factory_worker_01",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "speed_bump_01",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "roadside_tree_01",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "forklift_01",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "shipping_container_01",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "semi_truck_01",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "warehouse_01",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "factory_building_01",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 18738,
+      "map_area_m2": 52900,
+      "walkable_ratio": 0.575,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.966,
+      "level1_near_spawn": 66,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "factory_building_01",
+       "rank": "phụ",
+       "district": "Khu nhà kho",
+       "position": [
+        -98.39,
+        0.0,
+        93.26
+       ]
+      },
+      {
+       "model": "factory_building_01",
+       "rank": "chính",
+       "district": "Tổ hợp nhà máy",
+       "position": [
+        78.11,
+        0.0,
+        -42.43
+       ]
+      }
+     ],
+     "regions": [
+      "Đường logistics",
+      "Khu bốc dỡ",
+      "Bãi container",
+      "Khu nhà kho",
+      "Tổ hợp nhà máy"
+     ],
+     "seconds": 24.7
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "rounded_rect",
+     "ok": true,
+     "area": 52900,
+     "real_area": 52900,
+     "grew": 0,
+     "width": 243,
+     "depth": 231,
+     "zones": {
+      "dense": 0.436,
+      "moderate": 0.268,
+      "open": 0.296
+     },
+     "seeds": {
+      "MapSeed": 1732035891,
+      "ShapeSeed": 1732035892,
+      "RegionSeed": 1732035893,
+      "ItemPlacementSeed": 1732035894,
+      "DecorationSeed": 1732035895
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "factory_worker_01",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "speed_bump_01",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "roadside_tree_01",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "forklift_01",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "shipping_container_01",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "semi_truck_01",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "warehouse_01",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "factory_building_01",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 18738,
+      "map_area_m2": 52900,
+      "walkable_ratio": 0.577,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.942,
+      "level1_near_spawn": 70,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "factory_building_01",
+       "rank": "phụ",
+       "district": "Khu nhà kho",
+       "position": [
+        88.77,
+        0.0,
+        51.38
+       ]
+      },
+      {
+       "model": "factory_building_01",
+       "rank": "chính",
+       "district": "Tổ hợp nhà máy",
+       "position": [
+        59.34,
+        0.0,
+        -78.88
+       ]
+      }
+     ],
+     "regions": [
+      "Đường logistics",
+      "Khu bốc dỡ",
+      "Bãi container",
+      "Khu nhà kho",
+      "Tổ hợp nhà máy"
+     ],
+     "seconds": 27.0
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "poly",
+     "ok": true,
+     "area": 52900,
+     "real_area": 52900,
+     "grew": 0,
+     "width": 268,
+     "depth": 273,
+     "zones": {
+      "dense": 0.411,
+      "moderate": 0.33,
+      "open": 0.259
+     },
+     "seeds": {
+      "MapSeed": 2356588750,
+      "ShapeSeed": 2356588751,
+      "RegionSeed": 2356588752,
+      "ItemPlacementSeed": 2356588753,
+      "DecorationSeed": 2356588754
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "factory_worker_01",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "speed_bump_01",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "roadside_tree_01",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "forklift_01",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "shipping_container_01",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "semi_truck_01",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "warehouse_01",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "factory_building_01",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 18738,
+      "map_area_m2": 52900,
+      "walkable_ratio": 0.573,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.895,
+      "level1_near_spawn": 68,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "factory_building_01",
+       "rank": "phụ",
+       "district": "Khu nhà kho",
+       "position": [
+        -82.36,
+        0.0,
+        66.31
+       ]
+      },
+      {
+       "model": "factory_building_01",
+       "rank": "chính",
+       "district": "Tổ hợp nhà máy",
+       "position": [
+        -58.4,
+        0.0,
+        -90.81
+       ]
+      }
+     ],
+     "regions": [
+      "Đường logistics",
+      "Khu bốc dỡ",
+      "Bãi container",
+      "Khu nhà kho",
+      "Tổ hợp nhà máy"
+     ],
+     "seconds": 26.9
+    }
+   ]
+  },
+  {
+   "id": "Map 2",
+   "theme": "Bãi biển nghỉ dưỡng",
+   "scene": "L_Map2",
+   "slug": "beach_resort",
+   "excel_area": 22100,
+   "qty": [
+    240,
+    200,
+    140,
+    100,
+    60,
+    40,
+    18,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "seashell_02",
+     "required": 30,
+     "available": 240,
+     "ok": true
+    },
+    {
+     "model": "beach_ball_02",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 24,
+    "capacity": 15.3,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "crescent",
+     "ok": true,
+     "area": 22100,
+     "real_area": 22100,
+     "grew": 0,
+     "width": 280,
+     "depth": 135,
+     "zones": {
+      "dense": 0.423,
+      "moderate": 0.374,
+      "open": 0.203
+     },
+     "seeds": {
+      "MapSeed": 2611720165,
+      "ShapeSeed": 2611720166,
+      "RegionSeed": 2611720167,
+      "ItemPlacementSeed": 2611720168,
+      "DecorationSeed": 2611720169
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "seashell_02",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "beach_ball_02",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "beach_chair_02",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "banana_boat_02",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "speedboat_02",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "lifeguard_tower_02",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "beach_cafe_02",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "resort_hotel_02",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6748,
+      "map_area_m2": 22100,
+      "walkable_ratio": 0.56,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.788,
+      "level1_near_spawn": 99,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "resort_hotel_02",
+       "rank": "phụ",
+       "district": "Phố ven biển",
+       "position": [
+        71.08,
+        0.0,
+        39.41
+       ]
+      },
+      {
+       "model": "resort_hotel_02",
+       "rank": "chính",
+       "district": "Khu khách sạn",
+       "position": [
+        107.13,
+        0.0,
+        -7.02
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi tắm",
+      "Khu đồ chơi biển",
+      "Bến thuyền",
+      "Phố ven biển",
+      "Khu khách sạn"
+     ],
+     "seconds": 28.2
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "crescent",
+     "ok": true,
+     "area": 24310,
+     "real_area": 24310,
+     "grew": 1,
+     "width": 301,
+     "depth": 138,
+     "zones": {
+      "dense": 0.489,
+      "moderate": 0.244,
+      "open": 0.267
+     },
+     "seeds": {
+      "MapSeed": 3103082154,
+      "ShapeSeed": 3103082155,
+      "RegionSeed": 3103082156,
+      "ItemPlacementSeed": 3103082157,
+      "DecorationSeed": 3103082158
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "seashell_02",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "beach_ball_02",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "beach_chair_02",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "banana_boat_02",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "speedboat_02",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "lifeguard_tower_02",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "beach_cafe_02",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "resort_hotel_02",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6748,
+      "map_area_m2": 24310,
+      "walkable_ratio": 0.606,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.878,
+      "level1_near_spawn": 109,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "resort_hotel_02",
+       "rank": "phụ",
+       "district": "Phố ven biển",
+       "position": [
+        -44.03,
+        0.0,
+        40.17
+       ]
+      },
+      {
+       "model": "resort_hotel_02",
+       "rank": "chính",
+       "district": "Khu khách sạn",
+       "position": [
+        -79.83,
+        0.0,
+        -41.2
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi tắm",
+      "Khu đồ chơi biển",
+      "Bến thuyền",
+      "Phố ven biển",
+      "Khu khách sạn"
+     ],
+     "seconds": 37.7
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "organic",
+     "ok": true,
+     "area": 24310,
+     "real_area": 24310,
+     "grew": 1,
+     "width": 196,
+     "depth": 190,
+     "zones": {
+      "dense": 0.473,
+      "moderate": 0.359,
+      "open": 0.168
+     },
+     "seeds": {
+      "MapSeed": 4186705699,
+      "ShapeSeed": 4186705700,
+      "RegionSeed": 4186705701,
+      "ItemPlacementSeed": 4186705702,
+      "DecorationSeed": 4186705703
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "seashell_02",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "beach_ball_02",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "beach_chair_02",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "banana_boat_02",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "speedboat_02",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "lifeguard_tower_02",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "beach_cafe_02",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "resort_hotel_02",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6748,
+      "map_area_m2": 24310,
+      "walkable_ratio": 0.594,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.908,
+      "level1_near_spawn": 116,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "resort_hotel_02",
+       "rank": "phụ",
+       "district": "Phố ven biển",
+       "position": [
+        -9.44,
+        0.0,
+        -27.4
+       ]
+      },
+      {
+       "model": "resort_hotel_02",
+       "rank": "chính",
+       "district": "Khu khách sạn",
+       "position": [
+        -90.59,
+        0.0,
+        0.11
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi tắm",
+      "Khu đồ chơi biển",
+      "Bến thuyền",
+      "Phố ven biển",
+      "Khu khách sạn"
+     ],
+     "seconds": 51.3
+    }
+   ]
+  },
+  {
+   "id": "Map 3",
+   "theme": "Đảo núi lửa",
+   "scene": "L_Map3",
+   "slug": "dao_nui_lua",
+   "excel_area": 39900,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "volcanic_crystal_03",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "lava_rock_03",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 29,
+    "capacity": 18.2,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "organic",
+     "ok": true,
+     "area": 39900,
+     "real_area": 39900,
+     "grew": 0,
+     "width": 242,
+     "depth": 256,
+     "zones": {
+      "dense": 0.468,
+      "moderate": 0.315,
+      "open": 0.218
+     },
+     "seeds": {
+      "MapSeed": 3339442961,
+      "ShapeSeed": 3339442962,
+      "RegionSeed": 3339442963,
+      "ItemPlacementSeed": 3339442964,
+      "DecorationSeed": 3339442965
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "volcanic_crystal_03",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "lava_rock_03",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "charred_log_03",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "volcanic_boulder_03",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "wooden_coffin_03",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "tribal_watchtower_03",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "volcano_shrine_03",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "volcano_fortress_03",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 12785,
+      "map_area_m2": 39900,
+      "walkable_ratio": 0.537,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.893,
+      "level1_near_spawn": 70,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "volcano_fortress_03",
+       "rank": "phụ",
+       "district": "Đền tế lửa",
+       "position": [
+        9.02,
+        0.0,
+        96.79
+       ]
+      },
+      {
+       "model": "volcano_fortress_03",
+       "rank": "chính",
+       "district": "Pháo đài",
+       "position": [
+        70.42,
+        0.0,
+        21.7
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi tro",
+      "Mỏ pha lê",
+      "Đá dung nham",
+      "Làng bộ lạc",
+      "Đền tế lửa",
+      "Pháo đài"
+     ],
+     "seconds": 37.8
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "lobed",
+     "ok": true,
+     "area": 43890,
+     "real_area": 43890,
+     "grew": 1,
+     "width": 279,
+     "depth": 263,
+     "zones": {
+      "dense": 0.415,
+      "moderate": 0.275,
+      "open": 0.309
+     },
+     "seeds": {
+      "MapSeed": 1868528916,
+      "ShapeSeed": 1868528917,
+      "RegionSeed": 1868528918,
+      "ItemPlacementSeed": 1868528919,
+      "DecorationSeed": 1868528920
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "volcanic_crystal_03",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "lava_rock_03",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "charred_log_03",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "volcanic_boulder_03",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "wooden_coffin_03",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "tribal_watchtower_03",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "volcano_shrine_03",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "volcano_fortress_03",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 12785,
+      "map_area_m2": 43890,
+      "walkable_ratio": 0.584,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.922,
+      "level1_near_spawn": 79,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "volcano_fortress_03",
+       "rank": "phụ",
+       "district": "Đền tế lửa",
+       "position": [
+        45.91,
+        0.0,
+        60.35
+       ]
+      },
+      {
+       "model": "volcano_fortress_03",
+       "rank": "chính",
+       "district": "Pháo đài",
+       "position": [
+        87.81,
+        0.0,
+        20.24
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi tro",
+      "Mỏ pha lê",
+      "Đá dung nham",
+      "Làng bộ lạc",
+      "Đền tế lửa",
+      "Pháo đài"
+     ],
+     "seconds": 61.6
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "poly",
+     "ok": true,
+     "area": 43890,
+     "real_area": 43890,
+     "grew": 1,
+     "width": 270,
+     "depth": 226,
+     "zones": {
+      "dense": 0.413,
+      "moderate": 0.268,
+      "open": 0.319
+     },
+     "seeds": {
+      "MapSeed": 466679469,
+      "ShapeSeed": 466679470,
+      "RegionSeed": 466679471,
+      "ItemPlacementSeed": 466679472,
+      "DecorationSeed": 466679473
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "volcanic_crystal_03",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "lava_rock_03",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "charred_log_03",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "volcanic_boulder_03",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "wooden_coffin_03",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "tribal_watchtower_03",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "volcano_shrine_03",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "volcano_fortress_03",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 12785,
+      "map_area_m2": 43890,
+      "walkable_ratio": 0.577,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.943,
+      "level1_near_spawn": 69,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "volcano_fortress_03",
+       "rank": "phụ",
+       "district": "Đền tế lửa",
+       "position": [
+        90.09,
+        0.0,
+        -27.69
+       ]
+      },
+      {
+       "model": "volcano_fortress_03",
+       "rank": "chính",
+       "district": "Pháo đài",
+       "position": [
+        -44.45,
+        0.0,
+        98.02
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi tro",
+      "Mỏ pha lê",
+      "Đá dung nham",
+      "Làng bộ lạc",
+      "Đền tế lửa",
+      "Pháo đài"
+     ],
+     "seconds": 61.8
+    }
+   ]
+  },
+  {
+   "id": "Map 4",
+   "theme": "Thung lũng nấm",
+   "scene": "L_Map4",
+   "slug": "thung_lung_nam",
+   "excel_area": 22500,
+   "qty": [
+    240,
+    200,
+    140,
+    100,
+    60,
+    40,
+    18,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "small_mushroom_04",
+     "required": 30,
+     "available": 240,
+     "ok": true
+    },
+    {
+     "model": "flower_cluster_04",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 24,
+    "capacity": 15.3,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "lobed",
+     "ok": true,
+     "area": 24750,
+     "real_area": 24750,
+     "grew": 1,
+     "width": 192,
+     "depth": 217,
+     "zones": {
+      "dense": 0.496,
+      "moderate": 0.341,
+      "open": 0.163
+     },
+     "seeds": {
+      "MapSeed": 2557686174,
+      "ShapeSeed": 2557686175,
+      "RegionSeed": 2557686176,
+      "ItemPlacementSeed": 2557686177,
+      "DecorationSeed": 2557686178
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "small_mushroom_04",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "flower_cluster_04",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "small_reptile_04",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "fantasy_tree_04",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "large_reptile_04",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_hut_04",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "forest_cottage_04",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_castle_04",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 7306,
+      "map_area_m2": 24750,
+      "walkable_ratio": 0.58,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.881,
+      "level1_near_spawn": 130,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "mushroom_castle_04",
+       "rank": "phụ",
+       "district": "Lùm nấm lớn",
+       "position": [
+        -0.44,
+        0.0,
+        102.37
+       ]
+      },
+      {
+       "model": "mushroom_castle_04",
+       "rank": "chính",
+       "district": "Khu lâu đài",
+       "position": [
+        -2.5,
+        0.0,
+        6.5
+       ]
+      }
+     ],
+     "regions": [
+      "Đồng nấm",
+      "Rừng phép",
+      "Làng nấm",
+      "Lùm nấm lớn",
+      "Khu lâu đài"
+     ],
+     "seconds": 33.2
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "organic",
+     "ok": true,
+     "area": 24750,
+     "real_area": 24750,
+     "grew": 1,
+     "width": 182,
+     "depth": 195,
+     "zones": {
+      "dense": 0.485,
+      "moderate": 0.328,
+      "open": 0.187
+     },
+     "seeds": {
+      "MapSeed": 1802488661,
+      "ShapeSeed": 1802488662,
+      "RegionSeed": 1802488663,
+      "ItemPlacementSeed": 1802488664,
+      "DecorationSeed": 1802488665
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "small_mushroom_04",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "flower_cluster_04",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "small_reptile_04",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "fantasy_tree_04",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "large_reptile_04",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_hut_04",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "forest_cottage_04",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_castle_04",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 7306,
+      "map_area_m2": 24750,
+      "walkable_ratio": 0.584,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.743,
+      "level1_near_spawn": 112,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "mushroom_castle_04",
+       "rank": "phụ",
+       "district": "Lùm nấm lớn",
+       "position": [
+        70.45,
+        0.0,
+        -31.98
+       ]
+      },
+      {
+       "model": "mushroom_castle_04",
+       "rank": "chính",
+       "district": "Khu lâu đài",
+       "position": [
+        48.65,
+        0.0,
+        -60.52
+       ]
+      }
+     ],
+     "regions": [
+      "Đồng nấm",
+      "Rừng phép",
+      "Làng nấm",
+      "Lùm nấm lớn",
+      "Khu lâu đài"
+     ],
+     "seconds": 38.7
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "lobed",
+     "ok": true,
+     "area": 27225,
+     "real_area": 27225,
+     "grew": 2,
+     "width": 220,
+     "depth": 187,
+     "zones": {
+      "dense": 0.463,
+      "moderate": 0.289,
+      "open": 0.248
+     },
+     "seeds": {
+      "MapSeed": 3203104739,
+      "ShapeSeed": 3203104740,
+      "RegionSeed": 3203104741,
+      "ItemPlacementSeed": 3203104742,
+      "DecorationSeed": 3203104743
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "small_mushroom_04",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "flower_cluster_04",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "small_reptile_04",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "fantasy_tree_04",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "large_reptile_04",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_hut_04",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "forest_cottage_04",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "mushroom_castle_04",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 7306,
+      "map_area_m2": 27225,
+      "walkable_ratio": 0.614,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.944,
+      "level1_near_spawn": 132,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "mushroom_castle_04",
+       "rank": "phụ",
+       "district": "Lùm nấm lớn",
+       "position": [
+        -35.56,
+        0.0,
+        7.94
+       ]
+      },
+      {
+       "model": "mushroom_castle_04",
+       "rank": "chính",
+       "district": "Khu lâu đài",
+       "position": [
+        -93.08,
+        0.0,
+        18.89
+       ]
+      }
+     ],
+     "regions": [
+      "Đồng nấm",
+      "Rừng phép",
+      "Làng nấm",
+      "Lùm nấm lớn",
+      "Khu lâu đài"
+     ],
+     "seconds": 60.4
+    }
+   ]
+  },
+  {
+   "id": "Map 5",
+   "theme": "Vườn thú",
+   "scene": "L_Map5",
+   "slug": "vuon_thu",
+   "excel_area": 21000,
+   "qty": [
+    300,
+    220,
+    130,
+    80,
+    40,
+    20,
+    8,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "feed_bucket_05",
+     "required": 30,
+     "available": 300,
+     "ok": true
+    },
+    {
+     "model": "tortoise_05",
+     "required": 30,
+     "available": 220,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 18,
+    "capacity": 11.7,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "oval",
+     "ok": true,
+     "area": 21000,
+     "real_area": 21000,
+     "grew": 0,
+     "width": 190,
+     "depth": 141,
+     "zones": {
+      "dense": 0.202,
+      "moderate": 0.395,
+      "open": 0.404
+     },
+     "seeds": {
+      "MapSeed": 1319982703,
+      "ShapeSeed": 1319982704,
+      "RegionSeed": 1319982705,
+      "ItemPlacementSeed": 1319982706,
+      "DecorationSeed": 1319982707
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "feed_bucket_05",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "tortoise_05",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "flamingo_05",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "zebra_05",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "elephant_05",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "animal_feed_cart_05",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "animal_shelter_05",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "zoo_safari_center_05",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2565,
+      "map_area_m2": 21000,
+      "walkable_ratio": 0.812,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.968,
+      "level1_near_spawn": 147,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "zoo_safari_center_05",
+       "rank": "phụ",
+       "district": "Thảo nguyên",
+       "position": [
+        57.24,
+        0.0,
+        35.81
+       ]
+      },
+      {
+       "model": "zoo_safari_center_05",
+       "rank": "chính",
+       "district": "Trung tâm vườn",
+       "position": [
+        60.55,
+        0.0,
+        -36.05
+       ]
+      }
+     ],
+     "regions": [
+      "Cổng vườn",
+      "Chuồng thú nhỏ",
+      "Đầm chim",
+      "Thảo nguyên",
+      "Trung tâm vườn"
+     ],
+     "seconds": 3.1
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "rounded_rect",
+     "ok": true,
+     "area": 21000,
+     "real_area": 21000,
+     "grew": 0,
+     "width": 153,
+     "depth": 146,
+     "zones": {
+      "dense": 0.25,
+      "moderate": 0.25,
+      "open": 0.5
+     },
+     "seeds": {
+      "MapSeed": 130037399,
+      "ShapeSeed": 130037400,
+      "RegionSeed": 130037401,
+      "ItemPlacementSeed": 130037402,
+      "DecorationSeed": 130037403
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "feed_bucket_05",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "tortoise_05",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "flamingo_05",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "zebra_05",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "elephant_05",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "animal_feed_cart_05",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "animal_shelter_05",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "zoo_safari_center_05",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2565,
+      "map_area_m2": 21000,
+      "walkable_ratio": 0.81,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.979,
+      "level1_near_spawn": 173,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "zoo_safari_center_05",
+       "rank": "phụ",
+       "district": "Thảo nguyên",
+       "position": [
+        57.01,
+        0.0,
+        -46.07
+       ]
+      },
+      {
+       "model": "zoo_safari_center_05",
+       "rank": "chính",
+       "district": "Trung tâm vườn",
+       "position": [
+        -45.12,
+        0.0,
+        12.71
+       ]
+      }
+     ],
+     "regions": [
+      "Cổng vườn",
+      "Chuồng thú nhỏ",
+      "Đầm chim",
+      "Thảo nguyên",
+      "Trung tâm vườn"
+     ],
+     "seconds": 4.2
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "lobed",
+     "ok": true,
+     "area": 21000,
+     "real_area": 21000,
+     "grew": 0,
+     "width": 179,
+     "depth": 174,
+     "zones": {
+      "dense": 0.207,
+      "moderate": 0.388,
+      "open": 0.405
+     },
+     "seeds": {
+      "MapSeed": 2100616700,
+      "ShapeSeed": 2100616701,
+      "RegionSeed": 2100616702,
+      "ItemPlacementSeed": 2100616703,
+      "DecorationSeed": 2100616704
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "feed_bucket_05",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "tortoise_05",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "flamingo_05",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "zebra_05",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "elephant_05",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "animal_feed_cart_05",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "animal_shelter_05",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "zoo_safari_center_05",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2565,
+      "map_area_m2": 21000,
+      "walkable_ratio": 0.806,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.933,
+      "level1_near_spawn": 162,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "zoo_safari_center_05",
+       "rank": "phụ",
+       "district": "Thảo nguyên",
+       "position": [
+        6.51,
+        0.0,
+        57.35
+       ]
+      },
+      {
+       "model": "zoo_safari_center_05",
+       "rank": "chính",
+       "district": "Trung tâm vườn",
+       "position": [
+        -57.22,
+        0.0,
+        45.73
+       ]
+      }
+     ],
+     "regions": [
+      "Cổng vườn",
+      "Chuồng thú nhỏ",
+      "Đầm chim",
+      "Thảo nguyên",
+      "Trung tâm vườn"
+     ],
+     "seconds": 3.2
+    }
+   ]
+  },
+  {
+   "id": "Map 6",
+   "theme": "Sân bay",
+   "scene": "L_Map6",
+   "slug": "san_bay",
+   "excel_area": 56000,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "traffic_cone_06",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "suitcase_06",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 37,
+    "capacity": 22.9,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "rounded_rect",
+     "ok": true,
+     "area": 56000,
+     "real_area": 56000,
+     "grew": 0,
+     "width": 225,
+     "depth": 264,
+     "zones": {
+      "dense": 0.412,
+      "moderate": 0.126,
+      "open": 0.463
+     },
+     "seeds": {
+      "MapSeed": 3039172662,
+      "ShapeSeed": 3039172663,
+      "RegionSeed": 3039172664,
+      "ItemPlacementSeed": 3039172665,
+      "DecorationSeed": 3039172666
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "traffic_cone_06",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "suitcase_06",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "luggage_cart_06",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "airport_tug_06",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "airport_shuttle_06",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "boarding_stairs_06",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "control_tower_06",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "airport_terminal_06",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 17774,
+      "map_area_m2": 56000,
+      "walkable_ratio": 0.564,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.978,
+      "level1_near_spawn": 63,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "airport_terminal_06",
+       "rank": "phụ",
+       "district": "Hạ tầng tháp",
+       "position": [
+        91.66,
+        0.0,
+        93.25
+       ]
+      },
+      {
+       "model": "airport_terminal_06",
+       "rank": "chính",
+       "district": "Nhà ga",
+       "position": [
+        39.98,
+        0.0,
+        -44.79
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi hành lý",
+      "Khu xe mặt đất",
+      "Sân đỗ dịch vụ",
+      "Hạ tầng tháp",
+      "Nhà ga"
+     ],
+     "seconds": 69.6
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "L",
+     "ok": true,
+     "area": 56000,
+     "real_area": 56000,
+     "grew": 0,
+     "width": 272,
+     "depth": 274,
+     "zones": {
+      "dense": 0.403,
+      "moderate": 0.145,
+      "open": 0.452
+     },
+     "seeds": {
+      "MapSeed": 679601518,
+      "ShapeSeed": 679601519,
+      "RegionSeed": 679601520,
+      "ItemPlacementSeed": 679601521,
+      "DecorationSeed": 679601522
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "traffic_cone_06",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "suitcase_06",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "luggage_cart_06",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "airport_tug_06",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "airport_shuttle_06",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "boarding_stairs_06",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "control_tower_06",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "airport_terminal_06",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 17774,
+      "map_area_m2": 56000,
+      "walkable_ratio": 0.562,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.968,
+      "level1_near_spawn": 67,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "airport_terminal_06",
+       "rank": "phụ",
+       "district": "Hạ tầng tháp",
+       "position": [
+        -48.56,
+        0.0,
+        88.98
+       ]
+      },
+      {
+       "model": "airport_terminal_06",
+       "rank": "chính",
+       "district": "Nhà ga",
+       "position": [
+        -106.85,
+        0.0,
+        -96.51
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi hành lý",
+      "Khu xe mặt đất",
+      "Sân đỗ dịch vụ",
+      "Hạ tầng tháp",
+      "Nhà ga"
+     ],
+     "seconds": 74.9
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "U",
+     "ok": true,
+     "area": 61600,
+     "real_area": 61600,
+     "grew": 1,
+     "width": 280,
+     "depth": 278,
+     "zones": {
+      "dense": 0.378,
+      "moderate": 0.146,
+      "open": 0.476
+     },
+     "seeds": {
+      "MapSeed": 3153662565,
+      "ShapeSeed": 3153662566,
+      "RegionSeed": 3153662567,
+      "ItemPlacementSeed": 3153662568,
+      "DecorationSeed": 3153662569
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "traffic_cone_06",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "suitcase_06",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "luggage_cart_06",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "airport_tug_06",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "airport_shuttle_06",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "boarding_stairs_06",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "control_tower_06",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "airport_terminal_06",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 17774,
+      "map_area_m2": 61600,
+      "walkable_ratio": 0.6,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.986,
+      "level1_near_spawn": 70,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "airport_terminal_06",
+       "rank": "phụ",
+       "district": "Hạ tầng tháp",
+       "position": [
+        -92.18,
+        0.0,
+        91.25
+       ]
+      },
+      {
+       "model": "airport_terminal_06",
+       "rank": "chính",
+       "district": "Nhà ga",
+       "position": [
+        -92.58,
+        0.0,
+        -86.29
+       ]
+      }
+     ],
+     "regions": [
+      "Bãi hành lý",
+      "Khu xe mặt đất",
+      "Sân đỗ dịch vụ",
+      "Hạ tầng tháp",
+      "Nhà ga"
+     ],
+     "seconds": 115.2
+    }
+   ]
+  },
+  {
+   "id": "Map 7",
+   "theme": "Nông trại",
+   "scene": "L_Map7",
+   "slug": "nong_trai",
+   "excel_area": 37800,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "apple_07",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "milk_bucket_07",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 27,
+    "capacity": 17.0,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "poly",
+     "ok": true,
+     "area": 37800,
+     "real_area": 37800,
+     "grew": 0,
+     "width": 222,
+     "depth": 234,
+     "zones": {
+      "dense": 0.426,
+      "moderate": 0.299,
+      "open": 0.275
+     },
+     "seeds": {
+      "MapSeed": 3047442476,
+      "ShapeSeed": 3047442477,
+      "RegionSeed": 3047442478,
+      "ItemPlacementSeed": 3047442479,
+      "DecorationSeed": 3047442480
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "apple_07",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "milk_bucket_07",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "hay_bale_07",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "dairy_cow_07",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "tractor_07",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "grain_silo_07",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "barn_07",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "farmhouse_07",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 10615,
+      "map_area_m2": 37800,
+      "walkable_ratio": 0.585,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.912,
+      "level1_near_spawn": 113,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "farmhouse_07",
+       "rank": "phụ",
+       "district": "Kho máy",
+       "position": [
+        4.49,
+        0.0,
+        92.38
+       ]
+      },
+      {
+       "model": "farmhouse_07",
+       "rank": "chính",
+       "district": "Sân trại",
+       "position": [
+        -62.69,
+        0.0,
+        37.54
+       ]
+      }
+     ],
+     "regions": [
+      "Vườn táo",
+      "Đồng ruộng",
+      "Bãi chăn",
+      "Kho máy",
+      "Sân trại"
+     ],
+     "seconds": 25.6
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "rounded_rect",
+     "ok": true,
+     "area": 37800,
+     "real_area": 37800,
+     "grew": 0,
+     "width": 193,
+     "depth": 208,
+     "zones": {
+      "dense": 0.431,
+      "moderate": 0.243,
+      "open": 0.327
+     },
+     "seeds": {
+      "MapSeed": 1518979250,
+      "ShapeSeed": 1518979251,
+      "RegionSeed": 1518979252,
+      "ItemPlacementSeed": 1518979253,
+      "DecorationSeed": 1518979254
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "apple_07",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "milk_bucket_07",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "hay_bale_07",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "dairy_cow_07",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "tractor_07",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "grain_silo_07",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "barn_07",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "farmhouse_07",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 10615,
+      "map_area_m2": 37800,
+      "walkable_ratio": 0.594,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.93,
+      "level1_near_spawn": 107,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "farmhouse_07",
+       "rank": "phụ",
+       "district": "Kho máy",
+       "position": [
+        -64.51,
+        0.0,
+        5.85
+       ]
+      },
+      {
+       "model": "farmhouse_07",
+       "rank": "chính",
+       "district": "Sân trại",
+       "position": [
+        69.37,
+        0.0,
+        -73.17
+       ]
+      }
+     ],
+     "regions": [
+      "Vườn táo",
+      "Đồng ruộng",
+      "Bãi chăn",
+      "Kho máy",
+      "Sân trại"
+     ],
+     "seconds": 19.7
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "organic",
+     "ok": true,
+     "area": 41580,
+     "real_area": 41580,
+     "grew": 1,
+     "width": 301,
+     "depth": 213,
+     "zones": {
+      "dense": 0.393,
+      "moderate": 0.286,
+      "open": 0.321
+     },
+     "seeds": {
+      "MapSeed": 2736489727,
+      "ShapeSeed": 2736489728,
+      "RegionSeed": 2736489729,
+      "ItemPlacementSeed": 2736489730,
+      "DecorationSeed": 2736489731
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "apple_07",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "milk_bucket_07",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "hay_bale_07",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "dairy_cow_07",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "tractor_07",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "grain_silo_07",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "barn_07",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "farmhouse_07",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 10615,
+      "map_area_m2": 41580,
+      "walkable_ratio": 0.623,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.959,
+      "level1_near_spawn": 104,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "farmhouse_07",
+       "rank": "phụ",
+       "district": "Kho máy",
+       "position": [
+        63.46,
+        0.0,
+        50.79
+       ]
+      },
+      {
+       "model": "farmhouse_07",
+       "rank": "chính",
+       "district": "Sân trại",
+       "position": [
+        82.38,
+        0.0,
+        4.6
+       ]
+      }
+     ],
+     "regions": [
+      "Vườn táo",
+      "Đồng ruộng",
+      "Bãi chăn",
+      "Kho máy",
+      "Sân trại"
+     ],
+     "seconds": 30.1
+    }
+   ]
+  },
+  {
+   "id": "Map 8",
+   "theme": "Thị trấn mùa đông",
+   "scene": "L_Map8",
+   "slug": "thi_tran_mua_dong",
+   "excel_area": 27200,
+   "qty": [
+    240,
+    200,
+    140,
+    100,
+    60,
+    40,
+    18,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "snowball_08",
+     "required": 30,
+     "available": 240,
+     "ok": true
+    },
+    {
+     "model": "gift_box_08",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 24,
+    "capacity": 15.3,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "circle",
+     "ok": true,
+     "area": 27200,
+     "real_area": 27200,
+     "grew": 0,
+     "width": 188,
+     "depth": 185,
+     "zones": {
+      "dense": 0.448,
+      "moderate": 0.269,
+      "open": 0.283
+     },
+     "seeds": {
+      "MapSeed": 3640221888,
+      "ShapeSeed": 3640221889,
+      "RegionSeed": 3640221890,
+      "ItemPlacementSeed": 3640221891,
+      "DecorationSeed": 3640221892
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "snowball_08",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "gift_box_08",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "snowman_08",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "wooden_sled_08",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "snow_pine_tree_08",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "winter_market_stall_08",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "winter_cabin_08",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "winter_town_hall_08",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6876,
+      "map_area_m2": 27200,
+      "walkable_ratio": 0.646,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.937,
+      "level1_near_spawn": 128,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "winter_town_hall_08",
+       "rank": "phụ",
+       "district": "Khu nhà gỗ",
+       "position": [
+        -24.56,
+        0.0,
+        74.26
+       ]
+      },
+      {
+       "model": "winter_town_hall_08",
+       "rank": "chính",
+       "district": "Quảng trường",
+       "position": [
+        -75.47,
+        0.0,
+        -9.92
+       ]
+      }
+     ],
+     "regions": [
+      "Công viên tuyết",
+      "Chợ đông",
+      "Phố dân cư",
+      "Khu nhà gỗ",
+      "Quảng trường"
+     ],
+     "seconds": 25.1
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "oval",
+     "ok": true,
+     "area": 27200,
+     "real_area": 27200,
+     "grew": 0,
+     "width": 206,
+     "depth": 169,
+     "zones": {
+      "dense": 0.456,
+      "moderate": 0.238,
+      "open": 0.306
+     },
+     "seeds": {
+      "MapSeed": 4249046347,
+      "ShapeSeed": 4249046348,
+      "RegionSeed": 4249046349,
+      "ItemPlacementSeed": 4249046350,
+      "DecorationSeed": 4249046351
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "snowball_08",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "gift_box_08",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "snowman_08",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "wooden_sled_08",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "snow_pine_tree_08",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "winter_market_stall_08",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "winter_cabin_08",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "winter_town_hall_08",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6876,
+      "map_area_m2": 27200,
+      "walkable_ratio": 0.649,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.971,
+      "level1_near_spawn": 126,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "winter_town_hall_08",
+       "rank": "phụ",
+       "district": "Khu nhà gỗ",
+       "position": [
+        26.8,
+        0.0,
+        14.27
+       ]
+      },
+      {
+       "model": "winter_town_hall_08",
+       "rank": "chính",
+       "district": "Quảng trường",
+       "position": [
+        69.23,
+        0.0,
+        -15.4
+       ]
+      }
+     ],
+     "regions": [
+      "Công viên tuyết",
+      "Chợ đông",
+      "Phố dân cư",
+      "Khu nhà gỗ",
+      "Quảng trường"
+     ],
+     "seconds": 17.8
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "lobed",
+     "ok": true,
+     "area": 27200,
+     "real_area": 27200,
+     "grew": 0,
+     "width": 214,
+     "depth": 211,
+     "zones": {
+      "dense": 0.473,
+      "moderate": 0.25,
+      "open": 0.277
+     },
+     "seeds": {
+      "MapSeed": 2994147964,
+      "ShapeSeed": 2994147965,
+      "RegionSeed": 2994147966,
+      "ItemPlacementSeed": 2994147967,
+      "DecorationSeed": 2994147968
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "snowball_08",
+        "level": 1,
+        "required": 240,
+        "actual": 240,
+        "diff": 0
+       },
+       {
+        "model": "gift_box_08",
+        "level": 2,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "snowman_08",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "wooden_sled_08",
+        "level": 4,
+        "required": 100,
+        "actual": 100,
+        "diff": 0
+       },
+       {
+        "model": "snow_pine_tree_08",
+        "level": 5,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "winter_market_stall_08",
+        "level": 6,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "winter_cabin_08",
+        "level": 7,
+        "required": 18,
+        "actual": 18,
+        "diff": 0
+       },
+       {
+        "model": "winter_town_hall_08",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 6876,
+      "map_area_m2": 27200,
+      "walkable_ratio": 0.646,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.96,
+      "level1_near_spawn": 131,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "winter_town_hall_08",
+       "rank": "phụ",
+       "district": "Khu nhà gỗ",
+       "position": [
+        60.06,
+        0.0,
+        47.26
+       ]
+      },
+      {
+       "model": "winter_town_hall_08",
+       "rank": "chính",
+       "district": "Quảng trường",
+       "position": [
+        -67.0,
+        0.0,
+        18.19
+       ]
+      }
+     ],
+     "regions": [
+      "Công viên tuyết",
+      "Chợ đông",
+      "Phố dân cư",
+      "Khu nhà gỗ",
+      "Quảng trường"
+     ],
+     "seconds": 31.7
+    }
+   ]
+  },
+  {
+   "id": "Map 9",
+   "theme": "Lâu đài cổ tích",
+   "scene": "L_Map9",
+   "slug": "lau_dai_co_tich",
+   "excel_area": 43700,
+   "qty": [
+    200,
+    180,
+    140,
+    110,
+    80,
+    60,
+    28,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "gold_coin_09",
+     "required": 30,
+     "available": 200,
+     "ok": true
+    },
+    {
+     "model": "magic_potion_09",
+     "required": 30,
+     "available": 180,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 29,
+    "capacity": 18.2,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "U",
+     "ok": true,
+     "area": 43700,
+     "real_area": 43700,
+     "grew": 0,
+     "width": 234,
+     "depth": 232,
+     "zones": {
+      "dense": 0.367,
+      "moderate": 0.331,
+      "open": 0.302
+     },
+     "seeds": {
+      "MapSeed": 1130616659,
+      "ShapeSeed": 1130616660,
+      "RegionSeed": 1130616661,
+      "ItemPlacementSeed": 1130616662,
+      "DecorationSeed": 1130616663
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "gold_coin_09",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "magic_potion_09",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "treasure_chest_09",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "knight_statue_09",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "royal_carriage_09",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "castle_watchtower_09",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "stone_fountain_09",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "fairytale_castle_09",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 11947,
+      "map_area_m2": 43700,
+      "walkable_ratio": 0.603,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.976,
+      "level1_near_spawn": 88,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "fairytale_castle_09",
+       "rank": "phụ",
+       "district": "Tường thành",
+       "position": [
+        -79.95,
+        0.0,
+        50.52
+       ]
+      },
+      {
+       "model": "fairytale_castle_09",
+       "rank": "chính",
+       "district": "Lâu đài",
+       "position": [
+        -95.63,
+        0.0,
+        -80.9
+       ]
+      }
+     ],
+     "regions": [
+      "Vườn hoàng gia",
+      "Quảng trường đài phun",
+      "Làng",
+      "Tường thành",
+      "Lâu đài"
+     ],
+     "seconds": 92.1
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "circle",
+     "ok": true,
+     "area": 43700,
+     "real_area": 43700,
+     "grew": 0,
+     "width": 231,
+     "depth": 241,
+     "zones": {
+      "dense": 0.362,
+      "moderate": 0.336,
+      "open": 0.302
+     },
+     "seeds": {
+      "MapSeed": 1467456166,
+      "ShapeSeed": 1467456167,
+      "RegionSeed": 1467456168,
+      "ItemPlacementSeed": 1467456169,
+      "DecorationSeed": 1467456170
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "gold_coin_09",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "magic_potion_09",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "treasure_chest_09",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "knight_statue_09",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "royal_carriage_09",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "castle_watchtower_09",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "stone_fountain_09",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "fairytale_castle_09",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 11947,
+      "map_area_m2": 43700,
+      "walkable_ratio": 0.607,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.97,
+      "level1_near_spawn": 94,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "fairytale_castle_09",
+       "rank": "phụ",
+       "district": "Tường thành",
+       "position": [
+        69.45,
+        0.0,
+        27.6
+       ]
+      },
+      {
+       "model": "fairytale_castle_09",
+       "rank": "chính",
+       "district": "Lâu đài",
+       "position": [
+        -101.0,
+        0.0,
+        -33.41
+       ]
+      }
+     ],
+     "regions": [
+      "Vườn hoàng gia",
+      "Quảng trường đài phun",
+      "Làng",
+      "Tường thành",
+      "Lâu đài"
+     ],
+     "seconds": 70.3
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "organic",
+     "ok": true,
+     "area": 43700,
+     "real_area": 43700,
+     "grew": 0,
+     "width": 258,
+     "depth": 245,
+     "zones": {
+      "dense": 0.361,
+      "moderate": 0.34,
+      "open": 0.298
+     },
+     "seeds": {
+      "MapSeed": 2013806448,
+      "ShapeSeed": 2013806449,
+      "RegionSeed": 2013806450,
+      "ItemPlacementSeed": 2013806451,
+      "DecorationSeed": 2013806452
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "gold_coin_09",
+        "level": 1,
+        "required": 200,
+        "actual": 200,
+        "diff": 0
+       },
+       {
+        "model": "magic_potion_09",
+        "level": 2,
+        "required": 180,
+        "actual": 180,
+        "diff": 0
+       },
+       {
+        "model": "treasure_chest_09",
+        "level": 3,
+        "required": 140,
+        "actual": 140,
+        "diff": 0
+       },
+       {
+        "model": "knight_statue_09",
+        "level": 4,
+        "required": 110,
+        "actual": 110,
+        "diff": 0
+       },
+       {
+        "model": "royal_carriage_09",
+        "level": 5,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "castle_watchtower_09",
+        "level": 6,
+        "required": 60,
+        "actual": 60,
+        "diff": 0
+       },
+       {
+        "model": "stone_fountain_09",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "fairytale_castle_09",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 11947,
+      "map_area_m2": 43700,
+      "walkable_ratio": 0.6,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.982,
+      "level1_near_spawn": 85,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "fairytale_castle_09",
+       "rank": "phụ",
+       "district": "Tường thành",
+       "position": [
+        -40.74,
+        0.0,
+        59.42
+       ]
+      },
+      {
+       "model": "fairytale_castle_09",
+       "rank": "chính",
+       "district": "Lâu đài",
+       "position": [
+        -101.44,
+        0.0,
+        15.71
+       ]
+      }
+     ],
+     "regions": [
+      "Vườn hoàng gia",
+      "Quảng trường đài phun",
+      "Làng",
+      "Tường thành",
+      "Lâu đài"
+     ],
+     "seconds": 74.0
+    }
+   ]
+  },
+  {
+   "id": "Map 10",
+   "theme": "Công viên giải trí",
+   "scene": "L_Map10",
+   "slug": "cong_vien_giai_tri",
+   "excel_area": 22100,
+   "qty": [
+    300,
+    220,
+    130,
+    80,
+    40,
+    20,
+    8,
+    2
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "ticket_10",
+     "required": 30,
+     "available": 300,
+     "ok": true
+    },
+    {
+     "model": "popcorn_bucket_10",
+     "required": 30,
+     "available": 220,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 17,
+    "capacity": 11.1,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "lobed",
+     "ok": true,
+     "area": 22100,
+     "real_area": 22100,
+     "grew": 0,
+     "width": 175,
+     "depth": 171,
+     "zones": {
+      "dense": 0.189,
+      "moderate": 0.238,
+      "open": 0.574
+     },
+     "seeds": {
+      "MapSeed": 2481474680,
+      "ShapeSeed": 2481474681,
+      "RegionSeed": 2481474682,
+      "ItemPlacementSeed": 2481474683,
+      "DecorationSeed": 2481474684
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "ticket_10",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "popcorn_bucket_10",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "food_cart_10",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "bumper_car_10",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "carousel_horse_10",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "game_booth_10",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "carousel_10",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "ferris_wheel_10",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2299,
+      "map_area_m2": 22100,
+      "walkable_ratio": 0.814,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.973,
+      "level1_near_spawn": 152,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "ferris_wheel_10",
+       "rank": "phụ",
+       "district": "Khu trò lớn",
+       "position": [
+        -64.61,
+        0.0,
+        33.98
+       ]
+      },
+      {
+       "model": "ferris_wheel_10",
+       "rank": "chính",
+       "district": "Sân vòng quay",
+       "position": [
+        64.8,
+        0.0,
+        -37.57
+       ]
+      }
+     ],
+     "regions": [
+      "Cổng vào",
+      "Phố quầy",
+      "Trò trẻ em",
+      "Khu trò lớn",
+      "Sân vòng quay"
+     ],
+     "seconds": 3.9
+    },
+    {
+     "variant": "B_Clustered",
+     "shape": "U",
+     "ok": true,
+     "area": 22100,
+     "real_area": 22100,
+     "grew": 0,
+     "width": 164,
+     "depth": 161,
+     "zones": {
+      "dense": 0.189,
+      "moderate": 0.213,
+      "open": 0.598
+     },
+     "seeds": {
+      "MapSeed": 2380444167,
+      "ShapeSeed": 2380444168,
+      "RegionSeed": 2380444169,
+      "ItemPlacementSeed": 2380444170,
+      "DecorationSeed": 2380444171
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "ticket_10",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "popcorn_bucket_10",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "food_cart_10",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "bumper_car_10",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "carousel_horse_10",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "game_booth_10",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "carousel_10",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "ferris_wheel_10",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2299,
+      "map_area_m2": 22100,
+      "walkable_ratio": 0.82,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.991,
+      "level1_near_spawn": 194,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "ferris_wheel_10",
+       "rank": "phụ",
+       "district": "Khu trò lớn",
+       "position": [
+        36.16,
+        0.0,
+        14.48
+       ]
+      },
+      {
+       "model": "ferris_wheel_10",
+       "rank": "chính",
+       "district": "Sân vòng quay",
+       "position": [
+        56.96,
+        0.0,
+        -46.65
+       ]
+      }
+     ],
+     "regions": [
+      "Cổng vào",
+      "Phố quầy",
+      "Trò trẻ em",
+      "Khu trò lớn",
+      "Sân vòng quay"
+     ],
+     "seconds": 4.4
+    },
+    {
+     "variant": "C_Organic",
+     "shape": "poly",
+     "ok": true,
+     "area": 22100,
+     "real_area": 22100,
+     "grew": 0,
+     "width": 168,
+     "depth": 178,
+     "zones": {
+      "dense": 0.165,
+      "moderate": 0.281,
+      "open": 0.554
+     },
+     "seeds": {
+      "MapSeed": 1626603974,
+      "ShapeSeed": 1626603975,
+      "RegionSeed": 1626603976,
+      "ItemPlacementSeed": 1626603977,
+      "DecorationSeed": 1626603978
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "ticket_10",
+        "level": 1,
+        "required": 300,
+        "actual": 300,
+        "diff": 0
+       },
+       {
+        "model": "popcorn_bucket_10",
+        "level": 2,
+        "required": 220,
+        "actual": 220,
+        "diff": 0
+       },
+       {
+        "model": "food_cart_10",
+        "level": 3,
+        "required": 130,
+        "actual": 130,
+        "diff": 0
+       },
+       {
+        "model": "bumper_car_10",
+        "level": 4,
+        "required": 80,
+        "actual": 80,
+        "diff": 0
+       },
+       {
+        "model": "carousel_horse_10",
+        "level": 5,
+        "required": 40,
+        "actual": 40,
+        "diff": 0
+       },
+       {
+        "model": "game_booth_10",
+        "level": 6,
+        "required": 20,
+        "actual": 20,
+        "diff": 0
+       },
+       {
+        "model": "carousel_10",
+        "level": 7,
+        "required": 8,
+        "actual": 8,
+        "diff": 0
+       },
+       {
+        "model": "ferris_wheel_10",
+        "level": 8,
+        "required": 2,
+        "actual": 2,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 2299,
+      "map_area_m2": 22100,
+      "walkable_ratio": 0.817,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.993,
+      "level1_near_spawn": 155,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "ferris_wheel_10",
+       "rank": "phụ",
+       "district": "Khu trò lớn",
+       "position": [
+        -63.45,
+        0.0,
+        37.86
+       ]
+      },
+      {
+       "model": "ferris_wheel_10",
+       "rank": "chính",
+       "district": "Sân vòng quay",
+       "position": [
+        -9.21,
+        0.0,
+        -9.18
+       ]
+      }
+     ],
+     "regions": [
+      "Cổng vào",
+      "Phố quầy",
+      "Trò trẻ em",
+      "Khu trò lớn",
+      "Sân vòng quay"
+     ],
+     "seconds": 3.6
+    }
+   ]
+  }
+ ]
+}

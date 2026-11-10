@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Airport". Use the attached image for rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+Exactly eight distinct objects in two clean rows, ordered level 1 to level 8, left to right, three-quarter view, clean neutral light-grey background, clearly separated, no environment, with relative sizes clearly visible:
+1. traffic cone: small orange and white cone.
+2. suitcase: bright hard-shell suitcase.
+3. luggage cart: open yellow baggage cart.
+4. airport tug: white tug with an orange beacon.
+5. airport shuttle: rounded white and teal bus.
+6. boarding stairs: white truck with stairs.
+7. control tower: slim white tower with a teal cab.
+8. airport terminal: curved glass terminal, compact.
+
+Palette: clean white, teal, safety orange and neutral grey. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, photorealism.

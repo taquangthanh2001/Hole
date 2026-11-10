@@ -1,0 +1,19 @@
+$imagegen Create one wide 16:9 concept illustration of a full level for a casual mobile 3D hole-swallowing game. The first attached image is the exact top-down plan: keep its silhouette (an oval), its district colours, its road network and the positions of its large blocks. The second attached image is the exact look of the eight objects: use those designs, do not redesign them. The third image shows the rendering style. GLOSSY TOY CASUAL 3D: stylized low-to-mid-poly models, rounded beveled shapes, soft plastic-like materials, smooth gradients, bright cohesive palette, clear silhouettes, toy-like proportions, soft ambient light and subtle ambient occlusion, clean mobile rendering, no heavy specular or noise.
+
+Theme "Zoo". Ground: green lawns and pale paved visitor paths with low wooden fences and small ponds. Paths: pale visitor walkways. Architecture: rounded wooden shelters with curved roofs. Palette: fresh green, warm wood, sunny yellow and safari orange.
+
+DISTRICTS: Cổng vườn (cổng và xe bán đồ ăn); Chuồng thú nhỏ (rùa và xô thức ăn); Đầm chim (hồng hạc); Thảo nguyên (ngựa vằn và voi); Trung tâm vườn (nhà điều hành). Landmark: a large safari centre with bright curved orange and yellow roofs in the last district, a smaller twin in the district beside it. Objects form purposeful groups (rows along roads, aligned blocks, clusters), with open plazas and dense reward clusters alternating.
+
+OBJECT COUNTS in the plan (an illustration need not match exactly):
+1. feed bucket: 300
+2. tortoise: 220
+3. flamingo: 130
+4. zebra: 80
+5. elephant: 40
+6. animal feed cart: 20
+7. animal shelter: 8
+8. zoo safari center: 2
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees down, entire map visible.
+
+Do NOT include: HUD, UI, text, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism.

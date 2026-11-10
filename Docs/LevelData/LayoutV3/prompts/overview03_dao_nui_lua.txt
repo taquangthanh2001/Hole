@@ -1,0 +1,19 @@
+$imagegen Create one wide 16:9 concept illustration of a full level for a casual mobile 3D hole-swallowing game. The first attached image is the exact top-down plan: keep its silhouette (an organic island), its district colours, its road network and the positions of its large blocks. The second attached image is the exact look of the eight objects: use those designs, do not redesign them. The third image shows the rendering style. GLOSSY TOY CASUAL 3D: stylized low-to-mid-poly models, rounded beveled shapes, soft plastic-like materials, smooth gradients, bright cohesive palette, clear silhouettes, toy-like proportions, soft ambient light and subtle ambient occlusion, clean mobile rendering, no heavy specular or noise.
+
+Theme "Volcano Land". Ground: flat purple-grey ash ground with pale stone paths and thin decorative glowing lava streams with stone rims. Paths: pale volcanic stone paths. Architecture: carved stone shrines and timber watchtowers. Palette: lava orange and yellow against cool purple-grey rock.
+
+DISTRICTS: Bãi tro (tinh thể, gỗ cháy); Mỏ pha lê (cụm tinh thể và đá); Đá dung nham (tảng đá lớn); Làng bộ lạc (tháp canh quây thành làng); Đền tế lửa (đền quây quanh sân); Pháo đài (pháo đài chính). Landmark: a purple stone fortress with glowing lava windows, a small volcano behind it in the last district, a smaller twin in the district beside it. Objects form purposeful groups (rows along roads, aligned blocks, clusters), with open plazas and dense reward clusters alternating.
+
+OBJECT COUNTS in the plan (an illustration need not match exactly):
+1. volcanic crystal: 200
+2. lava rock: 180
+3. charred log: 140
+4. volcanic boulder: 110
+5. wooden coffin: 80
+6. tribal watchtower: 60
+7. volcano shrine: 28
+8. volcano fortress: 2
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees down, entire map visible.
+
+Do NOT include: HUD, UI, text, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism.

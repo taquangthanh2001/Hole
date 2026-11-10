@@ -1,0 +1,22 @@
+$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+SUBJECT: "Viking Fjord", an original continuous miniature world. Fresh green hillside grass with pale stone tracks and a calm blue fjord inlet with timber docks. Architecture: long timber houses with grass roofs and carved round ends. Details: round shields on posts and small pines. Main landmark: a huge dragon-prow longship on a timber dock.
+
+LAYOUT: one continuous map made of connected rectangular regions with straight edges. Harbour (90 by 90 m rectangle): fish, barrels and small boats; Longhouse Green (90 by 90 m rectangle): grass-roof houses and market; Dragon Dock (90 by 80 m rectangle): open timber platform with the longship. Longhouse Green lies to the right of Harbour, joined by a wide open connection; Dragon Dock lies behind Longhouse Green, joined by a wide open connection. The player start is a clear open area in Harbour near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.
+
+OBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:
+1. fish catch, 0.4 m: small silver fish on a tiny plank.
+2. round shield, 1 m: bright striped wooden shield on a peg.
+3. mead barrel, 1.6 m: squat barrel with iron hoops.
+4. sheep, 2.5 m: round fluffy white sheep with a little bell.
+5. fishing boat, 4.2 m: small curved wooden boat with a sail.
+6. grass hut, 6.2 m: small timber home with a thick grass roof.
+7. long house, 9 m: long timber hall with a curved grass roof.
+8. dragon longship, 12.5 m: carved longship with big striped sail on a dock.
+Small objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Dragon Dock.
+
+COLOUR: glacier blue, dark wood, striped red and grass green. LIGHT: soft bright daylight and soft shadows. MOOD: brave, fresh and cheerful.
+
+CAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.

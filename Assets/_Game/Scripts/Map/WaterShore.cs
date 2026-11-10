@@ -38,7 +38,10 @@ namespace HoleGame
             Sea = sea;
             if (sea) RaiseDeepSea(map, UnityEngine.SceneManagement.SceneManager.GetActiveScene());
             Debug.Log($"[WaterShore] {map.LandWidth}x{map.LandHeight} land cells, sea={sea}");
-            if (sea) BuildQuay(map);
+            // Generated levels with their own ground model have their own edge (edible brick wall): no quay.
+            var groundModel = map.Arena ? map.Arena.Find("GroundModel") : null;
+            bool ownEdge = groundModel && groundModel.childCount > 1;
+            if (sea && !ownEdge) BuildQuay(map);
 
             int lw = map.LandWidth, lh = map.LandHeight;
             int w = lw + Padding * 2, h = lh + Padding * 2;
@@ -172,6 +175,8 @@ namespace HoleGame
                 {
                     if (!r.sharedMaterial || r.sharedMaterial.shader.name != "Hole/Water") continue;
                     var t = r.transform;
+                    // Generated levels set their sea under an uneven ground model on purpose.
+                    if (t.parent && t.parent.name == "GroundModel") continue;
                     float y = r.bounds.center.y;
                     if (y < map.GroundY - DeepestSea) t.position += Vector3.up * (map.GroundY - SeaBelowGround - y);
                 }

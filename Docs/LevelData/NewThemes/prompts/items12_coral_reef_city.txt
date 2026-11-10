@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Coral Reef City". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. pearl (0.4 m): small glossy white pearl on a tiny open shell.
+2. starfish (0.8 m): plump orange five-armed starfish with soft dots.
+3. clownfish (1.4 m): round striped orange fish hovering on a little stand of bubbles.
+4. sea turtle (2.5 m): chunky green turtle with a patterned rounded shell.
+5. coral cluster (4 m): branching pink and violet coral clump.
+6. shell shop (6 m): small spiral-shell shop with a round door and striped awning.
+7. coral tower (8.5 m): stacked coral house tower with round windows.
+8. shell palace (12.5 m): fan-shaped palace holding a big pearl, about 28 m tall.
+
+Consistent materials and palette: turquoise, coral pink, golden sand and soft violet. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

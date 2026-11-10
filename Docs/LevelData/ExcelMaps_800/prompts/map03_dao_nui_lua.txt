@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Volcano Land". The whole playable land is an irregular organic island, about 222 by 246 m, one continuous piece. Ground: flat purple-grey ash ground with pale stone paths and thin decorative glowing lava streams with stone rims. Architecture: carved stone shrines and timber watchtowers. Details: a low rounded volcano cone at one back corner as distant scenery. Landmark: a purple stone fortress with glowing lava windows, a small volcano behind it.
+
+REGIONS: Bãi tro is a region of crystals, small rocks and logs; Đá nóng is a region of boulders, coffins and watchtowers; Sân pháo đài is a region of fire shrines and the fortress. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. volcanic crystal, 0.4 m footprint, small glowing orange crystal cluster: 200 in the level.
+2. lava rock, 0.9 m footprint, dark rock with glowing cracks: 180 in the level.
+3. charred log, 1.8 m footprint, burnt log with ember cracks: 140 in the level.
+4. volcanic boulder, 3 m footprint, big rounded purple boulder: 110 in the level.
+5. wooden coffin, 5 m footprint, toy-like wooden casket with brass studs: 80 in the level.
+6. tribal watchtower, 8 m footprint, wooden tower with a red peaked roof and a ladder: 60 in the level.
+7. volcano shrine, 14 m footprint, stepped stone shrine with a lava bowl: 28 in the level.
+8. volcano fortress, 17.5 m footprint, round-towered purple fortress with lava glow: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: lava orange and yellow against cool purple-grey rock. MOOD: warm, adventurous and never scary.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

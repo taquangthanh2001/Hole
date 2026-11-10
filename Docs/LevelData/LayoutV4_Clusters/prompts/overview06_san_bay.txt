@@ -1,0 +1,21 @@
+$imagegen Create one wide 16:9 concept illustration of a full level for a casual mobile 3D hole-swallowing game. The first attached image is the exact top-down plan: keep its silhouette (an asymmetric rounded platform), its district colours, its road network and the positions of its large blocks. The second attached image is the exact look of the eight objects: use those designs, do not redesign them. The third image shows the rendering style. GLOSSY TOY CASUAL 3D: stylized low-to-mid-poly models, rounded beveled shapes, soft plastic-like materials, smooth gradients, bright cohesive palette, clear silhouettes, toy-like proportions, soft ambient light and subtle ambient occlusion, clean mobile rendering, no heavy specular or noise.
+
+Theme "Airport". Ground: mid-grey apron and taxiway with simple white and yellow markings and small green strips. Paths: service roads with yellow lines. Architecture: rounded white buildings with teal glass. Palette: clean white, teal, safety orange and neutral grey.
+
+DISTRICTS: Bãi hành lý (vali, xe đẩy); Khu xe mặt đất (xe kéo, xe buýt); Sân đỗ dịch vụ (thang và xe phục vụ); Hạ tầng tháp (tháp kiểm soát); Nhà ga (nhà ga chính). Landmark: a curved glass airport terminal beside a control tower in the last district, a smaller twin in the district beside it. Objects form purposeful groups (rows along roads, aligned blocks, clusters), with open plazas and dense reward clusters alternating.
+
+OBJECT COUNTS in the plan (an illustration need not match exactly):
+1. traffic cone: 202
+2. suitcase: 181
+3. luggage cart: 141
+4. airport tug: 111
+5. airport shuttle: 81
+6. boarding stairs: 48
+7. control tower: 32
+8. airport terminal: 4
+
+REWARD ZONES: the large buildings are packed into a few dense, compact districts (tight blocks with narrow lanes between them, each around one big landmark in its centre), not spread evenly; between these districts there are open lawns, plazas and roads with small objects.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees down, entire map visible.
+
+Do NOT include: HUD, UI, text, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism.

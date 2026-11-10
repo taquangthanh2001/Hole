@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Industrial Zone". The whole playable land is a rounded rectangle, about 246 by 228 m, one continuous piece. Ground: mid-grey asphalt yards and pale concrete pads with wide lane-marked roads and small green strips. Architecture: rounded warehouses with roller doors and sawtooth factory roofs. Details: yellow bay lines and tidy hedges. Landmark: a big sawtooth-roof factory with striped chimneys and soft white steam.
+
+REGIONS: Cổng khu is a region of workers, speed bumps and trees along wide roads; Bãi hàng is a region of forklifts, containers and trucks; Khu nhà xưởng is a region of warehouses and the big factory. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. factory worker, 1.7 m footprint, small round worker in bright overalls and a hard hat: 200 in the level.
+2. speed bump, 2 m footprint, chunky yellow and black road bump: 180 in the level.
+3. roadside tree, 3 m footprint, round green tree on a short trunk: 140 in the level.
+4. forklift, 3.2 m footprint, chunky yellow forklift with a small crate: 110 in the level.
+5. shipping container, 6.1 m footprint, rounded red, blue or green container with no writing: 80 in the level.
+6. semi truck, 12 m footprint, stubby truck with a container trailer: 60 in the level.
+7. warehouse, 18 m footprint, arched-roof warehouse with roller doors: 28 in the level.
+8. factory building, 21.5 m footprint, sawtooth factory with chimneys and pipes, tall but compact: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: asphalt grey, safety yellow, orange and teal. MOOD: sunny, busy and friendly.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

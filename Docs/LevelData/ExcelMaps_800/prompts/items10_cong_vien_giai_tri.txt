@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Amusement Park". Use the attached image for rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+Exactly eight distinct objects in two clean rows, ordered level 1 to level 8, left to right, three-quarter view, clean neutral light-grey background, clearly separated, no environment, with relative sizes clearly visible:
+1. ticket: small bright ride ticket with no writing.
+2. popcorn bucket: striped popcorn bucket.
+3. food cart: small cart with an awning.
+4. bumper car: rounded bumper car.
+5. carousel horse: white horse on a small round base.
+6. game booth: striped game stall.
+7. carousel: striped carousel with horses.
+8. ferris wheel: colourful wheel on a compact base, about 28 m tall.
+
+Palette: candy pink, turquoise, sunny yellow and red. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, photorealism.

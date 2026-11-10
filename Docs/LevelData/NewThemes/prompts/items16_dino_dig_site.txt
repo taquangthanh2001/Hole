@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Dino Dig Site". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. fossil shell (0.4 m): small spiral stone shell.
+2. dig bucket (0.9 m): bright orange bucket with a tiny shovel.
+3. dino egg (1.5 m): big speckled egg in a nest of pebbles.
+4. giant fern (2.6 m): fan of broad green fronds on a short trunk.
+5. dig truck (4.2 m): stubby yellow truck with a small crane.
+6. camp lab (6 m): large canvas tent with a wooden deck and crates.
+7. fossil museum (8.8 m): rounded sand-coloured hall with big arched windows.
+8. dino skeleton (12.5 m): long-necked cartoon skeleton, compact base, about 22 m tall.
+
+Consistent materials and palette: sandy yellow, bone cream, leaf green and safety orange. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

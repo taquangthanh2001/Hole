@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Giant Kitchen". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. sugar cube (0.4 m): small rounded white sugar cube.
+2. cherry tomato (0.9 m): glossy red tomato with a green stem.
+3. teacup (1.6 m): round white cup on a saucer.
+4. salt shaker (2.6 m): stout glass shaker with a metal cap.
+5. cooking pot (4.2 m): round red pot with a lid and two handles.
+6. toaster (6.2 m): chunky chrome toaster with two toast slices.
+7. kettle (8.5 m): big round teal kettle with a curved spout.
+8. stand mixer (12.5 m): tall stand mixer with bowl, about 22 m tall.
+
+Consistent materials and palette: enamel white, tomato red, light wood and butter yellow. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

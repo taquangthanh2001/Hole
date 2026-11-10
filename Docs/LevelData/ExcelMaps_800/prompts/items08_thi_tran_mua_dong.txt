@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Winter Town". Use the attached image for rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+Exactly eight distinct objects in two clean rows, ordered level 1 to level 8, left to right, three-quarter view, clean neutral light-grey background, clearly separated, no environment, with relative sizes clearly visible:
+1. snowball: small round white snowball.
+2. gift box: red gift box with a gold ribbon.
+3. snowman: round snowman with a red hat.
+4. wooden sled: small wooden sled with red runners.
+5. snow pine tree: layered pine with thick snow.
+6. winter market stall: striped snowy stall.
+7. winter cabin: timber cabin with a thick snow roof.
+8. winter town hall: domed snowy hall, compact.
+
+Palette: white snow, icy blue, warm wood, festive red and gold. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, photorealism.

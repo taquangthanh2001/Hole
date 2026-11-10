@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Clockwork Town". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. brass gear (0.4 m): small shiny brass cog.
+2. oil can (0.9 m): tiny copper oil can with a long spout.
+3. wind up bot (1.6 m): round brass toy robot with a big wind-up key.
+4. steam vent (2.6 m): copper pipe stack with a puff of steam.
+5. steam car (4.2 m): brass open car with a little boiler.
+6. gear workshop (6.2 m): small brick workshop with a gear on the wall.
+7. airship dock (9 m): copper mast with a small tethered round airship.
+8. clock tower (12.5 m): tall brass clock tower, about 34 m tall.
+
+Consistent materials and palette: brass, verdigris green, cream and brick red. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

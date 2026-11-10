@@ -1,0 +1,19 @@
+$imagegen Create one wide 16:9 concept illustration of a full level for a casual mobile 3D hole-swallowing game. The first attached image is the exact top-down plan: keep its silhouette (a near circle), its district colours, its road network and the positions of its large blocks. The second attached image is the exact look of the eight objects: use those designs, do not redesign them. The third image shows the rendering style. GLOSSY TOY CASUAL 3D: stylized low-to-mid-poly models, rounded beveled shapes, soft plastic-like materials, smooth gradients, bright cohesive palette, clear silhouettes, toy-like proportions, soft ambient light and subtle ambient occlusion, clean mobile rendering, no heavy specular or noise.
+
+Theme "Winter Town". Ground: clean white snow with cleared pale stone streets, a small frozen pond and soft drifts. Paths: cleared snowy streets. Architecture: snow-roofed timber houses with warm windows. Palette: white snow, icy blue, warm wood, festive red and gold.
+
+DISTRICTS: Công viên tuyết (người tuyết, xe trượt, thông); Chợ đông (quầy chợ dọc phố); Phố dân cư (nhà gỗ theo dãy); Khu nhà gỗ (nhà gỗ quanh công viên); Quảng trường (tòa thị chính). Landmark: a red and white snowy town hall with a golden dome in the last district, a smaller twin in the district beside it. Objects form purposeful groups (rows along roads, aligned blocks, clusters), with open plazas and dense reward clusters alternating.
+
+OBJECT COUNTS in the plan (an illustration need not match exactly):
+1. snowball: 240
+2. gift box: 200
+3. snowman: 140
+4. wooden sled: 100
+5. snow pine tree: 60
+6. winter market stall: 40
+7. winter cabin: 18
+8. winter town hall: 2
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees down, entire map visible.
+
+Do NOT include: HUD, UI, text, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism.

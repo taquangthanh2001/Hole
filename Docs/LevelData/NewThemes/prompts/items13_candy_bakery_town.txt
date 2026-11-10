@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Candy Bakery Town". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. gumdrop (0.4 m): small sugary dome in a bright fruit colour.
+2. donut (1 m): plump pink glazed ring with sprinkles.
+3. lollipop tree (1.7 m): swirled lollipop on a striped stick.
+4. cupcake cart (2.8 m): little cart shaped like a cupcake on round wheels.
+5. jelly block (4.2 m): wobbly translucent red jelly cube on a plate.
+6. gingerbread house (6.2 m): small biscuit house with thick white icing.
+7. chocolate shop (8.8 m): two-storey chocolate-bar shop with a wafer roof.
+8. cake tower (13 m): five-tier cake with dripping icing, about 26 m tall.
+
+Consistent materials and palette: pastel pink, cream, chocolate brown and mint. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

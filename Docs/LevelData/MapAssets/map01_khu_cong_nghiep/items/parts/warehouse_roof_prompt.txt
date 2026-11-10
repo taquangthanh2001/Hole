@@ -1,0 +1,11 @@
+$imagegen Create one 3D model turnaround reference sheet of a single modular game piece: the ROOF ONLY of the attached warehouse.
+
+The attached image shows the full warehouse in four views. Keep exactly its design and colours. Draw only its arched roof part: the grey curved metal roof with its blue skylight windows, the orange arched end gables at front and back, and the roof's thin eaves. Remove everything below the roof: no walls, no doors, no windows of the walls.
+
+The roof must be a clean separate piece that sits on top of a box: its underside is completely flat and level, exactly the same rectangle as the top of the warehouse walls, so it can be placed on one wall module or on a stack of them.
+
+Show the SAME roof piece four times in one row, same size and scale, evenly spaced: front view, side view, back view, and three-quarter view from above. Clean flat light-grey background, soft even studio light, soft contact shadow, no environment.
+
+STYLE: GLOSSY TOY CASUAL 3D, stylized low-to-mid-poly, rounded beveled shapes, smooth plastic-like materials, clear silhouette, suitable as a reference for 3D modelling.
+
+Do NOT include: walls, text, labels, numbers, logos, grids, arrows, measurement lines, other objects, photorealism.

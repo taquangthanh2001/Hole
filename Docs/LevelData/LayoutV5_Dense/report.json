@@ -1,0 +1,218 @@
+{
+ "notes": [],
+ "source": "Docs/LevelData/LevelConfig_800item_v2.xlsx",
+ "maps": [
+  {
+   "id": "Map 1",
+   "theme": "Khu công nghiệp",
+   "scene": "L_Map1",
+   "slug": "khu_cong_nghiep",
+   "excel_area": 52900,
+   "qty": [
+    202,
+    181,
+    141,
+    111,
+    81,
+    52,
+    28,
+    4
+   ],
+   "total": 800,
+   "goals": [
+    {
+     "model": "factory_worker_01",
+     "required": 30,
+     "available": 202,
+     "ok": true
+    },
+    {
+     "model": "speed_bump_01",
+     "required": 30,
+     "available": 181,
+     "ok": true
+    }
+   ],
+   "growth_60": {
+    "level": 36,
+    "capacity": 22.3,
+    "stuck_at": null,
+    "stuck_needs": null,
+    "uneatable": 0
+   },
+   "issues": [],
+   "variants": [
+    {
+     "variant": "A_Natural",
+     "shape": "L",
+     "ok": true,
+     "chain": {
+      "large": 84,
+      "l6": 52,
+      "l7": 28,
+      "l8": 4,
+      "clusters": 2,
+      "cluster_sizes": [
+       45,
+       39
+      ],
+      "in_clusters": 1.0,
+      "isolated": 0,
+      "chains_of_5": 2,
+      "longest_chain": 38,
+      "avg_next_seconds": 0.19,
+      "avg_next_metres": 3.4,
+      "l7_next_to_l6": 0.893
+     },
+     "area": 44965,
+     "real_area": 44965,
+     "grew": 0,
+     "width": 246,
+     "depth": 249,
+     "zones": {
+      "dense": 0.443,
+      "moderate": 0.324,
+      "open": 0.233
+     },
+     "seeds": {
+      "MapSeed": 2991488785,
+      "ShapeSeed": 2991488786,
+      "RegionSeed": 2991488787,
+      "ItemPlacementSeed": 2991488788,
+      "DecorationSeed": 2991488789
+     },
+     "reproducible": true,
+     "validation": {
+      "counts": [
+       {
+        "model": "factory_worker_01",
+        "level": 1,
+        "required": 202,
+        "actual": 202,
+        "diff": 0
+       },
+       {
+        "model": "speed_bump_01",
+        "level": 2,
+        "required": 181,
+        "actual": 181,
+        "diff": 0
+       },
+       {
+        "model": "roadside_tree_01",
+        "level": 3,
+        "required": 141,
+        "actual": 141,
+        "diff": 0
+       },
+       {
+        "model": "forklift_01",
+        "level": 4,
+        "required": 111,
+        "actual": 111,
+        "diff": 0
+       },
+       {
+        "model": "shipping_container_01",
+        "level": 5,
+        "required": 81,
+        "actual": 81,
+        "diff": 0
+       },
+       {
+        "model": "semi_truck_01",
+        "level": 6,
+        "required": 52,
+        "actual": 52,
+        "diff": 0
+       },
+       {
+        "model": "warehouse_01",
+        "level": 7,
+        "required": 28,
+        "actual": 28,
+        "diff": 0
+       },
+       {
+        "model": "factory_building_01",
+        "level": 8,
+        "required": 4,
+        "actual": 4,
+        "diff": 0
+       }
+      ],
+      "total_required": 800,
+      "total_actual": 800,
+      "count_ok": true,
+      "outside": 0,
+      "collisions": 0,
+      "on_road_big": 0,
+      "occupied_m2": 19193,
+      "map_area_m2": 44965,
+      "walkable_ratio": 0.508,
+      "route_ok": true,
+      "spawn_ok": true,
+      "free_reachable_ratio": 0.947,
+      "level1_near_spawn": 68,
+      "start_ok": true,
+      "geometry_ok": true
+     },
+     "landmarks": [
+      {
+       "model": "factory_building_01",
+       "rank": "chính",
+       "district": "Khu nhà kho",
+       "position": [
+        -93.64,
+        0.0,
+        42.42
+       ],
+       "zone": 1
+      },
+      {
+       "model": "factory_building_01",
+       "rank": "phụ",
+       "district": "Tổ hợp nhà máy",
+       "position": [
+        104.86,
+        0.0,
+        -98.58
+       ],
+       "zone": 2
+      },
+      {
+       "model": "factory_building_01",
+       "rank": "phụ",
+       "district": "Khu nhà kho",
+       "position": [
+        -98.14,
+        0.0,
+        108.42
+       ],
+       "zone": 3
+      },
+      {
+       "model": "factory_building_01",
+       "rank": "phụ",
+       "district": "Bãi container",
+       "position": [
+        14.36,
+        0.0,
+        -7.08
+       ],
+       "zone": 4
+      }
+     ],
+     "regions": [
+      "Đường logistics",
+      "Khu bốc dỡ",
+      "Bãi container",
+      "Khu nhà kho",
+      "Tổ hợp nhà máy"
+     ],
+     "seconds": 130.5
+    }
+   ]
+  }
+ ]
+}

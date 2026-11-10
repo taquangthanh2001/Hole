@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Movie Studio". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. film reel (0.4 m): small round silver film reel.
+2. clapperboard (0.9 m): black and white striped clapperboard with no writing.
+3. director chair (1.6 m): folding canvas chair in bright red.
+4. stage light (2.6 m): chunky spotlight on a tripod.
+5. camera crane (4.2 m): small dolly car with a camera on a boom.
+6. star trailer (6.2 m): rounded silver trailer with a gold star on the door.
+7. sound stage (9 m): arched white hangar with a large sliding door.
+8. star monument (12.5 m): huge five-point gold star on a plinth, about 24 m tall.
+
+Consistent materials and palette: carpet red, gold, white and midnight blue accents. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

@@ -1,0 +1,19 @@
+$imagegen Create one wide 16:9 concept illustration of a full level for a casual mobile 3D hole-swallowing game. The first attached image is the exact top-down plan: keep its silhouette (an irregular polygon), its district colours, its road network and the positions of its large blocks. The second attached image is the exact look of the eight objects: use those designs, do not redesign them. The third image shows the rendering style. GLOSSY TOY CASUAL 3D: stylized low-to-mid-poly models, rounded beveled shapes, soft plastic-like materials, smooth gradients, bright cohesive palette, clear silhouettes, toy-like proportions, soft ambient light and subtle ambient occlusion, clean mobile rendering, no heavy specular or noise.
+
+Theme "Farm". Ground: green pasture with neat striped crop fields, pale dirt tracks and low wooden fences. Paths: farm dirt roads. Architecture: red barns and white-trim farmhouses. Palette: fresh green, golden wheat, barn red and warm wood.
+
+DISTRICTS: Vườn táo (táo, xô sữa); Đồng ruộng (kiện rơm, máy kéo); Bãi chăn (bò sữa); Kho máy (silo và máy móc); Sân trại (chuồng và nhà trại). Landmark: a large farmhouse with orange roof, beside red barns in the last district, a smaller twin in the district beside it. Objects form purposeful groups (rows along roads, aligned blocks, clusters), with open plazas and dense reward clusters alternating.
+
+OBJECT COUNTS in the plan (an illustration need not match exactly):
+1. apple: 200
+2. milk bucket: 180
+3. hay bale: 140
+4. dairy cow: 110
+5. tractor: 80
+6. grain silo: 60
+7. barn: 28
+8. farmhouse: 2
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees down, entire map visible.
+
+Do NOT include: HUD, UI, text, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism.

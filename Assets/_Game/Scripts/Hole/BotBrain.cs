@@ -102,7 +102,7 @@ namespace HoleGame
             for (int i = 0; i < samples; i++)
             {
                 var e = list[Random.Range(0, list.Count)];
-                if (e.Current == Edible.State.Eaten || e.Current == Edible.State.Falling || e.SwallowSize > me.Capacity) continue;
+                if (e.Current == Edible.State.Eaten || e.Current == Edible.State.Falling || !me.CanSwallow(e)) continue;
                 var p = e.WorldBounds().center;
                 float dist = Vector3.Distance(new Vector3(p.x, 0, p.z), new Vector3(me.Position.x, 0, me.Position.z));
                 if (dist > range) continue;

@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Farm". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. apple (0.2 m): small glossy red apple.
+2. milk bucket (0.6 m): silver pail with milk.
+3. hay bale (1.5 m): round golden bale.
+4. dairy cow (2.4 m): chubby black and white cow.
+5. tractor (4 m): red tractor with big wheels.
+6. grain silo (6.1 m): metal silo with a yellow band.
+7. barn (8.6 m): red barn with a grey roof.
+8. farmhouse (12.5 m): cream farmhouse with orange roof.
+
+Consistent materials and palette: fresh green, golden wheat, barn red and warm wood. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

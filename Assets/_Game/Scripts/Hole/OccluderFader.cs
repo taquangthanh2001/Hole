@@ -60,13 +60,13 @@ namespace HoleGame
                     // A building already collapsing (its bottom floor eaten) tumbles down onto the hole: keep it solid.
                     if (e.Group != null && e.IsBuilding && e.Current != Edible.State.Idle) continue;
                     // Only things still too big to swallow get in the way; edible ones stay solid.
-                    if (e.SwallowSize <= Target.Capacity) continue;
+                    if (Target.CanSwallow(e)) continue;
                     foreach (var member in ClusterOf(e))
                     {
                         // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
                         if (!member || member.Current != Edible.State.Idle) continue;
                         // Floors of one building fade together: a small roof slice must not stay solid above see-through floors.
-                        if (member.SwallowSize <= Target.Capacity && !GroupTooBig(member)) continue;
+                        if (Target.CanSwallow(member) && !GroupTooBig(member)) continue;
                         if (!m_rendererCache.TryGetValue(member, out var rends)) m_rendererCache[member] = rends = member.GetComponentsInChildren<Renderer>(true);
                         foreach (var r in rends) if (r) m_wanted.Add(r);
                     }
@@ -184,7 +184,7 @@ namespace HoleGame
         {
             if (e.Group == null || !e.IsBuilding) return false;
             foreach (var m in e.Group.Members)
-                if (m && m.Current == Edible.State.Idle && m.SwallowSize > Target.Capacity) return true;
+                if (m && m.Current == Edible.State.Idle && !Target.CanSwallow(m)) return true;
             return false;
         }
 

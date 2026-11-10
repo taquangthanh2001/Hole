@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Beach Resort". Use the attached image for rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+Exactly eight distinct objects in two clean rows, ordered level 1 to level 8, left to right, three-quarter view, clean neutral light-grey background, clearly separated, no environment, with relative sizes clearly visible:
+1. seashell: small pink spiral shell.
+2. beach ball: striped glossy beach ball.
+3. beach chair: striped folding sun lounger.
+4. banana boat: plump yellow inflatable boat.
+5. speedboat: white and red rounded speedboat on sand.
+6. lifeguard tower: small hut on yellow stilts with a ladder.
+7. beach cafe: small cafe with a striped awning.
+8. resort hotel: curved multi-storey hotel, tall but compact.
+
+Palette: warm sand, coral, sunny yellow and turquoise. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, photorealism.

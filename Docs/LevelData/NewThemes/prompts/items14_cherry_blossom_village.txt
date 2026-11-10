@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Cherry Blossom Village". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. paper lantern (0.4 m): small round red paper lantern on a low stand.
+2. koi fish (0.9 m): chubby white and orange koi on a small water disc.
+3. stone lantern (1.5 m): stout grey stone lantern with a little roof.
+4. cherry tree (3 m): round fluffy pink tree on a curved dark trunk.
+5. red gate (4.5 m): simple vermilion wooden gate with two posts and a curved beam.
+6. tea house (6.2 m): small wooden house with curved roof and paper screens.
+7. village hall (8.8 m): wide two-tier wooden hall with a veranda.
+8. five tier pagoda (12.5 m): compact five-tier pagoda, about 30 m tall.
+
+Consistent materials and palette: blossom pink, vermilion red, white and moss green. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

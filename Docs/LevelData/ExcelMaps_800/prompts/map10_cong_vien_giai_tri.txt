@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Amusement Park". The whole playable land is a multi-lobed clover-like landmass, about 214 by 172 m, one continuous piece. Ground: pale paved plazas in soft colours with wide walkways and small green planters. Architecture: candy-striped booths and rides. Details: bunting strings with no writing. Landmark: a giant colourful ferris wheel.
+
+REGIONS: Cổng công viên is a region of tickets and popcorn; Phố ăn uống is a region of food carts and bumper cars; Khu trò chơi is a region of carousel horses and game booths; Sân vòng quay is a region of carousels and the ferris wheel. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. ticket, 0.2 m footprint, small bright ride ticket with no writing: 300 in the level.
+2. popcorn bucket, 0.5 m footprint, striped popcorn bucket: 220 in the level.
+3. food cart, 1.6 m footprint, small cart with an awning: 130 in the level.
+4. bumper car, 2 m footprint, rounded bumper car: 80 in the level.
+5. carousel horse, 3.5 m footprint, white horse on a small round base: 40 in the level.
+6. game booth, 6 m footprint, striped game stall: 20 in the level.
+7. carousel, 9 m footprint, striped carousel with horses: 8 in the level.
+8. ferris wheel, 10 m footprint, colourful wheel on a compact base, about 28 m tall: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: candy pink, turquoise, sunny yellow and red. MOOD: festive, bright and fun.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

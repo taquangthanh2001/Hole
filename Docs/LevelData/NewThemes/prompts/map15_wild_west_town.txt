@@ -1,0 +1,22 @@
+$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+SUBJECT: "Wild West Town", an original continuous miniature world. Warm orange desert sand with pale dirt streets and small tufts of dry grass. Architecture: false-front wooden buildings with porches and shingle roofs. Details: wagon wheels and short wooden fences. Main landmark: a giant wooden water tower beside a big red mesa rock.
+
+LAYOUT: one continuous map made of connected rectangular regions with straight edges. Main Street (150 by 90 m rectangle): wide dirt street with wooden shops; Red Mesa Yard (70 by 130 m rectangle): open desert with cacti, the water tower and low mesa rocks. Red Mesa Yard lies to the right of Main Street, joined by a wide open connection. The player start is a clear open area in Main Street near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.
+
+OBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:
+1. horseshoe, 0.4 m: small chunky golden horseshoe.
+2. wooden barrel, 1 m: round barrel with dark metal hoops.
+3. cactus, 1.6 m: plump green cactus with two raised arms.
+4. tumble horse, 2.6 m: friendly stocky brown horse with a saddle.
+5. covered wagon, 4.2 m: wagon with a cream cloth canopy and big wheels.
+6. saloon, 6.5 m: small false-front wooden bar with swing doors and no signage.
+7. train depot, 9 m: long wooden station with a deep porch.
+8. water tower, 12 m: round wooden tank on tall timber legs, about 24 m tall.
+Small objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Red Mesa Yard.
+
+COLOUR: terracotta, warm wood, golden sand and cactus green. LIGHT: soft bright daylight and soft shadows. MOOD: sunny, adventurous and goofy.
+
+CAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.

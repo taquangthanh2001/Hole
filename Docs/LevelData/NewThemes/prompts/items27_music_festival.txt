@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Music Festival". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. music note (0.4 m): small glossy purple music note on a base.
+2. soda cup (0.9 m): bright cup with a straw.
+3. fan person (1.5 m): small round cartoon fan in a bright T-shirt.
+4. electric guitar (2.6 m): chunky pink guitar on a stand.
+5. drum kit (4 m): rounded yellow drum set.
+6. festival tent (6.2 m): striped peaked tent with an open front.
+7. speaker tower (9 m): tall truss with stacked round speakers.
+8. main stage (13 m): arched stage shell with rainbow panels, about 22 m tall.
+
+Consistent materials and palette: violet, hot pink, lemon yellow and grass green. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

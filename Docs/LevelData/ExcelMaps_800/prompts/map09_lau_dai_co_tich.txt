@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Fairytale Castle". The whole playable land is a near circle, about 236 by 237 m, one continuous piece. Ground: bright green lawns and pale cobblestone paths with flower beds and a decorative moat with wide stone bridges. Architecture: pink stone towers with blue cones and gold trims. Details: flower beds and low hedges. Landmark: a pink fairytale castle with blue cone towers.
+
+REGIONS: Sân kho báu is a region of coins, potions and chests; Vườn hoàng gia is a region of statues, carriages and watchtowers; Sân lâu đài is a region of fountains and the castle. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. gold coin, 0.3 m footprint, small stack of gold coins: 200 in the level.
+2. magic potion, 0.6 m footprint, round pink potion flask: 180 in the level.
+3. treasure chest, 1.5 m footprint, red and gold chest: 140 in the level.
+4. knight statue, 2.8 m footprint, silver knight on a plinth: 110 in the level.
+5. royal carriage, 5 m footprint, pink and gold carriage: 80 in the level.
+6. castle watchtower, 8 m footprint, stone tower with a blue cone: 60 in the level.
+7. stone fountain, 14 m footprint, gold-topped tiered fountain: 28 in the level.
+8. fairytale castle, 16.5 m footprint, pink castle, tall but compact: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: pastel pink, royal blue, gold and fresh green. MOOD: magical, royal and joyful.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

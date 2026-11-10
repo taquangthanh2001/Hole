@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Industrial Zone". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. factory worker (1.7 m): small round worker in bright overalls and a hard hat.
+2. speed bump (2 m): chunky yellow and black road bump.
+3. roadside tree (3 m): round green tree on a short trunk.
+4. forklift (3.1 m): chunky yellow forklift with a small crate.
+5. shipping container (4.7 m): rounded red, blue or green container with no writing.
+6. semi truck (7.1 m): stubby truck with a container trailer.
+7. warehouse (9.1 m): arched-roof warehouse with roller doors.
+8. factory building (12.5 m): sawtooth factory with chimneys and pipes, tall but compact.
+
+Consistent materials and palette: asphalt grey, safety yellow, orange and teal. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

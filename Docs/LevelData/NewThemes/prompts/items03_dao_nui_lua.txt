@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Volcano Land". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. volcanic crystal (0.4 m): small glowing orange crystal cluster.
+2. lava rock (0.9 m): dark rock with glowing cracks.
+3. charred log (1.8 m): burnt log with ember cracks.
+4. volcanic boulder (3 m): big rounded purple boulder.
+5. wooden coffin (4.2 m): toy-like wooden casket with brass studs.
+6. tribal watchtower (5.6 m): wooden tower with a red peaked roof and a ladder.
+7. volcano shrine (8 m): stepped stone shrine with a lava bowl.
+8. volcano fortress (12.5 m): round-towered purple fortress with lava glow.
+
+Consistent materials and palette: lava orange and yellow against cool purple-grey rock. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

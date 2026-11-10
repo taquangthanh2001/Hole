@@ -1,0 +1,11 @@
+$imagegen Create one assembly preview of a modular warehouse for a casual mobile 3D game, using the two attached modular pieces: the first image is the wall box (one stackable floor), the second image is the arched roof. Keep both designs and colours exactly.
+
+Show three buildings side by side in three-quarter view from above, same scale, evenly spaced on a clean light-grey background:
+1. one wall box with the roof on top (a one-floor warehouse),
+2. two identical wall boxes stacked with the roof on top (a two-floor warehouse),
+3. three identical wall boxes stacked with the roof on top (a three-floor warehouse).
+The boxes line up perfectly edge to edge and the roof sits exactly on the top box, so the joins read as clean floor lines.
+
+STYLE: GLOSSY TOY CASUAL 3D, stylized low-to-mid-poly, rounded beveled shapes, smooth plastic-like materials, soft even studio light, soft contact shadows.
+
+Do NOT include: text, labels, numbers, logos, grids, arrows, other objects, environment, photorealism.

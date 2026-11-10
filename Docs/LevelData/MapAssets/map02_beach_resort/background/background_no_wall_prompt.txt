@@ -1,0 +1,7 @@
+$imagegen Create one wide 16:9 image of the EMPTY GROUND BASE of a casual mobile 3D game level, theme "Beach Resort", WITHOUT ITS BORDER WALL.
+
+The attached image is this ground base. Keep exactly the same island shape, camera angle, framing, colours and every flat ground surface (paths, roads, markings, plazas, pads, lawns, patches, water or lava areas). Remove only the raised border around the island: no kerb, no rim, no railing, no thick side wall, no fence. The ground ends with a clean, thin, flat edge (a thin slab only a few centimetres thick), so a separate wall model can be placed along it later.
+
+STYLE: GLOSSY TOY CASUAL 3D, stylized low-to-mid-poly, rounded beveled shapes, smooth plastic-like materials, soft daylight, clean mobile rendering, plain soft blue background, high aerial three-quarter view as in the reference.
+
+Do NOT include: border walls, kerbs, rims, fences, objects, text, numbers, logos, UI, photorealism.

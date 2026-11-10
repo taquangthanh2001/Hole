@@ -1,0 +1,22 @@
+$imagegen Create one concept illustration of a level map for a casual mobile 3D game where a growing round hole swallows objects. The first attached image is the exact top-down layout plan: keep its map silhouette, the position of its main road, and the positions of the large red and pink blocks, which are the biggest buildings. The second attached image shows the rendering style only. GLOSSY TOY CASUAL 3D: colourful stylized mobile game environment, toy-like miniature world, soft beveled geometry, smooth plastic-like materials, bright cohesive palette, friendly exaggerated proportions, clean silhouettes, minimal texture noise, soft ambient light and gentle shadows.
+
+SUBJECT: "Mushroom Valley". The whole playable land is a multi-lobed clover-like landmass, about 166 by 206 m, one continuous piece. Ground: soft bright green grass with winding pale dirt paths and little decorative streams. Architecture: mushroom-cap roofs and cream walls. Details: moss clumps and flower patches. Landmark: a castle with pink spotted mushroom roofs.
+
+REGIONS: Đồng hoa is a region of small mushrooms, flowers and lizards; Làng nấm is a region of huts, cottages and the castle. The player starts on the road at the front.
+
+OBJECTS, only these eight kinds, in true relative sizes, smallest to largest:
+1. small mushroom, 0.4 m footprint, small red-spotted mushroom: 240 in the level.
+2. flower cluster, 0.8 m footprint, bunch of pink wildflowers: 200 in the level.
+3. small reptile, 1.7 m footprint, cute small pink lizard: 140 in the level.
+4. fantasy tree, 3 m footprint, pink fluffy round tree: 100 in the level.
+5. large reptile, 5 m footprint, friendly chubby violet reptile with yellow spikes: 60 in the level.
+6. mushroom hut, 7 m footprint, small spotted mushroom house: 40 in the level.
+7. forest cottage, 12 m footprint, cream cottage with a violet roof: 18 in the level.
+8. mushroom castle, 14.5 m footprint, mushroom-roof castle, tall but compact: 2 in the level.
+Small objects are numerous and form natural loose clusters; large ones are rare with clear space around them.
+
+COLOUR: fresh green, pink, violet and cream. MOOD: magical, gentle and bright.
+
+CAMERA: high aerial three-quarter view, 60 to 70 degrees downward from horizontal, wide 16:9 landscape, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, a player character, an oversized hole, disconnected land, unrelated objects, photorealism, horror.

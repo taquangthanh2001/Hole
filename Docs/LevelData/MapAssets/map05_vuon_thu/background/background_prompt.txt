@@ -1,0 +1,9 @@
+$imagegen Create one wide 16:9 image of the EMPTY GROUND BASE of a casual mobile 3D game level, theme "Zoo", to be used as a reference for building the level's ground 3D model.
+
+The attached image is the full level with all its objects. Reproduce exactly the same island shape, the same camera angle and framing, the same rendering style and the same ground layout, but REMOVE EVERY OBJECT that stands on the ground: no feed buckets, tortoises, flamingos, zebras, elephants, animal feed carts, animal shelters, zoo safari centers, no props, no decorations, no characters, no animals, no vehicles, no buildings, no hole.
+
+Keep only the flat ground surfaces, exactly where they are in the reference: the thick rounded platform edge around the whole island with its side wall, the paths and roads with their markings, the plazas, the paved or packed areas where the buildings and large objects stand (as flat pads with their outline), the lawns, sand, snow, soil or other ground materials (green lawns and pale paved visitor paths with low wooden fences and small ponds), and small flat patches where trees or small objects stand (without the objects). Any water or lava stays flat and decorative, at ground level.
+
+STYLE: GLOSSY TOY CASUAL 3D, clean smooth materials, soft daylight, soft ambient occlusion only where the edge meets the ground, palette fresh green, warm wood, sunny yellow and safari orange, plain soft blue background, high aerial three-quarter view as in the reference.
+
+Do NOT include: any object standing on the ground, shadows of removed objects, raised bumps where objects stood, text, numbers, logos, UI, photorealism.

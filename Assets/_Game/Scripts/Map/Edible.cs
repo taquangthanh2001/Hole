@@ -15,6 +15,8 @@ namespace HoleGame
         public State Current { get; private set; } = State.Idle;
         /// <summary>Footprint size used to decide which hole sizes can swallow it.</summary>
         public float Metric { get; private set; }
+        /// <summary>Item level (1-8) on generated levels, 0 elsewhere. A hole of size k eats levels 1..k there.</summary>
+        public int ItemLevel { get; private set; }
         /// <summary>True for building pieces (floors, roofs, towers): they need one hole size more than their footprint.</summary>
         public bool IsBuilding { get; private set; }
         /// <summary>What the hole's capacity is compared with to decide if it can swallow this.</summary>
@@ -74,6 +76,10 @@ namespace HoleGame
             var wb = WorldBounds();
             float a = wb.size.x, c2 = wb.size.z;
             Metric = (Mathf.Max(a, c2) + Mathf.Min(a, c2)) * 0.5f;
+            // Generated levels (size k eats item level k): the object's own footprint, whatever way it is turned.
+            var levelTag = GetComponent<ItemLevelTag>();
+            ItemLevel = levelTag ? levelTag.Level : 0;
+            if (levelTag) Metric = LocalFootprintMetric(Metric);
             IsBuilding = LooksLikeBuilding(transform);
             IsTree = !IsBuilding && System.Array.IndexOf(s_trees, NeonModel) >= 0;
             Points = Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Metric, 1.6f) * 0.8f));
@@ -121,7 +127,8 @@ namespace HoleGame
         {
             var e = t.GetComponent<Edible>();
             var model = e ? e.NeonModel : null;
-            if (model != null) return System.Array.IndexOf(s_neonBuildings, model) >= 0;
+            // A floor stack (Neon_*_floor, e.g. the modular warehouse) is always a building.
+            if (model != null) return System.Array.IndexOf(s_neonBuildings, model) >= 0 || model.EndsWith("_floor");
             for (int depth = 0; t && depth < 6; depth++, t = t.parent)
             {
                 var n = t.name.ToLowerInvariant();
@@ -180,6 +187,30 @@ namespace HoleGame
             if (!init) b = new Bounds(transform.position, Vector3.one * 0.5f);
             if (Current == State.Idle) { m_cachedBounds = b; m_boundsValid = true; }
             return b;
+        }
+
+        /// <summary>Footprint measure from the active meshes in this object's own axes (no growth from a turned world box).</summary>
+        float LocalFootprintMetric(float fallback)
+        {
+            var toLocal = transform.worldToLocalMatrix;
+            Bounds b = default;
+            bool any = false;
+            foreach (var mf in GetComponentsInChildren<MeshFilter>(false))
+            {
+                if (!mf.sharedMesh) continue;
+                var m = toLocal * mf.transform.localToWorldMatrix;
+                var mb = mf.sharedMesh.bounds;
+                for (int i = 0; i < 8; i++)
+                {
+                    var p = m.MultiplyPoint3x4(mb.center + Vector3.Scale(mb.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)));
+                    if (!any) { b = new Bounds(p, Vector3.zero); any = true; }
+                    else b.Encapsulate(p);
+                }
+            }
+            if (!any) return fallback;
+            var s = transform.lossyScale;
+            float x = b.size.x * Mathf.Abs(s.x), z = b.size.z * Mathf.Abs(s.z);
+            return (Mathf.Max(x, z) + Mathf.Min(x, z)) * 0.5f;
         }
 
         Bounds RendererBoundsLocal()

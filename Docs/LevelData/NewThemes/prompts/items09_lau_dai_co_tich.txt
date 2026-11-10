@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Fairytale Castle". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. gold coin (0.3 m): small stack of gold coins.
+2. magic potion (0.6 m): round pink potion flask.
+3. treasure chest (1.5 m): red and gold chest.
+4. knight statue (2.8 m): silver knight on a plinth.
+5. royal carriage (4.1 m): pink and gold carriage.
+6. castle watchtower (5.5 m): stone tower with a blue cone.
+7. stone fountain (7.8 m): gold-topped tiered fountain.
+8. fairytale castle (12.5 m): pink castle, tall but compact.
+
+Consistent materials and palette: pastel pink, royal blue, gold and fresh green. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

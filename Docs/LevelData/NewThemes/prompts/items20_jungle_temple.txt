@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Jungle Temple". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. jungle fruit (0.4 m): small round orange and yellow fruit.
+2. toucan (0.9 m): tiny plump black bird with a giant rainbow beak.
+3. monkey (1.5 m): small friendly brown monkey with a long curly tail.
+4. stone idol (2.6 m): round friendly stone head with simple carved face.
+5. broadleaf tree (4 m): short thick trunk with giant glossy leaves.
+6. thatched hut (6 m): round hut on low stilts with a thatch roof.
+7. stone shrine (8.8 m): mossy stone shrine with a stair.
+8. jungle pyramid (12.5 m): stepped temple with a stair and a shrine top, about 22 m tall.
+
+Consistent materials and palette: deep green, mossy grey, gold and parrot red. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.

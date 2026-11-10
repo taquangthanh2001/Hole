@@ -1,0 +1,19 @@
+$imagegen Create one wide 16:9 concept illustration of a full level map for a casual mobile 3D game where a growing round hole swallows objects. Three reference images are attached:
+1. A real in-game overview of an existing city level: copy its DENSITY and BLOCK STRUCTURE exactly, not its city subject. Its buildings stand shoulder to shoulder in compact blocks (rows, L shapes and squares of 10 to 20 buildings each, with only narrow gaps between them), the blocks are separated by wide roads, and the blocks fill most of the land.
+2. The eight object designs of this level: use exactly these designs, do not redesign them.
+3. The approved rendering style.
+
+GLOSSY TOY CASUAL 3D: stylized low-to-mid-poly models, rounded beveled shapes, soft plastic-like materials, bright cohesive palette, clear silhouettes, toy-like proportions, soft daylight, subtle ambient occlusion, clean mobile rendering.
+
+SUBJECT: "Volcano Land", one continuous an organic island-shaped island on a plain soft blue background. Ground: flat purple-grey ash ground with pale stone paths and thin decorative glowing lava streams with stone rims. Architecture: carved stone shrines and timber watchtowers. Palette: lava orange and yellow against cool purple-grey rock.
+
+DENSITY RULES, the point of this image:
+- The large objects are packed as tightly as the city blocks in reference 1. volcano shrines (stepped stone shrine with a lava bowl) stand shoulder to shoulder in rows, L shapes and square blocks with only small gaps, in several blocks across the map.
+- tribal watchtowers (wooden tower with a red peaked roof and a ladder) stand shoulder to shoulder in rows, L shapes and square blocks with only small gaps, packed around and between those blocks.
+- 4 volcano fortresss (round-towered purple fortress with lava glow) are the centrepieces, each one inside or at the corner of a dense block, never alone in an empty field.
+- Small things (volcanic crystals, lava rocks, charred logs, volcanic boulders, wooden coffins) line the paths and fill the gaps around the blocks, with a small open plaza near the front where the player starts.
+- The whole map reads as a busy, crowded volcano land, much denser than a scattered layout, but every block still has wide paths around it.
+
+CAMERA: high aerial three-quarter view, about 50 to 60 degrees down, camera rotated about 40 degrees like reference 1, entire map visible.
+
+Do NOT include: HUD, UI, text, letters, numbers, logos, a player character, an oversized hole, water channels cutting the land, unrelated objects, photorealism.

@@ -1,0 +1,22 @@
+$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+SUBJECT: "Nile Temple", an original continuous miniature world. Warm golden sand with pale limestone roads and a shallow turquoise canal crossed by wide stone bridges. Architecture: thick stone columns, flat temples and gold trims. Details: date palms and papyrus clumps. Main landmark: a golden-capped stepped pyramid.
+
+LAYOUT: one continuous map made of connected rectangular regions with straight edges. River Dock (90 by 80 m rectangle): jars and boats beside the canal; Statue Avenue (90 by 80 m rectangle): wide road between small statues and columns; Pyramid Court (90 by 70 m rectangle): open sand court with the pyramid. Statue Avenue lies behind River Dock, joined by a wide open connection; Pyramid Court lies behind Statue Avenue, joined by a wide open connection. The player start is a clear open area in River Dock near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.
+
+OBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:
+1. scarab, 0.4 m: small golden beetle charm.
+2. clay jar, 0.9 m: round terracotta jar with a turquoise band.
+3. date palm, 1.6 m: short palm with fat fronds.
+4. camel, 2.7 m: chubby one-hump camel with a bright blanket.
+5. reed boat, 4.2 m: curved reed boat with a small sail.
+6. stone column, 5.8 m: cluster of thick columns with lotus tops, no writing.
+7. sand temple, 8.8 m: small flat-roof temple with a wide doorway.
+8. step pyramid, 12.5 m: compact stepped pyramid with gold cap, about 20 m tall.
+Small objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Pyramid Court.
+
+COLOUR: sand gold, lapis turquoise, pale stone and bright gold. LIGHT: soft bright daylight and soft shadows. MOOD: sunny, majestic and playful.
+
+CAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.

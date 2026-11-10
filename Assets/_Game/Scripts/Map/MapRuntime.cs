@@ -16,6 +16,10 @@ namespace HoleGame
         public float GroundY { get; private set; }
         public Bounds PlayBounds { get; private set; }
         public readonly List<Vector3> SpawnPoints = new List<Vector3>();
+        public const string PlayerStartName = "GeneratedPlayerStart", BotStartName = "GeneratedBotStart";
+        /// <summary>Only on generated levels: where the first round starts. Respawns still pick a free spot.</summary>
+        public Vector3? PlayerStart { get; private set; }
+        public readonly List<Vector3> BotStarts = new List<Vector3>();
         public readonly List<Edible> Edibles = new List<Edible>();
         public readonly Dictionary<Rigidbody, Edible> ByBody = new Dictionary<Rigidbody, Edible>();
         public int TotalPoints { get; private set; }
@@ -341,7 +345,13 @@ namespace HoleGame
             if (spawnRoot)
                 foreach (var t in spawnRoot.GetComponentsInChildren<Transform>(true))
                     if (t.childCount == 0 && t != spawnRoot && PlayBounds.Contains(new Vector3(t.position.x, GroundY, t.position.z)) && IsOnGround(t.position))
-                        SpawnPoints.Add(new Vector3(t.position.x, GroundY, t.position.z));
+                    {
+                        var at = new Vector3(t.position.x, GroundY, t.position.z);
+                        SpawnPoints.Add(at);
+                        // Generated levels fix who starts where: the start was checked for food and clearance.
+                        if (t.name == PlayerStartName) PlayerStart = at;
+                        else if (t.name.StartsWith(BotStartName)) BotStarts.Add(at);
+                    }
             if (SpawnPoints.Count < 8)
                 for (int i = 0; i < 16; i++)
                     SpawnPoints.Add(RandomPointInBounds());
@@ -435,6 +445,8 @@ namespace HoleGame
         static readonly HashSet<string> s_nonEdibleSections = new HashSet<string>
         {
             "Ground", "MapBounds", "Triggers", "SpawnPoints", "Movables", "Coins", "Gems", "LiveOpsSpawners",
+            // Generated levels: the ground model and the edge walls are scenery, never food.
+            "GroundModel", "Walls",
         };
 
         void MakeSceneryEdible()

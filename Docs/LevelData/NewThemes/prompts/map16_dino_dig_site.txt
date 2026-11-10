@@ -1,0 +1,22 @@
+$imagegen Create one concept image of a full playable level map for a casual mobile 3D game where a growing round hole swallows objects. Use the attached reference image only for rendering style and finish, not its subject or camera. GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+SUBJECT: "Dino Dig Site", an original continuous miniature world. Warm yellow-brown earth with terraced shallow dig patches and pale gravel tracks. Architecture: canvas tents, wooden scaffolds and rounded museum buildings. Details: giant ferns and rope barriers. Main landmark: a giant cream dinosaur skeleton standing on a rock base.
+
+LAYOUT: one continuous map made of connected rectangular regions with straight edges. Base Camp (80 by 70 m rectangle): tents, tools and crates around the spawn; Fossil Field (70 by 80 m rectangle): open dig patches with fossils; Fern Grove (80 by 70 m rectangle): fern trees and rocks; Skeleton Plaza (60 by 80 m rectangle): stone plaza with the skeleton and museum. Fossil Field lies to the right of Base Camp, joined by a wide open connection; Fern Grove lies behind Fossil Field, joined by a wide open connection; Skeleton Plaza lies to the right of Fern Grove, joined by a wide open connection. The player start is a clear open area in Base Camp near the front. Wide walkable routes at least 15 m wide run through every region, with open space between clusters.
+
+OBJECTS, only these eight kinds, each with true relative sizes (footprint in metres), smallest to largest:
+1. fossil shell, 0.4 m: small spiral stone shell.
+2. dig bucket, 0.9 m: bright orange bucket with a tiny shovel.
+3. dino egg, 1.5 m: big speckled egg in a nest of pebbles.
+4. giant fern, 2.6 m: fan of broad green fronds on a short trunk.
+5. dig truck, 4.2 m: stubby yellow truck with a small crane.
+6. camp lab, 6 m: large canvas tent with a wooden deck and crates.
+7. fossil museum, 8.8 m: rounded sand-coloured hall with big arched windows.
+8. dino skeleton, 12.5 m: long-necked cartoon skeleton, compact base, about 22 m tall.
+Small objects are numerous and in many clusters near the start, medium ones are spread through the middle, and the largest are rare, with free space around them. The biggest landmark stands in Skeleton Plaza.
+
+COLOUR: sandy yellow, bone cream, leaf green and safety orange. LIGHT: soft bright daylight and soft shadows. MOOD: adventurous, sunny and educational.
+
+CAMERA: very wide high aerial three-quarter view, about 60 to 70 degrees downward from horizontal, wide 16:9 landscape, the entire map visible with a little plain background around it.
+
+Do NOT include: HUD, UI, text, letters, numbers, labels, logos, watermarks, any player character, an oversized hole, disconnected regions, unrelated assets, photorealism, horror, gritty surfaces or clutter.

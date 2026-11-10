@@ -25,6 +25,8 @@ namespace HoleGame
             if (!e.IsBuilding || e.GetComponentInChildren<SkinnedMeshRenderer>()) return 0;
             var stack = StackOf(e.transform);
             if (stack) return stack.childCount >= 2 ? stack.childCount : 0;
+            // Generated levels: only models built as a floor stack come apart; the rest is eaten whole at its item level.
+            if (e.GetComponent<ItemLevelTag>()) return 0;
             // One-storey models (house, cafe, shop, gas station) are eaten whole; only the tall ones have floors.
             var model = e.NeonModel;
             if (model != null && model != "Neon_apartment" && model != "Neon_office") return 0;

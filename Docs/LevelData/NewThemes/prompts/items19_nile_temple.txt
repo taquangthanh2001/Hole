@@ -1,0 +1,15 @@
+$imagegen Create one model concept sheet for a casual mobile 3D game, theme "Nile Temple". GLOSSY TOY CASUAL 3D: premium stylized casual mobile game environment, toy-like miniature world, soft low-to-mid-poly geometry, rounded beveled edges, smooth materials, simplified textures, soft directional daylight, subtle ambient occlusion, clear silhouettes, friendly and playful, clean and readable. 
+
+Show exactly eight distinct objects in one clean row or two rows, ordered from level 1 to level 8, left to right, in three-quarter view on a clean neutral light-grey background, clearly separated with no overlap and no environment, and with relative size differences clearly visible:
+1. scarab (0.4 m): small golden beetle charm.
+2. clay jar (0.9 m): round terracotta jar with a turquoise band.
+3. date palm (1.6 m): short palm with fat fronds.
+4. camel (2.7 m): chubby one-hump camel with a bright blanket.
+5. reed boat (4.2 m): curved reed boat with a small sail.
+6. stone column (5.8 m): cluster of thick columns with lotus tops, no writing.
+7. sand temple (8.8 m): small flat-roof temple with a wide doorway.
+8. step pyramid (12.5 m): compact stepped pyramid with gold cap, about 20 m tall.
+
+Consistent materials and palette: sand gold, lapis turquoise, pale stone and bright gold. Suitable as references for 3D modelling.
+
+Do NOT include: text, numbers, labels, logos, grids, shadows from other objects, photorealism.
