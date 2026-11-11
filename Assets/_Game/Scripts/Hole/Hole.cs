@@ -159,8 +159,9 @@ namespace HoleGame
                 if (b.min.y > m_map.GroundY + 1.5f && e.Current == Edible.State.Idle) continue; // floating upper floors wait for support
                 float dx = b.center.x - center.x, dz = b.center.z - center.z;
                 float dist = Mathf.Sqrt(dx * dx + dz * dz);
-                float allowed = Radius * reach - Mathf.Min(e.Metric, Radius) * 0.3f;
-                if (dist < allowed) e.StartFalling(this);
+                // The hole is a gap in the ground: once the middle of the object is over it, it has lost its footing
+                // and physics takes over (it drops, or tips in over the edge).
+                if (dist < Radius * reach) e.StartFalling(this);
             }
         }
 

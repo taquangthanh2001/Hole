@@ -15,6 +15,8 @@ namespace HoleGame
         public State Current { get; private set; } = State.Idle;
         /// <summary>Footprint size used to decide which hole sizes can swallow it.</summary>
         public float Metric { get; private set; }
+        /// <summary>Diagonal of its collider footprint: the opening this object needs to drop through lying flat.</summary>
+        public float FitSize { get; private set; }
         /// <summary>Item level (1-8) on generated levels, 0 elsewhere. A hole of size k eats levels 1..k there.</summary>
         public int ItemLevel { get; private set; }
         /// <summary>True for building pieces (floors, roofs, towers): they need one hole size more than their footprint.</summary>
@@ -84,6 +86,7 @@ namespace HoleGame
             var levelTag = GetComponent<ItemLevelTag>();
             ItemLevel = levelTag ? levelTag.Level : 0;
             if (levelTag) Metric = LocalFootprintMetric(Metric);
+            FitSize = ColliderFootprintDiagonal(wb);
             IsBuilding = LooksLikeBuilding(transform);
             IsTree = !IsBuilding && System.Array.IndexOf(s_trees, NeonModel) >= 0;
             Points = Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Metric, 1.6f) * 0.8f));
@@ -194,6 +197,37 @@ namespace HoleGame
         }
 
         /// <summary>Footprint measure from the active meshes in this object's own axes (no growth from a turned world box).</summary>
+        /// <summary>Footprint diagonal of the colliders, measured in the object's own axes (the way it stands).</summary>
+        float ColliderFootprintDiagonal(Bounds fallback)
+        {
+            var toLocal = transform.worldToLocalMatrix;
+            Bounds b = default;
+            bool any = false;
+            foreach (var c in m_colliders)
+            {
+                if (!c) continue;
+                Vector3 center, size;
+                switch (c)
+                {
+                    case BoxCollider bc: center = bc.center; size = bc.size; break;
+                    case MeshCollider mc when mc.sharedMesh: center = mc.sharedMesh.bounds.center; size = mc.sharedMesh.bounds.size; break;
+                    case SphereCollider sc: center = sc.center; size = Vector3.one * sc.radius * 2f; break;
+                    case CapsuleCollider cc: center = cc.center; size = Vector3.one * cc.radius * 2f; size[cc.direction] = Mathf.Max(cc.height, cc.radius * 2f); break;
+                    default: continue;
+                }
+                var m = toLocal * c.transform.localToWorldMatrix;
+                for (int i = 0; i < 8; i++)
+                {
+                    var p = m.MultiplyPoint3x4(center + Vector3.Scale(size * 0.5f, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)));
+                    if (!any) { b = new Bounds(p, Vector3.zero); any = true; }
+                    else b.Encapsulate(p);
+                }
+            }
+            if (!any) return new Vector2(fallback.size.x, fallback.size.z).magnitude;
+            var s = transform.lossyScale;
+            return new Vector2(b.size.x * Mathf.Abs(s.x), b.size.z * Mathf.Abs(s.z)).magnitude;
+        }
+
         float LocalFootprintMetric(float fallback)
         {
             var toLocal = transform.worldToLocalMatrix;

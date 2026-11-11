@@ -66,8 +66,16 @@ namespace HoleGame
                 w.layer = GameLayers.HoleColliders;
                 w.transform.SetParent(m_wallRoot, false);
                 m_walls[i] = w.AddComponent<BoxCollider>();
+                m_walls[i].sharedMaterial = ApronMaterial;
             }
         }
+
+        static PhysicsMaterial s_apron;
+        /// <summary>No friction: the hole sliding under something resting on its edge must not drag it along.</summary>
+        static PhysicsMaterial ApronMaterial => s_apron ? s_apron : (s_apron = new PhysicsMaterial("HoleApron")
+        {
+            dynamicFriction = 0f, staticFriction = 0f, frictionCombine = PhysicsMaterialCombine.Minimum,
+        });
 
         GameObject CreatePart(string name, Mesh mesh, Material mat)
         {
@@ -122,7 +130,9 @@ namespace HoleGame
             // opening: what hangs over the edge rests on it and tips in over the rim (reference video), while
             // what is fully over the opening drops straight. Only falling objects touch them (HoleColliders).
             const float wallHeight = 60f;
-            float thickness = Mathf.Max(3f, r * 1.5f);
+            // Wide enough to carry the overhanging part of a tall building lying across the edge: falling objects
+            // ignore the real ground collider, so the apron is the ground round the opening for them.
+            float thickness = Mathf.Max(20f, r * 3f);
             float segLen = 2f * Mathf.PI * (r + thickness) / WallCount * 1.1f;
             for (int i = 0; i < WallCount; i++)
             {

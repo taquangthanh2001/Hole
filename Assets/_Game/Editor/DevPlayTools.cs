@@ -118,6 +118,24 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/falling.txt", sb.ToString());
         }
 
+        /// <summary>Every edible round the player's hole (state, level, distance / radius), in Temp/near.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Near Hole")]
+        static void DumpNear()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            if (!p) return;
+            var sb = new StringBuilder($"hole size {p.SizeLevel} radius {p.Radius:F2}" + System.Environment.NewLine);
+            foreach (var e in hm.Map.Edibles.Where(e => e && e.Current != Edible.State.Eaten))
+            {
+                var b = e.WorldBounds();
+                var d = b.center - p.Position; d.y = 0;
+                if (d.magnitude > p.Radius + Mathf.Max(b.extents.x, b.extents.z)) continue;
+                sb.AppendLine($"{e.name} state {e.Current} level {e.ItemLevel} can {p.CanSwallow(e)} centre {d.magnitude:F2}/{p.Radius:F2} min.y {b.min.y:F2} size {b.size:F1} kin {e.Body.isKinematic} layer {LayerMask.LayerToName(e.gameObject.layer)} group {(e.Group != null ? e.Group.Members.Count : 0)}");
+            }
+            File.WriteAllText("Temp/near.txt", sb.ToString());
+        }
+
         [MenuItem("Tools/Hole Dev/Log Swallow Times")]
         static void LogSwallows() => HoleManager.LogSwallows = !HoleManager.LogSwallows;
 
