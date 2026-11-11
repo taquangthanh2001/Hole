@@ -97,6 +97,17 @@ python $P/make_ground_glb.py Docs/LevelData/MapAssets/$M/background/ground_top.p
 
 - **Tên model phải khác nhau giữa các map** (game tìm prefab theo tên trong mọi `Assets/Art/*/Built/`): tường `wall_straight_<nn>`, nền `background_no_wall_<nn>`.
 - Thân và mái `<tên>_body` + `<tên>_roof` tự ghép thành `<tên>`, gồm 3 tầng thân và 1 mái; hố ăn từng tầng.
+  - Khi dựng level, khoảng một nửa số nhà 3 tầng còn 2 tầng (chọn theo id của item, dựng lại vẫn giống nhau).
+  - Số tầng riêng: bảng `StackFloors` trong `GlbModelBuilder.cs` (vòng ngựa gỗ Map 10: 1 tầng).
+  - Thân có móng ở đáy (móng đá nhà gỗ Map 8): bảng `UpperFloorBaseCut`, các tầng trên bỏ phần móng để khít, không hở.
+  - Tầng quá cao: bảng `BodyHeightScale` (tháp canh Map 9: 0,6).
+- Item chia tầng (2026-11-11): Map 3 và Map 9 chia tháp canh L6 (tháp Map 9 hình trụ tròn: prompt phần thân/mái phải ghi rõ ROUND/CYLINDER, nếu không Codex vẽ hộp vuông); đền L7 Map 3 và bồn phun nước L7 Map 9 là model nguyên khối.
+- Model nhiều phần, mỗi phần là một vật ăn riêng (`Neon_parts_floor`, component `ModelPart`):
+  - Map 6: xe thang + máy bay `airplane_06` (máy bay cấp 8, dài tối đa 1,6 lần xe, cửa máy bay ở đầu thang). Khi import level, máy bay chỉ giữ ở xe thang nào có chỗ (tối đa 8 chiếc/map): không đè xe thang, tháp, nhà ga, tường, máy bay khác; xe được xoay 90° để tìm chỗ; đồ nhỏ cấp ≤5 nằm dưới máy bay được dời ra chỗ trống gần nhất (số lượng item giữ nguyên). Các xe còn lại không có máy bay. Chi tiết từng xe ghi ở `Temp/plane_park.txt`;
+  - Map 10: khung vòng đu quay `ferris_frame_10` + 8 cabin `ferris_cabin_red_10`/`_teal_10` (cấp 3), khung đổ thì cabin rơi xuống.
+  - Model phần nằm ở `items/parts/`, ảnh và prompt ở `Docs/LevelData/Models/<map>/parts/`.
+- Xem nhanh một prefab đã dựng: ghi đường dẫn prefab (và góc nhìn) vào `Temp/prefab_shot.txt`, chạy `Tools/Hole Dev/Render Prefab From File`, ảnh ở `Temp/prefab_shot.png`.
+- Sau khi dựng prefab, chạy `Reimport Prefabs For Map From File` rồi mới dựng level, nếu không level báo `MISSING MESH`.
 - Dựng prefab: ghi tên map vào `Temp/glb_map.txt`, chạy `Tools/Hole Game/Models/Build GLB Prefabs For Map From File`. Dựng đủ chất lượng (mục 2.2a): giữ nguyên số tam giác, ảnh màu 2048. Nếu import báo `MISSING MESH`, chạy `Reimport Prefabs For Map From File`.
 - Map không có đường (bãi biển, công viên…) xếp bằng `layout_zones.py <map>`, luật từng map ở bảng `MAPS` đầu file: lô nhà, ô vàng, lối đi, bãi cát. Đồ nhỏ cấp 1–2 được phóng to (vỏ sò 0,3 m → 1,4 m), vì nhỏ quá thì hố cỡ 1 không nhìn thấy.
 - Chơi thử: ghi `map02` vào `Temp/test_map.txt`, chạy `Tools/Hole Dev/Generated Levels/Test Map From File As The Only Level`.

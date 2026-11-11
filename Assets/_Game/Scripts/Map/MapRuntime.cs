@@ -934,10 +934,15 @@ namespace HoleGame
                 int share = Mathf.Max(1, Mathf.RoundToInt(e.Points / (float)parts.Count));
                 // A wider balcony or roof floor must not stay too big (and see-through) once the floor under it is gone.
                 float metric = parts.Min(p => p.Metric);
+                // Separate parts (plane, cabins) keep their own size and rewards; floors share the building's.
+                bool separate = parts[0].Group == null;
                 foreach (var part in parts)
                 {
-                    part.SetMetric(metric);
-                    part.SetRewards(share, 1);
+                    if (!separate)
+                    {
+                        part.SetMetric(metric);
+                        part.SetRewards(share, 1);
+                    }
                     Edibles.Add(part);
                     ByBody[part.Body] = part;
                     TotalPoints += part.Points; TotalScore += part.Score;

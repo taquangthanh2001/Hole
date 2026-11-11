@@ -16,34 +16,34 @@ MonoBehaviour:
   - DisplayName: Industrial Zone
     Mode: 0
     SceneName: L_Map1_A
-    Goal: 300
-    TimeLimit: 160
-    Bots: 2
-    BotSkill: 0.25
+    Goal: 250
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.28
     BotStartLevel: 1
-    CoinReward: 40
+    CoinReward: 65
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Beach Resort
     Mode: 0
     SceneName: L_Map2_A
-    Goal: 300
-    TimeLimit: 166
-    Bots: 3
-    BotSkill: 0.265
+    Goal: 250
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.5
     BotStartLevel: 1
-    CoinReward: 45
+    CoinReward: 50
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Volcano Island
-    Mode: 2
+    Mode: 0
     SceneName: L_Map3_A
-    Goal: 300
-    TimeLimit: 172
-    Bots: 3
-    BotSkill: 0.28
+    Goal: 250
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.5
     BotStartLevel: 1
     CoinReward: 50
     FreeRoam: 0
@@ -52,600 +52,84 @@ MonoBehaviour:
   - DisplayName: Mushroom Valley
     Mode: 0
     SceneName: L_Map4_A
-    Goal: 300
-    TimeLimit: 178
-    Bots: 3
-    BotSkill: 0.295
+    Goal: 250
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.5
     BotStartLevel: 1
-    CoinReward: 55
+    CoinReward: 50
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Zoo Park
-    Mode: 1
+    Mode: 0
     SceneName: L_Map5_A
-    Goal: 300
-    TimeLimit: 184
-    Bots: 3
-    BotSkill: 0.31
+    Goal: 250
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.5
     BotStartLevel: 1
-    CoinReward: 60
+    CoinReward: 50
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Airport
     Mode: 0
     SceneName: L_Map6_A
-    Goal: 300
-    TimeLimit: 190
-    Bots: 3
-    BotSkill: 0.325
+    Goal: 250
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.5
     BotStartLevel: 1
-    CoinReward: 65
+    CoinReward: 50
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Happy Farm
     Mode: 0
     SceneName: L_Map7_A
-    Goal: 300
-    TimeLimit: 196
+    Goal: 250
+    TimeLimit: 120
     Bots: 4
-    BotSkill: 0.34
+    BotSkill: 0.5
     BotStartLevel: 1
-    CoinReward: 70
+    CoinReward: 50
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Winter Town
-    Mode: 2
+    Mode: 0
     SceneName: L_Map8_A
-    Goal: 300
-    TimeLimit: 202
+    Goal: 250
+    TimeLimit: 120
     Bots: 4
-    BotSkill: 0.355
+    BotSkill: 0.5
     BotStartLevel: 1
-    CoinReward: 75
+    CoinReward: 50
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Fairytale Castle
     Mode: 0
     SceneName: L_Map9_A
-    Goal: 300
-    TimeLimit: 208
+    Goal: 250
+    TimeLimit: 120
     Bots: 4
-    BotSkill: 0.37
+    BotSkill: 0.5
     BotStartLevel: 1
-    CoinReward: 80
+    CoinReward: 50
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Amusement Park
-    Mode: 1
+    Mode: 0
     SceneName: L_Map10_A
-    Goal: 300
-    TimeLimit: 214
+    Goal: 250
+    TimeLimit: 120
     Bots: 4
-    BotSkill: 0.385
+    BotSkill: 0.5
     BotStartLevel: 1
-    CoinReward: 85
+    CoinReward: 50
     FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Marathon
-    Mode: 0
-    SceneName: M_Marathon_01_Neon
-    Goal: 300
-    TimeLimit: 220
-    Bots: 4
-    BotSkill: 0.4
-    BotStartLevel: 1
-    CoinReward: 90
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Protein Boulevard
-    Mode: 0
-    SceneName: M_ProteinBoulevard_Neon
-    Goal: 300
-    TimeLimit: 226
-    Bots: 4
-    BotSkill: 0.415
-    BotStartLevel: 1
-    CoinReward: 95
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Knight Run
-    Mode: 2
-    SceneName: M_KnightRun_Neon
-    Goal: 300
-    TimeLimit: 232
-    Bots: 5
-    BotSkill: 0.43
-    BotStartLevel: 1
-    CoinReward: 100
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Stadium
-    Mode: 0
-    SceneName: M_Stadium_Neon
-    Goal: 300
-    TimeLimit: 238
-    Bots: 5
-    BotSkill: 0.445
-    BotStartLevel: 1
-    CoinReward: 105
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Central Fountain
-    Mode: 1
-    SceneName: M_CentralFountain_Neon
-    Goal: 300
-    TimeLimit: 244
-    Bots: 5
-    BotSkill: 0.46
-    BotStartLevel: 1
-    CoinReward: 110
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Namaste Square
-    Mode: 0
-    SceneName: M_Target_NamasteForDinner_Neon
-    Goal: 300
-    TimeLimit: 250
-    Bots: 5
-    BotSkill: 0.475
-    BotStartLevel: 1
-    CoinReward: 115
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Uptown
-    Mode: 0
-    SceneName: City_Rebalanced_04_Neon
-    Goal: 300
-    TimeLimit: 256
-    Bots: 5
-    BotSkill: 0.49
-    BotStartLevel: 1
-    CoinReward: 120
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: City Park
-    Mode: 2
-    SceneName: M_Park_01_Neon
-    Goal: 300
-    TimeLimit: 262
-    Bots: 5
-    BotSkill: 0.505
-    BotStartLevel: 1
-    CoinReward: 125
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: University
-    Mode: 0
-    SceneName: M_University_01_Neon
-    Goal: 300
-    TimeLimit: 268
-    Bots: 6
-    BotSkill: 0.52
-    BotStartLevel: 1
-    CoinReward: 130
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Mow Town
-    Mode: 1
-    SceneName: L_MowTown_Neon
-    Goal: 300
-    TimeLimit: 274
-    Bots: 6
-    BotSkill: 0.535
-    BotStartLevel: 1
-    CoinReward: 135
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Vroom Service
-    Mode: 0
-    SceneName: M_VroomService_Neon
-    Goal: 300
-    TimeLimit: 280
-    Bots: 6
-    BotSkill: 0.55
-    BotStartLevel: 1
-    CoinReward: 140
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Suburbs
-    Mode: 0
-    SceneName: Residental_Area_Neon
-    Goal: 300
-    TimeLimit: 286
-    Bots: 6
-    BotSkill: 0.565
-    BotStartLevel: 1
-    CoinReward: 145
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Next Day Devourly
-    Mode: 2
-    SceneName: M_NextDayDevourly_Neon
-    Goal: 300
-    TimeLimit: 292
-    Bots: 6
-    BotSkill: 0.58
-    BotStartLevel: 1
-    CoinReward: 150
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Metropolis
-    Mode: 0
-    SceneName: City_Rebalanced_02_Neon
-    Goal: 300
-    TimeLimit: 298
-    Bots: 6
-    BotSkill: 0.595
-    BotStartLevel: 1
-    CoinReward: 155
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Restaurant Row
-    Mode: 1
-    SceneName: City_Rebalanced_01_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 7
-    BotSkill: 0.61
-    BotStartLevel: 1
-    CoinReward: 160
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Wreck & Roll
-    Mode: 0
-    SceneName: M_Wreck&Roll_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 7
-    BotSkill: 0.625
-    BotStartLevel: 1
-    CoinReward: 165
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Mega City
-    Mode: 0
-    SceneName: City_CityDensity_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 7
-    BotSkill: 0.64
-    BotStartLevel: 1
-    CoinReward: 170
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Demo Day
-    Mode: 2
-    SceneName: M_DemoDay_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 7
-    BotSkill: 0.655
-    BotStartLevel: 1
-    CoinReward: 175
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Little Venice
-    Mode: 0
-    SceneName: M_LittleVenice_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 7
-    BotSkill: 0.67
-    BotStartLevel: 1
-    CoinReward: 180
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Lawn & Order
-    Mode: 1
-    SceneName: M_Lawn&Order_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 7
-    BotSkill: 0.685
-    BotStartLevel: 1
-    CoinReward: 185
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Hole In Big City
-    Mode: 0
-    SceneName: L_HoleInBigCity_01_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.7
-    BotStartLevel: 1
-    CoinReward: 190
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Riverside Park
-    Mode: 0
-    SceneName: M_FTUE_04_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.715
-    BotStartLevel: 1
-    CoinReward: 195
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: City Islands
-    Mode: 2
-    SceneName: L_Aleksandr_City_Islands_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.73
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Kaiju Attack
-    Mode: 0
-    SceneName: L_Adria_Kaiju_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.745
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Big Downtown
-    Mode: 1
-    SceneName: M_Diego_City_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.76
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Traffic Jam
-    Mode: 0
-    SceneName: M_Aleksandr_City_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.775
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: The Archives
-    Mode: 0
-    SceneName: M_Eduardo_Medium01_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.79
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Invasion
-    Mode: 2
-    SceneName: M_Adria_Invasion_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.805
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Music Concert
-    Mode: 0
-    SceneName: M_MusicConcert_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.82
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Need For Hole
-    Mode: 1
-    SceneName: M_NeedForHole_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.835
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Storey Time
-    Mode: 0
-    SceneName: M_StoreyTime_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Sandbox Blocks
-    Mode: 0
-    SceneName: L_SandBoxBlocks_01_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Giga City
-    Mode: 2
-    SceneName: City_CityExtended_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Riverside
-    Mode: 0
-    SceneName: S_Adria_Casual_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: UFO Square
-    Mode: 1
-    SceneName: S_Aleksandr_UFO_NEW_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: UFO Park
-    Mode: 0
-    SceneName: S_Aleksandr_UFO2_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Little Town
-    Mode: 0
-    SceneName: S_FTUE_03_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Beach Cleanup
-    Mode: 2
-    SceneName: S_BeachCleanup_01_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Train City
-    Mode: 0
-    SceneName: City_CityTrain_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Downtown
-    Mode: 1
-    SceneName: S_Diego_City001_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Back Alley
-    Mode: 0
-    SceneName: S_Adria_Alley3_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 1
-    ScoreGoal: 0
-  - DisplayName: Taco Town
-    Mode: 0
-    SceneName: S_Nacho_Restaurant_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: My Level
-    Mode: 2
-    SceneName: MyLevel_Neon
-    Goal: 300
-    TimeLimit: 300
-    Bots: 8
-    BotSkill: 0.85
-    BotStartLevel: 1
-    CoinReward: 200
-    FreeRoam: 1
     Night: 0
     ScoreGoal: 0

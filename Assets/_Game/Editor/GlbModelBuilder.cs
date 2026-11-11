@@ -26,6 +26,17 @@ namespace HoleGame.EditorTools
         static bool IsGround(string name) => name.StartsWith("background_no_wall");
         const int TextureSize = 512;
         const int WarehouseFloors = 3;
+        /// <summary>Stacks with another number of body floors (the carousel is one deck under its canopy).</summary>
+        static readonly Dictionary<string, int> StackFloors = new Dictionary<string, int> { { "carousel_10", 1 } };
+        /// <summary>
+        /// Share of the body's height taken by a foundation at its bottom (the stone base of the winter cabin). Floors
+        /// above the first are cut there and sit right on the floor below, or the base shows as a grey gap between floors.
+        /// </summary>
+        static readonly Dictionary<string, float> UpperFloorBaseCut = new Dictionary<string, float> { { "winter_cabin_08", 0.2f } };
+        /// <summary>Body floors drawn lower than modelled (the castle watchtower's floors are tall: three made a 40 m tower).</summary>
+        static readonly Dictionary<string, float> BodyHeightScale = new Dictionary<string, float> { { "castle_watchtower_09", 0.6f } };
+        /// <summary>Longest the airliner at the boarding stairs may be, in truck lengths.</summary>
+        const float PlaneMaxLength = 1.6f;
 
         /// <summary>Triangles per model, from the phone budget (about 750k on screen).</summary>
         static readonly Dictionary<string, int> Budget = new Dictionary<string, int>
@@ -115,6 +126,12 @@ namespace HoleGame.EditorTools
                 if (!meshes.TryGetValue(stem + "_roof", out var roof)) continue;
                 report.AppendLine(BuildWarehouse(meshes[bodyName], roof, stem == "warehouse" ? "warehouse_01" : stem));
             }
+            // Models made of separate parts (each eaten on its own): the plane parked at the boarding stairs, the Ferris
+            // wheel with cabins that drop off.
+            if (meshes.TryGetValue("boarding_stairs_06", out var stairs) && meshes.TryGetValue("airplane_06", out var plane))
+                report.AppendLine(BuildStairsWithPlane(stairs, plane, "boarding_stairs_06"));
+            if (meshes.TryGetValue("ferris_frame_10", out var frame) && meshes.TryGetValue("ferris_cabin_red_10", out var cabinA))
+                report.AppendLine(BuildFerrisWheel(frame, cabinA, meshes.TryGetValue("ferris_cabin_teal_10", out var cabinB) ? cabinB : cabinA, "ferris_wheel_10"));
             foreach (var v in VariantHues.Keys)
                 if (meshes.ContainsKey(v)) report.AppendLine(BuildVariants(v));
             AssetDatabase.SaveAssets();
@@ -275,24 +292,168 @@ namespace HoleGame.EditorTools
 
         static string BuildWarehouse((Mesh mesh, Material mat) body, (Mesh mesh, Material mat) roof, string name)
         {
-            // Roof stretched to the body's footprint; three bodies stacked, the roof on the top floor.
+            // Roof stretched to the body's footprint; the bodies stacked, the roof on the top floor.
             var bb = body.mesh.bounds; var rb = roof.mesh.bounds;
             var roofScale = new Vector3(bb.size.x / rb.size.x, bb.size.x / rb.size.x, bb.size.z / rb.size.z);
+            int floors = StackFloors.TryGetValue(name, out var n) ? n : WarehouseFloors;
             var dir = $"{BuiltRoot}/{name}";
             EnsureFolder(dir);
+            // Upper floors without the foundation: cut at its top and lowered onto the floor below.
+            var upper = body.mesh;
+            float hs = BodyHeightScale.TryGetValue(name, out var squash) ? squash : 1f;
+            float cut = UpperFloorBaseCut.TryGetValue(name, out var share) ? bb.size.y * share : 0f;
+            if (cut > 0f)
+            {
+                upper = CutBelow(body.mesh, bb.min.y + cut, name + "_upper");
+                var path = $"{dir}/{name}_upper_mesh.asset";
+                AssetDatabase.DeleteAsset(path);
+                AssetDatabase.CreateAsset(upper, path);
+            }
+            float upperHeight = (bb.size.y - cut) * hs;
+            float FloorY(int f) => f == 0 ? 0f : bb.size.y * hs + upperHeight * (f - 1);
+            float top = FloorY(floors);
             SavePrefab(name, dir, root =>
             {
                 var stack = new GameObject("Neon_warehouse_floor").transform;
                 stack.SetParent(root.transform, false);
-                for (int f = 0; f < WarehouseFloors; f++)
+                for (int f = 0; f < floors; f++)
                 {
                     var floor = new GameObject("Floor" + f).transform;
                     floor.SetParent(stack, false);
-                    AddModel(floor, "body", body.mesh, body.mat, new Vector3(0f, bb.size.y * f, 0f), Vector3.one);
-                    if (f == WarehouseFloors - 1) AddModel(floor, "roof", roof.mesh, roof.mat, new Vector3(0f, bb.size.y * WarehouseFloors, 0f), roofScale);
+                    AddModel(floor, "body", f == 0 ? body.mesh : upper, body.mat, new Vector3(0f, FloorY(f), 0f), new Vector3(1f, hs, 1f));
+                    if (f == floors - 1) AddModel(floor, "roof", roof.mesh, roof.mat, new Vector3(0f, top, 0f), roofScale);
                 }
             });
-            return $"{name}: {WarehouseFloors} x body + roof = {body.mesh.triangleCount() * WarehouseFloors + roof.mesh.triangleCount()} triangles, height {bb.size.y * WarehouseFloors + rb.size.y * roofScale.y:F2} for a 1 m footprint";
+            return $"{name}: {floors} x body{(cut > 0f ? $" (upper floors without the bottom {share:P0})" : "")} + roof = {body.mesh.triangleCount() * floors + roof.mesh.triangleCount()} triangles, height {top + rb.size.y * roofScale.y:F2} for a 1 m footprint";
+        }
+
+        /// <summary>
+        /// The mesh above a height, moved down so that height is its bottom: everything lower is pressed flat onto the
+        /// cut (those faces lie hidden on the floor below).
+        /// </summary>
+        static Mesh CutBelow(Mesh src, float y, string name)
+        {
+            var v = src.vertices;
+            for (int i = 0; i < v.Length; i++) v[i].y = Mathf.Max(v[i].y, y) - y;
+            var m = Object.Instantiate(src);
+            m.name = name;
+            m.vertices = v;
+            m.RecalculateBounds();
+            return m;
+        }
+
+        /// <summary>A parts model: Neon_parts_floor with one child per part (ModelPart), each eaten on its own.</summary>
+        static Transform PartsRoot(GameObject root)
+        {
+            var t = new GameObject("Neon_parts_floor").transform;
+            t.SetParent(root.transform, false);
+            return t;
+        }
+
+        static Transform AddPart(Transform parts, string name, int level, bool drops)
+        {
+            var t = new GameObject(name).transform;
+            t.SetParent(parts, false);
+            var p = t.gameObject.AddComponent<ModelPart>();
+            p.Level = level;
+            p.DropsWithMain = drops;
+            return t;
+        }
+
+        /// <summary>Plane placement, tunable for tests (Temp/plane_tune.txt: door share from the nose, sill share of the fuselage height, gap to the truck).</summary>
+        static float[] PlaneTune()
+        {
+            var v = new[] { 0.2f, 0.5f, 0.01f, PlaneMaxLength };
+            if (!File.Exists("Temp/plane_tune.txt")) return v;
+            var p = File.ReadAllText("Temp/plane_tune.txt").Trim().Split(' ');
+            for (int i = 0; i < Mathf.Min(p.Length, 4); i++) float.TryParse(p[i], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out v[i]);
+            return v;
+        }
+
+        /// <summary>
+        /// Boarding stairs truck with a toy airliner parked at the top of its stairs: the fuselage across the truck's
+        /// end, its front door (left side) at the top platform. The truck keeps its size; the plane is a separate,
+        /// bigger item (level 8, as the terminal).
+        /// </summary>
+        static string BuildStairsWithPlane((Mesh mesh, Material mat) stairs, (Mesh mesh, Material mat) plane, string name)
+        {
+            var tune = PlaneTune();
+            var sv = stairs.mesh.vertices; var sb = stairs.mesh.bounds;
+            // The stairs' top: the highest vertices, at one end of the truck (x).
+            float topY = sb.max.y;
+            float topX = sv.Where(p => p.y > sb.min.y + sb.size.y * 0.9f).Average(p => p.x);
+            float side = topX >= 0f ? 1f : -1f;
+            float truckEnd = side > 0 ? sb.max.x : sb.min.x;
+
+            // Plane: its tail fin is the highest part, at one end of the fuselage.
+            var pv = plane.mesh.vertices; var pb = plane.mesh.bounds;
+            var tail = pv.Where(p => p.y > pb.min.y + pb.size.y * 0.85f).ToList();
+            float tailX = tail.Average(p => p.x) - pb.center.x, tailZ = tail.Average(p => p.z) - pb.center.z;
+            bool alongX = Mathf.Abs(tailX) / pb.extents.x > Mathf.Abs(tailZ) / pb.extents.z;
+            // Turn the fuselage along z, nose towards +z: its left side (the door) then faces -x, where the truck is.
+            // Mirrored when the stairs rise towards -x.
+            Quaternion turn = alongX ? Quaternion.Euler(0f, tailX > 0f ? 90f : -90f, 0f) : Quaternion.Euler(0f, tailZ > 0f ? 180f : 0f, 0f);
+            if (side < 0f) turn = Quaternion.Euler(0f, 180f, 0f) * turn;
+            var turned = pv.Select(p => turn * p).ToArray();
+            var tb = new Bounds(turned[0], Vector3.zero);
+            foreach (var p in turned) tb.Encapsulate(p);
+            float noseZ = side > 0 ? tb.max.z : tb.min.z, length = tb.size.z;
+            // The front door, part of the way back from the nose.
+            float doorZ = noseZ - Mathf.Sign(noseZ - tb.center.z) * length * tune[0];
+            var atDoor = turned.Where(p => Mathf.Abs(p.z - doorZ) < length * 0.04f).ToList();
+            float bodyTop = atDoor.Max(p => p.y);
+            float bodyEdge = side > 0 ? atDoor.Min(p => p.x) : atDoor.Max(p => p.x);
+            // Door sill (a share of the fuselage height) level with the stairs' top platform.
+            // ...but never longer than a few trucks (it would outgrow the terminal and every hole size with it).
+            float scale = Mathf.Min(topY / Mathf.Max(0.05f, bodyTop * tune[1]), tune[3] / length);
+            var at = new Vector3(truckEnd + side * tune[2] - bodyEdge * scale, 0f, -doorZ * scale);
+
+            var dir = $"{BuiltRoot}/{name}";
+            EnsureFolder(dir);
+            SavePrefab(name, dir, root =>
+            {
+                var parts = PartsRoot(root);
+                AddModel(AddPart(parts, "Stairs", 0, false), "stairs", stairs.mesh, stairs.mat, Vector3.zero, Vector3.one);
+                var p = AddPart(parts, "Airplane", 8, false);
+                p.localPosition = at;
+                p.localRotation = turn;
+                AddModel(p, "airplane", plane.mesh, plane.mat, Vector3.zero, Vector3.one * scale);
+            });
+            return $"{name}: stairs + airplane (x{scale:F2}, {length * scale:F2} m long for a 1 m truck, door at the {(side > 0 ? "+x" : "-x")} end)";
+        }
+
+        /// <summary>
+        /// Ferris wheel frame with eight cabins on its rim (red and teal by turns). Each cabin is its own small item that
+        /// drops off when the wheel starts to fall.
+        /// </summary>
+        static string BuildFerrisWheel((Mesh mesh, Material mat) frame, (Mesh mesh, Material mat) cabinA, (Mesh mesh, Material mat) cabinB, string name)
+        {
+            var fv = frame.mesh.vertices; var fb = frame.mesh.bounds;
+            // The wheel stands in the x-y plane (its long side is x): above the base its width is the rim's diameter.
+            var wheel = fv.Where(p => p.y > fb.min.y + fb.size.y * 0.35f).ToList();
+            float minX = wheel.Min(p => p.x), maxX = wheel.Max(p => p.x);
+            float radius = (maxX - minX) * 0.5f;
+            var centre = new Vector3((minX + maxX) * 0.5f, fb.max.y - radius, wheel.Average(p => p.z));
+            float cabinSize = radius * 2f * 0.21f;
+            float ring = radius * 0.86f;
+            var dir = $"{BuiltRoot}/{name}";
+            EnsureFolder(dir);
+            SavePrefab(name, dir, root =>
+            {
+                var parts = PartsRoot(root);
+                AddModel(AddPart(parts, "Frame", 0, false), "frame", frame.mesh, frame.mat, Vector3.zero, Vector3.one);
+                for (int k = 0; k < 8; k++)
+                {
+                    float a = Mathf.PI * 0.5f + k * Mathf.PI / 4f;
+                    var cabin = k % 2 == 0 ? cabinA : cabinB;
+                    var t = AddPart(parts, "Cabin" + k, 3, true);
+                    // Centred on its rim point (as on the reference sheet), upright.
+                    var cb = cabin.mesh.bounds;
+                    t.localPosition = centre + new Vector3(Mathf.Cos(a) * ring, Mathf.Sin(a) * ring - cb.size.y * cabinSize * 0.5f, 0f);
+                    AddModel(t, "cabin", cabin.mesh, cabin.mat, Vector3.zero, Vector3.one * cabinSize);
+                }
+            });
+            return $"{name}: frame + 8 cabins (wheel radius {radius:F2}, cabin {cabinSize:F2} for a 1 m frame)";
         }
 
         static void AddModel(Transform parent, string name, Mesh mesh, Material mat, Vector3 at, Vector3 scale)

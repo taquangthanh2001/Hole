@@ -41,6 +41,8 @@ namespace HoleGame
         public Hole Owner { get; private set; }
         public float FallStartTime { get; private set; }
         public EdibleGroup Group { get; set; }
+        /// <summary>Parts hanging on this one (Ferris wheel cabins): they drop off when it starts to fall.</summary>
+        public List<Edible> DropOnFall { get; set; }
         /// <summary>Name and spawn position, set when the map is built: finds this item again in a match save.</summary>
         public string SaveKey { get; set; }
 
@@ -351,6 +353,15 @@ namespace HoleGame
             // The floors above: over the opening they drop with this one (a stack fully over the hole goes down
             // straight, as in the reference video); the rest just loses its support and comes down by physics.
             if (Group != null) Group.FallWith(this, hole);
+            if (DropOnFall != null)
+                foreach (var d in DropOnFall)
+                {
+                    if (!d || d.Current != State.Idle) continue;
+                    d.MakeLoose();
+                    // Shaken off the turning wheel: a little sideways push and spin.
+                    d.Body.linearVelocity = new Vector3(Random.Range(-3f, 3f), Random.Range(0f, 2f), Random.Range(-3f, 3f));
+                    d.Body.angularVelocity = Random.insideUnitSphere * 3f;
+                }
             // People flail while they drop.
             var set = CharacterAnimationSet.Current;
             if (set)

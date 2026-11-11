@@ -284,6 +284,8 @@ namespace HoleGame
         /// fast (a tower fully over the opening goes down in about half a second).
         /// </summary>
         public static float FallBoost = 140f;
+        /// <summary>Seconds a piece may lie still across the opening, its middle over the gap, before it drops past the edge.</summary>
+        public static float LyingAcrossAfter = 1.5f;
         /// <summary>Logs every swallow with its fall time (Tools/Hole Dev/Log Swallow Times).</summary>
         public static bool LogSwallows;
 
@@ -344,8 +346,15 @@ namespace HoleGame
                 // shaft (it has stopped), goes past its walls instead of hanging there. What is still falling freely stays
                 // inside the shaft and moves with the hole: let out, a fast hole left it behind under the ground and it
                 // popped back up beside it.
-                if (!e.PassesRimOf && b.center.y < g
-                    && (e.FitSize > owner.Radius * 2f || (rb.linearVelocity - owner.Velocity).sqrMagnitude < 1f))
+                bool still = (rb.linearVelocity - owner.Velocity).sqrMagnitude < 1f && rb.angularVelocity.sqrMagnitude < 0.25f;
+                if (!e.PassesRimOf && b.center.y < g && (e.FitSize > owner.Radius * 2f || still))
+                    SetPassRim(e, owner);
+                // Fallen over and lying across the opening (a Ferris wheel on its side is wider than the hole that may eat
+                // it): its middle is over the gap but it rests on the edge and will never tip. After a moment it goes
+                // past the edge too.
+                var mid = b.center - owner.Position;
+                mid.y = 0f;
+                if (!e.PassesRimOf && still && age > LyingAcrossAfter && mid.magnitude < owner.Radius)
                     SetPassRim(e, owner);
                 rb.AddForce(Vector3.down * FallBoost, ForceMode.Acceleration);
 

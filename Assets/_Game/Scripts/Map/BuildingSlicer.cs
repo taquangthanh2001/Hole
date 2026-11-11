@@ -22,8 +22,11 @@ namespace HoleGame
         /// <summary>Floors for a building of this height (0 = leave it whole).</summary>
         public static int FloorsFor(Edible e)
         {
-            if (!e.IsBuilding || e.GetComponentInChildren<SkinnedMeshRenderer>()) return 0;
+            if (e.GetComponentInChildren<SkinnedMeshRenderer>()) return 0;
             var stack = StackOf(e.transform);
+            // A model of separate parts (plane at the stairs truck, Ferris wheel cabins) comes apart whatever it is.
+            if (stack && IsParts(stack)) return stack.childCount >= 2 ? stack.childCount : 0;
+            if (!e.IsBuilding) return 0;
             if (stack) return stack.childCount >= 2 ? stack.childCount : 0;
             // Generated levels: only models built as a floor stack come apart; the rest is eaten whole at its item level.
             if (e.GetComponent<ItemLevelTag>()) return 0;
@@ -34,6 +37,9 @@ namespace HoleGame
             int n = Mathf.Min(MaxFloors, Mathf.RoundToInt(h / FloorHeight));
             return n >= 2 ? n : 0;
         }
+
+        /// <summary>A stack of separate parts (ModelPart children), not floors.</summary>
+        public static bool IsParts(Transform stack) => stack.childCount > 0 && stack.GetChild(0).GetComponent<ModelPart>();
 
         /// <summary>The floor module stack under a building (its Floor0..N children, bottom first), if it is one.</summary>
         static Transform StackOf(Transform building)
@@ -51,17 +57,22 @@ namespace HoleGame
         {
             var filters = building.GetComponentsInChildren<MeshFilter>(true);
             if (filters.Length == 0) return null;
-            bool stacked = StackOf(building.transform);
+            var sourceStack = StackOf(building.transform);
+            bool stacked = sourceStack;
+            bool parts = stacked && IsParts(sourceStack);
             if (!stacked)
                 foreach (var f in filters) if (!f.sharedMesh || !f.sharedMesh.isReadable) return null;
 
             var result = new List<Edible>(floors);
             var group = new EdibleGroup();
+            Edible main = null;
+            var drops = new List<Edible>();
             for (int k = 0; k < floors; k++)
             {
                 var copy = Object.Instantiate(building.gameObject, building.transform.parent);
-                copy.name = building.name + "_F" + k;
+                copy.name = building.name + (parts ? "_P" : "_F") + k;
                 var kept = new List<MeshFilter>();
+                ModelPart part = null;
                 if (stacked)
                 {
                     // Keep module k, drop the others (deactivated now, Destroy is deferred).
@@ -69,7 +80,7 @@ namespace HoleGame
                     for (int j = stack.childCount - 1; j >= 0; j--)
                     {
                         var floor = stack.GetChild(j).gameObject;
-                        if (j == k) { kept.AddRange(floor.GetComponentsInChildren<MeshFilter>(true)); continue; }
+                        if (j == k) { kept.AddRange(floor.GetComponentsInChildren<MeshFilter>(true)); part = floor.GetComponent<ModelPart>(); continue; }
                         floor.SetActive(false);
                         Object.Destroy(floor);
                     }
@@ -106,12 +117,32 @@ namespace HoleGame
                 foreach (var col in copy.GetComponentsInChildren<Collider>(true)) if (col != box) col.enabled = false;
                 box.center = local.center;
                 box.size = Vector3.Max(local.size, Vector3.one * 0.1f);
+                // A part has its own item level (the plane is bigger than its stairs truck, a cabin smaller than its wheel).
+                if (part && part.Level > 0 && copy.TryGetComponent<ItemLevelTag>(out var tag)) tag.Level = part.Level;
                 var e = copy.GetComponent<Edible>();
                 e.Init(copy.GetComponent<Rigidbody>());
-                e.Group = group;
-                group.Members.Add(e);
+                if (parts)
+                {
+                    // Parts are eaten one by one, they do not collapse together like floors.
+                    e.Group = null;
+                    if (part && part.DropsWithMain) drops.Add(e);
+                    else if (!main) main = e;
+                }
+                else
+                {
+                    e.Group = group;
+                    group.Members.Add(e);
+                }
                 result.Add(e);
             }
+            if (main && drops.Count > 0) main.DropOnFall = drops;
+            // Parts touch or overlap each other (a cabin inside the wheel's box): never knock each other about.
+            if (parts)
+                for (int a = 0; a < result.Count; a++)
+                    for (int b = a + 1; b < result.Count; b++)
+                        foreach (var ca in result[a].Colliders)
+                            foreach (var cb in result[b].Colliders)
+                                if (ca && cb) Physics.IgnoreCollision(ca, cb, true);
             return result;
         }
 
