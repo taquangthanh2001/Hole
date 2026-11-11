@@ -84,10 +84,13 @@ namespace HoleGame
         public static float ApronDrop = 0.1f;
 
         static PhysicsMaterial s_apron;
-        /// <summary>No friction: the hole sliding under something resting on its edge must not drag it along.</summary>
+        /// <summary>
+        /// Ground-like friction: things resting on the edge stay where they are instead of gliding. The walls have no
+        /// velocity of their own (separate body), so the hole sliding under something does not drag it.
+        /// </summary>
         static PhysicsMaterial ApronMaterial => s_apron ? s_apron : (s_apron = new PhysicsMaterial("HoleApron")
         {
-            dynamicFriction = 0f, staticFriction = 0f, frictionCombine = PhysicsMaterialCombine.Minimum,
+            dynamicFriction = 0.6f, staticFriction = 0.6f, frictionCombine = PhysicsMaterialCombine.Average,
         });
 
         GameObject CreatePart(string name, Mesh mesh, Material mat)

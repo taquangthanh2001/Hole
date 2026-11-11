@@ -280,10 +280,10 @@ namespace HoleGame
 
         /// <summary>
         /// Extra downward acceleration (m/s²) on top of gravity while something falls into a hole. The project's
-        /// gravity is -100 (from the original game): taking 40 off gives the reference video's timing (a 6-floor
-        /// tower fully over the opening goes down in about a second).
+        /// gravity is -100: 140 more makes 240, four times the 60 used before, so everything falls and tips in twice as
+        /// fast (a tower fully over the opening goes down in about half a second).
         /// </summary>
-        public static float FallBoost = -40f;
+        public static float FallBoost = 140f;
         /// <summary>Logs every swallow with its fall time (Tools/Hole Dev/Log Swallow Times).</summary>
         public static bool LogSwallows;
 
@@ -340,10 +340,13 @@ namespace HoleGame
                     continue;
                 }
 
-                // Half under the ground, a piece too long to lie flat in the opening (leaning across the shaft) goes past
-                // its walls instead of wedging there. What fits stays inside the shaft and moves with the hole: let out,
-                // a fast hole left it behind under the ground and it popped back up beside it.
-                if (!e.PassesRimOf && b.center.y < g && e.FitSize > owner.Radius * 2f) SetPassRim(e, owner);
+                // Half under the ground, a piece too long to lie flat in the opening, or one tumbled and wedged across the
+                // shaft (it has stopped), goes past its walls instead of hanging there. What is still falling freely stays
+                // inside the shaft and moves with the hole: let out, a fast hole left it behind under the ground and it
+                // popped back up beside it.
+                if (!e.PassesRimOf && b.center.y < g
+                    && (e.FitSize > owner.Radius * 2f || (rb.linearVelocity - owner.Velocity).sqrMagnitude < 1f))
+                    SetPassRim(e, owner);
                 rb.AddForce(Vector3.down * FallBoost, ForceMode.Acceleration);
 
             }
