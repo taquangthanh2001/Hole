@@ -80,6 +80,50 @@ namespace HoleGame.EditorTools
             Debug.Log("[Dev] teleported under " + big.name);
         }
 
+        /// <summary>Grows the player hole just enough for the nearest floor stack (building) and puts it under it.
+        /// Temp/dev_stack_offset.txt (0..1, default 0) shifts the hole towards the stack's edge: 0 = fully under it.</summary>
+        [MenuItem("Tools/Hole Dev/Go Under Nearest Floor Stack")]
+        static void GoUnderStack()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            if (!p) return;
+            var bottom = hm.Map.Edibles.Where(e => e && e.Current == Edible.State.Idle && e.IsBuilding && e.Group != null && e.Group.Members.Count >= 3)
+                .GroupBy(e => e.Group).Select(g => g.OrderBy(e => e.WorldBounds().min.y).First())
+                .OrderBy(e => (e.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
+            if (!bottom) { Debug.LogWarning("[Dev] no floor stack"); return; }
+            for (int lvl = p.SizeLevel; lvl < 30 && !p.CanSwallow(bottom); lvl++) p.ForceLevel(lvl + 1);
+            float off = File.Exists("Temp/dev_stack_offset.txt") ? float.Parse(File.ReadAllText("Temp/dev_stack_offset.txt").Trim(), System.Globalization.CultureInfo.InvariantCulture) : 0f;
+            var c = bottom.WorldBounds().center;
+            var at = new Vector3(c.x + off * p.Radius, p.Position.y, c.z);
+            p.transform.position = at;
+            p.GetComponent<Rigidbody>().position = at;
+            Debug.Log($"[Dev] size {p.SizeLevel} under {bottom.name} ({bottom.Group.Members.Count} pieces), offset {off}");
+        }
+
+        /// <summary>Time.timeScale from Temp/dev_timescale.txt (e.g. 0.2 to film a swallow).</summary>
+        /// <summary>Every edible falling into a hole right now, with its physics state, in Temp/falling.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Falling")]
+        static void DumpFalling()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            if (!hm) return;
+            var sb = new StringBuilder();
+            foreach (var e in hm.Map.Edibles.Where(e => e && e.Current == Edible.State.Falling))
+            {
+                var b = e.WorldBounds();
+                var rb = e.Body;
+                sb.AppendLine($"{e.name} age {Time.time - e.FallStartTime:F2} kin {rb.isKinematic} grav {rb.useGravity} vel {rb.linearVelocity:F1} cons {rb.constraints} drag {rb.linearDamping} mass {rb.mass} layer {LayerMask.LayerToName(e.gameObject.layer)} min.y {b.min.y:F2} size {b.size:F2} rim {(e.PassesRimOf ? "pass" : "touch")} sinking {e.Sinking} cols {e.Colliders?.Length} hole {(e.Owner ? (e.Owner.Position - b.center).magnitude.ToString("F2") + "/" + e.Owner.Radius.ToString("F2") : "-")} comps {string.Join(",", e.GetComponents<MonoBehaviour>().Select(c => c.GetType().Name))}");
+            }
+            File.WriteAllText("Temp/falling.txt", sb.ToString());
+        }
+
+        [MenuItem("Tools/Hole Dev/Log Swallow Times")]
+        static void LogSwallows() => HoleManager.LogSwallows = !HoleManager.LogSwallows;
+
+        [MenuItem("Tools/Hole Dev/Time Scale From File")]
+        static void TimeScaleFromFile() => Time.timeScale = float.Parse(File.ReadAllText("Temp/dev_timescale.txt").Trim(), System.Globalization.CultureInfo.InvariantCulture);
+
         [MenuItem("Tools/Hole Dev/Dump Around Player")]
         static void DumpAround()
         {

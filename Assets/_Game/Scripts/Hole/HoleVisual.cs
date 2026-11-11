@@ -9,7 +9,7 @@ namespace HoleGame
     public class HoleVisual : MonoBehaviour
     {
         const int Segments = 64;
-        const int WallCount = 20;
+        const int WallCount = 24;
         const float Depth = 6f;       // interior tube depth at unit radius
         const float RimWidth = 0.22f; // thick glossy band + restrained outer glow
 
@@ -23,6 +23,8 @@ namespace HoleGame
         Material m_interiorMat, m_rimMat;
         Transform m_wallRoot;
         BoxCollider[] m_walls;
+        /// <summary>The rim and shaft colliders (apron round the opening, walls below ground).</summary>
+        public BoxCollider[] Walls => m_walls;
         float m_builtRadius = -1;
         Transform m_rim;
         Color m_color;
@@ -116,15 +118,18 @@ namespace HoleGame
             if (Mathf.Abs(r - m_builtRadius) < 0.02f) return;
             m_builtRadius = r;
 
+            // Each piece is the shaft wall below ground and, with its top at ground level, the apron round the
+            // opening: what hangs over the edge rests on it and tips in over the rim (reference video), while
+            // what is fully over the opening drops straight. Only falling objects touch them (HoleColliders).
             const float wallHeight = 60f;
-            const float thickness = 2f;
-            float segLen = 2f * Mathf.PI * r / WallCount * 1.15f;
+            float thickness = Mathf.Max(3f, r * 1.5f);
+            float segLen = 2f * Mathf.PI * (r + thickness) / WallCount * 1.1f;
             for (int i = 0; i < WallCount; i++)
             {
                 float a = i * Mathf.PI * 2f / WallCount;
                 var dir = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
                 var t = m_walls[i].transform;
-                t.localPosition = dir * (r + thickness * 0.5f) + Vector3.down * (wallHeight * 0.5f + 0.02f);
+                t.localPosition = dir * (r + thickness * 0.5f) + Vector3.down * (wallHeight * 0.5f);
                 t.localRotation = Quaternion.LookRotation(dir);
                 m_walls[i].size = new Vector3(segLen, wallHeight, thickness);
             }

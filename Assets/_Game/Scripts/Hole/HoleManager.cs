@@ -198,8 +198,46 @@ namespace HoleGame
         void Track(Edible e)
         {
             if (m_fallingSet.Add(e)) m_falling.Add(e);
+            PassRimIfInside(e, e.Owner);
             ReleaseStackAbove(e);
         }
+
+        /// <summary>
+        /// Reference video: what lies (almost) wholly over the opening drops straight in, what hangs over the edge
+        /// rests on the rim and tips in. Something that fits goes through this hole's rim; the rest keeps touching it.
+        /// </summary>
+        static void PassRimIfInside(Edible e, Hole hole)
+        {
+            if (!hole || hole.Walls == null) { SetPassRim(e, null); return; }
+            var b = e.WorldBounds();
+            float far = 0f;
+            for (int i = 0; i < 4; i++)
+            {
+                float x = (i & 1) == 0 ? b.min.x : b.max.x, z = (i & 2) == 0 ? b.min.z : b.max.z;
+                far = Mathf.Max(far, new Vector2(x - hole.Position.x, z - hole.Position.z).magnitude);
+            }
+            // The world box of a turned object is wider than the object itself: a little slack.
+            SetPassRim(e, far < hole.Radius * RimSlack ? hole : null);
+        }
+
+        static void SetPassRim(Edible e, Hole hole)
+        {
+            if (e.PassesRimOf == hole) return;
+            if (e.PassesRimOf) Ignore(e, e.PassesRimOf, false);
+            e.PassesRimOf = hole;
+            if (hole) Ignore(e, hole, true);
+        }
+
+        static void Ignore(Edible e, Hole hole, bool ignore)
+        {
+            var walls = hole.Walls;
+            if (walls == null || e.Colliders == null) return;
+            foreach (var c in e.Colliders)
+                if (c) foreach (var w in walls) if (w) Physics.IgnoreCollision(c, w, ignore);
+        }
+
+        /// <summary>How far past the opening's radius an object's world box may reach and still drop straight.</summary>
+        public static float RimSlack = 1.15f;
 
         readonly Collider[] m_stackHits = new Collider[64];
         readonly Queue<Edible> m_stackQueue = new Queue<Edible>();
@@ -243,6 +281,21 @@ namespace HoleGame
 
         readonly HashSet<Edible> m_fallingSet = new HashSet<Edible>();
 
+        /// <summary>
+        /// Extra downward acceleration (m/s²) on top of gravity while something falls into a hole. The project's
+        /// gravity is -100 (from the original game): taking 40 off gives the reference video's timing (a 6-floor
+        /// tower fully over the opening goes down in about a second).
+        /// </summary>
+        public static float FallBoost = -40f;
+        /// <summary>Pull (per metre off centre, m/s²) on a piece resting on the rim towards the hole's middle.</summary>
+        public static float RimPull = 14f;
+        /// <summary>Footprint over this many opening diameters: too wide to fall in by physics, dropped by script.</summary>
+        public static float TooWide = 1.2f;
+        /// <summary>Logs every swallow with its fall time (Tools/Hole Dev/Log Swallow Times).</summary>
+        public static bool LogSwallows;
+        /// <summary>Seconds after which a piece still near the top of the hole is dragged down by script.</summary>
+        public static float StuckSeconds = 1.8f;
+
         /// <summary>Seconds of free physics (tipping over the rim) before the scripted drop takes over.</summary>
 
         void ResolveFalling()
@@ -261,13 +314,16 @@ namespace HoleGame
                 var owner = e.Owner;
                 var b = e.WorldBounds();
                 float age = Time.time - e.FallStartTime;
-                bool deep = b.max.y < g - 0.4f || b.min.y < g - 9f;
-                bool timeout = age > 3f;
+                // Seen falling a little way down the shaft before it counts (reference video), deeper for bigger holes.
+                float visibleDepth = owner ? Mathf.Clamp(owner.Radius * 1.2f + 1.5f, 2.5f, 12f) : 0.4f;
+                bool deep = b.max.y < g - visibleDepth || b.min.y < g - 30f;
+                bool timeout = age > 4f;
 
                 if (deep || timeout || !owner)
                 {
                     if (!owner) owner = NearestHole(b.center);
                     if (owner) owner.Consume(e);
+                    if (LogSwallows) Debug.Log($"[Swallow] {e.name} {age:F2}s {(e.PassesRimOf ? "straight" : "over rim")} size {e.WorldBounds().size.y:F1}m tall");
                     SwallowEventDispatcher.RaiseCompleted(e, owner, age);
                     e.MarkEaten();
                     m_falling.RemoveAt(i);
@@ -279,8 +335,16 @@ namespace HoleGame
                 to.y = 0;
                 float dist = to.magnitude;
 
-                // After a short tip-over on the rim, drag it straight down: swallowed whole, never stuck.
-                if (e.Sinking || (age > GameplayVFXProfile.I.Swallow.For(e.SwallowKind).TipSeconds && owner.Alive))
+                // Falls by physics: it rests on the apron round the opening where it hangs over the edge, so it tips in
+                // over the rim, and a stack fully over the opening drops straight. Only something that has stopped
+                // moving after a while (wedged on the rim) is dragged down by script (never stuck for good).
+                // Wider than the opening (a group of workers on one base, a long wall piece on a small hole) it can never
+                // fall in by physics: it tips in by script, as before.
+                bool tooWide = Mathf.Max(b.size.x, b.size.z) > owner.Radius * 2f * TooWide && b.min.y > g - 1f;
+                // The video takes at most about 1.8 s even for a building tipping over the rim: anything still showing above
+                // the ground by then is on its way down by script.
+                bool stuck = age > StuckSeconds && (e.Body.linearVelocity.sqrMagnitude < 4f || b.max.y > g - 0.5f);
+                if (e.Sinking || (owner.Alive && (stuck || (tooWide && age > GameplayVFXProfile.I.Swallow.For(e.SwallowKind).TipSeconds))))
                 {
                     e.SinkStep(owner.Position, Time.fixedDeltaTime);
                     continue;
@@ -293,9 +357,10 @@ namespace HoleGame
                 {
                     // Hole moved away before it dropped: put it back on the ground (or hand it to another hole).
                     var other = HoleContaining(b.center, e);
-                    if (other) e.TransferOwner(other);
+                    if (other) { e.TransferOwner(other); PassRimIfInside(e, other); }
                     else
                     {
+                        SetPassRim(e, null);
                         e.StopFalling();
                         m_falling.RemoveAt(i);
                         m_fallingSet.Remove(e);
@@ -303,11 +368,18 @@ namespace HoleGame
                     continue;
                 }
 
-                // Pull towards the middle and down so it tips over the rim convincingly.
+                // Still resting on the rim: pulled towards the middle so it leans, slides in and drops (the cars and the
+                // red block in the video); once it fits in the opening (or the hole has grown round it) it drops straight.
                 var rb = e.Body;
-                if (b.min.y > g - 1.5f && dist > 0.05f)
-                    rb.AddForce(to / dist * Mathf.Min(dist * 7f, 14f), ForceMode.Acceleration);
-                rb.AddForce(Vector3.down * 12f, ForceMode.Acceleration);
+                // Wholly under the ground it is only seen through the opening: a long piece lying across the shaft
+                // must not wedge between its walls.
+                if (!e.PassesRimOf && b.max.y < g - 0.2f) SetPassRim(e, owner);
+                if (!e.PassesRimOf && b.min.y > g - 3f)
+                {
+                    PassRimIfInside(e, owner);
+                    if (dist > 0.05f) rb.AddForce(to / dist * Mathf.Min(dist * RimPull, 25f), ForceMode.Acceleration);
+                }
+                rb.AddForce(Vector3.down * FallBoost, ForceMode.Acceleration);
             }
         }
 

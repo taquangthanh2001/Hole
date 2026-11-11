@@ -48,6 +48,10 @@ namespace HoleGame
         public static float SmallScoreMetric = 4f, LargeScoreMetric = 9f;
 
         Collider[] m_colliders;
+        /// <summary>This object's own colliders (for collision exceptions with a hole's rim).</summary>
+        public Collider[] Colliders => m_colliders;
+        /// <summary>The hole whose rim this object passes through while it drops straight in (see HoleManager).</summary>
+        public Hole PassesRimOf { get; set; }
         Bounds m_cachedBounds;
         bool m_boundsValid;
 
@@ -309,8 +313,9 @@ namespace HoleGame
             // Physics steps at 50 Hz, the screen at 60: interpolate the drop or it stutters right where the player looks.
             Body.interpolation = RigidbodyInterpolation.Interpolate;
             Body.WakeUp();
-            if (wasIdle && Group != null) Group.WakeAll();
-            Group?.ReleaseAbove(this);
+            // The floors above: over the opening they drop with this one (a stack fully over the hole goes down
+            // straight, as in the reference video); the rest just loses its support and comes down by physics.
+            if (Group != null) Group.FallWith(this, hole);
             // People flail while they drop.
             var set = CharacterAnimationSet.Current;
             if (set)
@@ -390,6 +395,24 @@ namespace HoleGame
             float y = below.WorldBounds().center.y;
             foreach (var e in Members)
                 if (e && e != below && e.Current == Edible.State.Idle && e.WorldBounds().center.y > y) e.MakeLoose();
+        }
+
+        /// <summary>
+        /// A piece started falling into <paramref name="hole"/>: the pieces above it whose middle is over the opening
+        /// fall too (same moment, so a stack stays aligned); the others are woken to come down on their own.
+        /// </summary>
+        public void FallWith(Edible below, Hole hole)
+        {
+            float y = below.WorldBounds().center.y;
+            foreach (var e in Members)
+            {
+                if (!e || e == below || e.Current == Edible.State.Falling || e.Current == Edible.State.Eaten) continue;
+                var b = e.WorldBounds();
+                if (b.center.y <= y) continue;
+                var d = new Vector2(b.center.x - hole.Position.x, b.center.z - hole.Position.z);
+                if (hole.CanSwallow(e) && d.magnitude < hole.Radius) e.StartFalling(hole);
+                else e.MakeLoose();
+            }
         }
 
         public void WakeAll()

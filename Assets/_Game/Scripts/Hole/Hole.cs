@@ -44,6 +44,8 @@ namespace HoleGame
 
         MapRuntime m_map;
         HoleVisual m_visual;
+        /// <summary>The rim and shaft colliders of this hole (only falling objects touch them).</summary>
+        public BoxCollider[] Walls => m_visual ? m_visual.Walls : null;
         Rigidbody m_body;
         float m_targetRadius;
         readonly Collider[] m_overlap = new Collider[256];
