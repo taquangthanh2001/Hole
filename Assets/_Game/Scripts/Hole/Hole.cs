@@ -137,7 +137,14 @@ namespace HoleGame
         /// Generated levels: size k eats item levels 1..k only, whatever their footprint. Elsewhere the object must fit
         /// the hole's capacity.
         /// </summary>
-        public bool CanSwallow(Edible e) => e.ItemLevel > 0 && LevelGrowth.Active ? e.ItemLevel <= SizeLevel : e.SwallowSize <= Capacity;
+        public bool CanSwallow(Edible e) => e.ItemLevel > 0 && LevelGrowth.Active
+            ? e.ItemLevel <= SizeLevel && e.FitSize <= Radius * 2f * FitSlack
+            : e.SwallowSize <= Capacity;
+        /// <summary>
+        /// The opening is a plain gap: what cannot fit through it lying flat (a long edge wall on a small hole) is not
+        /// taken, it would only lie across it. A little slack: something slightly bigger still tips in at an angle.
+        /// </summary>
+        public static float FitSlack = 1.05f;
 
         void GrabEdibles(Vector3 center)
         {

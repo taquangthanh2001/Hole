@@ -343,6 +343,7 @@ namespace HoleGame
             m_sinkSpeed = 0f;
             m_sinking = false;
             GameLayers.SetLayerRecursive(gameObject, GameLayers.InHole);
+            SetSlippery(true);
             Body.isKinematic = false;
             // Physics steps at 50 Hz, the screen at 60: interpolate the drop or it stutters right where the player looks.
             Body.interpolation = RigidbodyInterpolation.Interpolate;
@@ -359,6 +360,46 @@ namespace HoleGame
             SwallowEventDispatcher.RaiseStarted(this, hole);
         }
 
+        /// <summary>
+        /// Knocked: something dropping into a hole hits a neighbour that hole could eat too, and the neighbour is no
+        /// longer pinned in place (it can be shoved, tip over and follow it in). What the hole cannot eat stays put.
+        /// </summary>
+        void OnCollisionEnter(Collision c) => Knock(c);
+        // Also while they keep touching: a neighbour that came to rest against it froze again (Idle) after the first hit.
+        void OnCollisionStay(Collision c) => Knock(c);
+
+        void Knock(Collision c)
+        {
+            if (Current != State.Falling || !Owner || !c.rigidbody) return;
+            var other = c.rigidbody.GetComponent<Edible>();
+            if (other && other.Current == State.Idle && Owner.CanSwallow(other)) other.MakeLoose();
+        }
+
+        static PhysicsMaterial s_slippery;
+        PhysicsMaterial[] m_ownMaterials;
+
+        /// <summary>
+        /// While it drops it knocks against what stands round the hole but slides along it: with friction a piece that
+        /// fits the opening wedged against the next building and hung there.
+        /// </summary>
+        void SetSlippery(bool on)
+        {
+            if (m_colliders == null) return;
+            if (!s_slippery)
+                s_slippery = new PhysicsMaterial("Falling") { dynamicFriction = 0f, staticFriction = 0f, frictionCombine = PhysicsMaterialCombine.Minimum };
+            if (on)
+            {
+                if (m_ownMaterials == null)
+                {
+                    m_ownMaterials = new PhysicsMaterial[m_colliders.Length];
+                    for (int i = 0; i < m_colliders.Length; i++) if (m_colliders[i]) m_ownMaterials[i] = m_colliders[i].sharedMaterial;
+                }
+                foreach (var c in m_colliders) if (c) c.sharedMaterial = s_slippery;
+            }
+            else if (m_ownMaterials != null)
+                for (int i = 0; i < m_colliders.Length; i++) if (m_colliders[i]) m_colliders[i].sharedMaterial = m_ownMaterials[i];
+        }
+
         public void StopFalling()
         {
             if (Current != State.Falling) return;
@@ -367,6 +408,7 @@ namespace HoleGame
             m_sinking = false;
             Body.isKinematic = false;
             GameLayers.SetLayerRecursive(gameObject, GameLayers.OnGround);
+            SetSlippery(false);
             m_restTime = 0f;
             enabled = true;
         }

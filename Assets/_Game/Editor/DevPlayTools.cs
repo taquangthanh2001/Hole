@@ -92,7 +92,8 @@ namespace HoleGame.EditorTools
                 .GroupBy(e => e.Group).Select(g => g.OrderBy(e => e.WorldBounds().min.y).First())
                 .OrderBy(e => (e.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
             if (!bottom) { Debug.LogWarning("[Dev] no floor stack"); return; }
-            for (int lvl = p.SizeLevel; lvl < 30 && !p.CanSwallow(bottom); lvl++) p.ForceLevel(lvl + 1);
+            // The radius grows over a moment after a level-up: go by the item level, not CanSwallow (which needs the room).
+            for (int lvl = p.SizeLevel; lvl < 30 && (bottom.ItemLevel > 0 ? p.SizeLevel < bottom.ItemLevel : !p.CanSwallow(bottom)); lvl++) p.ForceLevel(lvl + 1);
             float off = File.Exists("Temp/dev_stack_offset.txt") ? float.Parse(File.ReadAllText("Temp/dev_stack_offset.txt").Trim(), System.Globalization.CultureInfo.InvariantCulture) : 0f;
             var c = bottom.WorldBounds().center;
             var at = new Vector3(c.x + off * p.Radius, p.Position.y, c.z);
@@ -135,6 +136,9 @@ namespace HoleGame.EditorTools
             }
             File.WriteAllText("Temp/near.txt", sb.ToString());
         }
+
+        [MenuItem("Tools/Hole Dev/Log Fast Objects")]
+        static void LogFast() => HoleManager.LogFast = !HoleManager.LogFast;
 
         [MenuItem("Tools/Hole Dev/Log Swallow Times")]
         static void LogSwallows() => HoleManager.LogSwallows = !HoleManager.LogSwallows;

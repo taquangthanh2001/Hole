@@ -127,6 +127,24 @@ namespace HoleGame
             if (Map == null) return;
             ResolveFalling();
             if (Running) ResolveHoleVsHole();
+            if (LogFast) ReportFast();
+        }
+
+        /// <summary>Dev: logs objects flung faster than this (m/s, sideways) (Tools/Hole Dev/Log Fast Objects).</summary>
+        public static bool LogFast;
+        readonly HashSet<Edible> m_reportedFast = new HashSet<Edible>();
+        void ReportFast()
+        {
+            foreach (var e in Map.Edibles)
+            {
+                if (!e || e.Body.isKinematic || e.Current == Edible.State.Eaten) continue;
+                var v = e.Body.linearVelocity; v.y = 0;
+                if (v.magnitude < 4f || !m_reportedFast.Add(e)) continue;
+                var b = e.WorldBounds();
+                var h = NearestHole(b.center);
+                var d = h ? b.center - h.Position : Vector3.zero; d.y = 0;
+                Debug.Log($"[Fast] {e.name} {v.magnitude:F1} m/s state {e.Current} layer {LayerMask.LayerToName(e.gameObject.layer)} min.y {b.min.y:F2} hole {d.magnitude:F2}/{(h ? h.Radius : 0):F2} holeSpeed {(h ? h.Velocity.magnitude : 0):F1} age {Time.time - e.FallStartTime:F2}");
+            }
         }
 
         void Update()
@@ -313,15 +331,19 @@ namespace HoleGame
                     if (other) { e.TransferOwner(other); continue; }
                     SetPassRim(e, null);
                     if (b.min.y < g) rb.position += Vector3.up * (g - b.min.y);
+                    // Whatever speed it has came from the hole's walls carrying it: put down, it stays where it is.
+                    rb.linearVelocity = Vector3.zero;
+                    rb.angularVelocity = Vector3.zero;
                     e.StopFalling();
                     m_falling.RemoveAt(i);
                     m_fallingSet.Remove(e);
                     continue;
                 }
 
-                // Half under the ground it is on its way down: what is below the ground is only seen through the
-                // opening, so a long piece leaning across the shaft goes past its walls instead of wedging there.
-                if (!e.PassesRimOf && b.center.y < g) SetPassRim(e, owner);
+                // Half under the ground, a piece too long to lie flat in the opening (leaning across the shaft) goes past
+                // its walls instead of wedging there. What fits stays inside the shaft and moves with the hole: let out,
+                // a fast hole left it behind under the ground and it popped back up beside it.
+                if (!e.PassesRimOf && b.center.y < g && e.FitSize > owner.Radius * 2f) SetPassRim(e, owner);
                 rb.AddForce(Vector3.down * FallBoost, ForceMode.Acceleration);
 
             }

@@ -59,6 +59,13 @@ namespace HoleGame
             // Wall colliders: separate unscaled root so box sizes stay sane.
             m_wallRoot = new GameObject("Walls").transform;
             m_wallRoot.SetParent(transform, false);
+            m_wallRoot.gameObject.layer = GameLayers.HoleColliders;
+            // Its own body, not part of the hole's: the hole moves with a velocity (MovePosition) and its walls used to
+            // hit what they touched with it, flinging things at the hole's speed. As a separate kinematic body that just
+            // follows the hole's transform they only ever push out of an overlap, never shove.
+            var wallBody = m_wallRoot.gameObject.AddComponent<Rigidbody>();
+            wallBody.isKinematic = true;
+            wallBody.useGravity = false;
             m_walls = new BoxCollider[WallCount];
             for (int i = 0; i < WallCount; i++)
             {
@@ -69,6 +76,12 @@ namespace HoleGame
                 m_walls[i].sharedMaterial = ApronMaterial;
             }
         }
+
+        /// <summary>
+        /// The apron's top sits this far under the ground: something standing on the ground (often a hair into it) is
+        /// clear of it when it starts to fall, instead of overlapping its edge and being pushed out sideways.
+        /// </summary>
+        public static float ApronDrop = 0.1f;
 
         static PhysicsMaterial s_apron;
         /// <summary>No friction: the hole sliding under something resting on its edge must not drag it along.</summary>
@@ -139,7 +152,7 @@ namespace HoleGame
                 float a = i * Mathf.PI * 2f / WallCount;
                 var dir = new Vector3(Mathf.Cos(a), 0, Mathf.Sin(a));
                 var t = m_walls[i].transform;
-                t.localPosition = dir * (r + thickness * 0.5f) + Vector3.down * (wallHeight * 0.5f);
+                t.localPosition = dir * (r + thickness * 0.5f) + Vector3.down * (wallHeight * 0.5f + ApronDrop);
                 t.localRotation = Quaternion.LookRotation(dir);
                 m_walls[i].size = new Vector3(segLen, wallHeight, thickness);
             }
