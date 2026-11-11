@@ -28,7 +28,7 @@ EditorBuildSettings:
     guid: f1979896d93a6974884012ebbc216070
   - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map6_A.unity
-    guid: c8b563185fe62334abc7887638148078
+    guid: dbd2bcdddc955d940a65d5e711932058
   - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map7_A.unity
     guid: 0647882198fe48942a755ee02025e48c

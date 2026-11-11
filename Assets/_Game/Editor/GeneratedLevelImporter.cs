@@ -160,7 +160,7 @@ namespace HoleGame.EditorTools
             int noMesh = arena.GetComponentsInChildren<MeshFilter>(true).Count(f => !f.sharedMesh);
             report.AppendLine($"{name}: {level.theme}, {built.Values.Sum()}/{level.items.Length} items, {(same ? "counts match" : "COUNTS DIFFER")}, {strips} ground strips, " +
                               (noMesh == 0 ? "every model has its mesh" : $"MISSING MESH on {noMesh} objects") +
-                              (s_planes + s_planesDropped > 0 ? $", {s_planes} planes parked ({s_planesDropped} stairs without one), {s_moved} small items moved aside for them" : ""));
+                              (s_planes + s_planesDropped > 0 ? $", {s_planes} planes parked ({s_planesDropped} stairs without one, {s_unitsMoved} trucks moved to find room), {s_moved} small items moved aside for them" : ""));
 
             SceneManager.SetActiveScene(active);
             EditorSceneManager.CloseScene(scene, true);
@@ -234,25 +234,34 @@ namespace HoleGame.EditorTools
             Object.DestroyImmediate(middle.gameObject);
         }
 
-        static int s_planes, s_planesDropped, s_moved;
+        static int s_planes, s_planesDropped, s_moved, s_unitsMoved;
         static readonly StringBuilder s_planeLog = new StringBuilder();
         const float PlaneClearance = 0.4f;
-        /// <summary>At most this many planes on a map: an airport with a few planes at the stairs, not one at each.</summary>
-        const int MaxPlanes = 8;
         /// <summary>Items up to this level that stand where a plane parks are moved aside to the nearest free spot.</summary>
         const int MovableLevel = 5;
+        /// <summary>Stairs and plane together are this share of the layout's size, so every truck finds room for its plane.</summary>
+        const float StairsWithPlaneScale = 0.75f;
+        /// <summary>How far a truck and its plane may be moved from the layout's spot to find room.</summary>
+        const float MaxUnitMove = 120f;
 
-        class Obstacle { public Transform owner; public Vector2[] area; public int level; public bool movable; }
+        class Obstacle
+        {
+            public Transform owner; public Vector2[] area; public int level; public bool movable;
+            public Vector2 centre; public float radius;
+            public void Set(Vector2[] a) { area = a; centre = (a[0] + a[2]) * 0.5f; radius = (a[0] - centre).magnitude; }
+        }
 
         /// <summary>
-        /// The boarding stairs' plane is much longer than the truck, and the trucks stand in rings round the terminals:
-        /// a plane is parked only where it is clear of the big models (stairs, towers, terminals, walls), of the other
-        /// planes and of the island's edge. The truck may be turned a quarter at a time (out of its ring) to find that
-        /// room. Small items standing there are moved aside, so the counts stay those of the layout. The other trucks
-        /// have no plane. Runs after every item is in place; each truck then gets its collider.
+        /// Every boarding stairs truck gets its plane, the stairs leading up to the plane's door. The trucks stand in
+        /// rings round the terminals with no room there, so: truck and plane are made a little smaller; a truck keeps
+        /// its spot when its plane fits there (turned a quarter at a time if need be), otherwise the pair moves to the
+        /// nearest free spot of the island. A plane never stands on the big models (stairs, towers, terminals, walls,
+        /// other planes); small items under it are moved aside, so the counts stay those of the layout.
+        /// Runs after every item is in place; each truck then gets its collider.
         /// </summary>
         static void ParkPlanes(List<(Transform root, GenItem it)> withPlane, Transform map, GenLevel level)
         {
+            foreach (var (root, _) in withPlane) root.Find("Neon_parts_floor").localScale *= StairsWithPlaneScale;
             var mine = new HashSet<Transform>(withPlane.Select(w => w.root));
             var obstacles = new List<Obstacle>();
             foreach (var box in map.GetComponentsInChildren<BoxCollider>(true))
@@ -261,61 +270,110 @@ namespace HoleGame.EditorTools
                 var tag = box.GetComponentInParent<ItemLevelTag>();
                 bool moving = tag && tag.GetComponent<RouteRider>();
                 bool wall = tag && tag.name.StartsWith("wall_");
-                obstacles.Add(new Obstacle
-                {
-                    owner = tag ? tag.transform : box.transform, level = tag ? tag.Level : 99,
-                    movable = tag && tag.Level <= MovableLevel && !moving && !wall,
-                    area = BoxOutline(box.transform.localToWorldMatrix, new Bounds(box.center, box.size), PlaneClearance),
-                });
+                var o = new Obstacle { owner = tag ? tag.transform : box.transform, level = tag ? tag.Level : 99, movable = tag && tag.Level <= MovableLevel && !moving && !wall };
+                o.Set(BoxOutline(box.transform.localToWorldMatrix, new Bounds(box.center, box.size), PlaneClearance));
+                obstacles.Add(o);
             }
             // The trucks themselves (without their planes).
+            var truckOf = new Dictionary<Transform, Obstacle>();
             foreach (var (root, it) in withPlane)
-                obstacles.Add(new Obstacle { owner = root, level = it.level, area = BoxOutline(root.localToWorldMatrix, LocalMeshBounds(root, root.Find("Neon_parts_floor/Airplane")), PlaneClearance) });
+            {
+                var o = new Obstacle { owner = root, level = it.level };
+                o.Set(BoxOutline(root.localToWorldMatrix, LocalMeshBounds(root, root.Find("Neon_parts_floor/Airplane")), PlaneClearance));
+                obstacles.Add(o);
+                truckOf[root] = o;
+            }
             var parked = new List<(Vector2[] box, List<Vector2> pts)>();
+            bool hasIsland = level.boundaryX != null && level.boundaryX.Length >= 3;
             // Fixed order (by id): a rebuild parks the same planes.
             foreach (var (root, it) in withPlane.OrderBy(w => w.it.id))
             {
                 var plane = root.Find("Neon_parts_floor/Airplane");
                 var mf = plane.GetComponentInChildren<MeshFilter>();
-                int bestTurn = -1, bestMoves = int.MaxValue;
-                for (int turn = 0; turn < 4 && parked.Count < MaxPlanes; turn++)
+                var home = root.position;
+                // Plane and truck in the root's frame, turned and moved below by hand (fast).
+                root.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
+                var (box0, pts0) = PlaneShape(mf);
+                var truck0 = BoxOutline(root.localToWorldMatrix, LocalMeshBounds(root, plane), 0f);
+                float reach = box0.Concat(truck0).Max(p => p.magnitude);
+
+                Vector2[] Place(Vector2[] src, Vector2 at, float yaw) { var q = Quaternion.Euler(0f, yaw, 0f); return src.Select(p => { var w = q * new Vector3(p.x, 0f, p.y); return new Vector2(w.x + at.x, w.z + at.y); }).ToArray(); }
+                // -1 when the pair does not fit there, else how many small items it would move aside.
+                int Try(Vector2 at, float yaw, bool home0, bool sameFootprint)
                 {
-                    root.rotation = Quaternion.Euler(0f, -it.yaw + 90f * turn, 0f);
-                    var (area, pts) = PlaneShape(mf);
-                    bool onIsland = level.boundaryX == null || level.boundaryX.Length < 3 || pts.All(q => InPolygon(q, level.boundaryX, level.boundaryZ));
-                    // Planes keep a wide berth from each other (box against box).
-                    bool nearPlane = parked.Any(o => Overlap(area, o.box));
-                    var hits = obstacles.Where(o => o.owner != root && Covers(area, pts, o.area)).ToList();
-                    // The truck turned a quarter must not run into its neighbours either.
-                    var truck = BoxOutline(root.localToWorldMatrix, LocalMeshBounds(root, plane), 0f);
-                    bool truckFree = !parked.Any(o => Overlap(truck, o.box)) &&
-                                     (turn % 2 == 0 || !obstacles.Any(o => o.owner != root && !o.movable && Overlap(truck, o.area)));
-                    bool ok = onIsland && !nearPlane && truckFree && hits.All(o => o.movable);
-                    s_planeLog.AppendLine($"{it.id} turn {turn}: island {onIsland}, plane {nearPlane}, truck free {truckFree}, hits " +
-                        string.Join(" ", hits.Select(o => o.owner.name + ":" + o.level)));
-                    if (ok && hits.Count < bestMoves) { bestTurn = turn; bestMoves = hits.Count; }
+                    var near = obstacles.Where(o => o.owner != root && (o.centre - at).magnitude < o.radius + reach).ToList();
+                    var nearPlanes = parked.Where(p => (((p.box[0] + p.box[2]) * 0.5f) - at).magnitude < (p.box[0] - p.box[2]).magnitude * 0.5f + reach).ToList();
+                    var box = Place(box0, at, yaw);
+                    if (hasIsland && !box.All(p => InPolygon(p, level.boundaryX, level.boundaryZ))) return -1;
+                    var truck = Place(truck0, at, yaw);
+                    if (!sameFootprint || !home0)
+                        if (near.Any(o => !o.movable && Overlap(truck, o.area))) return -1;
+                    var boxHits = near.Where(o => Overlap(box, o.area)).ToList();
+                    var planeHits = nearPlanes.Where(p => Overlap(box, p.box)).ToList();
+                    List<Vector2> pts = null;
+                    if (boxHits.Count > 0 || planeHits.Count > 0) pts = Place(pts0.ToArray(), at, yaw).ToList();
+                    foreach (var p in planeHits)
+                        if (pts.Where((_, i) => i % 4 == 0).Any(q => InHull(q, p.pts)) || Covers(p.box, p.pts, truck)) return -1;
+                    int moves = 0;
+                    foreach (var o in near)
+                        if ((boxHits.Contains(o) && Covers(box, pts, o.area)) || (!home0 && Overlap(truck, o.area)))
+                        {
+                            if (!o.movable) return -1;
+                            moves++;
+                        }
+                    return moves;
                 }
+
+                var home2 = new Vector2(home.x, home.z);
+                int bestTurn = -1, bestMoves = int.MaxValue;
+                for (int turn = 0; turn < 4; turn++)
+                {
+                    int m = Try(home2, -it.yaw + 90f * turn, true, turn % 2 == 0);
+                    if (m >= 0 && m < bestMoves) { bestTurn = turn; bestMoves = m; }
+                }
+                var at2 = home2;
+                if (bestTurn < 0)
+                    for (float r = 3f; r <= MaxUnitMove && bestTurn < 0; r += 3f)
+                    {
+                        int n = Mathf.Max(8, Mathf.CeilToInt(2f * Mathf.PI * r / 3f));
+                        for (int k = 0; k < n; k++)
+                        {
+                            float a = k * 2f * Mathf.PI / n;
+                            var at = home2 + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * r;
+                            for (int turn = 0; turn < 4; turn++)
+                            {
+                                int m = Try(at, -it.yaw + 90f * turn, false, false);
+                                if (m >= 0 && m < bestMoves) { bestTurn = turn; bestMoves = m; at2 = at; }
+                            }
+                            if (bestTurn >= 0 && bestMoves == 0) break;
+                        }
+                    }
+
                 if (bestTurn >= 0)
                 {
-                    root.rotation = Quaternion.Euler(0f, -it.yaw + 90f * bestTurn, 0f);
+                    root.SetPositionAndRotation(new Vector3(at2.x, home.y, at2.y), Quaternion.Euler(0f, -it.yaw + 90f * bestTurn, 0f));
                     var (area, pts) = PlaneShape(mf);
                     parked.Add((area, pts));
-                    obstacles.First(o => o.owner == root).area = BoxOutline(root.localToWorldMatrix, LocalMeshBounds(root, plane), PlaneClearance);
-                    foreach (var o in obstacles.Where(o => o.owner != root && Covers(area, pts, o.area)).ToList())
+                    var truck = BoxOutline(root.localToWorldMatrix, LocalMeshBounds(root, plane), 0f);
+                    truckOf[root].Set(BoxOutline(root.localToWorldMatrix, LocalMeshBounds(root, plane), PlaneClearance));
+                    foreach (var o in obstacles.Where(o => o.owner != root && o.movable && (Covers(area, pts, o.area) || Overlap(truck, o.area))).ToList())
                         MoveAside(o, obstacles, parked, level);
-                    s_planeLog.AppendLine($"{it.id}: PARKED, turn {bestTurn}, {bestMoves} items moved aside");
+                    bool moved = at2 != home2;
+                    if (moved) s_unitsMoved++;
+                    s_planeLog.AppendLine($"{it.id}: PARKED, turn {bestTurn}, {(moved ? $"moved {(at2 - home2).magnitude:F0} m" : "in place")}, {bestMoves} items moved aside");
                     s_planes++;
                 }
                 else
                 {
-                    root.rotation = Quaternion.Euler(0f, -it.yaw, 0f);
+                    root.SetPositionAndRotation(home, Quaternion.Euler(0f, -it.yaw, 0f));
                     Object.DestroyImmediate(plane.gameObject);
+                    s_planeLog.AppendLine($"{it.id}: NO ROOM within {MaxUnitMove} m, no plane");
                     s_planesDropped++;
                 }
                 var local = LocalMeshBounds(root);
-                var box = root.gameObject.AddComponent<BoxCollider>();
-                box.center = local.center;
-                box.size = local.size;
+                var col = root.gameObject.AddComponent<BoxCollider>();
+                col.center = local.center;
+                col.size = local.size;
             }
         }
 
@@ -324,7 +382,7 @@ namespace HoleGame.EditorTools
         {
             var m = mf.transform.localToWorldMatrix;
             var verts = mf.sharedMesh.vertices;
-            int step = Mathf.Max(1, verts.Length / 1500);
+            int step = Mathf.Max(1, verts.Length / 600);
             var pts = new List<Vector2>();
             for (int v = 0; v < verts.Length; v += step) { var w = m.MultiplyPoint3x4(verts[v]); pts.Add(new Vector2(w.x, w.z)); }
             return (BoxOutline(m, mf.sharedMesh.bounds, 0f), pts);
@@ -351,7 +409,7 @@ namespace HoleGame.EditorTools
         /// <summary>Moves a small item out from under a parked plane to the nearest spot where it touches nothing.</summary>
         static void MoveAside(Obstacle o, List<Obstacle> obstacles, List<(Vector2[] box, List<Vector2> pts)> parked, GenLevel level)
         {
-            for (float r = 1f; r < 40f; r += 1f)
+            for (float r = 1f; r < 100f; r += 1f)
                 for (int k = 0; k < 16; k++)
                 {
                     float a = k * Mathf.PI / 8f;
@@ -361,7 +419,7 @@ namespace HoleGame.EditorTools
                     if (parked.Any(pl => Covers(pl.box, pl.pts, moved))) continue;
                     if (obstacles.Any(x => x != o && Overlap(moved, x.area))) continue;
                     o.owner.position += new Vector3(shift.x, 0f, shift.y);
-                    o.area = moved;
+                    o.Set(moved);
                     s_moved++;
                     return;
                 }
@@ -424,7 +482,7 @@ namespace HoleGame.EditorTools
             map.SetParent(falling, false);
             var groups = new Dictionary<string, Transform>();
             var withPlane = new List<(Transform root, GenItem it)>();
-            s_planes = 0; s_planesDropped = 0; s_moved = 0;
+            s_planes = 0; s_planesDropped = 0; s_moved = 0; s_unitsMoved = 0;
             foreach (var it in level.items)
             {
                 // MapRuntime knows a building by the word in its parent's name.
