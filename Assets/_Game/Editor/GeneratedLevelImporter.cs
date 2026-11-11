@@ -254,7 +254,10 @@ namespace HoleGame.EditorTools
                 {
                     var inst = (GameObject)PrefabUtility.InstantiatePrefab(model, root.scene);
                     inst.transform.SetParent(root.transform, false);
-                    inst.transform.localScale = Vector3.one * (round ? it.radius * 2f : Mathf.Max(it.length, it.width));
+                    // Wall pieces: length along the model's long side, height and thickness from width (they stay those of
+                    // the long piece however short the piece is cut).
+                    inst.transform.localScale = it.prefabId.StartsWith("wall_") ? new Vector3(it.length, it.width, it.width)
+                        : Vector3.one * (round ? it.radius * 2f : Mathf.Max(it.length, it.width));
                     // The stack of floors must sit right under the edible root for BuildingSlicer.
                     PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
                     var stack = inst.transform.Find("Neon_warehouse_floor");
@@ -527,10 +530,16 @@ namespace HoleGame.EditorTools
         /// resume. The full list is kept in Library/levels_backup.json; Restore All Levels puts it back.
         /// </summary>
         [MenuItem("Tools/Hole Dev/Generated Levels/Test Map 1 As The Only Level")]
-        static void OnlyMap1()
+        static void OnlyMap1() => OnlyMap("/map01_");
+
+        /// <summary>The map whose folder name starts as in Temp/test_map.txt (e.g. map02) becomes the only level.</summary>
+        [MenuItem("Tools/Hole Dev/Generated Levels/Test Map From File As The Only Level")]
+        static void OnlyMapFromFile() => OnlyMap("/" + File.ReadAllText("Temp/test_map.txt").Trim());
+
+        static void OnlyMap(string folder)
         {
-            var file = LevelFiles("A_Natural").FirstOrDefault(f => f.Replace('\\', '/').Contains("/map01_"));
-            if (file == null) { Debug.LogError("[GeneratedLevels] no Map 1 layout in " + DataRoot); return; }
+            var file = LevelFiles("A_Natural").FirstOrDefault(f => f.Replace('\\', '/').Contains(folder));
+            if (file == null) { Debug.LogError($"[GeneratedLevels] no layout for {folder} in " + DataRoot); return; }
             var level = JsonUtility.FromJson<GenLevel>(File.ReadAllText(file));
             var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsAsset);
             // Never overwrite a backup that already holds the full list.

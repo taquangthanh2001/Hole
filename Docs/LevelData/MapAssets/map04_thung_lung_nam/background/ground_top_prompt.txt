@@ -1,0 +1,7 @@
+$imagegen Redraw the attached game island as a GROUND TEXTURE seen exactly straight from above (orthographic top-down, camera pointing straight down, no perspective, no tilt, no horizon, no side faces visible).
+
+Keep exactly the same island: the same outline shape, the same layout of every area, path, pad, plaza, border and marking, the same colours and the same flat toy-game style. Only the viewing angle changes: everything is flat on the ground, shown from directly above, filling most of the square picture.
+
+The island's ground is completely flat and empty: no buildings, no objects, no trees, no people, no walls, no fences, no shadows of objects. Around the island there is only flat plain water in ONE solid even colour (pure blue #1E90FF), no waves, no foam, no shading.
+
+Square image. Do NOT include: text, labels, numbers, grids, arrows, objects of any kind, perspective, side walls of the island.

@@ -19,8 +19,11 @@ namespace HoleGame.EditorTools
     /// </summary>
     public static class GlbModelBuilder
     {
-        const string ArtRoot = "Assets/Art/map01_khu_cong_nghiep";
-        const string BuiltRoot = ArtRoot + "/Built";
+        /// <summary>The map being built: Assets/Art/&lt;s_map&gt;. Map 1 menus set it, "From File" reads Temp/glb_map.txt.</summary>
+        static string s_map = "map01_khu_cong_nghiep";
+        static string ArtRoot => "Assets/Art/" + s_map;
+        static string BuiltRoot => ArtRoot + "/Built";
+        static bool IsGround(string name) => name.StartsWith("background_no_wall");
         const int TextureSize = 512;
         const int WarehouseFloors = 3;
 
@@ -48,7 +51,32 @@ namespace HoleGame.EditorTools
 
         /// <summary>Full detail: the model as delivered (no triangle cut, 2048 texture), for judging the art. Heavy on a phone.</summary>
         static bool s_fullDetail;
+        /// <summary>Item level of the model being built (from its L&lt;k&gt;_ file name), 0 when unknown.</summary>
+        static int s_level;
+        /// <summary>Texture size when not in full detail (Map 1 menus: 512; other maps: 1024, the items stay sharp).</summary>
+        static int s_textureSize = TextureSize;
+
+        /// <summary>Triangles by item level: hundreds of small items, a few big ones (about 750k on screen in all).</summary>
+        static int LevelBudget(int level) => level switch { 1 => 400, 2 => 500, 3 => 800, 4 => 1000, 5 => 1500, 6 => 2000, 7 => 2500, 8 => 4000, _ => 1500 };
         static bool s_keepOrientation;
+
+        /// <summary>Builds the map named in Temp/glb_map.txt (e.g. map02_beach_resort) at full quality, as Map 1.</summary>
+        [MenuItem("Tools/Hole Game/Models/Build GLB Prefabs For Map From File")]
+        public static void BuildMapFromFile()
+        {
+            s_map = File.ReadAllText("Temp/glb_map.txt").Trim();
+            // Full quality, as Map 1 (README_MapFromModels.md 2.2a): no triangle cut, 2048 textures.
+            try { BuildAllFullDetail(); }
+            finally { s_map = "map01_khu_cong_nghiep"; }
+        }
+
+        [MenuItem("Tools/Hole Game/Models/Reimport Prefabs For Map From File")]
+        public static void ReimportMapFromFile()
+        {
+            s_map = File.ReadAllText("Temp/glb_map.txt").Trim();
+            try { ReimportBuilt(); }
+            finally { s_map = "map01_khu_cong_nghiep"; }
+        }
 
         [MenuItem("Tools/Hole Game/Models/Build Map 1 GLB Prefabs (Full Detail)")]
         public static void BuildAllFullDetail()
@@ -72,13 +100,20 @@ namespace HoleGame.EditorTools
             {
                 var raw = byFile ? Path.GetFileNameWithoutExtension(path) : Path.GetFileName(Path.GetDirectoryName(path));
                 var name = System.Text.RegularExpressions.Regex.Replace(raw, "^L\\d+_", "");
+                var lm = System.Text.RegularExpressions.Regex.Match(raw, "^L(\\d+)_");
+                s_level = lm.Success ? int.Parse(lm.Groups[1].Value) : 0;
                 // Ground and wall pieces keep the way they were modelled (the map is laid out on them).
                 s_keepOrientation = Path.GetFileName(Path.GetDirectoryName(path)) == "background";
                 try { meshes[name] = Build(path, name, report); }
                 catch (Exception ex) { report.AppendLine($"{name}: FAILED {ex.Message}"); }
             }
-            if (meshes.TryGetValue("warehouse_body", out var body) && meshes.TryGetValue("warehouse_roof", out var roof))
-                report.AppendLine(BuildWarehouse(body, roof));
+            // Stacked buildings: <name>_body + <name>_roof make <name> (warehouse_body/_roof make warehouse_01).
+            foreach (var bodyName in meshes.Keys.Where(k => k.EndsWith("_body")).ToList())
+            {
+                var stem = bodyName.Substring(0, bodyName.Length - "_body".Length);
+                if (!meshes.TryGetValue(stem + "_roof", out var roof)) continue;
+                report.AppendLine(BuildWarehouse(meshes[bodyName], roof, stem == "warehouse" ? "warehouse_01" : stem));
+            }
             foreach (var v in VariantHues.Keys)
                 if (meshes.ContainsKey(v)) report.AppendLine(BuildVariants(v));
             AssetDatabase.SaveAssets();
@@ -211,7 +246,8 @@ namespace HoleGame.EditorTools
 
             // Wall pieces repeat hundreds of times around the island: always cut, even in full detail.
             bool repeated = name.StartsWith("wall_");
-            int target = s_fullDetail && !repeated ? int.MaxValue : Budget.TryGetValue(name, out var t) ? t : repeated ? 300 : 1500;
+            int target = s_fullDetail && !repeated ? int.MaxValue : Budget.TryGetValue(name, out var t) ? t : repeated ? 300
+                : name.EndsWith("_body") || name.EndsWith("_roof") ? 1000 : LevelBudget(s_level);
             var mesh = Simplify(raw, tris.Count / 3, target);
             Object.DestroyImmediate(raw);
             mesh.name = name;
@@ -231,17 +267,16 @@ namespace HoleGame.EditorTools
             AssetDatabase.DeleteAsset(meshPath);
             AssetDatabase.CreateAsset(mesh, meshPath);
             var mat = MakeMaterial(gltf, bytes, binStart, textureImage, dir, name);
-            if (name != "warehouse_body" && name != "warehouse_roof") SavePrefab(name, dir, root => AddModel(root.transform, name, mesh, mat, Vector3.zero, Vector3.one));
+            if (!name.EndsWith("_body") && !name.EndsWith("_roof")) SavePrefab(name, dir, root => AddModel(root.transform, name, mesh, mat, Vector3.zero, Vector3.one));
             report.AppendLine($"{name}: {tris.Count / 3} -> {mesh.triangleCount()} triangles, size {mesh.bounds.size.x:F2} x {mesh.bounds.size.y:F2} x {mesh.bounds.size.z:F2}, texture {(textureImage >= 0 ? "yes" : "no")}");
             return (mesh, mat);
         }
 
-        static string BuildWarehouse((Mesh mesh, Material mat) body, (Mesh mesh, Material mat) roof)
+        static string BuildWarehouse((Mesh mesh, Material mat) body, (Mesh mesh, Material mat) roof, string name)
         {
             // Roof stretched to the body's footprint; three bodies stacked, the roof on the top floor.
             var bb = body.mesh.bounds; var rb = roof.mesh.bounds;
             var roofScale = new Vector3(bb.size.x / rb.size.x, bb.size.x / rb.size.x, bb.size.z / rb.size.z);
-            const string name = "warehouse_01";
             var dir = $"{BuiltRoot}/{name}";
             EnsureFolder(dir);
             SavePrefab(name, dir, root =>
@@ -292,15 +327,15 @@ namespace HoleGame.EditorTools
                 // the ground's tree dots are painted out there (Docs/LevelData/ExcelMaps/tools/clean_ground_dots.py).
                 var fixedPath = $"{ArtRoot}/background/Source~/{name}_albedo.png";
                 t.LoadImage(File.Exists(fixedPath) ? File.ReadAllBytes(fixedPath) : data);
-                Boost(t, name == "background_no_wall" ? GroundSaturation : ItemSaturation, name == "background_no_wall" ? GroundBrightness : ItemBrightness);
+                Boost(t, IsGround(name) ? GroundSaturation : ItemSaturation, IsGround(name) ? GroundBrightness : ItemBrightness);
                 File.WriteAllBytes(texPath, t.EncodeToPNG());
                 Object.DestroyImmediate(t);
                 AssetDatabase.ImportAsset(texPath);
                 var importer = (TextureImporter)AssetImporter.GetAtPath(texPath);
-                importer.maxTextureSize = s_fullDetail ? 2048 : TextureSize;
+                importer.maxTextureSize = s_fullDetail ? 2048 : s_textureSize;
                 importer.anisoLevel = 8;
                 // One texture over the whole island: keep it sharp (no compression, best filtering at a slant).
-                if (name == "background_no_wall") { importer.textureCompression = TextureImporterCompression.Uncompressed; importer.anisoLevel = 16; importer.filterMode = FilterMode.Trilinear; }
+                if (IsGround(name)) { importer.textureCompression = TextureImporterCompression.Uncompressed; importer.anisoLevel = 16; importer.filterMode = FilterMode.Trilinear; }
                 importer.SaveAndReimport();
                 tex = AssetDatabase.LoadAssetAtPath<Texture2D>(texPath);
             }
@@ -310,12 +345,12 @@ namespace HoleGame.EditorTools
             mat.SetColor("_Color", Color.white);
             mat.SetTexture("_MainTex", tex);
             if (tex) mat.EnableKeyword("_MS_USE_TEXTURE"); else mat.DisableKeyword("_MS_USE_TEXTURE");
-            if (name == "background_no_wall") ApplyGroundTiles(mat);
+            if (IsGround(name)) ApplyGroundTiles(mat);
             EditorUtility.SetDirty(mat);
             return mat;
         }
 
-        const string GroundTilesDir = ArtRoot + "/background/GroundTiles";
+        static string GroundTilesDir => ArtRoot + "/background/GroundTiles";
 
         [Serializable]
         class GroundColors { public float[] lot, pink, kerb, grass, road, white, yellow; }
@@ -422,7 +457,7 @@ namespace HoleGame.EditorTools
                 Object.DestroyImmediate(t);
                 AssetDatabase.ImportAsset(texPath);
                 var importer = (TextureImporter)AssetImporter.GetAtPath(texPath);
-                importer.maxTextureSize = s_fullDetail ? 2048 : TextureSize; importer.anisoLevel = 8;
+                importer.maxTextureSize = s_fullDetail ? 2048 : s_textureSize; importer.anisoLevel = 8;
                 importer.SaveAndReimport();
                 var matPath = $"{dir}/{name}_v{k + 1}.mat";
                 var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);

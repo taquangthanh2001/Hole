@@ -1,5 +1,7 @@
 # Quy trình tạo map (gen map)
 
+> Dựng map từ **model nền và model item thật** (như Map 1): đọc `README_MapFromModels.md`, file này gom mọi yêu cầu đã duyệt và thứ tự các bước.
+
 Áp dụng cho **mọi map mới** và mọi lần tạo lại map. Đọc hết mục 2 trước khi chạy.
 
 ## 1. Nguồn dữ liệu

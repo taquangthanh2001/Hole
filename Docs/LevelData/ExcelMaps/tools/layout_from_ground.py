@@ -118,7 +118,8 @@ def ok_px(px, py, margin=6, on_road=False):
 
 # 1) Factories, then warehouses on the pads (doors on the band side, which is the top of the pad in the render).
 # Edge wall as single bricks just inside the shore: item level 1, eaten from the first size.
-BRICK = SIZES['wall_straight']
+BRICK = 1.7                # piece length: fits in the size-1 hole (about 2 m across)
+WALL_BODY = SIZES['wall_straight']   # height and thickness stay those of the 6 m piece
 # The shore line is the ground model's own top outline (its UVs map straight onto this picture, turned 180 degrees).
 # Sides longer than STRAIGHT_SIDE metres are laid as one exact straight line (the model's edge wobbles by up to
 # ~0.6 m there); the rounded parts keep every vertex of the model. Each piece of the line is moved 0.6 m inland,
@@ -641,7 +642,7 @@ for n, p in enumerate(sorted(placed, key=lambda p: (LEVEL[p['model']], p['x'], p
     if p['model'] == 'warehouse_01':
         pad = min(pads, key=lambda q: math.dist(world(q['x'] + q['w'] / 2, q['y'] + q['h'] / 2), (p['x'], p['z'])))
         s = round(pad['size'], 2)
-    items.append(dict(id=f'item_{n:05d}', prefabId=p['model'], type=TYPE[p['model']], level=LEVEL[p['model']], x=p['x'], z=p['z'], yaw=p['yaw'], kind='rect', radius=0.0, length=s, width=s, route=p.get('route', 0), routeStart=p.get('routeStart', 0), routeYaw=DRIVE_YAW.get(p['model'], 0.0) if p.get('route') else 0.0))
+    items.append(dict(id=f'item_{n:05d}', prefabId=p['model'], type=TYPE[p['model']], level=LEVEL[p['model']], x=p['x'], z=p['z'], yaw=p['yaw'], kind='rect', radius=0.0, length=s, width=WALL_BODY if p['model'] == 'wall_straight' else s, route=p.get('route', 0), routeStart=p.get('routeStart', 0), routeYaw=DRIVE_YAW.get(p['model'], 0.0) if p.get('route') else 0.0))
 ys, xs = np.nonzero(land)
 spawn = world(float(np.median(xs[ys > H * .8])), float(H * .93))
 bots = [world(*c) for c in ((400, 500), (1500, 400), (1300, 1500))]
