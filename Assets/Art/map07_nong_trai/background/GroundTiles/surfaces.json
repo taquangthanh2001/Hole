@@ -1,0 +1,83 @@
+{
+ "map": "map07_nong_trai",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.4941,
+    0.7961,
+    0.0078
+   ],
+   "detail": "grain",
+   "strength": 0.04,
+   "pixels": 1720281
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.898,
+    0.7333
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 678065
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.8667,
+    0.0118
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 48770
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9451,
+    0.3843,
+    0.2235
+   ],
+   "detail": "grain",
+   "strength": 0.031,
+   "pixels": 19728
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.7804,
+    0.9882,
+    0.1255
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 150728
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.7569,
+    0.8157,
+    0.3176
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 24582
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.2275,
+    0.6314,
+    0.5137
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 6372
+  }
+ ]
+}

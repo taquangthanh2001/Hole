@@ -1,0 +1,94 @@
+{
+ "map": "map06_san_bay",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.4667,
+    0.4588,
+    0.5098
+   ],
+   "detail": "grain",
+   "strength": 0.04,
+   "pixels": 2881165
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.6157,
+    0.9294,
+    0.0078
+   ],
+   "detail": "grain",
+   "strength": 0.04,
+   "pixels": 485225
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.8039,
+    0.7804,
+    0.8039
+   ],
+   "detail": "grain",
+   "strength": 0.032,
+   "pixels": 97873
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.9765,
+    0.8706,
+    0.0275
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 135276
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.9804,
+    0.9843,
+    0.9608
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 63042
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.9922,
+    0.9961,
+    1.0
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 53267
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.7882,
+    0.7333,
+    0.2706
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 37892
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.6118,
+    0.5412,
+    0.2824
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 29457
+  }
+ ]
+}

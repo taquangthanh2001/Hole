@@ -1,0 +1,83 @@
+{
+ "map": "map04_thung_lung_nam",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.851,
+    0.5922
+   ],
+   "detail": "grain",
+   "strength": 0.022,
+   "pixels": 1747563
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.6039,
+    0.8863,
+    0.0078
+   ],
+   "detail": "grain",
+   "strength": 0.019,
+   "pixels": 875544
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.3843,
+    0.8235,
+    0.0078
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 122151
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.4118,
+    0.702,
+    0.0078
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 84582
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.9529,
+    0.7608,
+    0.4078
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 40360
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.7765,
+    0.7686,
+    0.2314
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 31832
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.0451,
+    0.5412,
+    0.9843
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 2360
+  }
+ ]
+}

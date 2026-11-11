@@ -13,124 +13,124 @@ MonoBehaviour:
   m_Name: Levels
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.LevelDatabase
   Levels:
-  - DisplayName: Big City
+  - DisplayName: Industrial Zone
     Mode: 0
-    SceneName: City_Rebalanced_00_Neon
+    SceneName: L_Map1_A
     Goal: 300
     TimeLimit: 160
     Bots: 2
     BotSkill: 0.25
     BotStartLevel: 1
     CoinReward: 40
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: City Blocks
+  - DisplayName: Beach Resort
     Mode: 0
-    SceneName: City_Rebalanced_NoLandmark_Neon
+    SceneName: L_Map2_A
     Goal: 300
     TimeLimit: 166
     Bots: 3
     BotSkill: 0.265
     BotStartLevel: 1
     CoinReward: 45
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Pyramid Scheme
+  - DisplayName: Volcano Island
     Mode: 2
-    SceneName: S_PyramidScheme_Neon
+    SceneName: L_Map3_A
     Goal: 300
     TimeLimit: 172
     Bots: 3
     BotSkill: 0.28
     BotStartLevel: 1
     CoinReward: 50
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Harbour Town
+  - DisplayName: Mushroom Valley
     Mode: 0
-    SceneName: L_FTUE_02_Neon
+    SceneName: L_Map4_A
     Goal: 300
     TimeLimit: 178
     Bots: 3
     BotSkill: 0.295
     BotStartLevel: 1
     CoinReward: 55
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Beach Please
+  - DisplayName: Zoo Park
     Mode: 1
-    SceneName: M_BeachPlease_Neon
+    SceneName: L_Map5_A
     Goal: 300
     TimeLimit: 184
     Bots: 3
     BotSkill: 0.31
     BotStartLevel: 1
     CoinReward: 60
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Sunny Beach
+  - DisplayName: Airport
     Mode: 0
-    SceneName: M_Beach_01_Neon
+    SceneName: L_Map6_A
     Goal: 300
     TimeLimit: 190
     Bots: 3
     BotSkill: 0.325
     BotStartLevel: 1
     CoinReward: 65
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: The Dam Thing
+  - DisplayName: Happy Farm
     Mode: 0
-    SceneName: M_TheDamThing_Neon
+    SceneName: L_Map7_A
     Goal: 300
     TimeLimit: 196
     Bots: 4
     BotSkill: 0.34
     BotStartLevel: 1
     CoinReward: 70
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Sandwiched
+  - DisplayName: Winter Town
     Mode: 2
-    SceneName: S_Sandwiched_Neon
+    SceneName: L_Map8_A
     Goal: 300
     TimeLimit: 202
     Bots: 4
     BotSkill: 0.355
     BotStartLevel: 1
     CoinReward: 75
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Long Avenue
+  - DisplayName: Fairytale Castle
     Mode: 0
-    SceneName: City_Rebalanced_03_Neon
+    SceneName: L_Map9_A
     Goal: 300
     TimeLimit: 208
     Bots: 4
     BotSkill: 0.37
     BotStartLevel: 1
     CoinReward: 80
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Surf Contest
+  - DisplayName: Amusement Park
     Mode: 1
-    SceneName: M_SurfCompetition_01_Neon
+    SceneName: L_Map10_A
     Goal: 300
     TimeLimit: 214
     Bots: 4
     BotSkill: 0.385
     BotStartLevel: 1
     CoinReward: 85
-    FreeRoam: 1
+    FreeRoam: 0
     Night: 0
     ScoreGoal: 0
   - DisplayName: Marathon

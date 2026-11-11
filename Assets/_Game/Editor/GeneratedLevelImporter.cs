@@ -568,6 +568,43 @@ namespace HoleGame.EditorTools
             Debug.Log($"[GeneratedLevels] restored {db.Levels.Count} levels");
         }
 
+        /// <summary>English names shown in the game for the generated maps (Map 1..10).</summary>
+        static readonly string[] NewMapNames =
+        {
+            "Industrial Zone", "Beach Resort", "Volcano Island", "Mushroom Valley", "Zoo Park",
+            "Airport", "Happy Farm", "Winter Town", "Fairytale Castle", "Amusement Park",
+        };
+
+        /// <summary>
+        /// Levels 1-10 play the ten maps built from the user's models (L_Map1_A .. L_Map10_A), in map order. Each slot
+        /// keeps its mode, timer, bots, bot skill and reward, so the difficulty curve stays as it was; levels 11+ are
+        /// unchanged. A saved unfinished match is dropped (it belongs to the old map).
+        /// </summary>
+        [MenuItem("Tools/Hole Game/Levels/Use New Maps For Levels 1-10")]
+        static void UseNewMapsForFirstTen()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsAsset);
+            var report = new StringBuilder();
+            for (int i = 0; i < NewMapNames.Length; i++)
+            {
+                var scene = $"L_Map{i + 1}_A";
+                if (!File.Exists($"{OutFolder}/{scene}.unity")) { report.AppendLine($"level {i + 1}: MISSING {scene}, left as it was"); continue; }
+                while (db.Levels.Count <= i) db.Levels.Add(new LevelDef());
+                var def = db.Levels[i];
+                report.AppendLine($"level {i + 1}: {def.DisplayName} ({def.SceneName}) -> {NewMapNames[i]} ({scene})");
+                def.DisplayName = NewMapNames[i];
+                def.SceneName = scene;
+                def.FreeRoam = false;
+                def.Night = false;
+            }
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
+            GameSetup.SyncBuildSettings(db);
+            MatchSave.Delete();
+            File.WriteAllText("Temp/levels_new_maps.txt", report.ToString());
+            Debug.Log("[GeneratedLevels] new maps for levels 1-10: " + report);
+        }
+
         /// <summary>Takes every generated level off the list again.</summary>
         [MenuItem("Tools/Hole Dev/Generated Levels/Unregister All")]
         static void Unregister()

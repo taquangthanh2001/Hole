@@ -8,12 +8,12 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: background_no_wall_03
-  m_Shader: {fileID: 4800000, guid: aaa68f7291d45bd41a5833b1e42ed530, type: 3}
+  m_Shader: {fileID: 4800000, guid: a18f460070facb2469d646acf4e104f1, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
+  m_ValidKeywords: []
+  m_InvalidKeywords:
   - _MS_USE_TEXTURE
-  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -36,6 +36,22 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SdfA:
+        m_Texture: {fileID: 2800000, guid: 630f8478722c4034d82933bde551516a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SdfB:
+        m_Texture: {fileID: 2800000, guid: 5c862f981c9a568499a54b7b041c2ca1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TileGrain:
+        m_Texture: {fileID: 2800000, guid: d52b6d56ee5f00741911a30937e7dac6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TilePavers:
+        m_Texture: {fileID: 2800000, guid: 522b1c3f3e4d1e4408f7ea20434f0c77, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _VATPosTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -50,6 +66,7 @@ Material:
     - _MaxTransparency: 0.5
     - _MinTransparency: 0
     - _OverrideTransparency: 0.5
+    - _SdfRange: 8
     - _SrcBlend: 1
     - _TextureLength: 1114
     - _TextureWidth: 256
@@ -61,9 +78,26 @@ Material:
     - _VATVertexCount: 0
     - _ZWrite: 1
     m_Colors:
+    - _Col0: {r: 0.55673146, g: 0.3716626, b: 0.6183, a: 1}
+    - _Col1: {r: 0.99100804, g: 0.73965317, b: 0.9151662, a: 1}
+    - _Col2: {r: 1, g: 0.81184816, b: 0.9955446, a: 1}
+    - _Col3: {r: 0.90633607, g: 0.61699975, b: 0.83049405, a: 1}
+    - _Col4: {r: 0.50904727, g: 0.5850101, b: 0.93603605, a: 1}
+    - _Col5: {r: 1, g: 1, b: 1, a: 1}
+    - _Col6: {r: 1, g: 1, b: 1, a: 1}
+    - _Col7: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Det0: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det1: {r: 0, g: 0.032, b: 0, a: 0}
+    - _Det2: {r: 0, g: 0.04, b: 0, a: 0}
+    - _Det3: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det4: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det5: {r: 0, g: 0, b: 0, a: 0}
+    - _Det6: {r: 0, g: 0, b: 0, a: 0}
+    - _Det7: {r: 0, g: 0, b: 0, a: 0}
     - _GradientParams0: {r: 0, g: 1, b: 1, a: 0}
     - _GradientParams1: {r: 0, g: 1, b: 0, a: 0}
+    - _TileSize: {r: 9, g: 4, b: 0, a: 0}
     - _VATPosMax: {r: 0, g: 0, b: 0, a: 0}
     - _VATPosMin: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []

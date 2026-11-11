@@ -103,7 +103,8 @@ namespace HoleGame.EditorTools
                 var lm = System.Text.RegularExpressions.Regex.Match(raw, "^L(\\d+)_");
                 s_level = lm.Success ? int.Parse(lm.Groups[1].Value) : 0;
                 // Ground and wall pieces keep the way they were modelled (the map is laid out on them).
-                s_keepOrientation = Path.GetFileName(Path.GetDirectoryName(path)) == "background";
+                // A straight wall piece is laid with its length along x (the layout expects it), like the items.
+                s_keepOrientation = Path.GetFileName(Path.GetDirectoryName(path)) == "background" && !name.StartsWith("wall_straight");
                 try { meshes[name] = Build(path, name, report); }
                 catch (Exception ex) { report.AppendLine($"{name}: FAILED {ex.Message}"); }
             }
@@ -361,6 +362,7 @@ namespace HoleGame.EditorTools
         /// </summary>
         static void ApplyGroundTiles(Material mat)
         {
+            if (File.Exists($"{GroundTilesDir}/surfaces.json")) { ApplyGroundSurfaces(mat); return; }
             var shader = Shader.Find("Hole/Ground Tiles");
             if (!shader || !File.Exists($"{GroundTilesDir}/ground_sdf_a.png")) return;
             Texture2D Load(string file, bool sdf)
@@ -395,6 +397,50 @@ namespace HoleGame.EditorTools
             mat.SetColor("_ColLot", C(colors.lot)); mat.SetColor("_ColPink", C(colors.pink)); mat.SetColor("_ColKerb", C(colors.kerb));
             mat.SetColor("_ColGrass", C(colors.grass)); mat.SetColor("_ColRoad", C(colors.road));
             mat.SetColor("_ColWhite", C(colors.white)); mat.SetColor("_ColYellow", C(colors.yellow));
+        }
+
+        [Serializable] class GroundSurface { public string kind; public float[] color; public string detail; public float strength; }
+        [Serializable] class GroundSurfaceSet { public float range; public GroundSurface[] surfaces; }
+
+        /// <summary>
+        /// Sharp ground for Maps 2-9 (Docs/LevelData/ExcelMaps/tools/ground_tiles_auto.py): up to 8 colour areas and
+        /// drawn lines, each with a distance map, drawn by "Hole/Ground Surfaces" instead of the one blurry picture.
+        /// </summary>
+        static void ApplyGroundSurfaces(Material mat)
+        {
+            var shader = Shader.Find("Hole/Ground Surfaces");
+            if (!shader) { Debug.LogError("[GlbModelBuilder] shader Hole/Ground Surfaces not found"); return; }
+            Texture2D Load(string file, bool sdf)
+            {
+                var path = $"{GroundTilesDir}/{file}";
+                AssetDatabase.ImportAsset(path);
+                var imp = (TextureImporter)AssetImporter.GetAtPath(path);
+                imp.sRGBTexture = false;
+                imp.mipmapEnabled = true;
+                imp.wrapMode = sdf ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+                imp.filterMode = FilterMode.Trilinear;
+                imp.anisoLevel = sdf ? 4 : 8;
+                imp.maxTextureSize = sdf ? 2048 : 512;
+                imp.textureCompression = sdf ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Compressed;
+                imp.SaveAndReimport();
+                return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+            }
+            var set = JsonUtility.FromJson<GroundSurfaceSet>(File.ReadAllText($"{GroundTilesDir}/surfaces.json"));
+            mat.shader = shader;
+            mat.SetTexture("_SdfA", Load("surfaces_sdf_a.png", true));
+            mat.SetTexture("_SdfB", Load("surfaces_sdf_b.png", true));
+            mat.SetTexture("_TileGrain", Load("tile_grain.png", false));
+            mat.SetTexture("_TilePavers", Load("tile_pavers.png", false));
+            mat.SetFloat("_SdfRange", set.range > 0 ? set.range : 8f);
+            for (int i = 0; i < 8; i++)
+            {
+                var sf = set.surfaces != null && i < set.surfaces.Length ? set.surfaces[i] : null;
+                if (sf == null) { mat.SetColor($"_Col{i}", Color.white); mat.SetVector($"_Det{i}", Vector4.zero); continue; }
+                // The same lift the old ground picture got (Boost), so the colours match the items.
+                Color.RGBToHSV(new Color(sf.color[0], sf.color[1], sf.color[2]), out var h, out var s, out var v);
+                mat.SetColor($"_Col{i}", Color.HSVToRGB(h, Mathf.Clamp01(s * GroundSaturation), Mathf.Clamp01(v * GroundBrightness)));
+                mat.SetVector($"_Det{i}", new Vector4(sf.detail == "pavers" ? 1f : 0f, sf.strength, 0f, 0f));
+            }
         }
 
         const float ItemSaturation = 1.18f, ItemBrightness = 1.04f, GroundSaturation = 1.12f, GroundBrightness = 1.08f;

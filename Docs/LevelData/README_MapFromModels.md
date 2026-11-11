@@ -28,7 +28,9 @@ Kết quả mẫu: scene `Assets/_Game/Levels/Generated/L_Map1_A.unity`, ảnh s
 ### 2.2a Không giảm chất lượng (yêu cầu của anh, 2026-11-11)
 - **Mọi map phải đẹp nhất, giống Map 1:** model giữ nguyên như Hyper3D xuất ra, không cắt số tam giác; ảnh màu 2048 cho cả item lẫn nền.
 - Không tự hạ chất lượng để nhẹ máy. Nếu điện thoại chậm thì báo anh kèm số FPS đo được, anh quyết.
-- **Mặt đất phải nét như Map 1:** luôn chạy bước làm nét mặt đất (`ground_tiles.py`, shader `Hole/Ground Tiles`), không dùng thẳng ảnh nền AI.
+- **Mặt đất phải nét như Map 1:** luôn chạy bước làm nét mặt đất, không dùng thẳng ảnh nền AI.
+  - Map 1: `ground_tiles.py`, shader `Hole/Ground Tiles`.
+  - Map 2–9 và map mới: `ground_tiles_auto.py <map>`, shader `Hole/Ground Surfaces` (xem mục "Chạy gọn một map").
 
 ### 2.3 Nền
 - **Nền phải nét ở mọi góc camera:** không dùng thẳng một ảnh 2048 cho cả đảo, vì như vậy chỉ khoảng 6 điểm ảnh một mét. Chạy `ground_tiles.py`, shader `Hole/Ground Tiles` sẽ vẽ từng loại mặt (đường, bê tông bãi, gạch sân, lề, cỏ, vạch trắng, vạch vàng).
@@ -105,7 +107,16 @@ python $P/make_ground_glb.py Docs/LevelData/MapAssets/$M/background/ground_top.p
 export HYPER3D_KEY_FILE=<file khóa> PYTHONPATH=Temp/pylib; P=Docs/LevelData/ExcelMaps/tools
 python $P/make_map_models.py map03_dao_nui_lua      # mọi model: tường, thân và mái L7 (Codex), nền nhìn từ trên (Codex), item (Rodin)
 bash $P/layout_map.sh map03_dao_nui_lua             # nền theo diện tích Excel, dò khu vực, xếp map (layout_auto.py)
+python $P/ground_tiles_auto.py map03_dao_nui_lua    # nền nét (sau khi có background_no_wall_<nn>.glb)
+# Unity: ghi tên map vào Temp/glb_map.txt, chạy Tools/Hole Game/Models/Build GLB Prefabs For Map From File
 ```
+
+- **`ground_tiles_auto.py`** (2026-11-11) tự chia ảnh nền thành tối đa 8 mặt theo màu (vùng lớn nhất là nền, các vùng khác và các đường viền mảnh vẽ đè lên):
+  - vùng: mép làm mượt rồi kẻ thẳng đoạn dài, góc bo tròn;
+  - đường viền: mỗi mảnh kẻ lại thẳng như vùng; mảnh nào kẻ sai (diện tích lệch quá 25%) thì giữ bản làm mượt, tránh mảng tam giác lạ;
+  - mỗi mặt có một ảnh khoảng cách (SDF) nên mép nét ở mọi mức zoom; vân hạt rất nhẹ, chỉ chỗ ảnh vẽ gạch rõ (lối đi Map 2) mới có vân gạch lát.
+- Xem `Assets/Art/<map>/background/Source~/ground_tiles_check.png` (trái: ảnh gốc, phải: bản vẽ lại) trước khi dựng.
+- Builder tự đổi vật liệu nền sang `Hole/Ground Surfaces` khi có `GroundTiles/surfaces.json`. Đổi độ mạnh vân hay màu thì chạy lại script rồi dựng lại map (khoảng 25 giây một map).
 
 - **`layout_auto.py`** đọc số lượng và cỡ từ Excel, tự tách lối đi và các lô theo màu, rồi đặt theo cấp: L8 giữa lô rộng nhất, L7 và L6 thành khối quanh L8, L5 thành hàng trong lô còn lại, L4 và L3 thành nhóm dọc mép, L1 và L2 rải thành cụm.
 - **Máy nhận sai lối đi** thì chỉ màu lô: `--block-rgb r,g,b`. Lô dính vào vòng cỏ ven mép thì thêm `--edge 9`. Thiếu chỗ cho nhà lớn thì tăng diện tích: `AREA=52000 bash layout_map.sh …`.
@@ -118,8 +129,10 @@ bash $P/layout_map.sh map03_dao_nui_lua             # nền theo diện tích Ex
   | 6 | `--block-at 400,400` |
   | 7 | `AREA=52000 … --block-rgb 129,208,2` |
   | 9 | `AREA=56000` |
-  | 3, 8 | mặc định |
-- L7 không có tường hay mái (như bồn phun nước Map 9) thì viết prompt riêng vào `parts/prompts/<tên>_body.txt` và `_roof.txt` trước khi chạy; script sẽ giữ nguyên prompt đã có.
+  | 3, 8, 10 | mặc định |
+- Tường `wall_straight_<nn>` được builder tự xoay cho chiều dài nằm theo trục x (Map 10 xuất ra theo trục z).
+- Đưa các map vào game: `Tools/Hole Game/Levels/Use New Maps For Levels 1-10` (level 1–10 = Map 1–10, giữ chế độ, thời gian, bot và thưởng của từng vị trí), rồi `File/Save Project` để Build Settings được ghi ra.
+- L7 không có tường hay mái (như bồn phun nước Map 9) (Map 10: vòng quay ngựa gỗ, thân là một tầng sàn có ngựa, mái là mái che) thì viết prompt riêng vào `parts/prompts/<tên>_body.txt` và `_roof.txt` trước khi chạy; script sẽ giữ nguyên prompt đã có.
 
 ## 3. Các bước (đúng thứ tự)
 

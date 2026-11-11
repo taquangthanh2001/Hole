@@ -1,0 +1,61 @@
+{
+ "map": "map02_beach_resort",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.9843,
+    0.7176,
+    0.6235
+   ],
+   "detail": "pavers",
+   "strength": 0.1,
+   "pixels": 1456495
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.9059,
+    0.5333
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 392017
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.851,
+    0.4196
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 320270
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.9961,
+    0.9647,
+    0.8863
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 145809
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.549,
+    0.7373,
+    0.7843
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 3771
+  }
+ ]
+}

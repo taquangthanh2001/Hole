@@ -1,0 +1,61 @@
+{
+ "map": "map03_dao_nui_lua",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.5216,
+    0.3686,
+    0.5725
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 1650223
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9176,
+    0.7098,
+    0.8549
+   ],
+   "detail": "grain",
+   "strength": 0.032,
+   "pixels": 739180
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9804,
+    0.8157,
+    0.9765
+   ],
+   "detail": "grain",
+   "strength": 0.04,
+   "pixels": 306417
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.8392,
+    0.6,
+    0.7765
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 94974
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.5137,
+    0.5765,
+    0.8667
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 1698
+  }
+ ]
+}
