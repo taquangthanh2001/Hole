@@ -178,7 +178,6 @@ namespace HoleGame
             var p = e.WorldBounds().center;
             AddScore(e.Score, e.Points);
             OnAte?.Invoke(this, e.Score, new Vector3(p.x, m_map.GroundY, p.z));
-            if (IsPlayer) m_visual.Chew();
             OnSwallowed?.Invoke(this, e);
         }
 
