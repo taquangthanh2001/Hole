@@ -12,35 +12,35 @@ EditorBuildSettings:
     path: Assets/_Game/Scenes/Game.unity
     guid: c652b26eec9e46e4bbc4b75e37833927
   - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map1_A.unity
-    guid: fec941fb02bd658498a4048672644cd3
-  - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map2_A.unity
-    guid: a77257b783f1dcb489b452b69a61e5ab
+    guid: a39531ac07d7d74499ce09a84c35cd31
   - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map3_A.unity
-    guid: 28fb1648c6642404d87ca69c9cf7421c
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map4_A.unity
-    guid: 1b4d2384d5945f74da1d6d4c2400efb2
+    path: Assets/_Game/Levels/Generated/L_Map2a_A.unity
+    guid: 177706ca3aba86042a562014adf89bbc
   - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map5_A.unity
-    guid: f1979896d93a6974884012ebbc216070
+    guid: 7083bb976815dde42873ffc02f37992b
   - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map6_A.unity
-    guid: dbd2bcdddc955d940a65d5e711932058
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map7_A.unity
-    guid: 0647882198fe48942a755ee02025e48c
+    path: Assets/_Game/Levels/Generated/L_Map5a_A.unity
+    guid: eaf1b54616a6c524ca6056cbdd198395
   - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map8_A.unity
-    guid: 9d4d89866de7d3042955e713baf5db25
+    guid: 1db710dc13e0056479dd68a711bb0132
+  - enabled: 1
+    path: Assets/_Game/Levels/Generated/L_Map8a_A.unity
+    guid: 9fea09ef861247d4ab26fddc2fe57d97
   - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map9_A.unity
-    guid: 5af2a72860ce79749a4ac1efa9c70d51
+    guid: 094ac0acd470baf4987325865d44c286
+  - enabled: 1
+    path: Assets/_Game/Levels/Generated/L_Map9a_A.unity
+    guid: d90b37453a58cbf449fe9dad4d25fabc
   - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map10_A.unity
-    guid: 202265ee27149674cba08dc6df233d2e
+    guid: f8cc1da590b377a41a9b5ff44ef22732
+  - enabled: 1
+    path: Assets/_Game/Levels/Generated/L_Map10a_A.unity
+    guid: 945cba3dbe3fa984887c77358396a72f
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 0bb0021bc40f67a4488b81c6f8a17dc9, type: 2}
   m_UseUCBPForAssetBundles: 0

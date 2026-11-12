@@ -32,18 +32,24 @@ for t in I:
 adj = {}
 for (a_, b_), c in E.items():
     if c == 1: adj.setdefault(a_, []).append(b_); adj.setdefault(b_, []).append(a_)
-start = next(iter(adj)); loop, prev, cur = [start], None, start
-while True:
-    nxt = [q for q in adj[cur] if q != prev]; prev, cur = cur, nxt[0]
-    if cur == start: break
-    loop.append(cur)
+# Every edge loop of the top: the outline and the holes (a ring island's lake); filled together, the holes stay sea.
+loops, seen = [], set()
+for start in adj:
+    if start in seen: continue
+    loop, prev, cur = [start], None, start
+    while True:
+        nxt = [q for q in adj[cur] if q != prev]; prev, cur = cur, nxt[0]
+        if cur == start: break
+        loop.append(cur)
+    seen.update(loop); loops.append(loop)
 uvof = {}
 for i in range(len(P)): uvof.setdefault(key(i), UV[i])
-uv = np.array([uvof[q] for q in loop])
 # Texture pixel of a UV (glTF: v down from the top), then the 180 degree turn.
-poly = np.c_[W * (1 - uv[:, 0]), H * (1 - uv[:, 1])]
+polys = []
+for loop in loops:
+    uv = np.array([uvof[q] for q in loop]); polys.append(np.round(np.c_[W * (1 - uv[:, 0]), H * (1 - uv[:, 1])]).astype(np.int32))
 img = cv2.rotate(tex, cv2.ROTATE_180)
-mask = np.zeros((H, W), np.uint8); cv2.fillPoly(mask, [np.round(poly).astype(np.int32)], 1)
+mask = np.zeros((H, W), np.uint8); cv2.fillPoly(mask, polys, 1)
 img[mask == 0] = (255, 0, 0)
 cv2.imwrite('Temp/ground_top.png', img)
 json.dump(dict(metresX=float(np.ptp(P[:, 0])), metresZ=float(np.ptp(P[:, 2]))), open('Temp/ground_top.json', 'w'))

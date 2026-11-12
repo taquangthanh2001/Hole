@@ -99,13 +99,14 @@ namespace HoleGame.EditorTools
             Debug.Log("[GeneratedLevels] " + report);
         }
 
-        /// <summary>Temp/generated_request.txt holds e.g. "5 A": map number and variant letter.</summary>
+        /// <summary>Temp/generated_request.txt holds e.g. "5 A" or "5a A": map number (and island letter) and variant letter.</summary>
         [MenuItem("Tools/Hole Dev/Generated Levels/Import From File")]
         static void ImportFromFile()
         {
             var p = File.ReadAllText(RequestFile).Trim().Split(' ');
             var report = new StringBuilder();
-            var folder = Directory.GetDirectories(DataRoot, $"map{int.Parse(p[0]):00}_*").First();
+            var m = System.Text.RegularExpressions.Regex.Match(p[0], "^(\\d+)([a-z]?)$");
+            var folder = Directory.GetDirectories(DataRoot, $"map{int.Parse(m.Groups[1].Value):00}{m.Groups[2].Value}_*").First();
             var variant = Directory.GetDirectories(folder).First(d => Path.GetFileName(d).StartsWith(p[1]));
             Import(Path.Combine(variant, "unity_level.json"), report);
             AssetDatabase.SaveAssets();
@@ -160,6 +161,7 @@ namespace HoleGame.EditorTools
             int noMesh = arena.GetComponentsInChildren<MeshFilter>(true).Count(f => !f.sharedMesh);
             report.AppendLine($"{name}: {level.theme}, {built.Values.Sum()}/{level.items.Length} items, {(same ? "counts match" : "COUNTS DIFFER")}, {strips} ground strips, " +
                               (noMesh == 0 ? "every model has its mesh" : $"MISSING MESH on {noMesh} objects") +
+                              (!string.IsNullOrEmpty(level.groundModel) && !ModelFor(level.groundModel) ? $", GROUND MODEL {level.groundModel} MISSING" : "") +
                               (s_planes + s_planesDropped > 0 ? $", {s_planes} planes parked ({s_planesDropped} stairs without one, {s_unitsMoved} trucks moved to find room), {s_moved} small items moved aside for them" : ""));
 
             SceneManager.SetActiveScene(active);
@@ -873,6 +875,49 @@ namespace HoleGame.EditorTools
             MatchSave.Delete();
             File.WriteAllText("Temp/levels_new_maps.txt", report.ToString());
             Debug.Log("[GeneratedLevels] new maps for levels 1-10: " + report);
+        }
+
+        /// <summary>The v3 Excel (2026-11-12): five themes, two islands each, in this order as levels 1-10.</summary>
+        static readonly (string scene, string name)[] V3Maps =
+        {
+            ("L_Map2_A", "Beach Resort"), ("L_Map2a_A", "Beach Resort 2"), ("L_Map5_A", "Zoo Park"), ("L_Map5a_A", "Zoo Park 2"),
+            ("L_Map8_A", "Winter Town"), ("L_Map8a_A", "Winter Town 2"), ("L_Map9_A", "Fairytale Castle"), ("L_Map9a_A", "Fairytale Castle 2"),
+            ("L_Map10_A", "Amusement Park"), ("L_Map10a_A", "Amusement Park 2"),
+        };
+
+        /// <summary>
+        /// Levels 1-10 play the v3 maps (V3Maps) with the timer, bots, bot skill and reward of their Excel row (the layout
+        /// file carries them); levels 11+ are unchanged. A saved unfinished match is dropped (it belongs to the old map).
+        /// </summary>
+        [MenuItem("Tools/Hole Game/Levels/Use V3 Maps For Levels 1-10")]
+        static void UseV3Maps()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsAsset);
+            var layouts = LevelFiles("A_Natural").Select(f => JsonUtility.FromJson<GenLevel>(File.ReadAllText(f))).ToDictionary(SceneNameOf);
+            var report = new StringBuilder();
+            for (int i = 0; i < V3Maps.Length; i++)
+            {
+                var (scene, name) = V3Maps[i];
+                if (!File.Exists($"{OutFolder}/{scene}.unity") || !layouts.TryGetValue(scene, out var level)) { report.AppendLine($"level {i + 1}: MISSING {scene}, left as it was"); continue; }
+                while (db.Levels.Count <= i) db.Levels.Add(new LevelDef());
+                var def = db.Levels[i];
+                report.AppendLine($"level {i + 1}: {def.DisplayName} ({def.SceneName}) -> {name} ({scene}), {level.time} s, {level.bots} bots, skill {level.skill}, {level.coins} coins");
+                def.DisplayName = name;
+                def.SceneName = scene;
+                def.Mode = LevelMode.Classic;
+                def.FreeRoam = false;
+                def.Night = false;
+                def.TimeLimit = level.time;
+                def.Bots = level.bots;
+                def.BotSkill = level.skill;
+                def.CoinReward = level.coins;
+            }
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
+            GameSetup.SyncBuildSettings(db);
+            MatchSave.Delete();
+            File.WriteAllText("Temp/levels_new_maps.txt", report.ToString());
+            Debug.Log("[GeneratedLevels] v3 maps for levels 1-10: " + report);
         }
 
         /// <summary>Takes every generated level off the list again.</summary>

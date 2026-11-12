@@ -103,9 +103,10 @@ namespace HoleGame.EditorTools
             var report = new StringBuilder();
             var meshes = new Dictionary<string, (Mesh mesh, Material mat)>();
             // New layout: items/<Lk_model>.glb, items/parts/*.glb and background/*.glb, named by file. Older drops: one folder per model.
-            bool byFile = Directory.Exists($"{ArtRoot}/items");
+            // A second island of a theme (map02a_…) has only background/ (its items are the theme's): named by file too.
+            bool byFile = Directory.Exists($"{ArtRoot}/items") || Directory.Exists($"{ArtRoot}/background") && Directory.GetFiles($"{ArtRoot}/background", "background_no_wall*.glb").Length > 0;
             var paths = byFile
-                ? Directory.GetFiles($"{ArtRoot}/items", "*.glb", SearchOption.AllDirectories).Concat(Directory.Exists($"{ArtRoot}/background") ? Directory.GetFiles($"{ArtRoot}/background", "*.glb") : new string[0])
+                ? (Directory.Exists($"{ArtRoot}/items") ? Directory.GetFiles($"{ArtRoot}/items", "*.glb", SearchOption.AllDirectories) : new string[0]).Concat(Directory.Exists($"{ArtRoot}/background") ? Directory.GetFiles($"{ArtRoot}/background", "*.glb") : new string[0])
                 : Directory.GetFiles(ArtRoot, "*.glb", SearchOption.AllDirectories).Where(p => !p.Replace('\\', '/').StartsWith(BuiltRoot));
             foreach (var path in paths)
             {
@@ -134,6 +135,9 @@ namespace HoleGame.EditorTools
                 report.AppendLine(BuildFerrisWheel(frame, cabinA, meshes.TryGetValue("ferris_cabin_teal_10", out var cabinB) ? cabinB : cabinA, "ferris_wheel_10"));
             foreach (var v in VariantHues.Keys)
                 if (meshes.ContainsKey(v)) report.AppendLine(BuildVariants(v));
+            // Smaller APK, same look: small items' textures at 1024 on Android, meshes stored compressed.
+            AssetDatabase.SaveAssets();
+            report.Append(PhoneSizeOptimizer.Optimize(s_map));
             AssetDatabase.SaveAssets();
             // Settle the new meshes and textures before anything places the prefabs.
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);

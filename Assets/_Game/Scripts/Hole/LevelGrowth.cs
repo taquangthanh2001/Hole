@@ -36,29 +36,44 @@ namespace HoleGame
             // Edge wall pieces are level 1 food but long: they must not make the size-1 hole wider.
             var tagged = map.Edibles.Where(e => e && !e.name.StartsWith("wall_")).Select(e => (e, tag: e.GetComponent<ItemLevelTag>())).Where(x => x.tag).ToList();
             if (tagged.Count == 0) return;
-            var levels = tagged.GroupBy(x => x.tag.Level).OrderBy(g => g.Key).ToList();
-            int count = levels.Count;
+            // Item levels are hole sizes and may skip numbers (v3 Excel: 1, 2, 3, 4, 6, 8, 10, 15): the hole still grows
+            // one size at a time, a size with no new items being a step between the item levels around it.
+            var levels = tagged.GroupBy(x => Mathf.Max(1, x.tag.Level)).OrderBy(g => g.Key).ToList();
+            int count = levels[levels.Count - 1].Key;
             var radii = new float[count + 1];
             var xp = new int[count + 2];
             float lastCapacity = 0f, maxFit = 0f;
+            int lastLevel = 0, lastStep = 0;
             var log = new StringBuilder("[LevelGrowth] size: capacity / radius / xp\n");
-            for (int k = 0; k < count; k++)
+            foreach (var group in levels)
             {
-                var group = levels[k];
+                int k = group.Key;
                 // The hole's grab compares SwallowSize with its capacity (Hole.GrabEdibles), so size it on what the game measures.
                 float need = group.Max(x => x.e.SwallowSize);
                 float capacity = Mathf.Max(need * Margin, lastCapacity * MinStep);
                 lastCapacity = capacity;
                 maxFit = Mathf.Max(maxFit, group.Max(x => x.e.FitSize));
-                radii[k + 1] = Mathf.Max(capacity / (2f * 0.95f), maxFit * FitMargin * 0.5f, radii[k] * MinStep);
+                radii[k] = Mathf.Max(capacity / (2f * 0.95f), maxFit * FitMargin * 0.5f, radii[lastLevel] * Mathf.Pow(MinStep, k - lastLevel));
+                // Sizes between the previous item level and this one: radius in even ratios, the previous level's growth
+                // points shared out evenly, so reaching this size costs what it would with no gap.
+                for (int g = lastLevel + 1; g < k; g++)
+                {
+                    float t = (g - lastLevel) / (float)(k - lastLevel);
+                    radii[g] = lastLevel > 0 ? radii[lastLevel] * Mathf.Pow(radii[k] / radii[lastLevel], t) : radii[k];
+                    log.AppendLine($"  {g} (no new item): {radii[g] * 2f * 0.95f:F2} m / {radii[g]:F2} m");
+                }
+                if (lastLevel > 0)
+                    for (int g = lastLevel + 1; g <= k; g++)
+                        xp[g] = xp[lastLevel] + Mathf.Max(g - lastLevel, Mathf.RoundToInt(lastStep * (g - lastLevel) / (float)(k - lastLevel)));
                 // Growth to the next size: a share of this level's points, capped at a number of its objects.
                 int total = group.Sum(x => x.e.Points);
                 float average = total / (float)group.Count();
                 int step = Mathf.Max(1, Mathf.RoundToInt(Mathf.Min(total * GrowShare, average * GrowMaxItems)));
-                xp[k + 2] = xp[k + 1] + step;
+                xp[k + 1] = xp[k] + step;
                 var sizes = group.Select(x => x.e.SwallowSize).OrderBy(s => s).ToList();
                 var largest = group.OrderByDescending(x => x.e.SwallowSize).First().e;
-                log.AppendLine($"  {k + 1} (item level {group.Key}): {capacity:F2} m / {radii[k + 1]:F2} m (fit {maxFit:F2} m) / next size after {step} xp; objects measure {sizes[0]:F2}..{sizes[sizes.Count / 2]:F2}..{sizes[sizes.Count - 1]:F2} m (largest {largest.name}, bounds {largest.WorldBounds().size:F1})");
+                log.AppendLine($"  {k} (item level {group.Key}): {capacity:F2} m / {radii[k]:F2} m (fit {maxFit:F2} m) / next size after {step} xp; objects measure {sizes[0]:F2}..{sizes[sizes.Count / 2]:F2}..{sizes[sizes.Count - 1]:F2} m (largest {largest.name}, bounds {largest.WorldBounds().size:F1})");
+                lastLevel = k; lastStep = step;
             }
             // No size past the last item level.
             xp[count + 1] = int.MaxValue;

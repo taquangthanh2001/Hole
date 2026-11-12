@@ -28,13 +28,23 @@ land = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
 land = cv2.morphologyEx(land, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
 mpp = math.sqrt(args.area / land.sum())
 size_m = S * mpp
-cs, _ = cv2.findContours(land, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
-c = max(cs, key=len)[:, 0, :].astype(np.float32)
-# Smooth the outline a little, then keep about one point per 2 picture pixels of wobble.
-k = 6; gk = np.exp(-.5 * (np.arange(-3 * k, 3 * k + 1) / k) ** 2); gk /= gk.sum()
-pad = np.vstack([c[-3 * k:], c, c[:3 * k]])
-c = np.stack([np.convolve(pad[:, i], gk, 'valid') for i in range(2)], 1).astype(np.float32)
-poly = cv2.approxPolyDP(c.reshape(-1, 1, 2), 1.5, True)[:, 0, :].astype(float)
+def smooth_poly(c):
+    # Smooth the outline a little, then keep about one point per 2 picture pixels of wobble.
+    c = c[:, 0, :].astype(np.float32)
+    k = 6; gk = np.exp(-.5 * (np.arange(-3 * k, 3 * k + 1) / k) ** 2); gk /= gk.sum()
+    pad = np.vstack([c[-3 * k:], c, c[:3 * k]])
+    c = np.stack([np.convolve(pad[:, i], gk, 'valid') for i in range(2)], 1).astype(np.float32)
+    return [tuple(q) for q in cv2.approxPolyDP(c.reshape(-1, 1, 2), 1.5, True)[:, 0, :].astype(float)]
+cs, hier = cv2.findContours(land, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
+outer_i = max((i for i in range(len(cs)) if hier[0][i][3] < 0), key=lambda i: cv2.contourArea(cs[i]))
+outer = smooth_poly(cs[outer_i])
+# Holes: sea inside the island (a ring island's lake), when bigger than 1% of the land. The slab gets the same holes.
+holes = [smooth_poly(cs[i]) for i in range(len(cs)) if hier[0][i][3] == outer_i and cv2.contourArea(cs[i]) > .01 * land.sum()]
+land = np.zeros_like(land); cv2.drawContours(land, cs, outer_i, 1, -1)
+for i in range(len(cs)):
+    if hier[0][i][3] == outer_i and cv2.contourArea(cs[i]) > .01 * land.sum(): cv2.drawContours(land, cs, i, 0, -1)
+mpp = math.sqrt(args.area / land.sum())
+size_m = S * mpp
 
 # Picture pixel -> world: the picture is the top view as the camera sees it; the model is laid turned 180 degrees,
 # so the texture is the picture turned 180 and texture (u, v) = (1 - px / S, 1 - py / S).
@@ -43,8 +53,23 @@ def xz_of(p):
     u, v = uv_of(p); return ((u - .5) * size_m, (v - .5) * size_m)
 
 def area2(pts): return sum(pts[i][0] * pts[(i + 1) % len(pts)][1] - pts[(i + 1) % len(pts)][0] * pts[i][1] for i in range(len(pts)))
-pts = [tuple(p) for p in poly]
-if area2(pts) < 0: pts = pts[::-1]
+if area2(outer) < 0: outer = outer[::-1]
+holes = [h[::-1] if area2(h) > 0 else h for h in holes]      # holes turn the other way
+def crosses(p, q, loops):
+    def ccw(a, b, c): return (c[1] - a[1]) * (b[0] - a[0]) > (b[1] - a[1]) * (c[0] - a[0])
+    for L in loops:
+        for i in range(len(L)):
+            a, b = L[i], L[(i + 1) % len(L)]
+            if a in (p, q) or b in (p, q): continue
+            if ccw(p, a, b) != ccw(q, a, b) and ccw(p, q, a) != ccw(p, q, b): return True
+    return False
+# One polygon: each hole joined to the outline by a cut (two copies of the cut's ends).
+pts = list(outer)
+for h in sorted(holes, key=lambda h: -max(q[0] for q in h)):
+    m = max(range(len(h)), key=lambda i: h[i][0]); hp = h[m]
+    for k_ in sorted(range(len(pts)), key=lambda i: math.dist(pts[i], hp)):
+        if not crosses(pts[k_], hp, [pts] + holes): break
+    pts = pts[:k_ + 1] + h[m:] + h[:m + 1] + pts[k_:]
 # Ear clipping (counter-clockwise polygon in picture coordinates).
 def inside(p, a, b_, c_):
     def s(p1, p2, p3): return (p1[0] - p3[0]) * (p2[1] - p3[1]) - (p2[0] - p3[0]) * (p1[1] - p3[1])
@@ -58,33 +83,35 @@ while len(idx) > 3 and guard < 100000:
         a, b_, c_ = idx[i - 1], idx[i], idx[(i + 1) % len(idx)]
         A, B, C = pts[a], pts[b_], pts[c_]
         if (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]) <= 0: continue
-        if any(inside(pts[j], A, B, C) for j in idx if j not in (a, b_, c_)): continue
+        if any(inside(pts[j], A, B, C) for j in idx if j not in (a, b_, c_) and pts[j] not in (A, B, C)): continue
         tris.append((a, b_, c_)); idx.pop(i); break
     else: break
 if len(idx) == 3: tris.append(tuple(idx))
 
 N = len(pts)
 P, UV, NR, I = [], [], [], []
-for p in pts:                                             # top ring, y = 0
+for p in pts:                                             # top, y = 0
     x, z = xz_of(p); P.append((x, 0, z)); UV.append(uv_of(p)); NR.append((0, 1, 0))
 # Picture is CCW with y down = clockwise seen from above in world after the flips; keep faces up by testing.
 for a, b_, c_ in tris:
     pa, pb, pc = np.array(P[a]), np.array(P[b_]), np.array(P[c_])
     I += [a, b_, c_] if np.cross(pb - pa, pc - pa)[1] > 0 else [a, c_, b_]
-# Sides: a quad per outline edge down to y = -1.
-for i in range(N):
-    j = (i + 1) % N
-    base = len(P)
-    for q, y in ((pts[i], 0), (pts[j], 0), (pts[j], -1), (pts[i], -1)):
-        x, z = xz_of(q); P.append((x, y, z)); UV.append(uv_of(q)); NR.append((0, 0, 0))
-    a, b_, c_, d = base, base + 1, base + 2, base + 3
-    pa, pb, pc = np.array(P[a]), np.array(P[b_]), np.array(P[c_])
-    nrm = np.cross(pb - pa, pc - pa); mid = (pa + pb) / 2
-    out = np.array([mid[0], 0, mid[2]])
-    if np.dot(nrm, out) < 0: I += [a, c_, b_, a, d, c_]
-    else: I += [a, b_, c_, a, c_, d]
-    nn = nrm / (np.linalg.norm(nrm) + 1e-9) * (1 if np.dot(nrm, out) >= 0 else -1)
-    for k_ in range(4): NR[base + k_] = tuple(nn)
+# Sides: a quad per edge of the outline and of each hole down to y = -1, facing the sea.
+for loop, is_hole in [(outer, False)] + [(h, True) for h in holes]:
+    cx_, cz_ = np.mean([xz_of(q) for q in loop], 0)
+    for i in range(len(loop)):
+        j = (i + 1) % len(loop)
+        base = len(P)
+        for q, y in ((loop[i], 0), (loop[j], 0), (loop[j], -1), (loop[i], -1)):
+            x, z = xz_of(q); P.append((x, y, z)); UV.append(uv_of(q)); NR.append((0, 0, 0))
+        a, b_, c_, d = base, base + 1, base + 2, base + 3
+        pa, pb, pc = np.array(P[a]), np.array(P[b_]), np.array(P[c_])
+        nrm = np.cross(pb - pa, pc - pa); mid = (pa + pb) / 2
+        out = np.array([cx_ - mid[0], 0, cz_ - mid[2]]) if is_hole else np.array([mid[0], 0, mid[2]])
+        if np.dot(nrm, out) < 0: I += [a, c_, b_, a, d, c_]
+        else: I += [a, b_, c_, a, c_, d]
+        nn = nrm / (np.linalg.norm(nrm) + 1e-9) * (1 if np.dot(nrm, out) >= 0 else -1)
+        for k_ in range(4): NR[base + k_] = tuple(nn)
 
 # Four loose vertices at the picture's corners (in no triangle): the model's box is then the whole picture, as for a
 # full slab, so the tools that centre and size a model by its box place this ground exactly like the Map 1 one.
@@ -113,4 +140,4 @@ gltf = {
 js = json.dumps(gltf).encode(); js += b' ' * ((4 - len(js) % 4) % 4)
 out = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_)) + struct.pack('<II', len(js), 0x4E4F534A) + js + struct.pack('<II', len(bin_), 0x004E4942) + bin_
 open(args.out, 'wb').write(out)
-print(f'ground {size_m:.1f} m square picture, {mpp:.3f} m/px, land {land.sum() * mpp * mpp:.0f} m2, outline {N} points, {len(I) // 3} triangles')
+print(f'ground {size_m:.1f} m square picture, {mpp:.3f} m/px, land {land.sum() * mpp * mpp:.0f} m2, outline {N} points, {len(holes)} holes, {len(I) // 3} triangles')

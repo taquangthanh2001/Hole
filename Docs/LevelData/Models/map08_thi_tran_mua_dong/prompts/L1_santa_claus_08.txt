@@ -1,0 +1,10 @@
+$imagegen Create one 3D model turnaround reference sheet of a single character for a casual mobile 3D game, theme "Winter Town".
+
+OBJECT: Santa Claus (ông già noel): small round cartoon Santa in a red coat with white fur trim, black belt and a white beard, standing. Item level 1 of the theme (the smallest things). One single person, chunky toy proportions like the attached worker (big head, short body), about 1.7 m tall.
+The first attached image shows how a person is drawn in this game (the worker): keep that toy style, proportions and level of detail, but make this theme's character. The second image is the theme's item sheet: use its colours and style.
+
+Show the SAME character four times in one row, same size and scale, evenly spaced, each view clearly separated: front view, side view, back view, and three-quarter view from above. Clean flat light-grey background, soft even studio light, soft contact shadow under each view, no environment.
+
+STYLE: GLOSSY TOY CASUAL 3D, stylized low-to-mid-poly, rounded beveled shapes, smooth plastic-like materials, palette white snow, icy blue, warm wood, clear silhouette, suitable as a reference for 3D modelling.
+
+Do NOT include: text, labels, numbers, logos, grids, arrows, measurement lines, other objects or other people, photorealism.

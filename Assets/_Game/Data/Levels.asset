@@ -13,49 +13,25 @@ MonoBehaviour:
   m_Name: Levels
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.LevelDatabase
   Levels:
-  - DisplayName: Industrial Zone
-    Mode: 0
-    SceneName: L_Map1_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.28
-    BotStartLevel: 1
-    CoinReward: 65
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
   - DisplayName: Beach Resort
     Mode: 0
     SceneName: L_Map2_A
     Goal: 250
     TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.5
+    Bots: 2
+    BotSkill: 0.18
     BotStartLevel: 1
-    CoinReward: 50
+    CoinReward: 45
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Volcano Island
+  - DisplayName: Beach Resort 2
     Mode: 0
-    SceneName: L_Map3_A
+    SceneName: L_Map2a_A
     Goal: 250
     TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.5
-    BotStartLevel: 1
-    CoinReward: 50
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Mushroom Valley
-    Mode: 0
-    SceneName: L_Map4_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.5
+    Bots: 2
+    BotSkill: 0.19
     BotStartLevel: 1
     CoinReward: 50
     FreeRoam: 0
@@ -66,34 +42,22 @@ MonoBehaviour:
     SceneName: L_Map5_A
     Goal: 250
     TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.5
+    Bots: 3
+    BotSkill: 0.2
     BotStartLevel: 1
-    CoinReward: 50
+    CoinReward: 55
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
-  - DisplayName: Airport
+  - DisplayName: Zoo Park 2
     Mode: 0
-    SceneName: L_Map6_A
+    SceneName: L_Map5a_A
     Goal: 250
     TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.5
+    Bots: 3
+    BotSkill: 0.21
     BotStartLevel: 1
-    CoinReward: 50
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-  - DisplayName: Happy Farm
-    Mode: 0
-    SceneName: L_Map7_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.5
-    BotStartLevel: 1
-    CoinReward: 50
+    CoinReward: 60
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
@@ -103,9 +67,21 @@ MonoBehaviour:
     Goal: 250
     TimeLimit: 120
     Bots: 4
-    BotSkill: 0.5
+    BotSkill: 0.22
     BotStartLevel: 1
-    CoinReward: 50
+    CoinReward: 65
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+  - DisplayName: Winter Town 2
+    Mode: 0
+    SceneName: L_Map8a_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 4
+    BotSkill: 0.23
+    BotStartLevel: 1
+    CoinReward: 70
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
@@ -114,10 +90,22 @@ MonoBehaviour:
     SceneName: L_Map9_A
     Goal: 250
     TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.5
+    Bots: 5
+    BotSkill: 0.24
     BotStartLevel: 1
-    CoinReward: 50
+    CoinReward: 75
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+  - DisplayName: Fairytale Castle 2
+    Mode: 0
+    SceneName: L_Map9a_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 5
+    BotSkill: 0.25
+    BotStartLevel: 1
+    CoinReward: 80
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
@@ -126,10 +114,22 @@ MonoBehaviour:
     SceneName: L_Map10_A
     Goal: 250
     TimeLimit: 120
-    Bots: 4
-    BotSkill: 0.5
+    Bots: 6
+    BotSkill: 0.26
     BotStartLevel: 1
-    CoinReward: 50
+    CoinReward: 85
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+  - DisplayName: Amusement Park 2
+    Mode: 0
+    SceneName: L_Map10a_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 6
+    BotSkill: 0.27
+    BotStartLevel: 1
+    CoinReward: 90
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0

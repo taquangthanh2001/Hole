@@ -1,0 +1,72 @@
+{
+ "map": "map10a_cong_vien_giai_tri",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.7922,
+    0.8
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 1901174
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.8314,
+    0.6902,
+    0.7569
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 520350
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.949,
+    0.8549
+   ],
+   "detail": "grain",
+   "strength": 0.021,
+   "pixels": 234292
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.5922,
+    0.7882,
+    0.1882
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 72052
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.9961,
+    0.9608,
+    0.8863
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 62934
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.5882,
+    0.8039,
+    0.9255
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 3583
+  }
+ ]
+}

@@ -4,6 +4,27 @@ Tài liệu này gom **mọi yêu cầu đã duyệt** khi làm Map 1 (Khu công
 
 Kết quả mẫu: scene `Assets/_Game/Levels/Generated/L_Map1_A.unity`, ảnh so sánh trong `Docs/LevelData/LayoutDemo/map01_khu_cong_nghiep/A_Natural/`.
 
+## 0. Bản v3 của Excel (2026-11-12): 5 theme, mỗi theme 2 map
+
+- Chỉ còn 5 theme: Map 2, 5, 8, 9, 10. Mỗi theme có 2 map: bản gốc (`Map 2`) và bản "a" (`Map 2a`) khác hình đảo, khác số lượng, **dùng chung model**.
+  - Thư mục của bản "a": `map02a_beach_resort`. Trong `Assets/Art/map02a_…/background/` chỉ có nền `background_no_wall_02a.glb`; item và tường lấy từ `map02_…`.
+  - Layout ở `LayoutDemo/map02a_…/A_Natural`, scene `L_Map2a_A`.
+- **Item level là cỡ hố:** hố cỡ k ăn item cấp 1..k.
+  - Cấp được nhảy (1, 2, 3, 4, 6, 8, 10, 15). `LevelGrowth` cho hố lớn qua từng cỡ 1..15; cỡ không có item mới chỉ to dần, tổng điểm để lên cỡ kế giữ như khi không nhảy.
+  - `1.1` và `1.2` là 2 loại item cùng cấp 1. Loại 1.2 là người, xếp thành nhóm 3–4.
+  - Model giữ tên file cũ (`L5_speedboat_02.glb`); cấp thật luôn đọc từ Excel.
+- Các script đọc Excel qua `level_config.py`, theo tên cột, không theo vị trí. Xếp chỗ vẫn theo bậc 1..8 (thứ hạng của cấp).
+- Một map v3:
+  ```bash
+  P=Docs/LevelData/ExcelMaps/tools
+  python $P/make_people_models.py              # 5 model người cấp 1.2 (Codex vẽ 4 góc + Rodin), một lần cho cả 5 theme
+  python $P/make_ground_new.py map02a_beach_resort   # Codex vẽ nền mới theo sheet "Khu vực" (hình đảo, đường, khu, điểm nhấn)
+  bash $P/layout_map.sh map02a_beach_resort          # diện tích theo Excel, nền glb, xếp map
+  python $P/ground_tiles_auto.py map02a_beach_resort
+  # Unity: Temp/glb_map.txt = map02a_beach_resort, Build GLB Prefabs For Map From File; Temp/generated_request.txt = "2a A", Import From File
+  ```
+- Đưa vào game: `Tools/Hole Game/Levels/Use V3 Maps For Levels 1-10` (thứ tự 2, 2a, 5, 5a, 8, 8a, 9, 9a, 10, 10a; thời gian, bot, độ khó, xu lấy từ Excel).
+
 ## 1. Đầu vào cần có
 
 | Thứ | Chỗ để | Yêu cầu |

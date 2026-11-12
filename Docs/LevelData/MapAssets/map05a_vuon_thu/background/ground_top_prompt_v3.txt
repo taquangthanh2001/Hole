@@ -1,0 +1,13 @@
+$imagegen Draw a NEW island for a casual 3D hole game, as a GROUND TEXTURE seen exactly straight from above (orthographic top-down, camera pointing straight down, no perspective, no tilt, no horizon, no side faces visible). Theme: Zoo.
+
+ISLAND OUTLINE: shaped like a ring (donut) around a round lake in the centre. The outline must read clearly as that shape at a glance, with smooth rounded edges. The island fills most of the square picture.
+PATHS: roads radiating from a central plaza like wheel spokes. The paths are wide paved walkways (about 1/40 of the picture wide), all connected, in ONE colour that is clearly different from the blocks.
+BLOCKS: the walkways split the land into roomy flat blocks (lots) of plain ground in one even colour, where buildings will stand later; a few blocks are large and nearly square. Keep a thin even shore band along the whole edge in its own colour.
+AREAS (themed by colour and ground pattern only): Khu thú nhỏ, Trung tâm safari, Chuồng thú lớn, Trung tâm safari. In the middle leave one big empty plaza for the landmark: Khu chim.
+Every part of the land is connected; every narrow part, neck or bridge is at least 1/12 of the picture wide.
+
+The attached picture is an earlier island of this theme: use it ONLY for the colours, ground materials and flat toy drawing style. Do NOT copy its outline or its layout.
+
+The ground is completely flat and empty: no buildings, no objects, no trees, no people, no walls, no fences, no shadows. Around the island there is only flat plain water in ONE solid even colour (pure blue #1E90FF), no waves, no foam, no shading.
+
+Square image. Do NOT include: text, labels, numbers, grids, arrows, objects of any kind, perspective, side walls of the island.
