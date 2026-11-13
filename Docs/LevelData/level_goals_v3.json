@@ -1,0 +1,114 @@
+{
+ "levels": [
+  {
+   "scene": "L_Map2_A",
+   "models": [
+    "seashell_02",
+    "beach_ball_02"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map2a_A",
+   "models": [
+    "beachgoer_02",
+    "beach_chair_02"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map5_A",
+   "models": [
+    "feed_bucket_05",
+    "tortoise_05"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map5a_A",
+   "models": [
+    "human_05",
+    "flamingo_05"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map8_A",
+   "models": [
+    "snowball_08",
+    "gift_box_08"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map8a_A",
+   "models": [
+    "santa_claus_08",
+    "snowman_08"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map9_A",
+   "models": [
+    "gold_coin_09",
+    "magic_potion_09"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map9a_A",
+   "models": [
+    "witch_09",
+    "treasure_chest_09"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map10_A",
+   "models": [
+    "ticket_10",
+    "popcorn_bucket_10"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map10a_A",
+   "models": [
+    "children_10",
+    "food_cart_10"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  }
+ ]
+}

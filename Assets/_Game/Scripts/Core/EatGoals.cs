@@ -10,11 +10,13 @@ namespace HoleGame
     public class EatGoal
     {
         public EatKind Kind;
+        /// <summary>Set for a goal from the level Excel: one model ("seashell_02"); Kind is unused then.</summary>
+        public string Model;
         public int Target;
         public int Count;
         public Sprite Icon;
         public bool Done => Count >= Target;
-        public string Label => EatGoals.LabelFor(Kind, Target);
+        public string Label => Model != null ? EatGoals.LabelFor(Model, Target) : EatGoals.LabelFor(Kind, Target);
     }
 
     /// <summary>
@@ -30,6 +32,64 @@ namespace HoleGame
         static readonly Dictionary<Edible, EatKind> s_kinds = new Dictionary<Edible, EatKind>();
 
         public static bool TryKind(Edible e, out EatKind kind) => s_kinds.TryGetValue(e, out kind);
+
+        /// <summary>Model of every edible a model goal counts, filled by FromModels.</summary>
+        static readonly Dictionary<Edible, string> s_models = new Dictionary<Edible, string>();
+
+        /// <summary>Does swallowing this edible count for the goal?</summary>
+        public static bool Counts(EatGoal g, Edible e) => g.Model != null
+            ? s_models.TryGetValue(e, out var m) && m == g.Model
+            : s_kinds.TryGetValue(e, out var k) && k == g.Kind;
+
+        /// <summary>The map item is this model: its name, or the name plus a suffix (" (3)", "_F0" for a floor).</summary>
+        static bool IsModel(string name, string model)
+        {
+            if (!name.StartsWith(model, System.StringComparison.OrdinalIgnoreCase)) return false;
+            if (name.Length == model.Length) return true;
+            char next = name[model.Length];
+            return !char.IsLetterOrDigit(next);
+        }
+
+        /// <summary>
+        /// Goals of the level Excel: eat counts[i] of model models[i]. A count above what the map holds asks for all of
+        /// them; a model the map does not have is left out (logged). Null when none is left (the map picks goals then).
+        /// </summary>
+        public static List<EatGoal> FromModels(MapRuntime map, IList<string> models, IList<int> counts)
+        {
+            s_kinds.Clear();
+            s_models.Clear();
+            var goals = new List<EatGoal>();
+            for (int i = 0; i < models.Count && i < counts.Count; i++)
+            {
+                var model = models[i] == null ? null : models[i].Trim();
+                if (string.IsNullOrEmpty(model) || counts[i] <= 0) continue;
+                int found = 0;
+                foreach (var e in map.Edibles)
+                {
+                    if (!e || !e.gameObject.activeInHierarchy || e.Current == Edible.State.Eaten || !IsModel(e.name, model)) continue;
+                    s_models[e] = model;
+                    found++;
+                }
+                if (found == 0) { Debug.LogWarning($"[EatGoals] level goal model {model} is not on this map"); continue; }
+                goals.Add(new EatGoal { Model = model, Target = Mathf.Min(counts[i], found) });
+            }
+            return goals.Count > 0 ? goals : null;
+        }
+
+        /// <summary>"seashell_02" -> "Seashells", "gift_box_08" -> "Gift boxes", "snowman_08" -> "Snowmen".</summary>
+        public static string LabelFor(string model, int count)
+        {
+            var words = model.Split('_').Where(w => w.Length > 0 && !w.All(char.IsDigit)).ToList();
+            if (words.Count == 0) return model;
+            string last = words[words.Count - 1].ToLowerInvariant();
+            if (count != 1 && !last.EndsWith("s") && last != "children" && last != "people")
+                last = last.EndsWith("man") && last != "human" ? last.Substring(0, last.Length - 3) + "men"
+                    : last.EndsWith("ch") || last.EndsWith("sh") || last.EndsWith("x") ? last + "es"
+                    : last + "s";
+            words[words.Count - 1] = last;
+            var text = string.Join(" ", words).ToLowerInvariant();
+            return char.ToUpperInvariant(text[0]) + text.Substring(1);
+        }
 
         public static EatKind? Classify(Edible e)
         {
@@ -94,6 +154,7 @@ namespace HoleGame
         public static List<EatGoal> Build(MapRuntime map, int levelIndex, int bots)
         {
             s_kinds.Clear();
+            s_models.Clear();
             var counts = new Dictionary<EatKind, int>();
             foreach (var e in map.Edibles)
             {
@@ -140,7 +201,24 @@ namespace HoleGame
             return goals;
         }
 
-        /// <summary>Goal items still on the map for a kind (bots eat them too: never ask for more than exists).</summary>
+        /// <summary>Goal items still on the map (bots eat them too: never ask for more than exists).</summary>
+        public static int Remaining(MapRuntime map, EatGoal g)
+        {
+            if (g.Model == null) return Remaining(map, g.Kind);
+            int left = 0;
+            foreach (var kv in s_models)
+                if (kv.Value == g.Model && kv.Key && kv.Key.Current != Edible.State.Eaten && kv.Key.gameObject.activeInHierarchy) left++;
+            return left;
+        }
+
+        /// <summary>A typical object of the goal, for its icon.</summary>
+        public static Edible Sample(EatGoal g)
+        {
+            if (g.Model == null) return Sample(g.Kind);
+            var list = s_models.Where(kv => kv.Value == g.Model && kv.Key).Select(kv => kv.Key).OrderBy(e => e.Metric).ToList();
+            return list.Count == 0 ? null : list[list.Count / 2];
+        }
+
         public static int Remaining(MapRuntime map, EatKind kind)
         {
             int left = 0;
@@ -156,6 +234,6 @@ namespace HoleGame
             return list.Count == 0 ? null : list[list.Count / 2];
         }
 
-        public static void Clear() => s_kinds.Clear();
+        public static void Clear() { s_kinds.Clear(); s_models.Clear(); }
     }
 }

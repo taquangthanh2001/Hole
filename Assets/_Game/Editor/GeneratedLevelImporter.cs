@@ -877,6 +877,10 @@ namespace HoleGame.EditorTools
             Debug.Log("[GeneratedLevels] new maps for levels 1-10: " + report);
         }
 
+        const string GoalsFile = "Docs/LevelData/level_goals_v3.json";
+        [System.Serializable] class GoalRow { public string scene; public string[] models; public int[] counts; }
+        [System.Serializable] class GoalFile { public GoalRow[] levels; }
+
         /// <summary>The v3 Excel (2026-11-12): five themes, two islands each, in this order as levels 1-10.</summary>
         static readonly (string scene, string name)[] V3Maps =
         {
@@ -894,6 +898,10 @@ namespace HoleGame.EditorTools
         {
             var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsAsset);
             var layouts = LevelFiles("A_Natural").Select(f => JsonUtility.FromJson<GenLevel>(File.ReadAllText(f))).ToDictionary(SceneNameOf);
+            // Win goals of the Excel (Docs/LevelData/excel_goals.py writes them): "eat 25 seashell_02, 20 beach_ball_02".
+            var goals = File.Exists(GoalsFile)
+                ? JsonUtility.FromJson<GoalFile>(File.ReadAllText(GoalsFile)).levels.ToDictionary(g => g.scene)
+                : new Dictionary<string, GoalRow>();
             var report = new StringBuilder();
             for (int i = 0; i < V3Maps.Length; i++)
             {
@@ -911,6 +919,10 @@ namespace HoleGame.EditorTools
                 def.Bots = level.bots;
                 def.BotSkill = level.skill;
                 def.CoinReward = level.coins;
+                def.GoalModels = goals.TryGetValue(scene, out var g) ? new List<string>(g.models) : new List<string>();
+                def.GoalCounts = goals.TryGetValue(scene, out g) ? new List<int>(g.counts) : new List<int>();
+                report.AppendLine("  goals: " + (def.GoalModels.Count == 0 ? "picked from the map (none in the Excel)"
+                    : string.Join(", ", def.GoalModels.Select((m, k) => $"{def.GoalCounts[k]} {m}"))));
             }
             EditorUtility.SetDirty(db);
             AssetDatabase.SaveAssets();

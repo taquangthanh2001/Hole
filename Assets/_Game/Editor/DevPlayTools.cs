@@ -630,7 +630,7 @@ namespace HoleGame.EditorTools
             var goals = gm.DebugEatGoals;
             if (goals != null)
                 foreach (var g in goals)
-                    sb.AppendLine($"  goal {g.Kind} x{g.Target}: icon {(g.Icon ? $"{IconCoverage(g.Icon, $"Temp/levels/icon_{gm.DebugLevelName.Split(' ')[0]}_{g.Kind}.png") * 100f:0}% drawn" : "MISSING")}");
+                    sb.AppendLine($"  goal {g.Model ?? g.Kind.ToString()} x{g.Target} \"{g.Label}\" (on map {EatGoals.Remaining(map, g)}): icon {(g.Icon ? $"{IconCoverage(g.Icon, $"Temp/levels/icon_{gm.DebugLevelName.Split(' ')[0]}_{g.Model ?? g.Kind.ToString()}.png") * 100f:0}% drawn" : "MISSING")}");
             else sb.AppendLine($"  goal: {gm.DebugGoal} points");
             foreach (var grp in map.Edibles.Where(e => e && e.NeonModel != null).GroupBy(e => e.NeonModel))
             {

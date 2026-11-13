@@ -25,6 +25,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - seashell_02
+    - beach_ball_02
+    GoalCounts: 1900000014000000
   - DisplayName: Beach Resort 2
     Mode: 0
     SceneName: L_Map2a_A
@@ -37,6 +41,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - beachgoer_02
+    - beach_chair_02
+    GoalCounts: 1900000014000000
   - DisplayName: Zoo Park
     Mode: 0
     SceneName: L_Map5_A
@@ -49,6 +57,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - feed_bucket_05
+    - tortoise_05
+    GoalCounts: 1900000014000000
   - DisplayName: Zoo Park 2
     Mode: 0
     SceneName: L_Map5a_A
@@ -61,6 +73,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - human_05
+    - flamingo_05
+    GoalCounts: 1900000014000000
   - DisplayName: Winter Town
     Mode: 0
     SceneName: L_Map8_A
@@ -73,6 +89,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - snowball_08
+    - gift_box_08
+    GoalCounts: 1900000014000000
   - DisplayName: Winter Town 2
     Mode: 0
     SceneName: L_Map8a_A
@@ -85,6 +105,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - santa_claus_08
+    - snowman_08
+    GoalCounts: 1900000014000000
   - DisplayName: Fairytale Castle
     Mode: 0
     SceneName: L_Map9_A
@@ -97,6 +121,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - gold_coin_09
+    - magic_potion_09
+    GoalCounts: 1900000014000000
   - DisplayName: Fairytale Castle 2
     Mode: 0
     SceneName: L_Map9a_A
@@ -109,6 +137,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - witch_09
+    - treasure_chest_09
+    GoalCounts: 1900000014000000
   - DisplayName: Amusement Park
     Mode: 0
     SceneName: L_Map10_A
@@ -121,6 +153,10 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - ticket_10
+    - popcorn_bucket_10
+    GoalCounts: 1900000014000000
   - DisplayName: Amusement Park 2
     Mode: 0
     SceneName: L_Map10a_A
@@ -133,3 +169,7 @@ MonoBehaviour:
     FreeRoam: 0
     Night: 0
     ScoreGoal: 0
+    GoalModels:
+    - children_10
+    - food_cart_10
+    GoalCounts: 1900000014000000

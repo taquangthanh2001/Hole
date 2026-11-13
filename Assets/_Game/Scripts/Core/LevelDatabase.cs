@@ -28,6 +28,9 @@ namespace HoleGame
         public bool Night;
         [Tooltip("Classic level asks for points instead of eat-by-type goals (\"eat 40 people, 12 cars...\").")]
         public bool ScoreGoal;
+        [Tooltip("Win by eating these models (level Excel, Maps sheet: Muc tieu 1/2), GoalCounts of each. Empty: goals picked from the map.")]
+        public List<string> GoalModels = new List<string>();
+        public List<int> GoalCounts = new List<int>();
 
         /// <summary>Default mode rotation for the built-in campaign: every 5th level is a battle, the 3rd of each block is solo.</summary>
         public static LevelMode DefaultModeFor(int index) => index % 5 == 4 ? LevelMode.Battle : index % 5 == 2 ? LevelMode.Solo : LevelMode.Classic;

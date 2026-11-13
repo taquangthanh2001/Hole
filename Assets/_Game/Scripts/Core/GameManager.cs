@@ -547,11 +547,14 @@ namespace HoleGame
                     // Original game: most levels are "eat N of these" rather than a score.
                     if (!m_def.ScoreGoal && !DebugGoalOverride.HasValue)
                     {
-                        m_eatGoals = EatGoals.Build(m_map, index, m_def.Bots);
+                        // The level Excel's goals ("eat 25 seashell_02, 20 beach_ball_02") when it gives them.
+                        m_eatGoals = m_def.GoalModels != null && m_def.GoalModels.Count > 0
+                            ? EatGoals.FromModels(m_map, m_def.GoalModels, m_def.GoalCounts) : null;
+                        if (m_eatGoals == null) m_eatGoals = EatGoals.Build(m_map, index, m_def.Bots);
                         if (m_eatGoals.Count == 0) m_eatGoals = null;
                         else
                         {
-                            foreach (var g in m_eatGoals) g.Icon = IconRenderer.For(EatGoals.Sample(g.Kind));
+                            foreach (var g in m_eatGoals) g.Icon = IconRenderer.For(EatGoals.Sample(g));
                             hint = "Eat " + string.Join(", ", m_eatGoals.Select(g => $"<color=#7CFF4F>{g.Target} {g.Label}</color>")) + "!";
                         }
                     }
@@ -848,7 +851,7 @@ namespace HoleGame
             if (Time.time < m_nextGoalCheck) return;
             m_nextGoalCheck = Time.time + 1f;
             foreach (var g in m_eatGoals)
-                if (!g.Done) g.Target = Mathf.Max(1, Mathf.Min(g.Target, g.Count + EatGoals.Remaining(m_map, g.Kind)));
+                if (!g.Done) g.Target = Mathf.Max(1, Mathf.Min(g.Target, g.Count + EatGoals.Remaining(m_map, g)));
         }
 
         /// <summary>
@@ -1039,9 +1042,9 @@ namespace HoleGame
         void OnPlayerSwallowed(Hole h, Edible e)
         {
             if (m_state != State.Playing) return;
-            if (EatMode && EatGoals.TryKind(e, out var kind))
+            if (EatMode)
                 foreach (var g in m_eatGoals)
-                    if (g.Kind == kind && !g.Done)
+                    if (!g.Done && EatGoals.Counts(g, e))
                     {
                         g.Count++;
                         if (g.Done)
