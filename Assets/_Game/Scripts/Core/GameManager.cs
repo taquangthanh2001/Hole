@@ -906,6 +906,19 @@ namespace HoleGame
 
         public int DebugLevelCount => m_levels.Levels.Count;
 
+        /// <summary>Test button (NEXT LV): plays the next level now, unlocking it; after the last one, level 1.</summary>
+        public void DebugNextLevel()
+        {
+            int next = (m_selected + 1) % m_levels.Levels.Count;
+            if (next > m_unlocked)
+            {
+                m_unlocked = next;
+                PlayerPrefs.SetInt(KeyUnlocked, m_unlocked);
+                PlayerPrefs.Save();
+            }
+            DebugPlay(next);
+        }
+
         public void DebugPlay(int index)
         {
             m_selected = Mathf.Clamp(index, 0, m_levels.Levels.Count - 1);

@@ -30,6 +30,9 @@ namespace HoleGame
         {
             float u = Screen.height / 1000f;
             if (GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 28 * u, 58 * u, 24 * u), m_open ? "HIDE" : "DEBUG")) m_open = !m_open;
+            // Test button: straight to the next level (unlocked on the way), back to level 1 after the last.
+            var gm = GameManager.Instance;
+            if (gm && GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 84 * u, 58 * u, 24 * u), "NEXT LV")) gm.DebugNextLevel();
             if (!m_open) return;
             var hole = m_cam.Target;
             if (!hole) return;

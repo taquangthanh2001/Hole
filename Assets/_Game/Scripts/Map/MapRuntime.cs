@@ -373,6 +373,9 @@ namespace HoleGame
             // 9) People: the ripped Animators lost their controllers (T-pose). Give them idle / dance / walk anims.
             AnimateCharacters();
             SetupPanic();
+            // Generated maps: one-mesh Hyper3D people and animals wander, hop and run like wind-up toys.
+            int critters = CritterLife.SetupAll(this);
+            if (critters > 0) Debug.Log($"[MapRuntime] {critters} people and animals come alive");
 
             // 10) Pieces hanging in the air with nothing under them (decks whose supports are not in the map).
             HideUnsupported();

@@ -29,7 +29,7 @@ namespace HoleGame
 
         public static LiveLeaderboard Create(Transform hudRoot)
         {
-            var rt = UIKit.Rect("Leaderboard", hudRoot, new Vector2(1f, 1f), new Vector2(-Width * 0.5f - 18f, -318f), new Vector2(Width, RowHeight * Rows));
+            var rt = UIKit.Rect("Leaderboard", hudRoot, new Vector2(1f, 1f), new Vector2(-Width * 0.5f - 18f, -271f), new Vector2(Width, RowHeight * Rows)); // top level with the goal icons (GameHUD.SetEatGoals)
             rt.pivot = new Vector2(0.5f, 1f);
             var lb = rt.gameObject.AddComponent<LiveLeaderboard>();
             lb.m_rect = rt;

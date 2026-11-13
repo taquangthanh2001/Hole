@@ -43,7 +43,23 @@ namespace HoleGame
             return s_map.TryGetValue(full, out var lods) ? lods : null;
         }
 
+        /// <summary>The full model of a mesh the map may be drawing as a lighter copy (itself when it is not one).</summary>
+        public static Mesh FullOf(Mesh mesh)
+        {
+            if (!mesh) return mesh;
+            For(mesh); // builds the tables
+            if (s_full == null)
+            {
+                s_full = new Dictionary<Mesh, Mesh>();
+                foreach (var kv in s_map)
+                    foreach (var m in kv.Value) if (m) s_full[m] = kv.Key;
+            }
+            return s_full.TryGetValue(mesh, out var full) ? full : mesh;
+        }
+
+        static Dictionary<Mesh, Mesh> s_full;
+
         /// <summary>Editor: drop the cached table after the asset was rebuilt.</summary>
-        public static void Reload() { s_map = null; s_loaded = null; }
+        public static void Reload() { s_map = null; s_loaded = null; s_full = null; }
     }
 }
