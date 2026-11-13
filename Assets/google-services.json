@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "927525492821",
+    "project_id": "rc85-black-hole-eat-all",
+    "storage_bucket": "rc85-black-hole-eat-all.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:927525492821:android:584d5e4652faf2b9269cdc",
+        "android_client_info": {
+          "package_name": "com.RC85.Black.Hole.Eat.All"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxhNWFCIeNJ_46UvYy8msl9hR-r2Q5dzY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
