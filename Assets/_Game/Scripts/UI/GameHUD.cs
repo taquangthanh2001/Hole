@@ -172,25 +172,27 @@ namespace HoleGame
         class GoalSlot { public RectTransform Root; public Image Icon, Check; public TMP_Text Count; public int Shown = -1; public float Pop; }
         readonly List<GoalSlot> m_goalSlots = new List<GoalSlot>();
         RectTransform m_goalRow;
-        const float GoalSlotWidth = 150f;
+        const float GoalSlotWidth = 200f;
 
         /// <summary>One icon + "count/target" per goal under the score bar (null or empty hides the row).</summary>
         public void SetEatGoals(List<EatGoal> goals)
         {
             if (!m_goalRow)
             {
-                m_goalRow = UIKit.Rect("EatGoals", transform, new Vector2(0.5f, 1f), new Vector2(0f, -275f), new Vector2(600f, 150f));
+                m_goalRow = UIKit.Rect("EatGoals", transform, new Vector2(0.5f, 1f), new Vector2(0f, -275f), new Vector2(800f, 200f));
                 m_goalRow.pivot = new Vector2(0.5f, 1f);
             }
             int n = goals?.Count ?? 0;
             m_goalRow.gameObject.SetActive(n > 0);
             while (m_goalSlots.Count < n)
             {
-                var root = UIKit.Rect("Goal", m_goalRow, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(GoalSlotWidth - 10f, 150f));
-                UIKit.Image("Bg", root, GameArt.I.Circle, new Color(0.1f, 0.07f, 0.22f, 0.8f), new Vector2(0f, 20f), new Vector2(104f, 104f));
-                var icon = UIKit.Image("Icon", root, null, Color.white, new Vector2(0f, 20f), new Vector2(96f, 96f));
-                var check = UIKit.Image("Check", root, GameArt.I.Check, Color.white, new Vector2(38f, -16f), new Vector2(48f, 48f));
-                var count = UIKit.Text("Count", root, "", 34f, Color.white, new Vector2(0f, -50f), new Vector2(GoalSlotWidth, 44f));
+                // Big enough to tell the model at a glance (a seashell at 96 px was not).
+                var root = UIKit.Rect("Goal", m_goalRow, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(GoalSlotWidth - 10f, 200f));
+                UIKit.Image("Bg", root, GameArt.I.Circle, new Color(0.1f, 0.07f, 0.22f, 0.8f), new Vector2(0f, 30f), new Vector2(148f, 148f));
+                var icon = UIKit.Image("Icon", root, null, Color.white, new Vector2(0f, 30f), new Vector2(128f, 128f));
+                icon.preserveAspect = true;
+                var check = UIKit.Image("Check", root, GameArt.I.Check, Color.white, new Vector2(54f, -20f), new Vector2(56f, 56f));
+                var count = UIKit.Text("Count", root, "", 38f, Color.white, new Vector2(0f, -68f), new Vector2(GoalSlotWidth, 48f));
                 m_goalSlots.Add(new GoalSlot { Root = root, Icon = icon, Check = check, Count = count });
             }
             for (int i = 0; i < m_goalSlots.Count; i++)
@@ -199,7 +201,7 @@ namespace HoleGame
                 bool on = i < n;
                 s.Root.gameObject.SetActive(on);
                 if (!on) continue;
-                s.Root.anchoredPosition = new Vector2((i - (n - 1) * 0.5f) * GoalSlotWidth, -75f);
+                s.Root.anchoredPosition = new Vector2((i - (n - 1) * 0.5f) * GoalSlotWidth, -100f);
                 s.Icon.sprite = goals[i].Icon;
                 s.Icon.enabled = goals[i].Icon;
                 s.Shown = -1;

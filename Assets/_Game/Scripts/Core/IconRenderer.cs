@@ -9,7 +9,60 @@ namespace HoleGame
     /// </summary>
     public static class IconRenderer
     {
-        const int Layer = 30, Size = 160;
+        const int Layer = 30, Size = 256, ProbeSize = 64;
+
+        /// <summary>Camera angles tried for each icon (pitch, yaw, weight): low front three-quarters, higher ones, top.</summary>
+        static readonly (float pitch, float yaw, float weight)[] Views =
+        {
+            (12f, -35f, 1.1f), (12f, 35f, 1.1f), (30f, -35f, 1.1f), (30f, 35f, 1.1f), (55f, -35f, 1f), (88f, 0f, 0.95f),
+        };
+
+        static Texture2D Render(Camera cam, Bounds bounds, float radius, Quaternion rot, int size)
+        {
+            var rt = RenderTexture.GetTemporary(size, size, 24, RenderTextureFormat.ARGB32);
+            cam.targetTexture = rt;
+            cam.transform.SetPositionAndRotation(bounds.center - rot * Vector3.forward * (radius * 4f), rot);
+            cam.orthographicSize = radius * 1.02f;
+            cam.nearClipPlane = 0.01f;
+            cam.farClipPlane = radius * 8f;
+            var request = new RenderPipeline.StandardRequest { destination = rt };
+            if (RenderPipeline.SupportsRenderRequest(cam, request)) RenderPipeline.SubmitRenderRequest(cam, request);
+            else cam.Render();
+            var prev = RenderTexture.active;
+            RenderTexture.active = rt;
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            tex.ReadPixels(new Rect(0, 0, size, size), 0, 0);
+            tex.Apply(false, false);
+            RenderTexture.active = prev;
+            cam.targetTexture = null;
+            RenderTexture.ReleaseTemporary(rt);
+            return tex;
+        }
+
+        /// <summary>Share of the pixels the model covers.</summary>
+        static float Coverage(Texture2D tex)
+        {
+            var px = tex.GetPixels32();
+            int n = 0;
+            foreach (var c in px) if (c.a > 25) n++;
+            return n / (float)px.Length;
+        }
+
+        /// <summary>Smallest square round the drawn pixels, plus a margin, kept inside the texture.</summary>
+        static Rect OpaqueSquare(Texture2D tex, float margin)
+        {
+            int w = tex.width, h = tex.height, x0 = w, y0 = h, x1 = -1, y1 = -1;
+            var px = tex.GetPixels32();
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    if (px[y * w + x].a > 25) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+            if (x1 < 0) return new Rect(0, 0, w, h);
+            float side = Mathf.Max(x1 - x0 + 1, y1 - y0 + 1) * (1f + 2f * margin);
+            side = Mathf.Min(side, Mathf.Min(w, h));
+            float cx = (x0 + x1 + 1) * 0.5f, cy = (y0 + y1 + 1) * 0.5f;
+            float sx = Mathf.Clamp(cx - side * 0.5f, 0f, w - side), sy = Mathf.Clamp(cy - side * 0.5f, 0f, h - side);
+            return new Rect(Mathf.Floor(sx), Mathf.Floor(sy), Mathf.Floor(side), Mathf.Floor(side));
+        }
         static readonly Vector3 Stage = new Vector3(0f, -800f, 0f);
         static readonly int s_night = Shader.PropertyToID("_NightAmount");
 
@@ -50,7 +103,6 @@ namespace HoleGame
             }
             if (!any) { Object.Destroy(root); return null; }
 
-            var rt = RenderTexture.GetTemporary(Size, Size, 24, RenderTextureFormat.ARGB32);
             var camGo = new GameObject("IconCamera");
             var cam = camGo.AddComponent<Camera>();
             cam.enabled = false;
@@ -58,33 +110,31 @@ namespace HoleGame
             cam.clearFlags = CameraClearFlags.SolidColor;
             cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
             cam.orthographic = true;
-            cam.targetTexture = rt;
-            // Three-quarter view from above, like the game camera.
-            var rot = Quaternion.Euler(28f, -35f, 0f);
             float radius = bounds.extents.magnitude;
-            cam.transform.SetPositionAndRotation(bounds.center - rot * Vector3.forward * (radius * 4f), rot);
-            cam.orthographicSize = radius * 0.95f;
-            cam.nearClipPlane = 0.01f;
-            cam.farClipPlane = radius * 8f;
-
             float night = Shader.GetGlobalFloat(s_night);
             Shader.SetGlobalFloat(s_night, 0f);
-            var request = new RenderPipeline.StandardRequest { destination = rt };
-            if (RenderPipeline.SupportsRenderRequest(cam, request)) RenderPipeline.SubmitRenderRequest(cam, request);
-            else cam.Render();
-            Shader.SetGlobalFloat(s_night, night);
 
-            var prev = RenderTexture.active;
-            RenderTexture.active = rt;
-            var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false) { name = "Icon_" + e.name, wrapMode = TextureWrapMode.Clamp };
-            tex.ReadPixels(new Rect(0, 0, Size, Size), 0, 0);
-            tex.Apply(false, true);
-            RenderTexture.active = prev;
-            cam.targetTexture = null;
-            RenderTexture.ReleaseTemporary(rt);
+            // The angle it is easiest to recognise from: the one showing the most of it (a seashell or a coin lying
+            // flat is a sliver from the side, a Santa is a red dot from above). Three-quarter views get a small edge.
+            Quaternion best = Quaternion.Euler(28f, -35f, 0f);
+            float bestScore = -1f;
+            foreach (var (pitch, yaw, weight) in Views)
+            {
+                var rot = Quaternion.Euler(pitch, yaw, 0f);
+                var probe = Render(cam, bounds, radius, rot, ProbeSize);
+                float score = Coverage(probe) * weight;
+                Object.Destroy(probe);
+                if (score > bestScore) { bestScore = score; best = rot; }
+            }
+            var tex = Render(cam, bounds, radius, best, Size);
+            Shader.SetGlobalFloat(s_night, night);
             Object.Destroy(camGo);
             Object.Destroy(root);
-            return Sprite.Create(tex, new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f), 100f);
+            tex.name = "Icon_" + e.name;
+
+            // Crop to the drawn pixels so the model fills the icon instead of a corner of it.
+            var rect = OpaqueSquare(tex, 0.06f);
+            return Sprite.Create(tex, rect, new Vector2(0.5f, 0.5f), 100f);
         }
     }
 }
