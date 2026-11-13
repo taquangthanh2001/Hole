@@ -15,7 +15,8 @@ namespace HoleGame
         const string KeyMatch = "hole.analytics.match";
         const string KeyMatches = "hole.analytics.matches";
         const string KeyAttempt = "hole.analytics.attempt.";
-        static readonly int[] SizeMilestones = { 3, 5, 8, 11, 15 };
+        // 15 is the top item level of the generated maps; the hole keeps growing past it (LevelGrowth.ExtraSizes).
+        static readonly int[] SizeMilestones = { 3, 5, 8, 11, 15, 18, 22, 26, 30 };
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
         static bool s_started;
@@ -152,6 +153,19 @@ namespace HoleGame
         public static void GoalReached(int level, string mode, float timeSec, int size) =>
             Event("goal_reached", "level", level, "mode", mode, "attempt", Attempt, "time_sec", Mathf.RoundToInt(timeSec), "size", size);
 
+        /// <summary>One eat goal ("25 seashell_02") done: which goals hold players up, and when.</summary>
+        public static void EatGoalDone(int level, string mode, int goal, string model, int target, float timeSec, int size) =>
+            Event("eat_goal_done", "level", level, "mode", mode, "attempt", Attempt, "goal", goal, "model", model, "target", target,
+                "time_sec", Mathf.RoundToInt(timeSec), "size", size);
+
+        /// <summary>A power-up picked up in a match.</summary>
+        public static void PowerUpPick(int level, string mode, string type, float timeSec, int size) =>
+            Event("powerup_pick", "level", level, "mode", mode, "type", type, "time_sec", Mathf.RoundToInt(timeSec), "size", size);
+
+        /// <summary>Seconds from launch to Home ready behind the loading screen (slow phones, first launch).</summary>
+        public static void AppLoaded(float seconds, bool firstLaunch) =>
+            Event("app_loaded", "load_sec", seconds, "first_launch", firstLaunch);
+
         public static void PlayerEaten(int level, string mode, float timeSec, int size, int killerSize) =>
             Event("player_eaten", "level", level, "mode", mode, "attempt", Attempt, "time_sec", Mathf.RoundToInt(timeSec), "size", size, "killer_size", killerSize);
 
@@ -162,17 +176,23 @@ namespace HoleGame
             Event("size_up", "level", level, "mode", mode, "attempt", Attempt, "size", size, "time_sec", Mathf.RoundToInt(timeSec));
         }
 
+        /// <param name="goalPcts">Progress of each eat goal (0..1), "g1_pct", "g2_pct"...; null on score levels.</param>
+        /// <param name="eaten">Things the player swallowed; powerUps: power-ups picked up.</param>
         public static void LevelEnd(int level, string mode, bool win, int stars, int rank, float durationSec, float goalPct,
-            int finalSize, int kills, int deaths, int coins, float fpsAvg)
+            int finalSize, int kills, int deaths, int coins, float fpsAvg, float[] goalPcts = null, int eaten = 0, int powerUps = 0)
         {
             PlayerPrefs.DeleteKey(KeyMatch);
             PlayerPrefs.Save();
             Event("level_end", "level", level, "mode", mode, "attempt", Attempt, "result", win ? "win" : "lose", "stars", stars,
                 "rank", rank, "duration_sec", Mathf.RoundToInt(durationSec), "goal_pct", Mathf.RoundToInt(goalPct * 100f),
-                "final_size", finalSize, "kills", kills, "deaths", deaths, "coins", coins, "fps_avg", Mathf.RoundToInt(fpsAvg));
+                "final_size", finalSize, "kills", kills, "deaths", deaths, "coins", coins, "fps_avg", Mathf.RoundToInt(fpsAvg),
+                "g1_pct", GoalPct(goalPcts, 0), "g2_pct", GoalPct(goalPcts, 1), "eaten", eaten, "powerups", powerUps);
             if (coins > 0) EarnCoins(coins, "level_end");
             UserProperty("perf_tier", fpsAvg < 30f ? "lt30" : fpsAvg < 50f ? "30_50" : "50plus");
         }
+
+        /// <summary>-1 when the level has no such goal (a score level, or one goal only).</summary>
+        static int GoalPct(float[] pcts, int i) => pcts != null && i < pcts.Length ? Mathf.RoundToInt(Mathf.Clamp01(pcts[i]) * 100f) : -1;
 
         /// <summary>
         /// Progress of the running match, kept in PlayerPrefs (every few seconds and when the app goes to the
@@ -246,6 +266,8 @@ namespace HoleGame
             UserProperty("skin", Meta.Skins[Meta.SelectedSkin].Name);
             UserProperty("upg_total", upgrades.ToString(Inv));
             UserProperty("haptics_on", Meta.HapticsOn ? "1" : "0");
+            int ram = SystemInfo.systemMemorySize;
+            UserProperty("ram_bucket", ram < 3000 ? "lt3gb" : ram < 5000 ? "3_5gb" : ram < 7000 ? "5_7gb" : "7gb_plus");
         }
     }
 }

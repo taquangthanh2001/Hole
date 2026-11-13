@@ -561,6 +561,7 @@ namespace HoleGame
                     break;
             }
             m_timeLeft = m_matchTime = RoundSeconds;
+            m_eatenCount = m_powerUpCount = 0;
             m_almostShown = m_halfwayShown = m_goalShown = m_warn30Shown = false;
             m_combo = 0;
             m_endless = PlayerPrefs.GetInt(KeyEndless, 0) == 1;
@@ -814,7 +815,8 @@ namespace HoleGame
             m_lastStars = stars;
             float realSecs = Mathf.Max(1f, Time.realtimeSinceStartup - m_matchStartReal);
             GameAnalytics.LevelEnd(m_selected + 1, AnalyticsMode, win, stars, rank, MatchElapsed, GoalProgress(player),
-                player ? player.SizeLevel : 1, player ? player.Kills : 0, m_deaths, reward, m_matchFrames / realSecs);
+                player ? player.SizeLevel : 1, player ? player.Kills : 0, m_deaths, reward, m_matchFrames / realSecs,
+                m_eatGoals?.Select(g => g.Target > 0 ? g.Count / (float)g.Target : 0f).ToArray(), m_eatenCount, m_powerUpCount);
             GameAnalytics.UpdateUserProperties(m_unlocked + 1);
             GameAnalytics.Screen("result");
             int score = player ? player.Score : 0;
@@ -1052,9 +1054,13 @@ namespace HoleGame
         float m_nextBuildingHaptic;
 
         /// <summary>Juice for every object the player swallows: sparkles, haptics, shake for big ones, golden popups, combos.</summary>
+        /// <summary>Analytics: things the player swallowed and power-ups picked up this match.</summary>
+        int m_eatenCount, m_powerUpCount;
+
         void OnPlayerSwallowed(Hole h, Edible e)
         {
             if (m_state != State.Playing) return;
+            m_eatenCount++;
             if (EatMode)
                 foreach (var g in m_eatGoals)
                     if (!g.Done && EatGoals.Counts(g, e))
@@ -1062,6 +1068,8 @@ namespace HoleGame
                         g.Count++;
                         if (g.Done)
                         {
+                            GameAnalytics.EatGoalDone(m_selected + 1, AnalyticsMode, m_eatGoals.IndexOf(g) + 1, g.Model ?? g.Kind.ToString(),
+                                g.Target, MatchElapsed, h.SizeLevel);
                             m_hud.ShowStreak($"{g.Target} {g.Label}!", "Done!");
                             Sfx?.Coin();
                         }
@@ -1096,6 +1104,8 @@ namespace HoleGame
         {
             var player = m_holes.Player;
             if (!player || m_state != State.Playing) return;
+            m_powerUpCount++;
+            GameAnalytics.PowerUpPick(m_selected + 1, AnalyticsMode, type.ToString().ToLowerInvariant(), MatchElapsed, player.SizeLevel);
             switch (type)
             {
                 // Shop upgrades make the pickups last longer / give more time.

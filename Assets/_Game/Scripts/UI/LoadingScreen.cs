@@ -31,6 +31,8 @@ namespace HoleGame
             "Finish the goal early for 3 stars.",
         };
 
+        static bool s_loadLogged;
+
         void Awake()
         {
             Application.targetFrameRate = 60;
@@ -56,6 +58,13 @@ namespace HoleGame
                 {
                     nextTip = t + m_tipSeconds;
                     m_tip.text = m_tips[tip++ % m_tips.Length];
+                }
+                if (ready && !s_loadLogged)
+                {
+                    s_loadLogged = true;
+                    bool first = PlayerPrefs.GetInt("hole.analytics.launched", 0) == 0;
+                    PlayerPrefs.SetInt("hole.analytics.launched", 1);
+                    GameAnalytics.AppLoaded(Time.realtimeSinceStartup, first);
                 }
                 if (t >= m_duration && ready && shown >= 0.999f) break;
                 yield return null;
