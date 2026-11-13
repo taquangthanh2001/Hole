@@ -25,7 +25,9 @@ namespace HoleGame.EditorTools
         static readonly Collider[] s_hits = new Collider[64];
         static int s_eaten, s_jams;
         /// <summary>Per fall: closest the middle came to the hole centre (share of the radius), lowest bottom, time spent stalled with the middle over the gap.</summary>
-        class Fall { public float minMid = 9f, minY = 9f, stalled; public string contacts = ""; }
+        class Fall { public float minMid = 9f, minY = 9f, stalled, startMid = -1f, sinkMid = -1f; public string contacts = ""; }
+        /// <summary>Falls that started at the edge (middle past 0.6 r): where the middle was when it went under the ground.</summary>
+        static readonly List<float> s_edgeSink = new List<float>();
         static readonly Dictionary<Edible, Fall> s_info = new Dictionary<Edible, Fall>();
         static readonly List<float> s_stallTimes = new List<float>();
 
@@ -58,7 +60,7 @@ namespace HoleGame.EditorTools
         [MenuItem("Tools/Hole Dev/Stuck Watch Start")]
         static void StartWatch()
         {
-            s_times.Clear(); s_slow.Clear(); s_stuck.Clear(); s_putBack.Clear(); s_falling.Clear(); s_snapped.Clear(); s_lastSeen.Clear(); s_info.Clear(); s_stallTimes.Clear(); s_jams = 0;
+            s_times.Clear(); s_slow.Clear(); s_stuck.Clear(); s_putBack.Clear(); s_falling.Clear(); s_snapped.Clear(); s_lastSeen.Clear(); s_info.Clear(); s_stallTimes.Clear(); s_jams = 0; s_edgeSink.Clear();
             s_eaten = 0;
             s_start = Time.time;
             if (!s_on)
@@ -69,6 +71,13 @@ namespace HoleGame.EditorTools
             }
             File.WriteAllText("Temp/stuck_watch.txt", "watching\n");
         }
+
+        /// <summary>Old rim rule (any middle over the gap passes the edge) to compare with the new one.</summary>
+        [MenuItem("Tools/Hole Dev/Rim Rule Old")]
+        static void RimOld() => HoleManager.PassOutside = 0.5f;
+
+        [MenuItem("Tools/Hole Dev/Rim Rule New")]
+        static void RimNew() => HoleManager.PassOutside = 0.25f;
 
         [MenuItem("Tools/Hole Dev/Stuck Watch Report")]
         static void Report()
@@ -81,6 +90,8 @@ namespace HoleGame.EditorTools
             sb.AppendLine($"still falling after 3 s right now: {hanging}   put back on the ground: {s_putBack.Count}   stuck snapshots: {s_stuck.Count}");
             var st = s_stallTimes.OrderBy(x => x).ToList();
             sb.AppendLine($"stalled with the middle over the gap: {st.Count} falls, total {st.Sum():F1}s, p90 {(st.Count > 0 ? st[(int)(st.Count * 0.9f)] : 0):F2}s max {(st.Count > 0 ? st[st.Count - 1] : 0):F2}s   put back although the middle was well inside (<0.7 r): {s_jams}");
+            var es = s_edgeSink.OrderBy(x => x).ToList();
+            sb.AppendLine($"small items falling from the edge: {es.Count}, sank straight down through the rim (let past the walls with over 25% of it outside the black): {es.Count(x => x > 0.25f)}");
             sb.AppendLine("--- slow swallows (>1.5 s)");
             foreach (var s in s_slow.Take(60)) sb.AppendLine(s);
             sb.AppendLine("--- stuck (falling > 2 s, snapshot at 2/4/8 s)");
@@ -116,7 +127,7 @@ namespace HoleGame.EditorTools
                 return;
             }
             if (Time.time < s_next) return;
-            s_next = Time.time + 0.2f;
+            s_next = Time.time + 0.05f;
             var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
             if (!hm || hm.Map == null) return;
             float g = hm.Map.GroundY;
@@ -136,10 +147,20 @@ namespace HoleGame.EditorTools
                         var m = bb.center - e.Owner.Position; m.y = 0;
                         float ratio = m.magnitude / Mathf.Max(0.01f, e.Owner.Radius);
                         fi.minMid = Mathf.Min(fi.minMid, ratio);
+                        if (fi.startMid < 0f) fi.startMid = ratio;
+                        if (fi.sinkMid < 0f && bb.center.y < g)
+                        {
+                            fi.sinkMid = ratio;
+                            // Share of its width still outside the opening when it went under: only a piece let through the
+                            // walls can sink like that (otherwise the edge holds that part up and it tips in).
+                            float half = Mathf.Max(bb.extents.x, bb.extents.z);
+                            float outside = Mathf.Clamp01((m.magnitude + half - e.Owner.Radius) / (2f * half));
+                            if (fi.startMid > 0.6f && e.FitSize <= e.Owner.Radius) s_edgeSink.Add(e.PassesRimOf ? outside : 0f);
+                        }
                         fi.minY = Mathf.Min(fi.minY, bb.min.y - g);
                         if (ratio < 1f && bb.center.y > g && e.Body.linearVelocity.y > -0.5f && age > 0.15f)
                         {
-                            fi.stalled += 0.2f;
+                            fi.stalled += 0.05f;
                             if (!e.GetComponent<ContactProbe>()) e.gameObject.AddComponent<ContactProbe>();
                         }
                     }

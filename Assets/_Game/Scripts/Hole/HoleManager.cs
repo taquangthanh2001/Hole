@@ -322,6 +322,12 @@ namespace HoleGame
         public static float FallBoost = 140f;
         /// <summary>Seconds a piece may sit across the opening, its middle over the gap and not dropping, before it drops past the edge.</summary>
         public static float LyingAcrossAfter = 0.1f;
+        /// <summary>A small piece goes past the edge only with less than this share of its width outside the black.</summary>
+        public static float PassOutside = 0.25f;
+        /// <summary>Pieces wider than this share of the hole's radius count as big: any middle over the gap lets them past the edge.</summary>
+        public static float BigFit = 1f;
+        /// <summary>Resting on one side of the edge this long, it slides in towards the centre (m/s², plus a share of the hole's speed).</summary>
+        public static float EdgeSlideAfter = 0.08f, EdgeSlide = 45f, EdgeFollow = 6f;
         /// <summary>Logs every swallow with its fall time (Tools/Hole Dev/Log Swallow Times).</summary>
         public static bool LogSwallows;
 
@@ -386,15 +392,32 @@ namespace HoleGame
                 bool still = (rb.linearVelocity - owner.Velocity).sqrMagnitude < 1f && rb.angularVelocity.sqrMagnitude < 0.25f;
                 if (!e.PassesRimOf && b.center.y < g && (e.FitSize > owner.Radius * 2f || still))
                     SetPassRim(e, owner);
-                // Lying across the opening: its middle is over the gap but it bridges it, resting on the edge on both
-                // sides (an item about as wide as the hole, a Ferris wheel on its side), or it leans on something that
-                // also stands on the edge. It will never tip, so after a moment it goes past the edge. Judged by its own
-                // drop speed, not relative to the hole: the edge does not drag it along, so on a moving hole it sat still
-                // while the hole slid under it, never counted as resting, and was put back on the ground beside it.
+                // Resting on the edge with nearly all of it over the black, or lying across the opening (it covers the
+                // hole's centre: an item about as wide as the hole, a Ferris wheel on its side): it will not tip in by
+                // itself, so after a moment it goes past the edge. Not a piece still largely over the blue rim: let
+                // through there it sank straight down through the rim (player video 2026-11-13); that one slides in. Judged by its own drop speed, not relative to the hole: the edge does not drag
+                // it along, so on a moving hole it never counted as resting and was put back on the ground beside it.
                 var mid = b.center - owner.Position;
                 mid.y = 0f;
                 bool notDropping = rb.linearVelocity.y > -2f;
-                e.RimStall = !e.PassesRimOf && notDropping && mid.magnitude < owner.Radius ? e.RimStall + Time.fixedDeltaTime : 0f;
+                // Big pieces (wider than the radius: buildings, floors) keep the quick rule, any middle over the gap: they
+                // wedge against each other and the rim and dropped slowly, and nobody reads them as sinking through it.
+                bool big = e.FitSize > owner.Radius * BigFit;
+                float half = Mathf.Max(b.extents.x, b.extents.z);
+                float outside = (mid.magnitude + half - owner.Radius) / (2f * half);
+                bool spans = big ? mid.magnitude < owner.Radius : outside < PassOutside
+                    || (Mathf.Abs(owner.Position.x - b.center.x) < b.extents.x * 0.8f && Mathf.Abs(owner.Position.z - b.center.z) < b.extents.z * 0.8f);
+                e.RimStall = !e.PassesRimOf && notDropping && spans ? e.RimStall + Time.fixedDeltaTime : 0f;
+                // Resting on one side of the edge with its middle already over the black: it should tip in, but the hole
+                // slid on before it did (it was put back beside the hole) or it balanced there. A short slide towards the
+                // centre takes it over the edge into the black, never down through the blue rim.
+                bool onEdge = !e.PassesRimOf && notDropping && !spans && mid.magnitude < owner.Radius;
+                e.EdgeStall = onEdge ? e.EdgeStall + Time.fixedDeltaTime : 0f;
+                if (e.EdgeStall > EdgeSlideAfter)
+                {
+                    var inward = -mid.normalized * EdgeSlide;
+                    rb.AddForce(inward + owner.Velocity * EdgeFollow, ForceMode.Acceleration);
+                }
                 if (!e.PassesRimOf && e.RimStall > LyingAcrossAfter)
                     SetPassRim(e, owner);
                 rb.AddForce(Vector3.down * FallBoost, ForceMode.Acceleration);

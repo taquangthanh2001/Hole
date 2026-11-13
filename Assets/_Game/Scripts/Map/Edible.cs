@@ -58,6 +58,8 @@ namespace HoleGame
         public Hole PassesRimOf { get; set; }
         /// <summary>Seconds it has sat on the hole's edge, its middle over the opening, without dropping (HoleManager).</summary>
         [System.NonSerialized] public float RimStall;
+        /// <summary>Seconds it has sat on one side of the edge, its middle over the opening, not dropping (HoleManager).</summary>
+        [System.NonSerialized] public float EdgeStall;
         /// <summary>HoleManager: which hole walls this was last set to touch or ignore while falling (0: not set yet).</summary>
         [System.NonSerialized] public int WallKey;
         Bounds m_cachedBounds;
@@ -346,7 +348,7 @@ namespace HoleGame
             Current = State.Falling;
             Owner = hole;
             FallStartTime = Time.time;
-            RimStall = 0f;
+            RimStall = EdgeStall = 0f;
             WallKey = 0;
             m_sinkSpeed = 0f;
             m_sinking = false;
