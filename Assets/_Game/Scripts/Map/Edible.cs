@@ -388,7 +388,7 @@ namespace HoleGame
         void Knock(Collision c)
         {
             if (Current != State.Falling || !Owner || !c.rigidbody) return;
-            var other = c.rigidbody.GetComponent<Edible>();
+            if (!c.rigidbody.TryGetComponent<Edible>(out var other)) return; // GetComponent: an allocation per contact in the editor
             if (other && other.Current == State.Idle && Owner.CanSwallow(other)) other.MakeLoose();
         }
 

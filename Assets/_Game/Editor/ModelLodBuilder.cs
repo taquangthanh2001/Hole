@@ -1,0 +1,142 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+using UnityMeshSimplifier;
+
+namespace HoleGame.EditorTools
+{
+    /// <summary>
+    /// Builds the lighter copies of every map model (Assets/Art/*/Built/**/*_mesh.asset) next to it, as
+    /// <name>_lod1.asset / <name>_lod2.asset, and lists them in Assets/Resources/ModelLods.asset. The full models stay
+    /// untouched and are still drawn whenever they are big on screen.
+    /// Only models used by the scenes in Build Settings are listed: the list sits in Resources, so everything it names
+    /// goes into the APK (listing every map put the five unused maps' models in it, ~42 MB). Run it again after
+    /// changing which maps the levels use.
+    /// </summary>
+    public static class ModelLodBuilder
+    {
+        /// <summary>Triangle targets of the copies (a model with fewer triangles than a target gets no copy there).</summary>
+        public static int Lod1Tris = 6000, Lod2Tris = 1200;
+        const string RegistryPath = "Assets/Resources/ModelLods.asset";
+
+        [MenuItem("Tools/Hole Game/Levels/Build Model LODs")]
+        public static void Build()
+        {
+            var meshPaths = AssetDatabase.FindAssets("t:Mesh", new[] { "Assets/Art" })
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(p => p.Contains("/Built/") && p.EndsWith("_mesh.asset"))
+                .Distinct().OrderBy(p => p).ToList();
+            var registry = AssetDatabase.LoadAssetAtPath<ModelLods>(RegistryPath);
+            if (!registry)
+            {
+                registry = ScriptableObject.CreateInstance<ModelLods>();
+                AssetDatabase.CreateAsset(registry, RegistryPath);
+            }
+            registry.Entries.Clear();
+            var used = new HashSet<string>(AssetDatabase.GetDependencies(
+                EditorBuildSettings.scenes.Where(sc => sc.enabled).Select(sc => sc.path).ToArray(), true));
+            // Copies of models no level uses any more: removed (built again if a level uses them later).
+            foreach (var unused in meshPaths.Where(p => !used.Contains(p)))
+                foreach (var suffix in new[] { "_lod1", "_lod2" })
+                {
+                    var lodPath = unused.Replace("_mesh.asset", "_mesh" + suffix + ".asset");
+                    if (AssetDatabase.LoadAssetAtPath<Mesh>(lodPath)) AssetDatabase.DeleteAsset(lodPath);
+                }
+            meshPaths = meshPaths.Where(used.Contains).ToList();
+            var log = new StringBuilder();
+            long before = 0, after1 = 0, after2 = 0;
+            try
+            {
+                for (int i = 0; i < meshPaths.Count; i++)
+                {
+                    var path = meshPaths[i];
+                    var full = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+                    if (!full) continue;
+                    EditorUtility.DisplayProgressBar("Model LODs", path, i / (float)meshPaths.Count);
+                    int tris = Tris(full);
+                    var lods = new List<Mesh>();
+                    var src = full;
+                    int srcTris = tris;
+                    foreach (var (target, suffix) in new[] { (Lod1Tris, "_lod1"), (Lod2Tris, "_lod2") })
+                    {
+                        if (srcTris <= target * 1.3f) break;
+                        var lodPath = path.Replace("_mesh.asset", "_mesh" + suffix + ".asset");
+                        var mesh = Simplify(src, srcTris, target);
+                        mesh.name = Path.GetFileNameWithoutExtension(lodPath);
+                        mesh.RecalculateBounds();
+                        mesh.bounds = full.bounds; // same culling and screen size as the full model
+                        var existing = AssetDatabase.LoadAssetAtPath<Mesh>(lodPath);
+                        if (existing)
+                        {
+                            EditorUtility.CopySerialized(mesh, existing);
+                            Object.DestroyImmediate(mesh);
+                            mesh = existing;
+                        }
+                        else AssetDatabase.CreateAsset(mesh, lodPath);
+                        lods.Add(mesh);
+                        src = mesh;
+                        srcTris = Tris(mesh);
+                    }
+                    // Packed like the full model (vertex compression) and not kept readable in memory: the game only draws them.
+                    var compression = MeshUtility.GetMeshCompression(full);
+                    foreach (var lod in lods)
+                    {
+                        MeshUtility.SetMeshCompression(lod, compression);
+                        var so = new SerializedObject(lod);
+                        so.FindProperty("m_IsReadable").boolValue = false;
+                        so.ApplyModifiedPropertiesWithoutUndo();
+                        EditorUtility.SetDirty(lod);
+                    }
+                    before += tris;
+                    after1 += lods.Count > 0 ? Tris(lods[0]) : tris;
+                    after2 += lods.Count > 0 ? Tris(lods[lods.Count - 1]) : tris;
+                    log.AppendLine($"{Path.GetFileNameWithoutExtension(path)}\t{tris}\t{string.Join("\t", lods.Select(Tris))}");
+                    if (lods.Count > 0) registry.Entries.Add(new ModelLods.Entry { Full = full, Lods = lods.ToArray() });
+                }
+            }
+            finally { EditorUtility.ClearProgressBar(); }
+            EditorUtility.SetDirty(registry);
+            AssetDatabase.SaveAssets();
+            ModelLods.Reload();
+            File.WriteAllText("Temp/model_lods.txt", $"meshes {meshPaths.Count}, with LODs {registry.Entries.Count}; triangles of one each: full {before}, lod1 {after1}, lod2 {after2}\n" + log);
+            Debug.Log($"[ModelLods] {registry.Entries.Count} of {meshPaths.Count} meshes got LODs (Temp/model_lods.txt)");
+        }
+
+        static int Tris(Mesh m)
+        {
+            int n = 0;
+            for (int s = 0; s < m.subMeshCount; s++) n += (int)m.GetIndexCount(s) / 3;
+            return n;
+        }
+
+        // Same two-pass simplification as GlbModelBuilder: keep the UV seams if it still reaches the target, so the
+        // texture does not tear along them.
+        static Mesh Simplify(Mesh src, int tris, int target)
+        {
+            var kept = Simplify(src, tris, target, true);
+            int left = Tris(kept);
+            if (left <= target * 1.1f) return kept;
+            var result = Simplify(kept, left, target, false);
+            Object.DestroyImmediate(kept);
+            return result;
+        }
+
+        static Mesh Simplify(Mesh src, int tris, int target, bool keepSeams)
+        {
+            var simplifier = new MeshSimplifier
+            {
+                SimplificationOptions = new SimplificationOptions
+                {
+                    PreserveBorderEdges = false, PreserveUVSeamEdges = keepSeams, PreserveUVFoldoverEdges = false, PreserveSurfaceCurvature = false,
+                    EnableSmartLink = true, VertexLinkDistance = double.Epsilon, MaxIterationCount = 100, Agressiveness = 7.0, UVComponentCount = 2,
+                },
+            };
+            simplifier.Initialize(src);
+            simplifier.SimplifyMesh(Mathf.Clamp01(target / (float)tris));
+            return simplifier.ToMesh();
+        }
+    }
+}

@@ -49,6 +49,7 @@ Kết quả mẫu: scene `Assets/_Game/Levels/Generated/L_Map1_A.unity`, ảnh s
 ### 2.2a Không giảm chất lượng (yêu cầu của anh, 2026-11-11)
 - **Mọi map phải đẹp nhất, giống Map 1:** model giữ nguyên như Hyper3D xuất ra, không cắt số tam giác; ảnh màu 2048 cho cả item lẫn nền.
 - Không tự hạ chất lượng để nhẹ máy. Nếu điện thoại chậm thì báo anh kèm số FPS đo được, anh quyết.
+- **LOD (anh đồng ý 2026-11-13):** model gốc giữ nguyên và vẫn được vẽ khi to trên màn hình; khi nhỏ thì game vẽ bản nhẹ (khoảng 6000 rồi 1200 tam giác). Sau khi dựng model cho map mới, chạy `Tools/Hole Game/Levels/Build Model LODs` (tạo `<tên>_mesh_lod1/_lod2.asset` cạnh model, ghi bảng `Assets/Resources/ModelLods.asset`). Không chạy thì map vẫn chạy nhưng nặng (35 triệu tam giác/map, 5–14 triệu trên màn hình).
 - **Mặt đất phải nét như Map 1:** luôn chạy bước làm nét mặt đất, không dùng thẳng ảnh nền AI.
   - Map 1: `ground_tiles.py`, shader `Hole/Ground Tiles`.
   - Map 2–9 và map mới: `ground_tiles_auto.py <map>`, shader `Hole/Ground Surfaces` (xem mục "Chạy gọn một map").
