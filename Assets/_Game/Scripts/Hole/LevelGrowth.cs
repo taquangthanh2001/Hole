@@ -27,6 +27,14 @@ namespace HoleGame
         /// <summary>...but never more than this many of them.</summary>
         public static int GrowMaxItems = 20;
 
+        /// <summary>
+        /// Sizes past the last item level: nothing new to eat, but the hole keeps growing (and the size bar keeps
+        /// filling) by ExtraStep wider a size. The first costs what the last item level's size did, each next one
+        /// ExtraCost times more: at the top level the whole map is food, at a flat cost it grew 15 sizes in 45 s.
+        /// </summary>
+        public static int ExtraSizes = 15;
+        public static float ExtraStep = 1.05f, ExtraCost = 1.3f;
+
         public static bool Active => Hole.LevelRadii != null;
 
         public static void Apply(MapRuntime map)
@@ -40,8 +48,9 @@ namespace HoleGame
             // one size at a time, a size with no new items being a step between the item levels around it.
             var levels = tagged.GroupBy(x => Mathf.Max(1, x.tag.Level)).OrderBy(g => g.Key).ToList();
             int count = levels[levels.Count - 1].Key;
-            var radii = new float[count + 1];
-            var xp = new int[count + 2];
+            int top = count + ExtraSizes;
+            var radii = new float[top + 1];
+            var xp = new int[top + 2];
             float lastCapacity = 0f, maxFit = 0f;
             int lastLevel = 0, lastStep = 0;
             var log = new StringBuilder("[LevelGrowth] size: capacity / radius / xp\n");
@@ -75,8 +84,14 @@ namespace HoleGame
                 log.AppendLine($"  {k} (item level {group.Key}): {capacity:F2} m / {radii[k]:F2} m (fit {maxFit:F2} m) / next size after {step} xp; objects measure {sizes[0]:F2}..{sizes[sizes.Count / 2]:F2}..{sizes[sizes.Count - 1]:F2} m (largest {largest.name}, bounds {largest.WorldBounds().size:F1})");
                 lastLevel = k; lastStep = step;
             }
-            // No size past the last item level.
-            xp[count + 1] = int.MaxValue;
+            for (int g = count + 1; g <= top; g++)
+            {
+                radii[g] = radii[g - 1] * ExtraStep;
+                xp[g + 1] = xp[g] + Mathf.RoundToInt(lastStep * Mathf.Pow(ExtraCost, g - count - 1));
+                log.AppendLine($"  {g} (past the last item level): {radii[g] * 2f * 0.95f:F2} m / {radii[g]:F2} m / next size after {xp[g + 1] - xp[g]} xp");
+            }
+            // Nothing past the top size.
+            xp[top + 1] = int.MaxValue;
             radii[0] = radii[1];
             Hole.LevelRadii = radii;
             Hole.LevelXp = xp;

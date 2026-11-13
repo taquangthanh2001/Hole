@@ -29,7 +29,7 @@ namespace HoleGame
         public float Radius { get; private set; }
         public int Kills { get; private set; }
         public bool Alive { get; private set; } = true;
-        public float SizeProgress => Mathf.InverseLerp(XpForLevel(SizeLevel), XpForLevel(SizeLevel + 1), Xp);
+        public float SizeProgress => XpForLevel(SizeLevel + 1) == int.MaxValue ? 1f : Mathf.InverseLerp(XpForLevel(SizeLevel), XpForLevel(SizeLevel + 1), Xp);
         /// <summary>Largest edible footprint this hole can swallow.</summary>
         public float Capacity => Radius * 2f * 0.95f;
 
@@ -250,6 +250,8 @@ namespace HoleGame
         public void ForceLevel(int level)
         {
             if (level <= SizeLevel) return;
+            // Past the top size (its xp is int.MaxValue): stay at the top, Xp would overflow on the next point.
+            if (XpForLevel(level) == int.MaxValue) return;
             SizeLevel = level;
             Xp = Mathf.Max(Xp, XpForLevel(level));
             m_targetRadius = RadiusForLevel(level);
