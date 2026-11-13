@@ -25,6 +25,8 @@ namespace HoleGame
         BoxCollider[] m_walls;
         /// <summary>The rim and shaft colliders (apron round the opening, walls below ground).</summary>
         public BoxCollider[] Walls => m_walls;
+        /// <summary>Goes up each time the walls are resized or switched back on: either drops the collisions they were told to ignore.</summary>
+        public int WallsVersion { get; private set; }
         float m_builtRadius = -1;
         Transform m_rim;
         Color m_color;
@@ -141,6 +143,7 @@ namespace HoleGame
             m_interiorMat.SetFloat("_FadeDepth", 0.6f + r * 0.9f);
             if (Mathf.Abs(r - m_builtRadius) < 0.02f) return;
             m_builtRadius = r;
+            WallsVersion++;
 
             // Each piece is the shaft wall below ground and, with its top at ground level, the apron round the
             // opening: what hangs over the edge rests on it and tips in over the rim (reference video), while
@@ -148,7 +151,7 @@ namespace HoleGame
             const float wallHeight = 60f;
             // Wide enough to carry the overhanging part of a tall building lying across the edge: falling objects
             // ignore the real ground collider, so the apron is the ground round the opening for them.
-            float thickness = Mathf.Max(20f, r * 3f);
+            float thickness = WallThickness(r);
             float segLen = 2f * Mathf.PI * (r + thickness) / WallCount * 1.1f;
             for (int i = 0; i < WallCount; i++)
             {
@@ -161,10 +164,14 @@ namespace HoleGame
             }
         }
 
+        /// <summary>How far the apron reaches out past the rim.</summary>
+        public static float WallThickness(float radius) => Mathf.Max(20f, radius * 3f);
+
         public void SetVisible(bool visible)
         {
             m_scaled.gameObject.SetActive(visible);
             m_wallRoot.gameObject.SetActive(visible);
+            WallsVersion++;
         }
 
         /// <summary>Size-up feedback: the rim pulses outwards and flashes white (reference video 112s/140s/246s).</summary>

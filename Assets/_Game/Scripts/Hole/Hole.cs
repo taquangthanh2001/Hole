@@ -46,6 +46,7 @@ namespace HoleGame
         HoleVisual m_visual;
         /// <summary>The rim and shaft colliders of this hole (only falling objects touch them).</summary>
         public BoxCollider[] Walls => m_visual ? m_visual.Walls : null;
+        public int WallsVersion => m_visual ? m_visual.WallsVersion : 0;
         Rigidbody m_body;
         float m_targetRadius;
         readonly Collider[] m_overlap = new Collider[256];

@@ -227,6 +227,42 @@ namespace HoleGame
             if (hole) Ignore(e, hole, true);
         }
 
+        /// <summary>
+        /// Something falling into a hole touches that hole's walls only. Every hole's apron reaches 20 m out under the
+        /// ground, so with another hole close by the piece used to come to rest on that hole's apron, in the middle of
+        /// its own opening, and hang there. Redone when a hole comes near, a wall is resized (a resized or re-enabled
+        /// collider forgets what it ignored), or the piece changes hole.
+        /// </summary>
+        void SyncWalls(Edible e, Hole owner, Bounds b)
+        {
+            int key = 17;
+            float reach = Mathf.Max(b.extents.x, b.extents.z) + 2f;
+            for (int i = 0; i < Holes.Count; i++)
+            {
+                var h = Holes[i];
+                // A dead hole's walls are switched off (and cannot be told what to ignore); respawning bumps its version.
+                bool near = h.Alive && (h == owner || h == e.PassesRimOf || NearWalls(h, b.center, reach));
+                key = key * 31 + (near ? h.WallsVersion * 4 + (h == owner ? 1 : 0) + (h == e.PassesRimOf ? 2 : 0) + 1 : 0);
+            }
+            if (key == 0) key = 1;
+            if (key == e.WallKey) return;
+            e.WallKey = key;
+            foreach (var h in Holes)
+            {
+                if (!h.Alive) continue;
+                if (h == owner) Ignore(e, h, h == e.PassesRimOf);
+                else if (h == e.PassesRimOf || NearWalls(h, b.center, reach)) Ignore(e, h, true);
+            }
+        }
+
+        static bool NearWalls(Hole h, Vector3 p, float reach)
+        {
+            var d = h.Position - p;
+            d.y = 0f;
+            float r = h.Radius + HoleVisual.WallThickness(h.Radius) + reach;
+            return d.sqrMagnitude < r * r;
+        }
+
         static void Ignore(Edible e, Hole hole, bool ignore)
         {
             var walls = hole.Walls;
@@ -284,8 +320,8 @@ namespace HoleGame
         /// fast (a tower fully over the opening goes down in about half a second).
         /// </summary>
         public static float FallBoost = 140f;
-        /// <summary>Seconds a piece may lie still across the opening, its middle over the gap, before it drops past the edge.</summary>
-        public static float LyingAcrossAfter = 1.5f;
+        /// <summary>Seconds a piece may sit across the opening, its middle over the gap and not dropping, before it drops past the edge.</summary>
+        public static float LyingAcrossAfter = 0.1f;
         /// <summary>Logs every swallow with its fall time (Tools/Hole Dev/Log Swallow Times).</summary>
         public static bool LogSwallows;
 
@@ -325,6 +361,7 @@ namespace HoleGame
                 // over the gap falls by gravity, what hangs over the edge rests on the apron round it (the ground there)
                 // and tips in only if its weight is over the gap, or stays put.
                 var rb = e.Body;
+                SyncWalls(e, owner, b);
                 float gap = GapToBox(owner.Position, b);
                 if (!owner.Alive || gap > owner.Radius)
                 {
@@ -349,12 +386,16 @@ namespace HoleGame
                 bool still = (rb.linearVelocity - owner.Velocity).sqrMagnitude < 1f && rb.angularVelocity.sqrMagnitude < 0.25f;
                 if (!e.PassesRimOf && b.center.y < g && (e.FitSize > owner.Radius * 2f || still))
                     SetPassRim(e, owner);
-                // Fallen over and lying across the opening (a Ferris wheel on its side is wider than the hole that may eat
-                // it): its middle is over the gap but it rests on the edge and will never tip. After a moment it goes
-                // past the edge too.
+                // Lying across the opening: its middle is over the gap but it bridges it, resting on the edge on both
+                // sides (an item about as wide as the hole, a Ferris wheel on its side), or it leans on something that
+                // also stands on the edge. It will never tip, so after a moment it goes past the edge. Judged by its own
+                // drop speed, not relative to the hole: the edge does not drag it along, so on a moving hole it sat still
+                // while the hole slid under it, never counted as resting, and was put back on the ground beside it.
                 var mid = b.center - owner.Position;
                 mid.y = 0f;
-                if (!e.PassesRimOf && still && age > LyingAcrossAfter && mid.magnitude < owner.Radius)
+                bool notDropping = rb.linearVelocity.y > -2f;
+                e.RimStall = !e.PassesRimOf && notDropping && mid.magnitude < owner.Radius ? e.RimStall + Time.fixedDeltaTime : 0f;
+                if (!e.PassesRimOf && e.RimStall > LyingAcrossAfter)
                     SetPassRim(e, owner);
                 rb.AddForce(Vector3.down * FallBoost, ForceMode.Acceleration);
 

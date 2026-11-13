@@ -56,6 +56,10 @@ namespace HoleGame
         public Collider[] Colliders => m_colliders;
         /// <summary>The hole whose rim this object passes through while it drops straight in (see HoleManager).</summary>
         public Hole PassesRimOf { get; set; }
+        /// <summary>Seconds it has sat on the hole's edge, its middle over the opening, without dropping (HoleManager).</summary>
+        [System.NonSerialized] public float RimStall;
+        /// <summary>HoleManager: which hole walls this was last set to touch or ignore while falling (0: not set yet).</summary>
+        [System.NonSerialized] public int WallKey;
         Bounds m_cachedBounds;
         bool m_boundsValid;
 
@@ -342,6 +346,8 @@ namespace HoleGame
             Current = State.Falling;
             Owner = hole;
             FallStartTime = Time.time;
+            RimStall = 0f;
+            WallKey = 0;
             m_sinkSpeed = 0f;
             m_sinking = false;
             GameLayers.SetLayerRecursive(gameObject, GameLayers.InHole);
