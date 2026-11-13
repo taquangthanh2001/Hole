@@ -59,8 +59,11 @@ namespace HoleGame
         const int ComboStep = 10, ComboBonus = 5;
         /// <summary>Lowest goal a Classic / Solo level asks for (the city permitting).</summary>
         public static int MinGoal = 210;
-        /// <summary>Long rounds (reference video plays 9 minutes): every level runs at least this long; goals grow with it.</summary>
-        public static float LongRoundSeconds = 300f;
+        /// <summary>
+        /// Shortest round. Was 300 s (reference video plays 9 minutes, goals grew with it); now 0: every level runs for the
+        /// time its row in the level Excel gives (LevelDef.TimeLimit, 120 s on levels 1-10).
+        /// </summary>
+        public static float LongRoundSeconds = 0f;
         float RoundSeconds => Mathf.Max(m_def.TimeLimit, LongRoundSeconds);
         /// <summary>Stars by final score / goal: 2 stars from x1.25, 3 from x1.6 (Classic: 3 also needs #1).</summary>
         public static float TwoStarGoal = 1.25f, ThreeStarGoal = 1.6f;
