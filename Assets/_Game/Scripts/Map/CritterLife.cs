@@ -11,7 +11,8 @@ namespace HoleGame
     /// </summary>
     public class CritterLife : MonoBehaviour
     {
-        public static bool Enabled = true;
+        /// <summary>Off: the wind-up toy moves looked bad; real animations will replace them.</summary>
+        public static bool Enabled = false;
         /// <summary>Nothing moves further than this from the player's hole (metres past its radius).</summary>
         public static float ActiveRange = 70f;
         /// <summary>How far outside a hole's rim they notice it and run.</summary>
