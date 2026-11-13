@@ -12,6 +12,8 @@ namespace HoleGame
         /// <summary>Seconds without a report before a building calms down.</summary>
         const float CalmSeconds = 0.2f;
         const int MaxSizesShort = 2;
+        /// <summary>Off for now (the user asked to hide the trembling); set true to bring it back.</summary>
+        public static bool Enabled = false;
 
         class Entry
         {
@@ -55,6 +57,7 @@ namespace HoleGame
         /// <summary>Hole.GrabEdibles found this too-big building in reach. A tower trembles as a whole.</summary>
         public static void Report(Edible e, Hole hole)
         {
+            if (!Enabled) return;
             int sizesShort = SizesShort(e, hole);
             if (sizesShort == 0) return;
             if (!s_instance) s_instance = new GameObject("BuildingShaker").AddComponent<BuildingShaker>();
