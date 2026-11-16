@@ -71,22 +71,32 @@ namespace HoleGame.EditorTools
         static int LevelBudget(int level) => level switch { 1 => 400, 2 => 500, 3 => 800, 4 => 1000, 5 => 1500, 6 => 2000, 7 => 2500, 8 => 4000, _ => 1500 };
         static bool s_keepOrientation;
 
-        /// <summary>Builds the map named in Temp/glb_map.txt (e.g. map02_beach_resort) at full quality, as Map 1.</summary>
+        /// <summary>Maps named in Temp/glb_map.txt, one per line (e.g. map02_beach_resort).</summary>
+        static IEnumerable<string> MapsFromFile() =>
+            File.ReadAllLines("Temp/glb_map.txt").Select(l => l.Trim()).Where(l => l.Length > 0);
+
+        /// <summary>Builds the maps named in Temp/glb_map.txt (one per line) at full quality, as Map 1.</summary>
         [MenuItem("Tools/Hole Game/Models/Build GLB Prefabs For Map From File")]
         public static void BuildMapFromFile()
         {
-            s_map = File.ReadAllText("Temp/glb_map.txt").Trim();
-            // Full quality, as Map 1 (README_MapFromModels.md 2.2a): no triangle cut, 2048 textures.
-            try { BuildAllFullDetail(); }
-            finally { s_map = "map01_khu_cong_nghiep"; }
+            foreach (var map in MapsFromFile().ToList())
+            {
+                s_map = map;
+                // Full quality, as Map 1 (README_MapFromModels.md 2.2a): no triangle cut, 2048 textures.
+                try { BuildAllFullDetail(); }
+                finally { s_map = "map01_khu_cong_nghiep"; }
+            }
         }
 
         [MenuItem("Tools/Hole Game/Models/Reimport Prefabs For Map From File")]
         public static void ReimportMapFromFile()
         {
-            s_map = File.ReadAllText("Temp/glb_map.txt").Trim();
-            try { ReimportBuilt(); }
-            finally { s_map = "map01_khu_cong_nghiep"; }
+            foreach (var map in MapsFromFile().ToList())
+            {
+                s_map = map;
+                try { ReimportBuilt(); }
+                finally { s_map = "map01_khu_cong_nghiep"; }
+            }
         }
 
         [MenuItem("Tools/Hole Game/Models/Build Map 1 GLB Prefabs (Full Detail)")]

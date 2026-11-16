@@ -1,0 +1,94 @@
+{
+ "map": "map05e_vuon_thu",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.8196,
+    0.8275
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 718905
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.5569,
+    0.8314,
+    0.1176
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 426019
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.6392,
+    0.9255,
+    0.098
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 422848
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.702,
+    0.9255,
+    0.2784
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 273299
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.2824,
+    0.651,
+    0.1922
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 267703
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.4431,
+    0.7843,
+    0.1725
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 266997
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.8314,
+    0.8431,
+    0.5373
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 10665
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.0941,
+    0.5725,
+    0.9412
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 1683
+  }
+ ]
+}

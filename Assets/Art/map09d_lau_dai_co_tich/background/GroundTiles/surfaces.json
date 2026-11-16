@@ -1,0 +1,94 @@
+{
+ "map": "map09d_lau_dai_co_tich",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.7922,
+    0.8353
+   ],
+   "detail": "grain",
+   "strength": 0.025,
+   "pixels": 544422
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.7961,
+    0.6549
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 422162
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.9255,
+    0.7922
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 416733
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.7255,
+    0.9098,
+    0.0078
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 367786
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.851,
+    0.8078
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 361878
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.7765,
+    0.9216,
+    0.6235
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 211045
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.8,
+    0.7176,
+    0.3255
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 6683
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.3765,
+    0.7647,
+    0.3333
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 3199
+  }
+ ]
+}

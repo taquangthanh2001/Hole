@@ -109,6 +109,226 @@
     25,
     20
    ]
+  },
+  {
+   "scene": "L_Map2b_A",
+   "models": [
+    "seashell_02",
+    "beach_ball_02"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map2c_A",
+   "models": [
+    "beachgoer_02",
+    "beach_chair_02"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map5b_A",
+   "models": [
+    "feed_bucket_05",
+    "tortoise_05"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map5c_A",
+   "models": [
+    "human_05",
+    "flamingo_05"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map8b_A",
+   "models": [
+    "snowball_08",
+    "gift_box_08"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map8c_A",
+   "models": [
+    "santa_claus_08",
+    "snowman_08"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map9b_A",
+   "models": [
+    "gold_coin_09",
+    "magic_potion_09"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map9c_A",
+   "models": [
+    "witch_09",
+    "treasure_chest_09"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map10b_A",
+   "models": [
+    "ticket_10",
+    "popcorn_bucket_10"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map10c_A",
+   "models": [
+    "children_10",
+    "food_cart_10"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map2d_A",
+   "models": [
+    "seashell_02",
+    "beach_ball_02"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map2e_A",
+   "models": [
+    "beachgoer_02",
+    "beach_chair_02"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map5d_A",
+   "models": [
+    "feed_bucket_05",
+    "tortoise_05"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map5e_A",
+   "models": [
+    "human_05",
+    "flamingo_05"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map8d_A",
+   "models": [
+    "snowball_08",
+    "gift_box_08"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map8e_A",
+   "models": [
+    "santa_claus_08",
+    "snowman_08"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map9d_A",
+   "models": [
+    "gold_coin_09",
+    "magic_potion_09"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map9e_A",
+   "models": [
+    "witch_09",
+    "treasure_chest_09"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map10d_A",
+   "models": [
+    "ticket_10",
+    "popcorn_bucket_10"
+   ],
+   "counts": [
+    25,
+    20
+   ]
+  },
+  {
+   "scene": "L_Map10e_A",
+   "models": [
+    "children_10",
+    "food_cart_10"
+   ],
+   "counts": [
+    25,
+    20
+   ]
   }
  ]
 }

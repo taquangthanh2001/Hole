@@ -1,0 +1,72 @@
+{
+ "map": "map08d_thi_tran_mua_dong",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.8863,
+    0.8784,
+    0.9922
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 1146523
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.8588,
+    0.8235
+   ],
+   "detail": "grain",
+   "strength": 0.024,
+   "pixels": 935790
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.7255,
+    0.5725,
+    0.6275
+   ],
+   "detail": "grain",
+   "strength": 0.036,
+   "pixels": 641007
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.6471,
+    0.9255,
+    0.9922
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 214325
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.898,
+    0.7098,
+    0.6667
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 1562
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.5216,
+    0.6667,
+    0.8706
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 2220
+  }
+ ]
+}

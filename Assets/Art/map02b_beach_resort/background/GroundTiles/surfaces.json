@@ -1,0 +1,94 @@
+{
+ "map": "map02b_beach_resort",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.9725,
+    0.6353,
+    0.5725
+   ],
+   "detail": "pavers",
+   "strength": 0.1,
+   "pixels": 599743
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.898,
+    0.6667
+   ],
+   "detail": "grain",
+   "strength": 0.023,
+   "pixels": 437247
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9843,
+    0.7333,
+    0.6392
+   ],
+   "detail": "grain",
+   "strength": 0.028,
+   "pixels": 366477
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.8471,
+    0.3804
+   ],
+   "detail": "grain",
+   "strength": 0.021,
+   "pixels": 357081
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.7569,
+    0.451
+   ],
+   "detail": "grain",
+   "strength": 0.027,
+   "pixels": 234611
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.9059,
+    0.5255
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 203462
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.9922,
+    0.8784,
+    0.7765
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 29510
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.5451,
+    0.7451,
+    0.7843
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 3122
+  }
+ ]
+}

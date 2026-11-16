@@ -1,0 +1,83 @@
+{
+ "map": "map09e_lau_dai_co_tich",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.5569,
+    0.8784,
+    0.0078
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 1128673
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.749,
+    0.8235
+   ],
+   "detail": "grain",
+   "strength": 0.02,
+   "pixels": 1005754
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9961,
+    0.8275,
+    0.7059
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 597419
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.9255,
+    0.7098,
+    0.6941
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 24504
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.6667,
+    0.7686,
+    0.251
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 8818
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.7765,
+    0.7451,
+    0.4471
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 5019
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.2667,
+    0.7059,
+    0.5686
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 1129
+  }
+ ]
+}

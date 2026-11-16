@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: background_no_wall_02e
+  m_Shader: {fileID: 4800000, guid: a18f460070facb2469d646acf4e104f1, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _MS_USE_TEXTURE
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BoneTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 757483f655c6f4945bf24178025c9f36, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Matcap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SdfA:
+        m_Texture: {fileID: 2800000, guid: 97bb9f3de7228824ab184df2ec99cff5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SdfB:
+        m_Texture: {fileID: 2800000, guid: 501fff2140840324183ea67553072a0c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TileGrain:
+        m_Texture: {fileID: 2800000, guid: c53ee538a7649c742b5955b4a27211b0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _TilePavers:
+        m_Texture: {fileID: 2800000, guid: cf77ed35c4a3cbf4ea4fea5a88f2bc12, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _VATPosTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorSource: 0
+    - _DstBlend: 0
+    - _FadeDistanceMax: 19
+    - _FadeDistanceMin: 10
+    - _LightingMode: 0
+    - _MaxTransparency: 0.5
+    - _MinTransparency: 0
+    - _OverrideTransparency: 0.5
+    - _SdfRange: 8
+    - _SrcBlend: 1
+    - _TextureLength: 1114
+    - _TextureWidth: 256
+    - _VATAtlasHeight: 0
+    - _VATFrameCount: 0
+    - _VATFrameStart: 0
+    - _VATSpeed: 30
+    - _VATTimeOffset: 0
+    - _VATVertexCount: 0
+    - _ZWrite: 1
+    m_Colors:
+    - _Col0: {r: 1, g: 0.6430519, b: 0.53597885, a: 1}
+    - _Col1: {r: 1, g: 0.714396, b: 0.47794777, a: 1}
+    - _Col2: {r: 1, g: 0.5684564, b: 0.449188, a: 1}
+    - _Col3: {r: 1, g: 0.8362104, b: 0.304995, a: 1}
+    - _Col4: {r: 1, g: 0.88531274, b: 0.41352075, a: 1}
+    - _Col5: {r: 1, g: 0.87654257, b: 0.7265495, a: 1}
+    - _Col6: {r: 0.55182385, g: 0.7794706, b: 0.8174521, a: 1}
+    - _Col7: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Det0: {r: 0, g: 0.04, b: 0, a: 0}
+    - _Det1: {r: 1, g: 0.1, b: 0, a: 0}
+    - _Det2: {r: 1, g: 0.1, b: 0, a: 0}
+    - _Det3: {r: 0, g: 0.032, b: 0, a: 0}
+    - _Det4: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det5: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det6: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det7: {r: 0, g: 0, b: 0, a: 0}
+    - _GradientParams0: {r: 0, g: 1, b: 1, a: 0}
+    - _GradientParams1: {r: 0, g: 1, b: 0, a: 0}
+    - _TileSize: {r: 9, g: 4, b: 0, a: 0}
+    - _VATPosMax: {r: 0, g: 0, b: 0, a: 0}
+    - _VATPosMin: {r: 0, g: 0, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

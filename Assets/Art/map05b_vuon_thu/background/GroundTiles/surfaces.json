@@ -1,0 +1,83 @@
+{
+ "map": "map05b_vuon_thu",
+ "range": 8.0,
+ "surfaces": [
+  {
+   "kind": "area",
+   "color": [
+    0.5216,
+    0.851,
+    0.0078
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 777977
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9922,
+    0.8431,
+    0.8588
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 744560
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.7137,
+    0.9098,
+    0.3922
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 424463
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.7686,
+    0.8078,
+    0.3686
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 416233
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.5961,
+    0.8941,
+    0.0196
+   ],
+   "detail": "grain",
+   "strength": 0.016,
+   "pixels": 173807
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.902,
+    0.8784,
+    0.6902
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 2425
+  },
+  {
+   "kind": "line",
+   "color": [
+    0.8392,
+    0.8784,
+    0.5765
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 2119
+  }
+ ]
+}

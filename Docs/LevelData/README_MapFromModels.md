@@ -23,7 +23,12 @@ Kết quả mẫu: scene `Assets/_Game/Levels/Generated/L_Map1_A.unity`, ảnh s
   python $P/ground_tiles_auto.py map02a_beach_resort
   # Unity: Temp/glb_map.txt = map02a_beach_resort, Build GLB Prefabs For Map From File; Temp/generated_request.txt = "2a A", Import From File
   ```
-- Đưa vào game: `Tools/Hole Game/Levels/Use V3 Maps For Levels 1-10` (thứ tự 2, 2a, 5, 5a, 8, 8a, 9, 9a, 10, 10a; thời gian, bot, độ khó, xu lấy từ Excel).
+- Đưa vào game: `Tools/Hole Game/Levels/Use V3 Maps For Levels 1-30` (level 1–10 theo thứ tự 2, 2a, 5, 5a, 8, 8a, 9, 9a, 10, 10a; thời gian, bot, độ khó, xu lấy từ Excel).
+- **Level 11–30 (2026-11-14):** mỗi theme thêm 4 đảo `b`–`e` (`map02b_beach_resort`…), dùng chung model của theme.
+  - Số liệu copy nguyên dòng Excel: `b`, `d` lấy của `Map N`; `c`, `e` lấy của `Map Na`. Chỉ hình đảo và kiểu đường khác (sheet "Khu vực").
+  - Thứ tự level: 11–20 là 2b, 2c, 5b, 5c, 8b, 8c, 9b, 9c, 10b, 10c; 21–30 là 2d, 2e, 5d, 5e, 8d, 8e, 9d, 9e, 10d, 10e.
+  - Sửa số liệu một map thì sửa dòng của nó trong Excel, chạy lại `layout_map.sh`, import, rồi `excel_goals.py` và menu Use V3 Maps.
+  - `Temp/glb_map.txt` và `Temp/generated_request.txt` nhận nhiều map, mỗi dòng một map.
 
 ## 1. Đầu vào cần có
 
