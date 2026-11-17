@@ -15,6 +15,12 @@ namespace HoleGame
         class Pickup { public PowerType Type; public Transform Root, Icon, Ring; public SpriteRenderer RingSprite; public Vector3 Pos; public float Phase; }
 
         public const float SpeedDuration = 7f, MagnetDuration = 8f, TimeBonus = 10f;
+        /// <summary>
+        /// Few pick-ups: one on the map at a time, the next one SpawnEvery seconds of play after the last was taken
+        /// (the first FirstSpawn seconds into the match). Testers found several at once too much help.
+        /// </summary>
+        public const float FirstSpawn = 10f, SpawnEvery = 30f;
+        public const int MaxOnMap = 1;
         public static readonly Color[] TypeColors =
         {
             new Color(1f, 0.85f, 0.15f), new Color(0.35f, 0.85f, 1f), new Color(0.4f, 1f, 0.35f), new Color(1f, 0.55f, 0.2f),
@@ -28,7 +34,7 @@ namespace HoleGame
         Camera m_cam;
         bool m_allowTime;
         readonly List<Pickup> m_pickups = new List<Pickup>();
-        readonly List<(PowerType type, float at)> m_respawns = new List<(PowerType, float)>();
+        float m_untilSpawn;
         readonly List<Edible> m_golden = new List<Edible>();
         float m_nextGlint, m_nextTrail;
 
@@ -65,16 +71,13 @@ namespace HoleGame
                         m_golden.Add(e);
                     }
 
-            var size = m_map.PlayBounds.size;
-            int count = Mathf.Clamp(Mathf.RoundToInt(size.x * size.z / 1800f), 3, 8);
-            for (int i = 0; i < count; i++) Spawn(RandomType());
+            m_untilSpawn = FirstSpawn;
         }
 
         public void Clear()
         {
             foreach (var p in m_pickups) if (p.Root) Destroy(p.Root.gameObject);
             m_pickups.Clear();
-            m_respawns.Clear();
             m_golden.Clear();
         }
 
@@ -155,18 +158,23 @@ namespace HoleGame
                         Fx.I.Burst(p.Pos + Vector3.up * 2f, TypeColors[(int)p.Type], 26, 8f, 0.8f);
                         Destroy(p.Root.gameObject);
                         m_pickups.RemoveAt(i);
-                        m_respawns.Add((RandomType(), t + UnityEngine.Random.Range(12f, 18f)));
+                        m_untilSpawn = SpawnEvery;
                         Collected?.Invoke(p.Type, p.Pos);
                     }
                 }
             }
 
-            for (int i = m_respawns.Count - 1; i >= 0; i--)
-                if (t >= m_respawns[i].at)
+            // The countdown runs only while the match does (not paused, not on the result screen).
+            if (m_holes.Running && m_pickups.Count < MaxOnMap)
+            {
+                m_untilSpawn -= Time.deltaTime;
+                if (m_untilSpawn <= 0f)
                 {
-                    Spawn(m_respawns[i].type);
-                    m_respawns.RemoveAt(i);
+                    Spawn(RandomType());
+                    // No free spot near the ground this time: try again shortly.
+                    m_untilSpawn = m_pickups.Count < MaxOnMap ? 1f : SpawnEvery;
                 }
+            }
 
             // Sparkles on golden objects near the player so they catch the eye.
             if (t >= m_nextGlint && player)

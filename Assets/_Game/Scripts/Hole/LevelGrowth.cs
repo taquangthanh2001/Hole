@@ -62,7 +62,9 @@ namespace HoleGame
                 float capacity = Mathf.Max(need * Margin, lastCapacity * MinStep);
                 lastCapacity = capacity;
                 maxFit = Mathf.Max(maxFit, group.Max(x => x.e.FitSize));
-                radii[k] = Mathf.Max(capacity / (2f * 0.95f), maxFit * FitMargin * 0.5f, radii[lastLevel] * Mathf.Pow(MinStep, k - lastLevel));
+                // One MinStep over the previous item level, not one per skipped size: compounding it over a gap
+                // (10 -> 15 is five sizes, x1.28) made the size-15 hole far wider than the level-15 object.
+                radii[k] = Mathf.Max(capacity / (2f * 0.95f), maxFit * FitMargin * 0.5f, radii[lastLevel] * MinStep);
                 // Sizes between the previous item level and this one: radius in even ratios, the previous level's growth
                 // points shared out evenly, so reaching this size costs what it would with no gap.
                 for (int g = lastLevel + 1; g < k; g++)

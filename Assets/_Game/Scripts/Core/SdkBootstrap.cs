@@ -10,6 +10,7 @@ namespace HoleGame
         void Awake()
         {
             FirebaseService.Init();
+            RemoteConfigService.Init();
             GameAnalytics.Init();
             GameAnalytics.Screen("loading");
         }

@@ -168,6 +168,16 @@ python $P/ground_tiles_auto.py map03_dao_nui_lua    # nền nét (sau khi có ba
   | 7 | `AREA=52000 … --block-rgb 129,208,2` |
   | 9 | `AREA=56000` |
   | 3, 8, 10 | mặc định |
+- **Item level 15 giữ cỡ gốc** (Excel Items, cột D: khách sạn 25, sở thú 23, tòa thị chính 24, lâu đài 30, vòng đu quay 28). Không thu nhỏ để vừa map: hố cỡ 15 tự nới theo item (`LevelGrowth`), còn map thì nới diện tích.
+- **Diện tích khi đổi cỡ item**: diện tích cũ + 1,3 × phần diện tích chân đế tăng thêm. Sau khi xếp, so log `placed {...}` với số lượng trong Excel. Thiếu item nào thì tăng diện tích ×1,1 rồi xếp lại, tối đa 4 lần. Diện tích đã dùng (2026-11-17), làm tròn:
+
+  | Map | Diện tích |
+  |---|---|
+  | 2, 2b, 2d | 47.700, 52.500, 52.500 |
+  | 2c | 62.900 |
+  | 8 / 8b | 46.000 / 41.800 |
+  | 9, 9a, 9b | 79.300, 82.800, 79.300 |
+  | 10 | 50.800 |
 - Tường `wall_straight_<nn>` được builder tự xoay cho chiều dài nằm theo trục x (Map 10 xuất ra theo trục z).
 - Đưa các map vào game: `Tools/Hole Game/Levels/Use New Maps For Levels 1-10` (level 1–10 = Map 1–10, giữ chế độ, thời gian, bot và thưởng của từng vị trí), rồi `File/Save Project` để Build Settings được ghi ra.
 - L7 không có tường hay mái (như bồn phun nước Map 9) (Map 10: vòng quay ngựa gỗ, thân là một tầng sàn có ngựa, mái là mái che) thì viết prompt riêng vào `parts/prompts/<tên>_body.txt` và `_roof.txt` trước khi chạy; script sẽ giữ nguyên prompt đã có.

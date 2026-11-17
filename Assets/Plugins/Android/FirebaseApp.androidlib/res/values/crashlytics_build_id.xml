@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+  <string name="com.crashlytics.android.build_id" translatable="false" tools:ignore="UnusedResources,TypographyDashes">31d37222-edb0-4453-81ee-b1915baa8bc7</string>
+</resources>
