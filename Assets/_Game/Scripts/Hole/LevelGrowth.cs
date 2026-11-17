@@ -26,6 +26,9 @@ namespace HoleGame
         public static float GrowShare = .2f;
         /// <summary>...but never more than this many of them.</summary>
         public static int GrowMaxItems = 20;
+        /// <summary>Growth points for each size from LateFromSize up are multiplied by this (tester feedback 2026-11-17).</summary>
+        public static float LateXpScale = 2f;
+        public static int LateFromSize = 5;
 
         /// <summary>
         /// Sizes past the last item level: nothing new to eat, but the hole keeps growing (and the size bar keeps
@@ -92,6 +95,17 @@ namespace HoleGame
                 xp[g + 1] = xp[g] + Mathf.RoundToInt(lastStep * Mathf.Pow(ExtraCost, g - count - 1));
                 log.AppendLine($"  {g} (past the last item level): {radii[g] * 2f * 0.95f:F2} m / {radii[g]:F2} m / next size after {xp[g + 1] - xp[g]} xp");
             }
+            // From size LateFromSize on, every size costs LateXpScale times more: by then the lower levels' leftovers
+            // are worth several times the points to reach the top item level, so testers grew too fast from size 5.
+            int prev = xp[1], built = xp[1];
+            for (int g = 2; g <= top + 1; g++)
+            {
+                int delta = xp[g] - prev;
+                prev = xp[g];
+                built += g - 1 >= LateFromSize ? Mathf.RoundToInt(delta * LateXpScale) : delta;
+                xp[g] = built;
+            }
+            log.AppendLine($"  sizes {LateFromSize}+ cost x{LateXpScale}: size {LateFromSize} -> {count} takes {xp[count] - xp[LateFromSize]} xp");
             // Nothing past the top size.
             xp[top + 1] = int.MaxValue;
             radii[0] = radii[1];
