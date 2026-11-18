@@ -17,11 +17,11 @@ namespace HoleGame
     public class RenderCuller : MonoBehaviour
     {
         [Tooltip("Hide an idle object whose on-screen size is below this many pixels (shown again above x1.4).")]
-        public float HidePixels = 3f;
+        public float HidePixels = 8f;
         [Tooltip("Stop casting shadows below this many pixels (cast again above x1.25).")]
-        public float ShadowPixels = 16f;
+        public float ShadowPixels = 40f;
         [Tooltip("Full model above this many pixels across, the first lighter copy above Lod2Pixels, the lightest below.")]
-        public float FullPixels = 700f, Lod2Pixels = 160f;
+        public float FullPixels = 1100f, Lod2Pixels = 300f;
         [Tooltip("Objects re-checked per frame (spreads the cost over several frames).")]
         public int PerFrame = 600;
 

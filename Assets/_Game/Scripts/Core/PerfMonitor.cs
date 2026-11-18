@@ -28,6 +28,7 @@ namespace HoleGame
         public static bool Playing;
         public static Hole Player;
         public static RenderCuller Culler;
+        public static MapRuntime Map;
 
         const float HitchMs = 33.4f;
         static readonly System.Globalization.CultureInfo Inv = System.Globalization.CultureInfo.InvariantCulture;
@@ -95,7 +96,7 @@ namespace HoleGame
                 bool fresh = !File.Exists(LogPath) || new FileInfo(LogPath).Length > 4 * 1024 * 1024;
                 m_log = new StreamWriter(LogPath, !fresh, Encoding.UTF8);
                 m_log.WriteLine($"# session {DateTime.Now:yyyy-MM-dd HH:mm:ss} device={SystemInfo.deviceModel} gpu={SystemInfo.graphicsDeviceName} api={SystemInfo.graphicsDeviceType} ram={SystemInfo.systemMemorySize}MB screen={Screen.width}x{Screen.height} dev={Debug.isDebugBuild}");
-                m_log.WriteLine("time,level,fps,worst_ms,hitches,cpu_ms,gpu_ms,batches,batches_max,setpass,tris_k,tris_max_k,gc_kb_frame,mem_mb,hole_size,objects,hidden,shadow_off,cull");
+                m_log.WriteLine("time,level,fps,worst_ms,hitches,cpu_ms,gpu_ms,batches,batches_max,setpass,tris_k,tris_max_k,gc_kb_frame,mem_mb,hole_size,objects,hidden,shadow_off,cull,moving");
                 m_log.Flush();
                 Debug.Log($"[Perf] logging to {LogPath}");
             }
@@ -149,6 +150,11 @@ namespace HoleGame
             long memMb = m_usedMem.Valid ? m_usedMem.LastValue / (1024 * 1024) : -1;
             int size = Player ? Player.SizeLevel : 0;
             int objects = Culler ? Culler.Total : 0, hidden = Culler ? Culler.HiddenCount : 0, shadowOff = Culler ? Culler.ShadowOffCount : 0;
+            // Objects tipping or dropping into a hole run physics: a lag spike when the hole sweeps a dense spot shows here.
+            int moving = 0;
+            if (Map != null)
+                foreach (var e in Map.Edibles)
+                    if (e && (e.Current == Edible.State.Loose || e.Current == Edible.State.Falling)) moving++;
 
             if (Playing)
             {
@@ -169,7 +175,7 @@ namespace HoleGame
                         .Append(mainMs.ToString("F2", Inv)).Append(',').Append(gpuMs.ToString("F2", Inv)).Append(',').Append(batches).Append(',').Append(m_batchMax).Append(',').Append(setPass).Append(',')
                         .Append(trisK).Append(',').Append(trisMaxK).Append(',').Append(gcKb.ToString("F1", Inv)).Append(',').Append(memMb).Append(',')
                         .Append(size).Append(',').Append(objects).Append(',').Append(hidden).Append(',').Append(shadowOff).Append(',')
-                        .Append(RenderCuller.Enabled ? 1 : 0);
+                        .Append(RenderCuller.Enabled ? 1 : 0).Append(',').Append(moving);
                     m_log.WriteLine(m_sb.ToString());
                     if (Time.unscaledTime >= m_nextFlush) { m_log.Flush(); m_nextFlush = Time.unscaledTime + 5f; }
                 }
@@ -185,7 +191,7 @@ namespace HoleGame
                     m_sb.Append("\nCPU ").Append(mainMs >= 0 ? mainMs.ToString("F1", Inv) + "ms" : "-").Append("  GPU ").Append(gpuMs >= 0 ? gpuMs.ToString("F1", Inv) + "ms" : "-").Append("  hitch ").Append(m_hitches);
                     m_sb.Append("\nbatch ").Append(batches >= 0 ? batches.ToString() : "-").Append(" (max ").Append(valid ? m_batchMax.ToString() : "-").Append(")  setpass ").Append(setPass >= 0 ? setPass.ToString() : "-");
                     m_sb.Append("\ntris ").Append(trisK >= 0 ? trisK + "k" : "-").Append("  GC ").Append(gcKb >= 0 ? gcKb.ToString("F1", Inv) + "KB/f" : "-").Append("  mem ").Append(memMb >= 0 ? memMb + "MB" : "-");
-                    m_sb.Append("\nobj ").Append(objects).Append("  hidden ").Append(hidden).Append("  noShadow ").Append(shadowOff).Append("  size ").Append(size);
+                    m_sb.Append("\nobj ").Append(objects).Append("  hidden ").Append(hidden).Append("  noShadow ").Append(shadowOff).Append("  size ").Append(size).Append("  falling ").Append(moving);
                 }
                 m_text.text = m_sb.ToString();
             }

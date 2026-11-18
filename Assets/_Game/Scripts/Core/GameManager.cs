@@ -634,6 +634,7 @@ namespace HoleGame
             PerfMonitor.Level = $"L{index + 1}";
             PerfMonitor.Player = player;
             PerfMonitor.Culler = Culler;
+            PerfMonitor.Map = m_map;
             m_overlay.Bind(m_holes, m_camera.GetComponent<Camera>());
             m_leaderboard.Bind(m_mode == LevelMode.Solo ? null : m_holes);
             m_powerUps.Begin(m_holes, m_camera.GetComponent<Camera>(), !m_endless, resume != null ? SavedGolden(resume) : null);
