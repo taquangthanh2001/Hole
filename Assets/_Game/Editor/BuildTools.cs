@@ -25,7 +25,7 @@ namespace HoleGame.EditorTools
             EditorPrefs.SetBool("NdkUseEmbedded", false);
             EditorPrefs.SetBool("JdkUseEmbedded", true);
 
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.holegame.holeeater");
+            // Package id stays as set in Player Settings (com.RC85.Black.Hole.Eat.All).
             // Unity 6 Android is IL2CPP-only, so the NDK is required either way.
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);

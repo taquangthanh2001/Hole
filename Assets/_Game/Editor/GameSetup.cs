@@ -441,7 +441,7 @@ namespace HoleGame.EditorTools
             }
             EditorBuildSettings.scenes = scenes.ToArray();
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
-            PlayerSettings.productName = "Hole Eater";
+            // The game name (productName) and package id are left alone: they are set by hand in Player Settings.
             PlayerSettings.runInBackground = true;
         }
 
