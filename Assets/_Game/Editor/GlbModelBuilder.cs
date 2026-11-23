@@ -145,6 +145,8 @@ namespace HoleGame.EditorTools
                 report.AppendLine(BuildFerrisWheel(frame, cabinA, meshes.TryGetValue("ferris_cabin_teal_10", out var cabinB) ? cabinB : cabinA, "ferris_wheel_10"));
             foreach (var v in VariantHues.Keys)
                 if (meshes.ContainsKey(v)) report.AppendLine(BuildVariants(v));
+            // Map 10 uses hand-made FBX models instead of the generated ones.
+            if (s_map == "map10_cong_vien_giai_tri") ThemeFixBuilder.Build();
             // Smaller APK, same look: small items' textures at 1024 on Android, meshes stored compressed.
             AssetDatabase.SaveAssets();
             report.Append(PhoneSizeOptimizer.Optimize(s_map));

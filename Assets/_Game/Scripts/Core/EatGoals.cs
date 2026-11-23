@@ -79,6 +79,8 @@ namespace HoleGame
         /// <summary>"seashell_02" -> "Seashells", "gift_box_08" -> "Gift boxes", "snowman_08" -> "Snowmen".</summary>
         public static string LabelFor(string model, int count)
         {
+            // The ticket item of the amusement park is drawn as a flower pot (ThemeFixBuilder).
+            if (model == "ticket_10") model = "flower_pot_10";
             var words = model.Split('_').Where(w => w.Length > 0 && !w.All(char.IsDigit)).ToList();
             if (words.Count == 0) return model;
             string last = words[words.Count - 1].ToLowerInvariant();

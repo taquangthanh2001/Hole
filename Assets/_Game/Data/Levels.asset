@@ -13,6 +13,120 @@ MonoBehaviour:
   m_Name: Levels
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.LevelDatabase
   Levels:
+  - DisplayName: Amusement Park
+    Mode: 0
+    SceneName: L_Map10_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 6
+    BotSkill: 0.26
+    BotStartLevel: 1
+    CoinReward: 85
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+    GoalModels:
+    - ticket_10
+    - popcorn_bucket_10
+    GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
+  - DisplayName: Amusement Park 2
+    Mode: 0
+    SceneName: L_Map10a_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 6
+    BotSkill: 0.27
+    BotStartLevel: 1
+    CoinReward: 90
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+    GoalModels:
+    - children_10
+    - food_cart_10
+    GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
+  - DisplayName: Amusement Park 3
+    Mode: 0
+    SceneName: L_Map10b_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 6
+    BotSkill: 0.26
+    BotStartLevel: 1
+    CoinReward: 85
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+    GoalModels:
+    - ticket_10
+    - popcorn_bucket_10
+    GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
+  - DisplayName: Amusement Park 4
+    Mode: 0
+    SceneName: L_Map10c_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 6
+    BotSkill: 0.27
+    BotStartLevel: 1
+    CoinReward: 90
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+    GoalModels:
+    - children_10
+    - food_cart_10
+    GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
+  - DisplayName: Amusement Park 5
+    Mode: 0
+    SceneName: L_Map10d_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 6
+    BotSkill: 0.26
+    BotStartLevel: 1
+    CoinReward: 85
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+    GoalModels:
+    - ticket_10
+    - popcorn_bucket_10
+    GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
+  - DisplayName: Amusement Park 6
+    Mode: 0
+    SceneName: L_Map10e_A
+    Goal: 250
+    TimeLimit: 120
+    Bots: 6
+    BotSkill: 0.27
+    BotStartLevel: 1
+    CoinReward: 90
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+    GoalModels:
+    - children_10
+    - food_cart_10
+    GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Test trang 5
     Mode: 0
     SceneName: L_Map2t_A
@@ -184,44 +298,6 @@ MonoBehaviour:
     GrowthPoints: 
     PointLevels: 
     PointValues: 
-  - DisplayName: Amusement Park
-    Mode: 0
-    SceneName: L_Map10_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 6
-    BotSkill: 0.26
-    BotStartLevel: 1
-    CoinReward: 85
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-    GoalModels:
-    - ticket_10
-    - popcorn_bucket_10
-    GoalCounts: 1900000014000000
-    GrowthPoints: 
-    PointLevels: 
-    PointValues: 
-  - DisplayName: Amusement Park 2
-    Mode: 0
-    SceneName: L_Map10a_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 6
-    BotSkill: 0.27
-    BotStartLevel: 1
-    CoinReward: 90
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-    GoalModels:
-    - children_10
-    - food_cart_10
-    GoalCounts: 1900000014000000
-    GrowthPoints: 
-    PointLevels: 
-    PointValues: 
   - DisplayName: Beach Resort 3
     Mode: 0
     SceneName: L_Map2b_A
@@ -374,44 +450,6 @@ MonoBehaviour:
     GrowthPoints: 
     PointLevels: 
     PointValues: 
-  - DisplayName: Amusement Park 3
-    Mode: 0
-    SceneName: L_Map10b_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 6
-    BotSkill: 0.26
-    BotStartLevel: 1
-    CoinReward: 85
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-    GoalModels:
-    - ticket_10
-    - popcorn_bucket_10
-    GoalCounts: 1900000014000000
-    GrowthPoints: 
-    PointLevels: 
-    PointValues: 
-  - DisplayName: Amusement Park 4
-    Mode: 0
-    SceneName: L_Map10c_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 6
-    BotSkill: 0.27
-    BotStartLevel: 1
-    CoinReward: 90
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-    GoalModels:
-    - children_10
-    - food_cart_10
-    GoalCounts: 1900000014000000
-    GrowthPoints: 
-    PointLevels: 
-    PointValues: 
   - DisplayName: Beach Resort 5
     Mode: 0
     SceneName: L_Map2d_A
@@ -560,44 +598,6 @@ MonoBehaviour:
     GoalModels:
     - witch_09
     - treasure_chest_09
-    GoalCounts: 1900000014000000
-    GrowthPoints: 
-    PointLevels: 
-    PointValues: 
-  - DisplayName: Amusement Park 5
-    Mode: 0
-    SceneName: L_Map10d_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 6
-    BotSkill: 0.26
-    BotStartLevel: 1
-    CoinReward: 85
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-    GoalModels:
-    - ticket_10
-    - popcorn_bucket_10
-    GoalCounts: 1900000014000000
-    GrowthPoints: 
-    PointLevels: 
-    PointValues: 
-  - DisplayName: Amusement Park 6
-    Mode: 0
-    SceneName: L_Map10e_A
-    Goal: 250
-    TimeLimit: 120
-    Bots: 6
-    BotSkill: 0.27
-    BotStartLevel: 1
-    CoinReward: 90
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-    GoalModels:
-    - children_10
-    - food_cart_10
     GoalCounts: 1900000014000000
     GrowthPoints: 
     PointLevels: 
