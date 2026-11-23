@@ -233,8 +233,30 @@ walk_edge = walk & ~inner(walk, max(2.5, ITEMS[L[3]][2]))
 # Fill the gaps first (2026-11-12, maps looked empty): every empty 10 m cell of the land gets a small group, taking
 # turns among L4, L3, L2, L1 and the people, up to FILL_SHARE of each kind; the rest go to the shore and walkways below.
 FILL_SHARE = float(os.environ.get('FILL_SHARE', '.45'))
+# CENTER_SMALL=1 (Sheet-5 test level): level 1.1, 1.2 and 2 crowd the middle of the island, fewer towards the edge
+# (scatter_centre below); the gap fill then leaves them out.
+CENTER_SMALL = os.environ.get('CENTER_SMALL') == '1'
+def scatter_centre(model, cluster, spread_m, min_gap_m, power=2.0):
+    """Small clusters with their centres drawn with a weight growing with the distance from the shore."""
+    c = ITEMS[model][0]
+    ys, xs = np.nonzero(land & (edge_far * mpp > 2.5))
+    w = (edge_far[ys, xs] * mpp) ** power; w = w / w.sum()
+    pick = np.random.default_rng(rng.randrange(1 << 30)).choice(len(xs), size=min(len(xs), 60000), p=w)
+    centres = []
+    for k in pick:
+        if count(model) >= c: break
+        cx_, cy_ = xs[k], ys[k]
+        if any(math.dist((cx_, cy_), m) * mpp < min_gap_m for m in centres[-400:]): continue
+        got = 0
+        for _ in range(cluster * 4):
+            if got >= cluster or count(model) >= c: break
+            a = rng.uniform(0, 2 * math.pi); dd = rng.uniform(.2, 1) * spread_m / mpp
+            qx, qy = cx_ + math.cos(a) * dd, cy_ + math.sin(a) * dd; yaw = rng.uniform(0, 360)
+            if 0 <= qx < W and 0 <= qy < H and land[int(qy), int(qx)] and fits(qx, qy, model, yaw, None, .15): put(qx, qy, model, yaw); got += 1
+        if got: centres.append((cx_, cy_))
 def fill_gaps():
     kinds = [L[t] for t in (4, 3, 2, 1) if t in L] + PEOPLE
+    if CENTER_SMALL: kinds = [L[t] for t in (4, 3) if t in L]
     quota = {m: int(ITEMS[m][0] * FILL_SHARE) for m in kinds}
     got = {m: 0 for m in kinds}
     cell = int(10 / mpp); ok = land & (edge_far * mpp > 3)
@@ -275,9 +297,14 @@ rows_along(L[3], 3, 7, ITEMS[L[3]][2] * ITEMS[L[3]][3] + .8)
 for lvl, cl, spread, gap in ((5, 2, 5, 9), (4, 3, 4, 8), (3, 2, 3, 6)):
     scatter(L[lvl], blocks_all | walk_edge | shore, cl, spread, gap)
 # 7) L2 and L1: small clusters on the walkway and the shore, then anywhere.
-for pp in PEOPLE: scatter(pp, (shore | walk_edge | blocks_all) & ~walk, 4, 2.2, 6)   # people stand in groups of 3-4
-scatter(L[2], walk | shore, 4, 2.5, 7)
-scatter(L[1], shore | walk, 5, 2.0, 5)
+if CENTER_SMALL:
+    for pp in PEOPLE: scatter_centre(pp, 4, 2.2, 3)   # people still stand in groups of 3-4
+    scatter_centre(L[2], 4, 2.5, 3)
+    scatter_centre(L[1], 5, 2.0, 2.5)
+else:
+    for pp in PEOPLE: scatter(pp, (shore | walk_edge | blocks_all) & ~walk, 4, 2.2, 6)   # people stand in groups of 3-4
+    scatter(L[2], walk | shore, 4, 2.5, 7)
+    scatter(L[1], shore | walk, 5, 2.0, 5)
 scatter(L[2], land, 3, 2.5, 5)
 scatter(L[1], land, 3, 2.0, 4)
 # Big things left over: rows in any block with room, then on the walkway aligned to the nearest block (never at a slant).

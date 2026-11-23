@@ -31,6 +31,11 @@ namespace HoleGame
         [Tooltip("Win by eating these models (level Excel, Maps sheet: Muc tieu 1/2), GoalCounts of each. Empty: goals picked from the map.")]
         public List<string> GoalModels = new List<string>();
         public List<int> GoalCounts = new List<int>();
+        [Tooltip("Fixed growth table (design sheet, page 5): total points to reach size 1, 2, 3... The hole stops at the last size. Empty: sizes from the item levels (LevelGrowth).")]
+        public List<int> GrowthPoints = new List<int>();
+        [Tooltip("Fixed points per item level (PointLevels[i] gives PointValues[i]). Empty: points from the object's size.")]
+        public List<int> PointLevels = new List<int>();
+        public List<int> PointValues = new List<int>();
 
         /// <summary>Default mode rotation for the built-in campaign: every 5th level is a battle, the 3rd of each block is solo.</summary>
         public static LevelMode DefaultModeFor(int index) => index % 5 == 4 ? LevelMode.Battle : index % 5 == 2 ? LevelMode.Solo : LevelMode.Classic;

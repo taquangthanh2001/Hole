@@ -38,6 +38,9 @@ namespace HoleGame
         public static int ExtraSizes = 15;
         public static float ExtraStep = 1.05f, ExtraCost = 1.3f;
 
+        /// <summary>Total points to reach size 1, 2, 3... (LevelDef.GrowthPoints); null: computed from the item levels.</summary>
+        public static int[] FixedXp;
+
         public static bool Active => Hole.LevelRadii != null;
 
         public static void Apply(MapRuntime map)
@@ -108,6 +111,12 @@ namespace HoleGame
             log.AppendLine($"  sizes {LateFromSize}+ cost x{LateXpScale}: size {LateFromSize} -> {count} takes {xp[count] - xp[LateFromSize]} xp");
             // Nothing past the top size.
             xp[top + 1] = int.MaxValue;
+            // A fixed growth table (LevelDef.GrowthPoints) replaces the points above; the sizes stay as measured.
+            if (FixedXp != null && FixedXp.Length > 0)
+            {
+                for (int g = 1; g < xp.Length; g++) xp[g] = g <= FixedXp.Length && g <= top ? FixedXp[g - 1] : int.MaxValue;
+                log.AppendLine($"  fixed growth table: {string.Join(", ", FixedXp)} (top size {Mathf.Min(FixedXp.Length, top)})");
+            }
             radii[0] = radii[1];
             Hole.LevelRadii = radii;
             Hole.LevelXp = xp;

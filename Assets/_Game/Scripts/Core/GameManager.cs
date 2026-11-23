@@ -713,6 +713,11 @@ namespace HoleGame
             m_mapScene = SceneManager.GetSceneByName(def.SceneName);
             SceneManager.SetActiveScene(m_mapScene);
             Random.InitState(MapSeed(index));
+            // Fixed points per item level and growth table, when the level has them (design sheet test level).
+            Edible.FixedItemPoints = def.PointLevels != null && def.PointLevels.Count > 0
+                ? def.PointLevels.Select((l, k) => (l, v: k < def.PointValues.Count ? def.PointValues[k] : 1)).GroupBy(x => x.l).ToDictionary(g => g.Key, g => g.First().v)
+                : null;
+            LevelGrowth.FixedXp = def.GrowthPoints != null && def.GrowthPoints.Count > 0 ? def.GrowthPoints.ToArray() : null;
             m_map = MapRuntime.Build(m_mapScene, m_vatMaterials);
             Random.InitState(System.Environment.TickCount);
             foreach (var e in m_map.Edibles) if (e) e.SaveKey = EdibleKey(e);
@@ -921,6 +926,9 @@ namespace HoleGame
             }
             DebugPlay(next);
         }
+
+        /// <summary>Test button: the level being played starts over (fresh map, time and size).</summary>
+        public void DebugRestartLevel() => DebugPlay(m_selected);
 
         public void DebugPlay(int index)
         {

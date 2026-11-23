@@ -939,12 +939,15 @@ namespace HoleGame
                 float metric = parts.Min(p => p.Metric);
                 // Separate parts (plane, cabins) keep their own size and rewards; floors share the building's.
                 bool separate = parts[0].Group == null;
-                foreach (var part in parts)
+                // A fixed points table (design sheet test level): the floors add up to exactly the item's points.
+                bool exact = Edible.FixedItemPoints != null && e.Points >= parts.Count;
+                for (int k = 0; k < parts.Count; k++)
                 {
+                    var part = parts[k];
                     if (!separate)
                     {
                         part.SetMetric(metric);
-                        part.SetRewards(share, 1);
+                        part.SetRewards(exact ? e.Points / parts.Count + (k < e.Points % parts.Count ? 1 : 0) : share, 1);
                     }
                     Edibles.Add(part);
                     ByBody[part.Body] = part;

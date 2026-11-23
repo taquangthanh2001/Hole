@@ -50,6 +50,8 @@ namespace HoleGame
 
         /// <summary>Footprint below which an object scores +1, and below which it scores +2 (otherwise +3).</summary>
         public static float SmallScoreMetric = 4f, LargeScoreMetric = 9f;
+        /// <summary>Item level -> points, for a level with a fixed points table (LevelDef.PointLevels); null: points from size.</summary>
+        public static System.Collections.Generic.Dictionary<int, int> FixedItemPoints;
 
         Collider[] m_colliders;
         /// <summary>This object's own colliders (for collision exceptions with a hole's rim).</summary>
@@ -97,7 +99,10 @@ namespace HoleGame
             FitSize = ColliderFootprintDiagonal(wb);
             IsBuilding = LooksLikeBuilding(transform);
             IsTree = !IsBuilding && System.Array.IndexOf(s_trees, NeonModel) >= 0;
-            Points = Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Metric, 1.6f) * 0.8f));
+            // Fixed table: the edge wall is not in the design data, so it gives no growth (still edible).
+            Points = levelTag && FixedItemPoints != null && name.StartsWith("wall_") ? 0
+                : levelTag && FixedItemPoints != null && FixedItemPoints.TryGetValue(ItemLevel, out var fixedPoints) ? fixedPoints
+                : Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Metric, 1.6f) * 0.8f));
             Score = Metric < SmallScoreMetric ? 1 : Metric < LargeScoreMetric ? 2 : 3;
             m_cachedBounds = wb;
             m_boundsValid = true;

@@ -10,10 +10,12 @@ numbers the Excel uses. The 1.2 kind (people) is tier 1 too and is placed by its
 
     import level_config as lc; cfg = lc.load('map02a_beach_resort')
 """
+import os
 import re
 import openpyxl
 
-XLSX = 'Docs/LevelData/LevelConfig_800item_v2.xlsx'
+# LEVEL_XLSX picks another workbook (the Sheet-5 test level: Docs/LevelData/Test_Sheet5/LevelConfig_sheet5_test.xlsx).
+XLSX = os.environ.get('LEVEL_XLSX', 'Docs/LevelData/LevelConfig_800item_v2.xlsx')
 # Smallest shown size per tier (the size-1 hole must see what it eats); bigger items keep their Excel size.
 MIN_SIZE = {1: 1.4, 2: 1.8, 3: 2.4, 4: 3.2, 5: 4.5, 6: 6.5, 7: 10.0, 8: 12.0}
 

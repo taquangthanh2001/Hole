@@ -36,6 +36,8 @@ namespace HoleGame
             // Test button: one size up at once, to try a big hole in a dense spot (performance tests).
             if (gm && m_cam.Target && GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 112 * u, 58 * u, 24 * u), "SIZE+"))
                 m_cam.Target.ForceLevel(m_cam.Target.SizeLevel + 1);
+            // Test button: play this level again from the start.
+            if (gm && GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 140 * u, 58 * u, 24 * u), "RESET")) gm.DebugRestartLevel();
             if (!m_open) return;
             var hole = m_cam.Target;
             if (!hole) return;

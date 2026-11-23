@@ -909,6 +909,55 @@ namespace HoleGame.EditorTools
         /// Levels 1-30 play the v3 maps (V3Maps) with the timer, bots, bot skill and reward of their Excel row (the layout
         /// file carries them); a map not built yet leaves its level as it was. A saved unfinished match is dropped.
         /// </summary>
+        /// <summary>
+        /// Test level with the design sheet's page-5 data (Docs/LevelData/Test_Sheet5): scene L_Map2t_A, a fixed growth
+        /// table for sizes 1-20 and fixed points per item level. Added once at the end of the level list (level 31).
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Generated Levels/Register Sheet 5 Test Level")]
+        static void RegisterSheet5Test()
+        {
+            const string scene = "L_Map2t_A";
+            if (!File.Exists($"{OutFolder}/{scene}.unity")) { Debug.LogError($"[GeneratedLevels] {scene} is not imported yet"); return; }
+            var level = JsonUtility.FromJson<GenLevel>(File.ReadAllText(LevelFiles("A_Natural").First(f => f.Replace('\\', '/').Contains("/map02t_"))));
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsAsset);
+            var def = db.Levels.FirstOrDefault(l => l.SceneName == scene);
+            if (def == null) { def = new LevelDef(); db.Levels.Add(def); }
+            def.DisplayName = "Test trang 5";
+            def.SceneName = scene;
+            def.Mode = LevelMode.Classic;
+            def.TimeLimit = 300f;   // 5 minutes to try the whole growth table (asked 2026-11-19)
+            def.Bots = level.bots;
+            def.BotSkill = level.skill;
+            def.CoinReward = level.coins;
+            def.GoalModels = new List<string> { "seashell_02", "beach_ball_02" };
+            def.GoalCounts = new List<int> { 25, 20 };
+            def.GrowthPoints = new List<int> { 0, 10, 30, 70, 120, 170, 240, 290, 360, 430, 480, 570, 670, 760, 870, 970, 1090, 1290, 1470, 1550 };
+            def.PointLevels = new List<int> { 1, 2, 4, 7, 9, 10, 12, 15 };
+            def.PointValues = new List<int> { 1, 2, 3, 5, 7, 8, 10, 13 };
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
+            GameSetup.SyncBuildSettings(db);
+            File.WriteAllText("Temp/sheet5_level.txt", (db.Levels.IndexOf(def)).ToString());
+            Debug.Log($"[GeneratedLevels] sheet 5 test level is level {db.Levels.IndexOf(def) + 1}");
+        }
+
+        /// <summary>Puts the sheet 5 test level (L_Map2t_A) first in the level list; the other levels move down one.</summary>
+        [MenuItem("Tools/Hole Dev/Generated Levels/Move Sheet 5 Test Level To Level 1")]
+        static void MoveSheet5TestFirst()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsAsset);
+            var def = db.Levels.FirstOrDefault(l => l.SceneName == "L_Map2t_A");
+            if (def == null) { Debug.LogError("[GeneratedLevels] the sheet 5 test level is not registered"); return; }
+            db.Levels.Remove(def);
+            db.Levels.Insert(0, def);
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
+            GameSetup.SyncBuildSettings(db);
+            MatchSave.Delete();
+            File.WriteAllText("Temp/sheet5_level.txt", "0");
+            Debug.Log("[GeneratedLevels] sheet 5 test level is now level 1");
+        }
+
         [MenuItem("Tools/Hole Game/Levels/Use V3 Maps For Levels 1-30")]
         static void UseV3Maps()
         {

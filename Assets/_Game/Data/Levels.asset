@@ -13,6 +13,25 @@ MonoBehaviour:
   m_Name: Levels
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.LevelDatabase
   Levels:
+  - DisplayName: Test trang 5
+    Mode: 0
+    SceneName: L_Map2t_A
+    Goal: 250
+    TimeLimit: 300
+    Bots: 2
+    BotSkill: 0.18
+    BotStartLevel: 1
+    CoinReward: 45
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+    GoalModels:
+    - seashell_02
+    - beach_ball_02
+    GoalCounts: 1900000014000000
+    GrowthPoints: 000000000a0000001e0000004600000078000000aa000000f00000002201000068010000ae010000e00100003a0200009e020000f802000066030000ca030000420400000a050000be0500000e060000
+    PointLevels: 01000000020000000400000007000000090000000a0000000c0000000f000000
+    PointValues: 0100000002000000030000000500000007000000080000000a0000000d000000
   - DisplayName: Beach Resort
     Mode: 0
     SceneName: L_Map2_A
@@ -29,6 +48,9 @@ MonoBehaviour:
     - seashell_02
     - beach_ball_02
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Beach Resort 2
     Mode: 0
     SceneName: L_Map2a_A
@@ -45,6 +67,9 @@ MonoBehaviour:
     - beachgoer_02
     - beach_chair_02
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Zoo Park
     Mode: 0
     SceneName: L_Map5_A
@@ -61,6 +86,9 @@ MonoBehaviour:
     - feed_bucket_05
     - tortoise_05
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Zoo Park 2
     Mode: 0
     SceneName: L_Map5a_A
@@ -77,6 +105,9 @@ MonoBehaviour:
     - human_05
     - flamingo_05
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Winter Town
     Mode: 0
     SceneName: L_Map8_A
@@ -93,6 +124,9 @@ MonoBehaviour:
     - snowball_08
     - gift_box_08
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Winter Town 2
     Mode: 0
     SceneName: L_Map8a_A
@@ -109,6 +143,9 @@ MonoBehaviour:
     - santa_claus_08
     - snowman_08
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Fairytale Castle
     Mode: 0
     SceneName: L_Map9_A
@@ -125,6 +162,9 @@ MonoBehaviour:
     - gold_coin_09
     - magic_potion_09
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Fairytale Castle 2
     Mode: 0
     SceneName: L_Map9a_A
@@ -141,6 +181,9 @@ MonoBehaviour:
     - witch_09
     - treasure_chest_09
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Amusement Park
     Mode: 0
     SceneName: L_Map10_A
@@ -157,6 +200,9 @@ MonoBehaviour:
     - ticket_10
     - popcorn_bucket_10
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Amusement Park 2
     Mode: 0
     SceneName: L_Map10a_A
@@ -173,6 +219,9 @@ MonoBehaviour:
     - children_10
     - food_cart_10
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Beach Resort 3
     Mode: 0
     SceneName: L_Map2b_A
@@ -189,6 +238,9 @@ MonoBehaviour:
     - seashell_02
     - beach_ball_02
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Beach Resort 4
     Mode: 0
     SceneName: L_Map2c_A
@@ -205,6 +257,9 @@ MonoBehaviour:
     - beachgoer_02
     - beach_chair_02
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Zoo Park 3
     Mode: 0
     SceneName: L_Map5b_A
@@ -221,6 +276,9 @@ MonoBehaviour:
     - feed_bucket_05
     - tortoise_05
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Zoo Park 4
     Mode: 0
     SceneName: L_Map5c_A
@@ -237,6 +295,9 @@ MonoBehaviour:
     - human_05
     - flamingo_05
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Winter Town 3
     Mode: 0
     SceneName: L_Map8b_A
@@ -253,6 +314,9 @@ MonoBehaviour:
     - snowball_08
     - gift_box_08
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Winter Town 4
     Mode: 0
     SceneName: L_Map8c_A
@@ -269,6 +333,9 @@ MonoBehaviour:
     - santa_claus_08
     - snowman_08
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Fairytale Castle 3
     Mode: 0
     SceneName: L_Map9b_A
@@ -285,6 +352,9 @@ MonoBehaviour:
     - gold_coin_09
     - magic_potion_09
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Fairytale Castle 4
     Mode: 0
     SceneName: L_Map9c_A
@@ -301,6 +371,9 @@ MonoBehaviour:
     - witch_09
     - treasure_chest_09
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Amusement Park 3
     Mode: 0
     SceneName: L_Map10b_A
@@ -317,6 +390,9 @@ MonoBehaviour:
     - ticket_10
     - popcorn_bucket_10
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Amusement Park 4
     Mode: 0
     SceneName: L_Map10c_A
@@ -333,6 +409,9 @@ MonoBehaviour:
     - children_10
     - food_cart_10
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Beach Resort 5
     Mode: 0
     SceneName: L_Map2d_A
@@ -349,6 +428,9 @@ MonoBehaviour:
     - seashell_02
     - beach_ball_02
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Beach Resort 6
     Mode: 0
     SceneName: L_Map2e_A
@@ -365,6 +447,9 @@ MonoBehaviour:
     - beachgoer_02
     - beach_chair_02
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Zoo Park 5
     Mode: 0
     SceneName: L_Map5d_A
@@ -381,6 +466,9 @@ MonoBehaviour:
     - feed_bucket_05
     - tortoise_05
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Zoo Park 6
     Mode: 0
     SceneName: L_Map5e_A
@@ -397,6 +485,9 @@ MonoBehaviour:
     - human_05
     - flamingo_05
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Winter Town 5
     Mode: 0
     SceneName: L_Map8d_A
@@ -413,6 +504,9 @@ MonoBehaviour:
     - snowball_08
     - gift_box_08
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Winter Town 6
     Mode: 0
     SceneName: L_Map8e_A
@@ -429,6 +523,9 @@ MonoBehaviour:
     - santa_claus_08
     - snowman_08
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Fairytale Castle 5
     Mode: 0
     SceneName: L_Map9d_A
@@ -445,6 +542,9 @@ MonoBehaviour:
     - gold_coin_09
     - magic_potion_09
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Fairytale Castle 6
     Mode: 0
     SceneName: L_Map9e_A
@@ -461,6 +561,9 @@ MonoBehaviour:
     - witch_09
     - treasure_chest_09
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Amusement Park 5
     Mode: 0
     SceneName: L_Map10d_A
@@ -477,6 +580,9 @@ MonoBehaviour:
     - ticket_10
     - popcorn_bucket_10
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
   - DisplayName: Amusement Park 6
     Mode: 0
     SceneName: L_Map10e_A
@@ -493,3 +599,6 @@ MonoBehaviour:
     - children_10
     - food_cart_10
     GoalCounts: 1900000014000000
+    GrowthPoints: 
+    PointLevels: 
+    PointValues: 
