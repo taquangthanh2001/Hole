@@ -482,6 +482,16 @@ namespace HoleGame.EditorTools
             return inside;
         }
 
+        /// <summary>
+        /// The layout's yaw; a booth (front along +Z, blank back) takes the quarter turn of it that shows its front to
+        /// the fixed camera (yaw 40), inside the same square footprint.
+        /// </summary>
+        static float FacingYaw(GenItem it)
+        {
+            if (it.prefabId != "game_booth_10") return -it.yaw;
+            return Enumerable.Range(0, 4).Select(q => -it.yaw + 90f * q).OrderBy(y => Mathf.Abs(Mathf.DeltaAngle(y, 220f))).First();
+        }
+
         static void BuildItems(Transform arena, GenLevel level, string name)
         {
             var falling = new GameObject("FallingObjects").transform;
@@ -504,7 +514,7 @@ namespace HoleGame.EditorTools
                 }
                 var root = new GameObject(it.prefabId);
                 root.transform.SetParent(group, false);
-                root.transform.SetPositionAndRotation(new Vector3(it.x, 0f, it.z), Quaternion.Euler(0f, -it.yaw, 0f));
+                root.transform.SetPositionAndRotation(new Vector3(it.x, 0f, it.z), Quaternion.Euler(0f, FacingYaw(it), 0f));
                 var body = root.AddComponent<Rigidbody>();
                 body.isKinematic = true;
                 root.AddComponent<ItemLevelTag>().Level = it.level;

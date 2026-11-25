@@ -43,16 +43,20 @@ namespace HoleGame.EditorTools
                     var frame = Child(parts, "Frame");
                     frame.gameObject.AddComponent<ModelPart>();
                     Add(frame, "frame", Save(Combine(rs.Except(cabins).ToList(), norm, colors), $"{dir}/{kv.Value}_mesh.asset"), mat);
+                    // The cabins are copies of each other: one mesh drawn eight times.
+                    Mesh cabinMesh = null;
                     for (int k = 0; k < cabins.Count; k++)
                     {
+                        if (k > 0) AssetDatabase.DeleteAsset($"{dir}/ferris_cabin{k}_mesh.asset");
                         var cb = cabins[k].bounds;
                         var c = norm.MultiplyPoint3x4(new Vector3(cb.center.x, cb.min.y, cb.center.z));
                         var t = Child(parts, "Cabin" + k);
                         t.localPosition = c;
                         var p = t.gameObject.AddComponent<ModelPart>();
-                        p.Level = 3;
+                        p.Level = 8;
                         p.DropsWithMain = true;
-                        Add(t, "cabin", Save(Combine(new List<MeshRenderer> { cabins[k] }, Matrix4x4.Translate(-c) * norm, colors), $"{dir}/ferris_cabin{k}_mesh.asset"), mat);
+                        if (!cabinMesh) cabinMesh = Save(Combine(new List<MeshRenderer> { cabins[k] }, Matrix4x4.Translate(-c) * norm, colors), $"{dir}/ferris_cabin0_mesh.asset");
+                        Add(t, "cabin", cabinMesh, mat);
                     }
                     report.AppendLine($"  ferris wheel: {cabins.Count} cabins");
                 }
@@ -79,6 +83,16 @@ namespace HoleGame.EditorTools
             GameSetup.SyncBuildSettings(db);
             MatchSave.Delete();
         }
+
+        /// <summary>The FBX's dark reds, yellows and black, brighter: the game's shader adds shade on top of them.</summary>
+        static readonly Dictionary<string, string> Brighter = new Dictionary<string, string>
+        {
+            { "980F00", "DC2418" }, { "9D2140", "D8345F" }, { "FF1D00", "FF3A22" },
+            { "CE9C16", "FFD04A" }, { "FFB200", "FFC62A" }, { "050404", "38344A" },
+        };
+
+        static Color InGame(Color c) =>
+            Brighter.TryGetValue(ColorUtility.ToHtmlStringRGB(c), out var hex) && ColorUtility.TryParseHtmlString("#" + hex, out var b) ? b : c;
 
         static Color ColorOf(Material m) => !m ? Color.white : m.HasProperty("_BaseColor") ? m.GetColor("_BaseColor") : m.color;
 
@@ -147,7 +161,7 @@ namespace HoleGame.EditorTools
             const int cell = 16;
             var t = new Texture2D(colors.Count * cell, cell, TextureFormat.RGBA32, false);
             for (int x = 0; x < t.width; x++)
-                for (int y = 0; y < cell; y++) { var c = colors[x / cell]; c.a = 1f; t.SetPixel(x, y, c); }
+                for (int y = 0; y < cell; y++) { var c = InGame(colors[x / cell]); c.a = 1f; t.SetPixel(x, y, c); }
             t.Apply();
             var texPath = $"{dir}/{name}_albedo.png";
             File.WriteAllBytes(texPath, t.EncodeToPNG());

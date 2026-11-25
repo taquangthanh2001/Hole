@@ -44,6 +44,7 @@ namespace HoleGame.EditorTools
                 }
                 Shot(old, $"Temp/themefix/{kv.Value}_old.png", 0f);
                 Shot(fbx, $"Temp/themefix/{kv.Value}_new.png", 0f);
+                if (kv.Value == "game_booth_10") for (int q = 0; q < 4; q++) Shot(old, $"Temp/themefix/booth_{q * 90}.png", q * 90f - 25f);
             }
             File.WriteAllText("Temp/themefix/info.txt", sb.ToString());
             Debug.Log("[ThemeFix] preview done");

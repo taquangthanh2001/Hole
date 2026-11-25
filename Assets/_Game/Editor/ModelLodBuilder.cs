@@ -62,7 +62,13 @@ namespace HoleGame.EditorTools
                     int srcTris = tris;
                     foreach (var (target, suffix) in new[] { (Lod1Tris, "_lod1"), (Lod2Tris, "_lod2") })
                     {
-                        if (srcTris <= target * 1.3f) break;
+                        if (srcTris <= target * 1.3f)
+                        {
+                            // Map 10's hand-made models are light already: no first copy, but a lightest one far away.
+                            if (target == Lod2Tris || !path.Contains("map10_cong_vien_giai_tri") || srcTris <= Lod2Tris * 1.3f) break;
+                            lods.Add(full);
+                            continue;
+                        }
                         var lodPath = path.Replace("_mesh.asset", "_mesh" + suffix + ".asset");
                         var mesh = Simplify(src, srcTris, target);
                         mesh.name = Path.GetFileNameWithoutExtension(lodPath);
@@ -82,7 +88,7 @@ namespace HoleGame.EditorTools
                     }
                     // Packed like the full model (vertex compression) and not kept readable in memory: the game only draws them.
                     var compression = MeshUtility.GetMeshCompression(full);
-                    foreach (var lod in lods)
+                    foreach (var lod in lods.Where(m => m != full))
                     {
                         MeshUtility.SetMeshCompression(lod, compression);
                         var so = new SerializedObject(lod);
