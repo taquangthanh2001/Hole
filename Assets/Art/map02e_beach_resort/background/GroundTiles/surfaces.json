@@ -6,12 +6,12 @@
    "kind": "area",
    "color": [
     0.9843,
-    0.6706,
-    0.5765
+    0.6667,
+    0.5608
    ],
    "detail": "grain",
-   "strength": 0.04,
-   "pixels": 1190074
+   "strength": 0.015,
+   "pixels": 1434158
   },
   {
    "kind": "area",
@@ -20,45 +20,23 @@
     0.7333,
     0.5255
    ],
-   "detail": "pavers",
-   "strength": 0.1,
-   "pixels": 564668
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.9569,
-    0.5882,
-    0.4863
-   ],
-   "detail": "pavers",
-   "strength": 0.1,
-   "pixels": 304318
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 555309
   },
   {
    "kind": "area",
    "color": [
     0.9922,
-    0.8471,
-    0.3765
-   ],
-   "detail": "grain",
-   "strength": 0.032,
-   "pixels": 213365
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.9961,
-    0.8941,
-    0.4745
+    0.8627,
+    0.4
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 165619
+   "pixels": 352788
   },
   {
-   "kind": "line",
+   "kind": "area",
    "color": [
     0.9961,
     0.8863,
@@ -66,18 +44,7 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 80928
-  },
-  {
-   "kind": "line",
-   "color": [
-    0.5373,
-    0.7255,
-    0.7569
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 3753
+   "pixels": 80805
   }
  ]
 }

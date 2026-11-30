@@ -12,7 +12,7 @@ namespace HoleGame.EditorTools
     public static class DevMapCloseup
     {
         const int LongSide = 4096;
-        const float Margin = 6f;
+        const float Margin = 14f;
 
         [MenuItem("Tools/Hole Dev/Capture Map Only (Big)")]
         static void Capture()

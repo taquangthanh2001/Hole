@@ -941,7 +941,7 @@ namespace HoleGame.EditorTools
             def.CoinReward = level.coins;
             def.GoalModels = new List<string> { "seashell_02", "beach_ball_02" };
             def.GoalCounts = new List<int> { 25, 20 };
-            def.GrowthPoints = new List<int> { 0, 10, 30, 70, 120, 170, 240, 290, 360, 430, 480, 570, 670, 760, 870, 970, 1090, 1290, 1470, 1550 };
+            def.GrowthPoints = new List<int> { 0, 10, 30, 70, 120, 170, 220, 270, 330, 450, 700, 1000, 1300, 1600, 1900, 2200, 2500, 2800, 3100, 3400 };   // v2 (2026-11-27)
             def.PointLevels = new List<int> { 1, 2, 4, 7, 9, 10, 12, 15 };
             def.PointValues = new List<int> { 1, 2, 3, 5, 7, 8, 10, 13 };
             EditorUtility.SetDirty(db);
@@ -1005,6 +1005,53 @@ namespace HoleGame.EditorTools
             MatchSave.Delete();
             File.WriteAllText("Temp/levels_new_maps.txt", report.ToString());
             Debug.Log("[GeneratedLevels] v3 maps for levels 1-30: " + report);
+        }
+
+        /// <summary>Growth table v2 of the design sheet (2026-11-27): total points to reach size 1..20.</summary>
+        static readonly int[] GrowthV2 = { 0, 10, 30, 70, 120, 170, 220, 270, 330, 450, 700, 1000, 1300, 1600, 1900, 2200, 2500, 2800, 3100, 3400 };
+        /// <summary>Growth table v3 of the design sheet, used since 2026-11-30 (the menu below writes it).</summary>
+        static readonly int[] GrowthV3 = { 0, 10, 25, 60, 110, 160, 230, 290, 350, 450, 620, 800, 1100, 1350, 1600, 1900, 2200, 2500, 2800, 3100 };
+        /// <summary>Round length of every level since 2026-11-30: 4 minutes.</summary>
+        const float RoundTime = 240f;
+        /// <summary>Points of the sheet's item levels in order (1.1 and 1.2 share the first): 1, 2, 3, 5, 7, 8, 10, 13.</summary>
+        static readonly int[] SheetPoints = { 1, 2, 3, 5, 7, 8, 10, 13 };
+
+        /// <summary>
+        /// The normal game (asked 2026-11-27): levels 1-30 are the v3 maps in their usual order, no test level, and
+        /// every level grows by the v3 table (v2 until 2026-11-30), runs 4 minutes, with each map's item levels worth the sheet's points by rank (its lowest
+        /// item level 1 point, the next 2, then 3, 5, 7, 8, 10, 13). Each level keeps its other settings.
+        /// </summary>
+        [MenuItem("Tools/Hole Game/Levels/Normal Game With Growth V2")]
+        static void NormalGameGrowthV2()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(LevelsAsset);
+            var layouts = LevelFiles("A_Natural").Select(f => JsonUtility.FromJson<GenLevel>(File.ReadAllText(f))).ToDictionary(SceneNameOf);
+            var report = new StringBuilder();
+            var list = new List<LevelDef>();
+            foreach (var (scene, name) in V3Maps)
+            {
+                var def = db.Levels.FirstOrDefault(l => l.SceneName == scene);
+                if (def == null || !layouts.TryGetValue(scene, out var level)) { report.AppendLine($"MISSING {scene}"); continue; }
+                var levels = level.items.Where(i => !i.prefabId.StartsWith("wall_")).Select(i => Mathf.Max(1, i.level)).Distinct().OrderBy(l => l).ToList();
+                def.GrowthPoints = new List<int>(GrowthV3);   // v3 since 2026-11-30 (was v2)
+                def.TimeLimit = RoundTime;
+                def.PointLevels = levels.Take(SheetPoints.Length).ToList();
+                def.PointValues = SheetPoints.Take(def.PointLevels.Count).ToList();
+                int total = level.items.Where(i => !i.prefabId.StartsWith("wall_"))
+                    .Sum(i => { int k = def.PointLevels.IndexOf(Mathf.Max(1, i.level)); return k >= 0 ? def.PointValues[k] : 1; });
+                list.Add(def);
+                report.AppendLine($"level {list.Count}: {def.DisplayName} ({scene}), item levels {string.Join("/", def.PointLevels)} = {string.Join("/", def.PointValues)} points, map total {total}");
+            }
+            var dropped = db.Levels.Where(l => !list.Contains(l)).Select(l => l.SceneName).ToList();
+            db.Levels.Clear();
+            db.Levels.AddRange(list);
+            report.AppendLine("taken off the list: " + (dropped.Count == 0 ? "none" : string.Join(", ", dropped)));
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
+            GameSetup.SyncBuildSettings(db);
+            MatchSave.Delete();
+            File.WriteAllText("Temp/levels_v2.txt", report.ToString());
+            Debug.Log("[GeneratedLevels] normal game, growth v2:\n" + report);
         }
 
         /// <summary>Takes every generated level off the list again.</summary>

@@ -8,6 +8,7 @@ Shader "Hole/Ground Surfaces" {
 		_SdfB ("SDF surfaces 5-7", 2D) = "black" {}
 		_SdfRange ("SDF range (texels each side)", Float) = 8
 		_TileGrain ("Grain detail", 2D) = "gray" {}
+		_DetailRatio ("Picture detail (0.5 = none)", 2D) = "gray" {}
 		_TilePavers ("Pavers detail", 2D) = "gray" {}
 		_TileSize ("Tile size (m): grain, pavers", Vector) = (9, 4, 0, 0)
 		_Col0 ("Surface 0", Color) = (1, 1, 1, 1)
@@ -45,6 +46,7 @@ Shader "Hole/Ground Surfaces" {
 
 			TEXTURE2D(_SdfA); SAMPLER(sampler_SdfA);
 			TEXTURE2D(_SdfB); SAMPLER(sampler_SdfB);
+			TEXTURE2D(_DetailRatio); SAMPLER(sampler_DetailRatio);
 			TEXTURE2D(_TileGrain); SAMPLER(sampler_TileGrain);
 			TEXTURE2D(_TilePavers); SAMPLER(sampler_TilePavers);
 
@@ -115,6 +117,8 @@ Shader "Hole/Ground Surfaces" {
 				c = lerp(c, Surface(_Col5, _Det5, grain, pavers), Cover(b.r));
 				c = lerp(c, Surface(_Col6, _Det6, grain, pavers), Cover(b.g));
 				c = lerp(c, Surface(_Col7, _Det7, grain, pavers), Cover(b.b));
+				// Pavers and soft shades of the ground picture; the edges stay those of the distance maps.
+				c *= SAMPLE_TEXTURE2D(_DetailRatio, sampler_DetailRatio, i.uv).rgb * 2.0;
 				c *= _Color.rgb;
 
 				// Same soft toon light as the Master Shader (lit variant).

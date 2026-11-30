@@ -88,6 +88,25 @@ namespace HoleGame.EditorTools
             }
         }
 
+        [MenuItem("Tools/Hole Game/Models/Refresh Ground For Map From File")]
+        static void RefreshGroundFromFile()
+        {
+            foreach (var map in MapsFromFile().ToList())
+            {
+                s_map = map;
+                foreach (var path in Directory.GetFiles(BuiltRoot, "background_no_wall*.mat", SearchOption.AllDirectories))
+                {
+                    var mat = AssetDatabase.LoadAssetAtPath<Material>(path.Replace('\\', '/'));
+                    if (!mat || mat.shader.name != "Hole/Ground Surfaces") continue;
+                    ApplyGroundSurfaces(mat);
+                    EditorUtility.SetDirty(mat);
+                    Debug.Log("[GlbModelBuilder] ground refreshed " + path);
+                }
+            }
+            s_map = "map01_khu_cong_nghiep";
+            AssetDatabase.SaveAssets();
+        }
+
         [MenuItem("Tools/Hole Game/Models/Reimport Prefabs For Map From File")]
         public static void ReimportMapFromFile()
         {
@@ -598,7 +617,8 @@ namespace HoleGame.EditorTools
                 imp.filterMode = FilterMode.Trilinear;
                 imp.anisoLevel = sdf ? 4 : 8;
                 imp.maxTextureSize = sdf ? 2048 : 512;
-                imp.textureCompression = sdf ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Compressed;
+                imp.textureCompression = file.StartsWith("surfaces_sdf") ? TextureImporterCompression.Uncompressed // block compression makes the edges wobble
+                    : sdf ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Compressed;
                 imp.SaveAndReimport();
                 return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             }
@@ -606,6 +626,7 @@ namespace HoleGame.EditorTools
             mat.shader = shader;
             mat.SetTexture("_SdfA", Load("surfaces_sdf_a.png", true));
             mat.SetTexture("_SdfB", Load("surfaces_sdf_b.png", true));
+            if (File.Exists($"{GroundTilesDir}/detail_ratio.png")) mat.SetTexture("_DetailRatio", Load("detail_ratio.png", true));
             mat.SetTexture("_TileGrain", Load("tile_grain.png", false));
             mat.SetTexture("_TilePavers", Load("tile_pavers.png", false));
             mat.SetFloat("_SdfRange", set.range > 0 ? set.range : 8f);

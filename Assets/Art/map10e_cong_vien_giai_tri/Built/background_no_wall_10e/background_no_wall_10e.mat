@@ -28,6 +28,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _DetailRatio:
+        m_Texture: {fileID: 2800000, guid: b5afb1399c1c28a4188e9b43b0fc4223, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 6332dcb881c88ba4780009b95d4d9c7b, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -83,8 +87,8 @@ Material:
     - _Col2: {r: 0.61786795, g: 0.85978806, b: 0.13874541, a: 1}
     - _Col3: {r: 0.82166404, g: 0.6792941, b: 0.7646918, a: 1}
     - _Col4: {r: 1, g: 0.942431, b: 0.8095706, a: 1}
-    - _Col5: {r: 0.927504, g: 0.718848, b: 0.76626426, a: 1}
-    - _Col6: {r: 0.842832, g: 0.8381146, b: 0.4633805, a: 1}
+    - _Col5: {r: 1, g: 1, b: 1, a: 1}
+    - _Col6: {r: 1, g: 1, b: 1, a: 1}
     - _Col7: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Det0: {r: 0, g: 0.015, b: 0, a: 0}
@@ -92,8 +96,8 @@ Material:
     - _Det2: {r: 0, g: 0.015, b: 0, a: 0}
     - _Det3: {r: 0, g: 0.015, b: 0, a: 0}
     - _Det4: {r: 0, g: 0.015, b: 0, a: 0}
-    - _Det5: {r: 0, g: 0.015, b: 0, a: 0}
-    - _Det6: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det5: {r: 0, g: 0, b: 0, a: 0}
+    - _Det6: {r: 0, g: 0, b: 0, a: 0}
     - _Det7: {r: 0, g: 0, b: 0, a: 0}
     - _GradientParams0: {r: 0, g: 1, b: 1, a: 0}
     - _GradientParams1: {r: 0, g: 1, b: 0, a: 0}

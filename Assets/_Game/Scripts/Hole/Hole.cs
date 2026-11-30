@@ -178,7 +178,8 @@ namespace HoleGame
         {
             var p = e.WorldBounds().center;
             AddScore(e.Score, e.Points);
-            OnAte?.Invoke(this, e.Score, new Vector3(p.x, m_map.GroundY, p.z));
+            // With a fixed points table the popup shows the item's points from the data (asked 2026-11-30).
+            OnAte?.Invoke(this, Edible.FixedItemPoints != null ? e.Points : e.Score, new Vector3(p.x, m_map.GroundY, p.z));
             OnSwallowed?.Invoke(this, e);
         }
 

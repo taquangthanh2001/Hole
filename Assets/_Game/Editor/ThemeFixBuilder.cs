@@ -50,7 +50,50 @@ namespace HoleGame.EditorTools
             Debug.Log("[ThemeFix] preview done");
         }
 
-        static void Shot(GameObject prefab, string path, float yaw)
+        /// <summary>The base map FBX: hierarchy, sizes and edges in Temp/themefix/base.txt, pictures in Temp/themefix/base_*.png.</summary>
+        [MenuItem("Tools/Hole Dev/Theme Fix/Preview Base Map")]
+        static void PreviewBase()
+        {
+            Directory.CreateDirectory("Temp/themefix");
+            var sb = new StringBuilder();
+            var path = "Assets/ThemeFix/Base Map.fbx";
+            var imp = (ModelImporter)AssetImporter.GetAtPath(path);
+            if (!imp.isReadable) { imp.isReadable = true; imp.SaveAndReimport(); }
+            var fbx = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            foreach (var t in fbx.GetComponentsInChildren<Transform>(true))
+            {
+                sb.Append($"{t.name} parent {(t.parent ? t.parent.name : "-")} pos {t.position:F4} rot {t.eulerAngles:F1} scale {t.lossyScale:F3}");
+                var r = t.GetComponent<MeshRenderer>();
+                if (r)
+                {
+                    var m = t.GetComponent<MeshFilter>().sharedMesh;
+                    sb.Append($" | verts {m.vertexCount} bounds c {r.bounds.center:F4} s {r.bounds.size:F4} uv {m.uv.Length}");
+                    for (int i = 0; i < m.subMeshCount; i++)
+                    {
+                        var mat = r.sharedMaterials[Mathf.Min(i, r.sharedMaterials.Length - 1)];
+                        var pts = m.GetTriangles(i).Select(k => t.TransformPoint(m.vertices[k])).ToList();
+                        sb.AppendLine(); sb.Append($"    sub {i}: {m.GetIndexCount(i) / 3} tris {(mat ? mat.name + " #" + ColorUtility.ToHtmlStringRGBA(ColorOf(mat)) + " tex " + (mat.mainTexture ? mat.mainTexture.name : "none") : "none")} x {pts.Min(v => v.x):F4}..{pts.Max(v => v.x):F4} y {pts.Min(v => v.y):F4}..{pts.Max(v => v.y):F4} z {pts.Min(v => v.z):F4}..{pts.Max(v => v.z):F4}");
+                    }
+                }
+                sb.AppendLine();
+            }
+            // Every triangle (corners, submesh) for a closer look outside Unity.
+            var f = fbx.GetComponentInChildren<MeshFilter>(); var ms = f.sharedMesh; var tl = new StringBuilder();
+            for (int i = 0; i < ms.subMeshCount; i++)
+            {
+                var idx = ms.GetTriangles(i);
+                for (int k = 0; k < idx.Length; k++)
+                {
+                    var v = f.transform.TransformPoint(ms.vertices[idx[k]]); var n = ms.normals[idx[k]];
+                    tl.Append(System.FormattableString.Invariant($"{i} {v.x:F4} {v.y:F4} {v.z:F4} {n.x:F3} {n.y:F3} {n.z:F3};"));
+                }
+            }
+            File.WriteAllText("Temp/themefix/base_tris.txt", tl.ToString());
+            File.WriteAllText("Temp/themefix/base.txt", sb.ToString());
+            foreach (var (n, p, y) in new[] { ("angle", 50f, 40f), ("top", 89.9f, 0f), ("side", 8f, 0f), ("under", -40f, 40f) }) Shot(fbx, $"Temp/themefix/base_{n}.png", y - 25f, p);
+        }
+
+        static void Shot(GameObject prefab, string path, float yaw, float pitch = 25f)
         {
             if (!prefab) return;
             var scene = EditorSceneManager.NewPreviewScene();
@@ -65,7 +108,7 @@ namespace HoleGame.EditorTools
                 var cg = new GameObject("c"); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cg, scene);
                 var cam = cg.AddComponent<Camera>();
                 cam.scene = scene; cam.orthographic = true; cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color(.75f, .8f, .85f);
-                cam.transform.rotation = Quaternion.Euler(25f, 25f + yaw, 0f);
+                cam.transform.rotation = Quaternion.Euler(pitch, 25f + yaw, 0f);
                 float e = b.extents.magnitude;
                 cam.orthographicSize = e; cam.nearClipPlane = e * .01f; cam.farClipPlane = e * 10f;
                 cam.transform.position = b.center - cam.transform.forward * e * 4f;

@@ -28,6 +28,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _DetailRatio:
+        m_Texture: {fileID: 2800000, guid: 26c18bcd55343004e9892c3842218f97, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 68cab6d59d04ea04997a0bb6bf5bf6f1, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -78,23 +82,23 @@ Material:
     - _VATVertexCount: 0
     - _ZWrite: 1
     m_Colors:
-    - _Col0: {r: 1, g: 0.6989478, b: 0.5883249, a: 1}
-    - _Col1: {r: 1, g: 0.6175723, b: 0.5265513, a: 1}
-    - _Col2: {r: 1, g: 0.8279691, b: 0.29444832, a: 1}
+    - _Col0: {r: 1, g: 0.7022627, b: 0.5866586, a: 1}
+    - _Col1: {r: 1, g: 0.8279691, b: 0.29444832, a: 1}
+    - _Col2: {r: 1, g: 0.91556364, b: 0.6622546, a: 1}
     - _Col3: {r: 1, g: 0.9069864, b: 0.49971378, a: 1}
-    - _Col4: {r: 1, g: 0.91579115, b: 0.66350335, a: 1}
-    - _Col5: {r: 1, g: 0.88622373, b: 0.62662804, a: 1}
-    - _Col6: {r: 0.99100804, g: 0.52615875, b: 0.43604353, a: 1}
-    - _Col7: {r: 1, g: 0.9823472, b: 0.9536753, a: 1}
+    - _Col4: {r: 1, g: 0.99111736, b: 0.977962, a: 1}
+    - _Col5: {r: 1, g: 1, b: 1, a: 1}
+    - _Col6: {r: 1, g: 1, b: 1, a: 1}
+    - _Col7: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Det0: {r: 0, g: 0.02, b: 0, a: 0}
-    - _Det1: {r: 1, g: 0.1, b: 0, a: 0}
+    - _Det0: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det1: {r: 0, g: 0.015, b: 0, a: 0}
     - _Det2: {r: 0, g: 0.015, b: 0, a: 0}
     - _Det3: {r: 0, g: 0.015, b: 0, a: 0}
     - _Det4: {r: 0, g: 0.015, b: 0, a: 0}
-    - _Det5: {r: 0, g: 0.015, b: 0, a: 0}
-    - _Det6: {r: 0, g: 0.015, b: 0, a: 0}
-    - _Det7: {r: 0, g: 0.015, b: 0, a: 0}
+    - _Det5: {r: 0, g: 0, b: 0, a: 0}
+    - _Det6: {r: 0, g: 0, b: 0, a: 0}
+    - _Det7: {r: 0, g: 0, b: 0, a: 0}
     - _GradientParams0: {r: 0, g: 1, b: 1, a: 0}
     - _GradientParams1: {r: 0, g: 1, b: 0, a: 0}
     - _TileSize: {r: 9, g: 4, b: 0, a: 0}

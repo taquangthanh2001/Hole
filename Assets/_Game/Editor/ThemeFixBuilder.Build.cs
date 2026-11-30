@@ -53,7 +53,7 @@ namespace HoleGame.EditorTools
                         var t = Child(parts, "Cabin" + k);
                         t.localPosition = c;
                         var p = t.gameObject.AddComponent<ModelPart>();
-                        p.Level = 8;
+                        p.Level = 8;   // 6th item level of 1,2,3,4,6,8,10,15 (back from 10 on 2026-11-30)
                         p.DropsWithMain = true;
                         if (!cabinMesh) cabinMesh = Save(Combine(new List<MeshRenderer> { cabins[k] }, Matrix4x4.Translate(-c) * norm, colors), $"{dir}/ferris_cabin0_mesh.asset");
                         Add(t, "cabin", cabinMesh, mat);
@@ -70,6 +70,52 @@ namespace HoleGame.EditorTools
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             File.WriteAllText("Temp/themefix_build.txt", report.ToString());
             Debug.Log("[ThemeFix] " + report);
+        }
+
+        /// <summary>
+        /// The diamond base map (real metres, walking surface at y 0, no underside: a hole would show it) as the ground
+        /// model base_map_10 of L_Map10f.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Theme Fix/Build Base Map")]
+        static void BuildBase()
+        {
+            var path = "Assets/ThemeFix/Base Map.fbx";
+            var importer = (ModelImporter)AssetImporter.GetAtPath(path);
+            if (!importer.isReadable) { importer.isReadable = true; importer.SaveAndReimport(); }
+            var r = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentInChildren<MeshRenderer>();
+            var colors = r.sharedMaterials.Select(ColorOf).Distinct().ToList();
+            var src = r.GetComponent<MeshFilter>().sharedMesh;
+            // Submesh 0 is the walking surface.
+            float top = src.GetTriangles(0).Max(k => r.transform.TransformPoint(src.vertices[k]).y);
+            var mesh = Combine(new List<MeshRenderer> { r }, Matrix4x4.Translate(Vector3.down * top), colors);
+            var n = mesh.normals;
+            var t = mesh.triangles;
+            mesh.SetTriangles(Enumerable.Range(0, t.Length / 3).Where(k => n[t[k * 3]].y > -.9f).SelectMany(k => new[] { t[k * 3], t[k * 3 + 1], t[k * 3 + 2] }).ToArray(), 0);
+            var dir = $"{Built}/base_map_10";
+            Directory.CreateDirectory(dir);
+            AssetDatabase.Refresh();
+            var root = new GameObject("base_map_10");
+            Add(root.transform, "base_map_10", Save(mesh, $"{dir}/base_map_10_mesh.asset"), PaletteMaterial(colors, dir, "base_map_10"));
+            PrefabUtility.SaveAsPrefabAsset(root, $"{dir}/base_map_10.prefab");
+            Object.DestroyImmediate(root);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[ThemeFix] base map built, {colors.Count} colours, surface was at {top:F3}");
+        }
+
+        /// <summary>L_Map10f becomes level 1, a copy of the Map 10 level (time, bots, goals), which follows it as level 2.</summary>
+        [MenuItem("Tools/Hole Dev/Theme Fix/Base Map As Level 1")]
+        static void BaseFirst()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>("Assets/_Game/Data/Levels.asset");
+            db.Levels.RemoveAll(l => l.SceneName == "L_Map10f_A");
+            var copy = JsonUtility.FromJson<LevelDef>(JsonUtility.ToJson(db.Levels.First(l => l.SceneName == "L_Map10_A")));
+            copy.SceneName = "L_Map10f_A";
+            copy.DisplayName = "Amusement Park New";
+            db.Levels.Insert(0, copy);
+            EditorUtility.SetDirty(db);
+            AssetDatabase.SaveAssets();
+            GameSetup.SyncBuildSettings(db);
+            MatchSave.Delete();
         }
 
         /// <summary>The six islands of map 10 become levels 1-6; the rest keep their order after them.</summary>
