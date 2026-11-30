@@ -1010,7 +1010,7 @@ namespace HoleGame.EditorTools
         /// <summary>Growth table v2 of the design sheet (2026-11-27): total points to reach size 1..20.</summary>
         static readonly int[] GrowthV2 = { 0, 10, 30, 70, 120, 170, 220, 270, 330, 450, 700, 1000, 1300, 1600, 1900, 2200, 2500, 2800, 3100, 3400 };
         /// <summary>Growth table v3 of the design sheet, used since 2026-11-30 (the menu below writes it).</summary>
-        static readonly int[] GrowthV3 = { 0, 10, 25, 60, 110, 160, 230, 290, 350, 450, 620, 800, 1100, 1350, 1600, 1900, 2200, 2500, 2800, 3100 };
+        static readonly int[] GrowthV3 = { 0, 10, 25, 60, 110, 160, 230, 290, 350, 450, 620, 800, 1100, 1350, 1600, 1900, 2200, 2500, 2800, 3100, 3400, 3700, 4000 };
         /// <summary>Round length of every level since 2026-11-30: 4 minutes.</summary>
         const float RoundTime = 240f;
         /// <summary>Points of the sheet's item levels in order (1.1 and 1.2 share the first): 1, 2, 3, 5, 7, 8, 10, 13.</summary>

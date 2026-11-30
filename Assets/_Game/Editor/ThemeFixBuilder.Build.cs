@@ -53,7 +53,7 @@ namespace HoleGame.EditorTools
                         var t = Child(parts, "Cabin" + k);
                         t.localPosition = c;
                         var p = t.gameObject.AddComponent<ModelPart>();
-                        p.Level = 8;   // 6th item level of 1,2,3,4,6,8,10,15 (back from 10 on 2026-11-30)
+                        p.Level = 10;   // 6th item level of the sheet: 1,2,4,7,9,10,12,15 (2026-11-30)
                         p.DropsWithMain = true;
                         if (!cabinMesh) cabinMesh = Save(Combine(new List<MeshRenderer> { cabins[k] }, Matrix4x4.Translate(-c) * norm, colors), $"{dir}/ferris_cabin0_mesh.asset");
                         Add(t, "cabin", cabinMesh, mat);

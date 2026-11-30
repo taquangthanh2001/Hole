@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eef2c446a30ce4f991403d46b17890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.ModelPart
-  Level: 8
+  Level: 10
   DropsWithMain: 1
 --- !u!1 &1125218767517154033
 GameObject:
@@ -362,7 +362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eef2c446a30ce4f991403d46b17890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.ModelPart
-  Level: 8
+  Level: 10
   DropsWithMain: 1
 --- !u!1 &3615429657420451760
 GameObject:
@@ -546,7 +546,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eef2c446a30ce4f991403d46b17890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.ModelPart
-  Level: 8
+  Level: 10
   DropsWithMain: 1
 --- !u!1 &4730299414605208680
 GameObject:
@@ -773,7 +773,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eef2c446a30ce4f991403d46b17890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.ModelPart
-  Level: 8
+  Level: 10
   DropsWithMain: 1
 --- !u!1 &5560544104746165702
 GameObject:
@@ -1000,7 +1000,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eef2c446a30ce4f991403d46b17890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.ModelPart
-  Level: 8
+  Level: 10
   DropsWithMain: 1
 --- !u!1 &5850778428488227241
 GameObject:
@@ -1137,7 +1137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eef2c446a30ce4f991403d46b17890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.ModelPart
-  Level: 8
+  Level: 10
   DropsWithMain: 1
 --- !u!1 &7310127435905290295
 GameObject:
@@ -1216,7 +1216,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eef2c446a30ce4f991403d46b17890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.ModelPart
-  Level: 8
+  Level: 10
   DropsWithMain: 1
 --- !u!1 &7787359357925340391
 GameObject:
@@ -1303,5 +1303,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00eef2c446a30ce4f991403d46b17890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.ModelPart
-  Level: 8
+  Level: 10
   DropsWithMain: 1
