@@ -182,6 +182,43 @@ python $P/ground_tiles_auto.py map03_dao_nui_lua    # nền nét (sau khi có ba
 - Đưa các map vào game: `Tools/Hole Game/Levels/Use New Maps For Levels 1-10` (level 1–10 = Map 1–10, giữ chế độ, thời gian, bot và thưởng của từng vị trí), rồi `File/Save Project` để Build Settings được ghi ra.
 - L7 không có tường hay mái (như bồn phun nước Map 9) (Map 10: vòng quay ngựa gỗ, thân là một tầng sàn có ngựa, mái là mái che) thì viết prompt riêng vào `parts/prompts/<tên>_body.txt` và `_roof.txt` trước khi chạy; script sẽ giữ nguyên prompt đã có.
 
+## 2c. Bố cục theo kế hoạch (anh duyệt trên Map 10, 2026-12-01)
+
+Bố cục rải ngẫu nhiên bị chê "bừa bãi, thiếu khoa học". Mọi map từ nay xếp theo kế hoạch như Map 10 (`ExcelMaps/tools/layout_park.py`, scene `L_Map10_A`). Mỗi theme viết luật riêng theo cùng khung dưới đây (Map 10 là công viên: vòng quay, đu quay, xe điện đụng, quầy, xe đồ ăn).
+
+**Khung bố cục, theo thứ tự xếp:**
+1. **Lối đi để trống:** vật lớn chỉ đứng trong các lô (khối đất giữa các lối đi).
+2. **Điểm nhấn (cấp cao nhất):** chia cho các lô theo diện tích, rải đều trong lô (k-means đất trống). Lô nào cũng có điểm nhấn.
+3. **Cụm quanh điểm nhấn:** vật cấp kế đứng thành quảng trường, vật phụ đứng vòng quanh, quay vào trong (ví dụ: đu quay + 2–3 ngựa).
+4. **Vật cùng loại đứng thành nhóm hình học:** sân 2×4, dãy 4 dọc mép lối đi, đôi dọc mép. Không đứng lẻ.
+5. **Đồ nhỏ (cấp 1.1 / 1.2 / 2) chỉ theo mẫu, không rải cụm ngẫu nhiên:**
+   - **1.1:** đoạn 3 cái cách 2,4 m chạy giữa **mọi** lối đi. Khoảng hở được tính để phủ đều cả mạng lối đi. Đây là vệt cho hố cỡ 1 ăn theo.
+   - **1.2 (người):** xếp hàng thẳng ở cửa vào trò chơi (8 ở điểm nhấn, 5 ở cụm), một người trước mỗi quầy.
+   - **2:** hai đầu mỗi đôi xe/quầy nhỏ (bỏng ngô – xe – xe – bỏng ngô).
+   - **Số còn lại:** khối 3×4 rồi 2×3, thẳng theo cạnh lô, ưu tiên giữa map, các khối giãn cách nhau.
+   - Mọi món trong một mẫu xoay **cùng một hướng**.
+6. **Hướng:** vật có mặt trước (vòng quay, quầy) quay về camera (Y≈220, xem `GeneratedLevelImporter.FacingYaw`). Vật dài nằm dọc lối đi.
+7. **Chỗ xuất phát:** trên lối đi có nhiều đồ nhỏ nhất trong 14 m, không có vật lớn trong 10 m. Bot giãn ra xa.
+
+**Lưu ý kỹ thuật (đã sai một lần):**
+- `footprint()` xoay theo -yaw như game: muốn cạnh dài nằm theo hướng ảnh `deg` thì dùng `along(deg)`, không dùng `deg`.
+- Kích thước trong bảng `FOOT` phải đo trong game (`Tools/Hole Dev/Dump Item Points`, dòng `side`/`frame`), không lấy từ file model.
+- Toạ độ numpy phải ép `float` trước khi ghi json, nếu không file bị cắt ngang.
+
+**Các bước:**
+```bash
+P=Docs/LevelData/ExcelMaps/tools
+ZONES_OUT=Temp/park_zones.npz LEVEL_XLSX=Docs/LevelData/LevelConfig_trang5.xlsx python $P/layout_auto.py <map>   # chỉ ghi vùng đất/lối đi/lô
+LEVEL_XLSX=Docs/LevelData/LevelConfig_trang5.xlsx python $P/layout_park.py <map> --check-only Temp/plan.png       # xem sơ đồ trước
+LEVEL_XLSX=Docs/LevelData/LevelConfig_trang5.xlsx python $P/layout_park.py <map>                                  # ghi unity_level.json + layout_park.png
+# Unity (đang không Play): Temp/generated_request.txt = "<số map> A", Tools/Hole Dev/Generated Levels/Import From File
+```
+
+**Kiểm tra trước khi báo xong:**
+- Báo cáo import ghi "counts match".
+- Trong Play, `Dump Item Points` ghi `overlapping pairs ...: 0`.
+- Chụp ảnh từ hướng camera game: đồ nhỏ thành hàng/khối, lối đi có vệt 1.1, điểm nhấn quay mặt về camera.
+
 ## 3. Các bước (đúng thứ tự)
 
 ```bash

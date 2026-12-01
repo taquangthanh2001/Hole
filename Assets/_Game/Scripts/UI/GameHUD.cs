@@ -40,6 +40,12 @@ namespace HoleGame
         CanvasGroup m_skullGroup;
         readonly List<Image> m_skulls = new List<Image>();
 
+        // The top bar (level, timer, score) keeps clear of the notch on every phone.
+        void Awake()
+        {
+            if (!GetComponent<SafeAreaTop>()) gameObject.AddComponent<SafeAreaTop>();
+        }
+
         /// <summary>The skull sprite of the kill counter, reused for kill feedback.</summary>
         public Sprite SkullSprite
         {

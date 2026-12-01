@@ -57,6 +57,7 @@ namespace HoleGame
             int top = count + ExtraSizes;
             var radii = new float[top + 1];
             var xp = new int[top + 2];
+            var needR = new float[count + 1];   // smallest radius that still swallows every object of each item level
             float lastCapacity = 0f, maxFit = 0f;
             int lastLevel = 0, lastStep = 0;
             var log = new StringBuilder("[LevelGrowth] size: capacity / radius / xp\n");
@@ -90,8 +91,10 @@ namespace HoleGame
                 var sizes = group.Select(x => x.e.SwallowSize).OrderBy(s => s).ToList();
                 var largest = group.OrderByDescending(x => x.e.SwallowSize).First().e;
                 log.AppendLine($"  {k} (item level {group.Key}): {capacity:F2} m / {radii[k]:F2} m (fit {maxFit:F2} m) / next size after {step} xp; objects measure {sizes[0]:F2}..{sizes[sizes.Count / 2]:F2}..{sizes[sizes.Count - 1]:F2} m (largest {largest.name}, bounds {largest.WorldBounds().size:F1})");
+                needR[k] = Mathf.Max(need * Margin / (2f * 0.95f), maxFit * FitMargin * 0.5f);
                 lastLevel = k; lastStep = step;
             }
+            CapBelowBiggerItems(tagged.Select(x => (Mathf.Max(1, x.tag.Level), x.e)).ToList(), levels.Select(g => g.Key).ToList(), radii, needR, log);
             for (int g = count + 1; g <= top; g++)
             {
                 radii[g] = radii[g - 1] * ExtraStep;
@@ -121,6 +124,48 @@ namespace HoleGame
             Hole.LevelRadii = radii;
             Hole.LevelXp = xp;
             Debug.Log(log.ToString());
+        }
+
+        /// <summary>A hole is never wider than this share of the footprint diagonal of any object it may not eat yet.</summary>
+        public static float CapShare = 0.95f;
+
+        /// <summary>
+        /// Asked 2026-11-30: an object of a higher item level than the hole must never look smaller than the hole
+        /// (the player sees it fit but cannot eat it). Each size's radius is capped so no higher-level object fits
+        /// inside the hole (CapShare of its footprint diagonal, the measure the hole uses to swallow), sizes with no new item grow evenly up to that cap, and an item-level
+        /// size keeps at least the radius that swallows its own objects. Where both cannot hold, the log says so.
+        /// </summary>
+        static void CapBelowBiggerItems(System.Collections.Generic.List<(int level, Edible e)> items, System.Collections.Generic.List<int> itemLevels,
+            float[] radii, float[] needR, StringBuilder log)
+        {
+            int count = itemLevels[itemLevels.Count - 1];
+            // Footprint diagonal of every object, by level: an object fits inside the hole when this is under its width.
+            var side = items.Select(x => (x.level, s: x.e.FitSize)).ToList();
+            float Cap(int g)
+            {
+                float m = float.PositiveInfinity;
+                foreach (var (l, s) in side) if (l > g && s < m) m = s;
+                return float.IsPositiveInfinity(m) ? float.PositiveInfinity : m * CapShare * 0.5f;
+            }
+            var before = (float[])radii.Clone();
+            int last = 0;
+            for (int k = 1; k <= count; k++)
+            {
+                if (!itemLevels.Contains(k)) continue;
+                // Sizes between the previous item level and this one: even ratios from the last size up to this level's cap.
+                for (int g = last + 1; g < k; g++)
+                {
+                    float r0 = last > 0 ? radii[last] : needR[k];
+                    float top = Mathf.Max(r0, Mathf.Min(before[k], Cap(g)));
+                    radii[g] = Mathf.Max(radii[g - 1], r0 * Mathf.Pow(top / r0, (g - last) / (float)(k - last)));
+                }
+                float cap = Cap(k);
+                radii[k] = Mathf.Max(radii[k - 1], Mathf.Max(needR[k], Mathf.Min(radii[k], cap)));
+                if (radii[k] > cap + 0.001f) log.AppendLine($"  CONFLICT size {k}: needs {needR[k] * 2f:F2} m to swallow its own objects, a bigger-level object is only {cap * 2f / CapShare:F2} m across");
+                last = k;
+            }
+            for (int g = 1; g <= count; g++)
+                if (Mathf.Abs(radii[g] - before[g]) > 0.005f) log.AppendLine($"  size {g}: radius {before[g]:F2} -> {radii[g]:F2} m (cap {Cap(g):F2} m)");
         }
 
         public static void Clear()

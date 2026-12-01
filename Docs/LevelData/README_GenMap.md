@@ -16,6 +16,8 @@ Excel là nguồn sự thật: không tự đổi số lượng, kích thước 
 
 ## 2. Yêu cầu bắt buộc
 
+> Bố cục item (từ 2026-12-01): xếp theo kế hoạch, không rải ngẫu nhiên. Xem mục **2c** của `README_MapFromModels.md` (mẫu: Map 10, `layout_park.py`).
+
 ### 2.1 Số lượng và vị trí
 - Số item đặt ra **bằng đúng** Excel, theo từng loại và tổng.
 - Không va chạm, không vật nào ra ngoài đất, vật level 4 trở lên không đứng trên đường.

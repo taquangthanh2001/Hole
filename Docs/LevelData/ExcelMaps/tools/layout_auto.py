@@ -107,6 +107,11 @@ for i in range(1, n):
     if w < h: w, h, ang = h, w, ang + 90
     lots.append(dict(cx=cx, cy=cy, w=w, h=h, ang=ang, area=full.sum() * mpp * mpp, mask=full > 0))
 print(f'{MAP}: {mpp:.3f} m/px, {len(lots)} blocks ({sum(l["area"] for l in lots):.0f} m2), walkway {walk.sum() * mpp * mpp:.0f} m2, shore {shore.sum() * mpp * mpp:.0f} m2')
+# ZONES_OUT=<file.npz>: only write the zones (for layout_park.py and other themed layouts) and stop.
+if os.environ.get('ZONES_OUT'):
+    np.savez_compressed(os.environ['ZONES_OUT'], land=land, walk=walk, shore=shore, edge_far=edge_far, mpp=mpp, map_w=map_w, map_d=map_d,
+                        lots=np.array([[l['cx'], l['cy'], l['w'], l['h'], l['ang'], l['area']] for l in lots]), lot_masks=np.stack([l['mask'] for l in lots]))
+    print('zones written', os.environ['ZONES_OUT']); sys.exit(0)
 
 # ------------------------------------------------------------------ placing
 placed = []
