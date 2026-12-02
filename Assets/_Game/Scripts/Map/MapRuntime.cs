@@ -426,9 +426,10 @@ namespace HoleGame
             }
             // Only small clusters (a building's floors, a stack of crates) collapse together;
             // big containers are just folders and must not wake hundreds of bodies at once.
-            foreach (var g in byRoot.Values)
-                if (g.Members.Count < 2 || g.Members.Count > 12)
-                    foreach (var m in g.Members) m.Group = null;
+            // A pile made on purpose (Pile_<n>: a pyramid of 14 gift boxes) may be bigger.
+            foreach (var kv in byRoot)
+                if (kv.Value.Members.Count < 2 || kv.Value.Members.Count > (kv.Key.name.StartsWith("Pile_") ? 20 : 12))
+                    foreach (var m in kv.Value.Members) m.Group = null;
         }
 
         static void ReadPaths(Transform movables, string name, List<List<Vector3>> into)
