@@ -53,12 +53,39 @@ namespace HoleGame.EditorTools
                         var t = Child(parts, "Cabin" + k);
                         t.localPosition = c;
                         var p = t.gameObject.AddComponent<ModelPart>();
-                        p.Level = 10;   // 6th item level of the sheet: 1,2,4,7,9,10,12,15 (2026-11-30)
+                        p.Level = 0;    // the wheel's own level: the same model is item level 5 and 13 (sheet page 5, 2026-12-02)
                         p.DropsWithMain = true;
                         if (!cabinMesh) cabinMesh = Save(Combine(new List<MeshRenderer> { cabins[k] }, Matrix4x4.Translate(-c) * norm, colors), $"{dir}/ferris_cabin0_mesh.asset");
                         Add(t, "cabin", cabinMesh, mat);
                     }
                     report.AppendLine($"  ferris wheel: {cabins.Count} cabins");
+                }
+                else if (kv.Value == "carousel_10")
+                {
+                    // Sheet page 5: the carousel drops its horses one by one (each +1), like the wheel its cabins; the big
+                    // carousel (carousel_whole_10, item level 10) falls in one piece.
+                    var whole = Save(Combine(rs, norm, colors), $"{dir}/{kv.Value}_mesh.asset");
+                    var (frameMesh, horses) = SplitHorses(whole);
+                    var parts = Child(root.transform, "Neon_parts_floor");
+                    var frame = Child(parts, "Frame");
+                    frame.gameObject.AddComponent<ModelPart>();
+                    Add(frame, "frame", Save(frameMesh, $"{dir}/carousel_frame_mesh.asset"), mat);
+                    for (int k = 0; k < horses.Count; k++)
+                    {
+                        var t = Child(parts, "Horse" + k);
+                        t.localPosition = horses[k].pivot;
+                        var p = t.gameObject.AddComponent<ModelPart>();
+                        p.DropsWithMain = true;
+                        Add(t, "horse", Save(horses[k].mesh, $"{dir}/carousel_horse{k}_mesh.asset"), mat);
+                    }
+                    report.AppendLine($"  carousel: {horses.Count} horses");
+                    var wholeDir = $"{Built}/carousel_whole_10";
+                    Directory.CreateDirectory(wholeDir);
+                    AssetDatabase.Refresh();
+                    var wholeRoot = new GameObject("carousel_whole_10");
+                    Add(wholeRoot.transform, "carousel_whole_10", whole, mat);
+                    PrefabUtility.SaveAsPrefabAsset(wholeRoot, $"{wholeDir}/carousel_whole_10.prefab");
+                    Object.DestroyImmediate(wholeRoot);
                 }
                 else Add(root.transform, kv.Value, Save(Combine(rs, norm, colors), $"{dir}/{kv.Value}_mesh.asset"), mat);
                 PrefabUtility.SaveAsPrefabAsset(root, $"{dir}/{kv.Value}.prefab");
@@ -191,6 +218,76 @@ namespace HoleGame.EditorTools
             mesh.SetVertices(v); mesh.SetNormals(n); mesh.SetUVs(0, uv); mesh.SetTriangles(tris, 0);
             mesh.RecalculateBounds();
             return mesh;
+        }
+
+        /// <summary>
+        /// The carousel FBX is one mesh: its pieces (connected triangles) are sorted into the frame and one part per horse
+        /// (horse, saddle, reins and its pole), each horse round the pole nearest it. Model space as Combine leaves it:
+        /// largest side 1, bottom centre at 0. A horse mesh is moved to its own bottom centre (its pivot).
+        /// </summary>
+        static (Mesh frame, List<(Mesh mesh, Vector3 pivot)> horses) SplitHorses(Mesh whole)
+        {
+            var v = whole.vertices; var n = whole.normals; var uv = whole.uv; var tris = whole.triangles;
+            // Pieces: triangles joined by shared corners (corners at the same place count as shared).
+            var parent = Enumerable.Range(0, v.Length).ToArray();
+            int Find(int a) { while (parent[a] != a) a = parent[a] = parent[parent[a]]; return a; }
+            void Join(int a, int b) { a = Find(a); b = Find(b); if (a != b) parent[a] = b; }
+            var at = new Dictionary<Vector3Int, int>();
+            for (int i = 0; i < v.Length; i++)
+            {
+                var key = Vector3Int.RoundToInt(v[i] * 20000f);
+                if (at.TryGetValue(key, out int j)) Join(i, j); else at[key] = i;
+            }
+            for (int t = 0; t < tris.Length; t += 3) { Join(tris[t], tris[t + 1]); Join(tris[t], tris[t + 2]); }
+            var pieces = new Dictionary<int, (List<int> tris, Bounds b)>();
+            for (int t = 0; t < tris.Length; t += 3)
+            {
+                int r = Find(tris[t]);
+                if (!pieces.TryGetValue(r, out var p)) p = (new List<int>(), new Bounds(v[tris[t]], Vector3.zero));
+                for (int k = 0; k < 3; k++) { p.tris.Add(tris[t + k]); p.b.Encapsulate(v[tris[t + k]]); }
+                pieces[r] = p;
+            }
+            float Ring(Bounds b) => new Vector2(b.center.x, b.center.z).magnitude;
+            float Across(Bounds b) => Mathf.Max(b.size.x, b.size.z);
+            Vector2 Flat(Bounds b) => new Vector2(b.center.x, b.center.z);
+            // The poles: thin, tall, out on the ring. Horse pieces: smaller than half the carousel, off its middle.
+            var poles = pieces.Values.Where(p => p.b.size.y > .35f && Across(p.b) < .1f && Ring(p.b) > .25f).ToList();
+            var groups = poles.Select(_ => new List<int>()).ToList();
+            var frameTris = new List<int>();
+            // Between the floor and the canopy: the bulbs round the deck's rim and the canopy's rim stay on the frame.
+            float low = poles.Count > 0 ? poles.Min(p => p.b.min.y) + .02f : 0f, high = poles.Count > 0 ? poles.Max(p => p.b.max.y) - .02f : 0f;
+            foreach (var p in pieces.Values)
+            {
+                if (poles.Count == 0 || Ring(p.b) < .25f || Across(p.b) > .5f || p.b.center.y < low || p.b.center.y > high) { frameTris.AddRange(p.tris); continue; }
+                int best = 0;
+                for (int k = 1; k < poles.Count; k++)
+                    if (Vector2.Distance(Flat(p.b), Flat(poles[k].b)) < Vector2.Distance(Flat(p.b), Flat(poles[best].b))) best = k;
+                groups[best].AddRange(p.tris);
+            }
+            Mesh Part(List<int> idx, Vector3 shift)
+            {
+                var map = new Dictionary<int, int>();
+                var pv = new List<Vector3>(); var pn = new List<Vector3>(); var pu = new List<Vector2>(); var pt = new List<int>(idx.Count);
+                foreach (int k in idx)
+                {
+                    if (!map.TryGetValue(k, out int m)) { map[k] = m = pv.Count; pv.Add(v[k] - shift); pn.Add(n[k]); pu.Add(uv[k]); }
+                    pt.Add(m);
+                }
+                var mesh = new Mesh { indexFormat = pv.Count < 65000 ? UnityEngine.Rendering.IndexFormat.UInt16 : UnityEngine.Rendering.IndexFormat.UInt32 };
+                mesh.SetVertices(pv); mesh.SetNormals(pn); mesh.SetUVs(0, pu); mesh.SetTriangles(pt, 0);
+                mesh.RecalculateBounds();
+                return mesh;
+            }
+            var horses = new List<(Mesh, Vector3)>();
+            foreach (var g in groups)
+            {
+                if (g.Count == 0) continue;
+                var b = new Bounds(v[g[0]], Vector3.zero);
+                foreach (int k in g) b.Encapsulate(v[k]);
+                var pivot = new Vector3(b.center.x, b.min.y, b.center.z);
+                horses.Add((Part(g, pivot), pivot));
+            }
+            return (Part(frameTris, Vector3.zero), horses);
         }
 
         static Mesh Save(Mesh mesh, string path)

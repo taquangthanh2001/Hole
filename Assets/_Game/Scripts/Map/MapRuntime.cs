@@ -1243,6 +1243,7 @@ namespace HoleGame
                 var e = Edibles[i];
                 var c = e.WorldBounds().center;
                 if (IsOnGround(c)) continue;
+                if (hidden < 10) Debug.Log($"[MapRuntime] off the ground: {e.name} at {c}");
                 e.gameObject.SetActive(false);
                 Edibles.RemoveAt(i);
                 ByBody.Remove(e.Body);

@@ -61,6 +61,10 @@ namespace HoleGame.EditorTools
             // Optional: 1-based index into GenLevel.routes (0 = stands still) and the route point it starts on.
             public int route, routeStart;
             public float routeYaw;
+            // Optional: height of its base (0 = on the ground; a piece stacked on others) and the pile it belongs to
+            // (0 = none). The pieces of one pile share a parent, so MapRuntime collapses them together (EdibleGroup).
+            public float y;
+            public int pile;
         }
 
         [Serializable]
@@ -512,9 +516,26 @@ namespace HoleGame.EditorTools
                     group.SetParent(map, false);
                     groups[groupName] = group;
                 }
+                // A pile (popcorn and gift boxes heaped up, sheet page 5): Items_piles/Pile_<n>/<pieces>.
+                if (it.pile > 0)
+                {
+                    if (!groups.TryGetValue("Items_piles", out var piles))
+                    {
+                        piles = new GameObject("Items_piles").transform;
+                        piles.SetParent(map, false);
+                        groups["Items_piles"] = piles;
+                    }
+                    var pileName = "Pile_" + it.pile;
+                    if (!groups.TryGetValue(pileName, out group))
+                    {
+                        group = new GameObject(pileName).transform;
+                        group.SetParent(piles, false);
+                        groups[pileName] = group;
+                    }
+                }
                 var root = new GameObject(it.prefabId);
                 root.transform.SetParent(group, false);
-                root.transform.SetPositionAndRotation(new Vector3(it.x, 0f, it.z), Quaternion.Euler(0f, FacingYaw(it), 0f));
+                root.transform.SetPositionAndRotation(new Vector3(it.x, it.y, it.z), Quaternion.Euler(0f, FacingYaw(it), 0f));
                 var body = root.AddComponent<Rigidbody>();
                 body.isKinematic = true;
                 root.AddComponent<ItemLevelTag>().Level = it.level;

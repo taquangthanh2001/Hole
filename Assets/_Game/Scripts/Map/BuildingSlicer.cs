@@ -125,7 +125,14 @@ namespace HoleGame
                 {
                     // Parts are eaten one by one, they do not collapse together like floors.
                     e.Group = null;
-                    if (part && part.DropsWithMain) drops.Add(e);
+                    if (part && part.DropsWithMain)
+                    {
+                        drops.Add(e);
+                        e.DropsOff = true;
+                        // Sheet page 5: what drops off a ride (a wheel's cabin, a carousel horse) is +1; the ride itself
+                        // keeps the points of its item level.
+                        if (Edible.FixedItemPoints != null) e.SetRewards(1, 1);
+                    }
                     else if (!main) main = e;
                 }
                 else

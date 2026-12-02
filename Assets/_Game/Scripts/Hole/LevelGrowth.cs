@@ -50,7 +50,9 @@ namespace HoleGame
             Clear();
             if (map == null) return;
             // Edge wall pieces are level 1 food but long: they must not make the size-1 hole wider.
-            var tagged = map.Edibles.Where(e => e && !e.name.StartsWith("wall_")).Select(e => (e, tag: e.GetComponent<ItemLevelTag>())).Where(x => x.tag).ToList();
+            // Parts that drop off a ride (cabins, carousel horses) are small but at the ride's level: they would cap the
+            // sizes below the ride (CapBelowBiggerItems) far under what those sizes have to eat.
+            var tagged = map.Edibles.Where(e => e && !e.name.StartsWith("wall_") && !e.DropsOff).Select(e => (e, tag: e.GetComponent<ItemLevelTag>())).Where(x => x.tag).ToList();
             if (tagged.Count == 0) return;
             // Item levels are hole sizes and may skip numbers (v3 Excel: 1, 2, 3, 4, 6, 8, 10, 15): the hole still grows
             // one size at a time, a size with no new items being a step between the item levels around it.

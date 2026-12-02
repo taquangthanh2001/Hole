@@ -43,6 +43,8 @@ namespace HoleGame
         public EdibleGroup Group { get; set; }
         /// <summary>Parts hanging on this one (Ferris wheel cabins): they drop off when it starts to fall.</summary>
         public List<Edible> DropOnFall { get; set; }
+        /// <summary>A part that hangs on another and drops off with it (cabin, carousel horse): small, but at its ride's level.</summary>
+        public bool DropsOff { get; set; }
         /// <summary>Name and spawn position, set when the map is built: finds this item again in a match save.</summary>
         public string SaveKey { get; set; }
 
