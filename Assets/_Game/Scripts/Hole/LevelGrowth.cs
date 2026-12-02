@@ -40,6 +40,8 @@ namespace HoleGame
 
         /// <summary>Total points to reach size 1, 2, 3... (LevelDef.GrowthPoints); null: computed from the item levels.</summary>
         public static int[] FixedXp;
+        /// <summary>Hole width (metres across the opening) for size 1, 2, 3... (LevelDef.HoleSizes); null: computed.</summary>
+        public static float[] FixedWidths;
 
         public static bool Active => Hole.LevelRadii != null;
 
@@ -119,6 +121,21 @@ namespace HoleGame
             {
                 for (int g = 1; g < xp.Length; g++) xp[g] = g <= FixedXp.Length && g <= top ? FixedXp[g - 1] : int.MaxValue;
                 log.AppendLine($"  fixed growth table: {string.Join(", ", FixedXp)} (top size {Mathf.Min(FixedXp.Length, top)})");
+            }
+            // Widths set by hand (LevelDef.HoleSizes) replace the computed ones; sizes past the list keep growing from the last.
+            if (FixedWidths != null && FixedWidths.Length > 0)
+            {
+                var computed = (float[])radii.Clone();
+                for (int g = 1; g <= top; g++)
+                    radii[g] = g <= FixedWidths.Length ? FixedWidths[g - 1] * 0.5f : radii[g - 1] * Mathf.Max(ExtraStep, computed[g] / Mathf.Max(0.01f, computed[g - 1]));
+                log.AppendLine($"  hole widths set by hand: {string.Join(", ", FixedWidths.Select(w => w.ToString("F2")))}");
+                // A size too narrow for its own widest object would never eat it (Hole.CanSwallow): say which.
+                foreach (var group in levels)
+                {
+                    var widest = group.OrderByDescending(x => x.e.FitSize).First().e;
+                    if (widest.FitSize > radii[group.Key] * 2f * Hole.FitSlack)
+                        Debug.LogWarning($"[LevelGrowth] size {group.Key} is {radii[group.Key] * 2f:F2} m across: too narrow for its own {widest.name} ({widest.FitSize:F2} m corner to corner), it cannot be eaten");
+                }
             }
             radii[0] = radii[1];
             Hole.LevelRadii = radii;

@@ -718,6 +718,7 @@ namespace HoleGame
                 ? def.PointLevels.Select((l, k) => (l, v: k < def.PointValues.Count ? def.PointValues[k] : 1)).GroupBy(x => x.l).ToDictionary(g => g.Key, g => g.First().v)
                 : null;
             LevelGrowth.FixedXp = def.GrowthPoints != null && def.GrowthPoints.Count > 0 ? def.GrowthPoints.ToArray() : null;
+            LevelGrowth.FixedWidths = def.HoleSizes != null && def.HoleSizes.Count > 0 ? def.HoleSizes.ToArray() : null;
             m_map = MapRuntime.Build(m_mapScene, m_vatMaterials);
             Random.InitState(System.Environment.TickCount);
             foreach (var e in m_map.Edibles) if (e) e.SaveKey = EdibleKey(e);
@@ -888,6 +889,7 @@ namespace HoleGame
         /// <summary>First map loaded and Home (or a match already) on screen: the Loading scene waits for it.</summary>
         public bool IsReady => m_state != State.Boot && m_state != State.Loading;
         public HoleManager DebugHoles => m_holes;
+        public LevelDef DebugDef => m_def;
         public int DebugGoal => m_goal;
         public List<EatGoal> DebugEatGoals => m_eatGoals;
         public string DebugLevelName => m_def != null ? $"L{m_selected + 1} {m_def.DisplayName} ({m_def.SceneName})" : "-";

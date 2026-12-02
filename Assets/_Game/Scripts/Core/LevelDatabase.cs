@@ -33,6 +33,8 @@ namespace HoleGame
         public List<int> GoalCounts = new List<int>();
         [Tooltip("Fixed growth table (design sheet, page 5): total points to reach size 1, 2, 3... The hole stops at the last size. Empty: sizes from the item levels (LevelGrowth).")]
         public List<int> GrowthPoints = new List<int>();
+        [Tooltip("Hole width by size (metres across the black opening): size 1, 2, 3... Sizes past the list keep the computed width. Empty: widths from the item levels (LevelGrowth). Tools/Hole Dev/Write Hole Sizes To Level fills it with the current widths.")]
+        public List<float> HoleSizes = new List<float>();
         [Tooltip("Fixed points per item level (PointLevels[i] gives PointValues[i]). Empty: points from the object's size.")]
         public List<int> PointLevels = new List<int>();
         public List<int> PointValues = new List<int>();

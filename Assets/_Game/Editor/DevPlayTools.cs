@@ -435,6 +435,25 @@ namespace HoleGame.EditorTools
         }
 
         /// <summary>Temp/dev_audit.txt: first and last level index, or all levels without the file.</summary>
+        /// <summary>While playing: the current hole widths (size 1 up to the last growth size) into LevelDef.HoleSizes of
+        /// every level on this map, to adjust by hand in Levels.asset.</summary>
+        [MenuItem("Tools/Hole Dev/Write Hole Sizes To Level")]
+        static void WriteHoleSizes()
+        {
+            var def = GameManager.Instance ? GameManager.Instance.DebugDef : null;
+            if (def == null || Hole.LevelRadii == null) { Debug.LogError("[HoleSizes] play a generated level first"); return; }
+            int top = Hole.LevelRadii.Length - 1;
+            if (def.GrowthPoints != null && def.GrowthPoints.Count > 0) top = Mathf.Min(top, def.GrowthPoints.Count);
+            var widths = Enumerable.Range(1, top).Select(g => Mathf.Round(Hole.LevelRadii[g] * 200f) / 100f).ToList();
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(AssetDatabase.GUIDToAssetPath(AssetDatabase.FindAssets("t:LevelDatabase")[0]));
+            int n = 0;
+            foreach (var l in db.Levels) if (l.SceneName == def.SceneName) { l.HoleSizes = new List<float>(widths); n++; }
+            EditorUtility.SetDirty(db); AssetDatabase.SaveAssets();
+            var text = $"{def.SceneName}: {n} levels\n" + string.Join("\n", widths.Select((w, i) => $"size {i + 1}\t{w:F2} m"));
+            File.WriteAllText("Temp/hole_sizes.txt", text);
+            Debug.Log("[HoleSizes] " + text);
+        }
+
         [MenuItem("Tools/Hole Dev/Swallow Audit")]
         static void SwallowAudit()
         {
