@@ -1204,10 +1204,14 @@ namespace HoleGame
             if (sizes.Count <= 2) return;
             int best = 1;
             for (int i = 2; i < sizes.Count; i++) if (sizes[i] > sizes[best]) best = i;
+            // An island cut into pieces by water channels (Map 2's leaf, 2026-12-03) keeps every big piece: at least a
+            // fifth of the largest. Stray bits of ground far off stay out.
+            var keep = new bool[sizes.Count];
+            for (int i = 1; i < sizes.Count; i++) keep[i] = sizes[i] * 5 >= sizes[best];
             int minX = int.MaxValue, minZ = int.MaxValue, maxX = -1, maxZ = -1;
             for (int c = 0; c < m_cells.Length; c++)
             {
-                m_cells[c] = label[c] == best;
+                m_cells[c] = keep[label[c]];
                 if (!m_cells[c]) continue;
                 int x = c % m_gw, z = c / m_gw;
                 minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x);
@@ -1245,8 +1249,9 @@ namespace HoleGame
             {
                 var e = Edibles[i];
                 var c = e.WorldBounds().center;
-                // The edge walls of generated maps stand on the shore on purpose, half over the sea (2026-12-03).
-                if (IsOnGround(c) || e.name.StartsWith("wall_")) continue;
+                // The edge walls of generated maps stand on the shore on purpose, half over the sea, and boats run on
+                // the water channels (2026-12-03).
+                if (IsOnGround(c) || e.name.StartsWith("wall_") || e.GetComponent<RouteRider>()) continue;
                 if (hidden < 10) Debug.Log($"[MapRuntime] off the ground: {e.name} at {c}");
                 e.gameObject.SetActive(false);
                 Edibles.RemoveAt(i);

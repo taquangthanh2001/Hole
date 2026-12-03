@@ -5,46 +5,35 @@
   {
    "kind": "area",
    "color": [
-    0.9882,
-    0.6863,
-    0.5922
+    0.6549,
+    0.8745,
+    0.5294
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 1053278
+   "pixels": 375417
   },
   {
    "kind": "area",
    "color": [
-    0.9922,
-    0.8549,
-    0.5333
+    0.3176,
+    0.6588,
+    0.2706
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 545979
+   "pixels": 323361
   },
   {
    "kind": "area",
    "color": [
-    0.9922,
-    0.8275,
-    0.3686
+    0.7647,
+    0.9137,
+    0.6667
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 448996
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.9922,
-    0.8706,
-    0.6706
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 214798
+   "pixels": 211028
   }
  ]
 }

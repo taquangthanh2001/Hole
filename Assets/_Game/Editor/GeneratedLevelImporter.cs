@@ -587,7 +587,7 @@ namespace HoleGame.EditorTools
                     // The stack of floors must sit right under the edible root for BuildingSlicer.
                     PrefabUtility.UnpackPrefabInstance(inst, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
                     var stack = inst.transform.Find("Neon_warehouse_floor");
-                    if (stack) DropAFloorSometimes(stack, it.id);
+                    if (stack && it.points == 0) DropAFloorSometimes(stack, it.id);   // floors with set points stay as many as designed
                     stack = stack ? stack : inst.transform.Find("Neon_parts_floor");
                     if (stack) { stack.SetParent(root.transform, true); Object.DestroyImmediate(inst); }
                     if (stack && stack.Find("Airplane")) { withPlane.Add((root.transform, it)); continue; }

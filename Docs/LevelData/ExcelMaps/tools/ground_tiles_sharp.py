@@ -42,7 +42,8 @@ b, gg, r = [im[..., i].astype(int) for i in range(3)]
 water = (b > 180) & (r < 90) & (gg > 80) & (gg < 190) & (b - r > 120)
 land = cv2.morphologyEx((~water).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))
 n, cc, st, _ = cv2.connectedComponentsWithStats(land)
-land = cv2.morphologyEx((cc == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+# Every piece of land bigger than 1% (an island cut by channels, Map 2's leaf), not only the largest.
+land = cv2.morphologyEx(((cc > 0) & (st[cc, 4] > .01 * st[1:, 4].sum())).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
 
 soft = cv2.bilateralFilter(cv2.medianBlur(cv2.medianBlur(im, 7), 5), 9, 30, 7) if a.soft else cv2.bilateralFilter(im, 7, 14, 5)
 lab = to_lab(soft)
