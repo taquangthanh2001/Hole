@@ -65,6 +65,8 @@ namespace HoleGame.EditorTools
             // (0 = none). The pieces of one pile share a parent, so MapRuntime collapses them together (EdibleGroup).
             public float y;
             public int pile;
+            // Optional: points for the whole thing (0 = its level's points), e.g. a 5-floor cabin worth 2 a floor.
+            public int points;
         }
 
         [Serializable]
@@ -557,7 +559,9 @@ namespace HoleGame.EditorTools
                 root.transform.SetPositionAndRotation(new Vector3(it.x, it.y, it.z), Quaternion.Euler(0f, FacingYaw(it), 0f));
                 var body = root.AddComponent<Rigidbody>();
                 body.isKinematic = true;
-                root.AddComponent<ItemLevelTag>().Level = it.level;
+                var levelTag = root.AddComponent<ItemLevelTag>();
+                levelTag.Level = it.level;
+                levelTag.Points = it.points;
                 if (it.route > 0 && level.routes != null && it.route <= level.routes.Length)
                 {
                     var r = level.routes[it.route - 1];

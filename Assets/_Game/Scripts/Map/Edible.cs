@@ -102,7 +102,8 @@ namespace HoleGame
             IsBuilding = LooksLikeBuilding(transform);
             IsTree = !IsBuilding && System.Array.IndexOf(s_trees, NeonModel) >= 0;
             // Fixed table: the edge wall is not in the design data; it gives 1 point (asked 2026-11-30).
-            Points = levelTag && FixedItemPoints != null && name.StartsWith("wall_") ? 1
+            Points = levelTag && FixedItemPoints != null && levelTag.Points > 0 ? levelTag.Points
+                : levelTag && FixedItemPoints != null && name.StartsWith("wall_") ? 1
                 : levelTag && FixedItemPoints != null && FixedItemPoints.TryGetValue(ItemLevel, out var fixedPoints) ? fixedPoints
                 : Mathf.Max(1, Mathf.RoundToInt(Mathf.Pow(Metric, 1.6f) * 0.8f));
             Score = Metric < SmallScoreMetric ? 1 : Metric < LargeScoreMetric ? 2 : 3;

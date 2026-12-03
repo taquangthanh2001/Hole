@@ -14,6 +14,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('picture'); ap.add_argument('out')
 ap.add_argument('--area', type=float, default=26000)
 ap.add_argument('--size', type=int, default=2048, help='texture size')
+ap.add_argument('--texture', help='another picture (same framing) to lay on the model; the outline still comes from the first')
 args = ap.parse_args()
 
 img = cv2.imread(args.picture)
@@ -117,7 +118,7 @@ for loop, is_hole in [(outer, False)] + [(h, True) for h in holes]:
 # full slab, so the tools that centre and size a model by its box place this ground exactly like the Map 1 one.
 for q in ((0, 0), (S, 0), (S, S), (0, S)):
     x, z = xz_of(q); P.append((x, -1, z)); UV.append(uv_of(q)); NR.append((0, -1, 0))
-tex = cv2.rotate(img, cv2.ROTATE_180)
+tex = cv2.rotate(cv2.resize(cv2.imread(args.texture), (S, S), interpolation=cv2.INTER_AREA) if args.texture else img, cv2.ROTATE_180)
 ok, png = cv2.imencode('.png', tex); png = png.tobytes()
 P = np.array(P, np.float32); UV = np.array(UV, np.float32); NR = np.array(NR, np.float32); I = np.array(I, np.uint32)
 blobs = [P.tobytes(), NR.tobytes(), UV.tobytes(), I.tobytes(), png]

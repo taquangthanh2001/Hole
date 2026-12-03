@@ -6,5 +6,7 @@ namespace HoleGame
     public class ItemLevelTag : MonoBehaviour
     {
         public int Level = 1;
+        [Tooltip("Points for the whole thing, 0 = the level's points from the level's table (a 5-floor cabin of 2 points a floor = 10).")]
+        public int Points;
     }
 }
