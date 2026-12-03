@@ -4,7 +4,9 @@
   - the island is cut into 5 wedge zones by roads (a ring road round the edge, five roads from the middle to the tips),
     the white dashed lines are the middle of the roads;
   - everything stands inside the 5 zones, shared out by their area;
-  - plant pots line both edges of every road;
+  - each item's count split evenly over the zones (2026-12-03); in each zone from the road inwards a ring of plant
+    pots, a ring of small food carts, a ring of game booths; in the middle 2 giant ferris wheels and 2 big castles;
+    small ferris wheels in clusters of 3; rocking horses round the big carousels;
   - popcorn in piles of popcorn only (7 touching, 3 lying on top), gift boxes in pyramids of gift boxes only
     (3x3, 2x2 and 1 on top);
   - every other item stands on its own, one here one there, spread evenly (no rows, groups or queues);
@@ -26,7 +28,7 @@ import cv2, numpy as np
 ap = argparse.ArgumentParser()
 ap.add_argument('map')
 ap.add_argument('--base', default='')
-ap.add_argument('--seed', type=int, default=20261202)
+ap.add_argument('--seed', type=int, default=2)   # 2026-12-03: the first seed where every item fits the ring layout
 a = ap.parse_args()
 OUT = f'Docs/LevelData/LayoutDemo/{a.map}/A_Natural'
 F = os.path.join(OUT, 'unity_level.json')
@@ -37,7 +39,8 @@ nrng = np.random.default_rng(a.seed)
 
 # ------------------------------------------------------------------ items
 def scaled(foot_at, at_len, new_len): return (round(foot_at[0] * new_len / at_len, 2), round(foot_at[1] * new_len / at_len, 2))
-# key: (prefab, item level, count, longest side m, footprint (L, W) m, type, height m). Each level's widest thing is
+# key: (prefab, item level, count, longest side m, footprint (L, W) m, type, height m). The ferris wheel's footprint
+# includes its cabins (27.7 m across at 28 m; seen in play 2026-12-03, they reached into a castle). Each level's widest thing is
 # narrower than every thing of a higher level (LevelGrowth caps a size under the next level's smallest thing).
 ITEMS = {
     'pot':       ('ticket_10',           1, 270, 1.4,  (1.4, 1.4),                         'Đồ vật', 1.2),
@@ -47,13 +50,13 @@ ITEMS = {
     'cart1':     ('food_cart_10',        2, 80,  2.4,  (2.4, 1.52),                        'Xe', 2.0),
     'horse':     ('carousel_horse_10',   2, 80,  2.4,  scaled((4.5, 4.2), 4.5, 2.4),       'Đồ vật', 2.0),
     'bumper':    ('bumper_car_10',       3, 50,  3.2,  (3.2, 2.24),                        'Xe', 1.4),
-    'ferris1':   ('ferris_wheel_10',     5, 45,  5.5,  scaled((24.0, 13.7), 28.0, 5.5),    'Nhà', 6.0),
+    'ferris1':   ('ferris_wheel_10',     5, 45,  5.5,  scaled((27.7, 13.7), 28.0, 5.5),    'Nhà', 6.0),
     'cart2':     ('food_cart_10',        7, 10,  6.5,  scaled((2.4, 1.52), 2.4, 6.5),      'Xe', 5.2),
     'carousel1': ('carousel_10',         7, 10,  5.5,  (5.5, 5.5),                         'Nhà', 6.2),
     'booth':     ('game_booth_10',       9, 20,  8.0,  scaled((6.5, 3.5), 6.5, 8.0),       'Nhà', 6.2),
     'carousel2': ('carousel_whole_10',   10, 20, 10.0, (10.0, 10.0),                       'Nhà', 11.0),
     'castle1':   ('fairytale_castle_09', 12, 10, 14.0, (14.0, 11.9),                       'Nhà', 16.0),
-    'ferris2':   ('ferris_wheel_10',     13, 10, 28.0, (24.0, 13.7),                       'Nhà', 28.0),
+    'ferris2':   ('ferris_wheel_10',     13, 10, 28.0, (27.7, 13.7),                       'Nhà', 28.0),
     'castle2':   ('fairytale_castle_09', 13, 10, 20.0, (20.0, 17.0),                       'Nhà', 23.0),
 }
 PREFAB, LEVEL, COUNT, SIZE, FOOT, TYPE, HEIGHT = ({k: v[i] for k, v in ITEMS.items()} for i in range(7))
@@ -133,83 +136,151 @@ def along(deg): return -deg
 def camera_yaw(pyaw):
     return min((pyaw + 90 * q for q in range(4)), key=lambda y: abs((-(y + 180) - 220 + 180) % 360 - 180))
 
-# ------------------------------------------------------------------ 1) plant pots along both edges of every road
-# The line 1.5 m off the road's edge, inside the zones; pots evenly along it (spacing found to fit exactly 300).
-POT_OFF = 1.5
-edge_line = np.zeros((H, W), np.uint8)
-for m in zone_m:
-    band = (m & (road_d >= POT_OFF - .4) & (road_d < POT_OFF + .4)).astype(np.uint8)
-    edge_line |= band
-cs = cv2.findContours(edge_line, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)[0]
-lines = [c[:, 0, :].astype(float) for c in cs if len(c) > 40]
+# ------------------------------------------------------------------ 1-2) each zone, from its edge inwards (asked 2026-12-03)
+# Every item's count is split evenly over the 5 zones (all counts are multiples of 5). In each zone, from the road
+# inwards: a ring of plant pots, a ring of small food carts, a ring of game booths; in the middle 2 giant ferris wheels
+# (level 13) and 2 big castles; the small ferris wheels in clusters of 3; the rocking horses round the big carousels;
+# the rest spread evenly over the free ground.
+PER = {k: COUNT[k] // 5 for k in ITEMS}
+POT_OFF, CART_OFF, BOOTH_OFF = 1.5, 3.9, 8.0               # metres from the road to the middle of each ring
+usable = [m & (road_d >= POT_OFF + 1.0) for m in zone_m]
+
 def resample(pts, step_px, closed):
     pts = np.asarray(pts, float)
     if closed: pts = np.vstack([pts, pts[:1]])
     seg = np.hypot(*np.diff(pts, axis=0).T); cum = np.concatenate([[0], np.cumsum(seg)])
     t = np.arange(0, cum[-1], step_px)
     return np.stack([np.interp(t, cum, pts[:, 0]), np.interp(t, cum, pts[:, 1])], 1), cum[-1]
-total_px = sum(resample(l, 1, True)[1] for l in lines)
-# Each zone's border band is one closed contour (both sides of its roads); the corners are kept clear of the crossings.
-step = total_px / COUNT['pot']
-for _ in range(30):
-    cand = []
-    for l in lines:
-        pts, _ = resample(l, step, True)
-        for k in range(len(pts)):
-            p0, p1 = pts[k - 1], pts[(k + 1) % len(pts)]
-            cand.append((pts[k][0], pts[k][1], math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))))
-    ok = [c for c in cand if any(m[int(c[1]), int(c[0])] for m in zone_m)]
-    if len(ok) == COUNT['pot']: break
-    step *= len(ok) / COUNT['pot']
-for qx, qy, t in ok[:COUNT['pot']]:
-    zk = next(k for k in range(5) if zone_m[k][int(qy), int(qx)])
-    put(qx, qy, 'pot', along(t), 'road edge', zone=zk)
-print(f'pots every {step * mpp:.1f} m along {total_px * mpp:.0f} m of road edge: {count("pot")}')
+def ring_line(zk, d):
+    """The closed line d metres off the road all round zone zk."""
+    band = (zone_m[zk] & (road_d >= d)).astype(np.uint8)      # its outline runs d metres off the road
+    c = max(cv2.findContours(band, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=len)[:, 0, :].astype(float)
+    return c
+def ring(key, zk, d, n, gap, role, area=None):
+    """n of key evenly round zone zk, d metres off the road, the long side along the road. A spot where it does not
+    fit (a crossing, a corner) slides along the line to the nearest one that does."""
+    line = ring_line(zk, d)
+    dense, L = resample(line, 1, True)
+    step = len(dense) / n; phase = rng.uniform(0, step)
+    got = 0
+    for s in range(n):
+        i0 = int(phase + s * step)
+        for off in sorted(range(-len(dense) // 2, len(dense) // 2), key=abs):   # nearest free spot on the line
+            i = (i0 + off) % len(dense)
+            p0, p1 = dense[i - 3], dense[(i + 3) % len(dense)]
+            yaw = along(math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0])))
+            if key == 'pot' or fits(dense[i][0], dense[i][1], key, yaw, area if area is not None else usable[zk], gap):
+                put(dense[i][0], dense[i][1], key, yaw, role, zone=zk); got += 1; break
+    return L * mpp, got
 
-# ------------------------------------------------------------------ 2) the rest inside the zones, shared out by area
-# Usable ground of a zone: its colour, 2.4 m clear of the road (the pots' line), not taken.
-usable = [m & (road_d >= POT_OFF + 1.0) for m in zone_m]
-per_zone = {k: share(COUNT[k], zone_area) for k in ITEMS if k not in ('pot', 'bumper')}
+# The rest may use the ground between the rings too (beyond 11 m from the road there are only ~2500 m2 a zone).
 
-def spread_one(key, zk, gap, role, turns=None, pack=False):
-    """One of key in zone zk, where the free ground round it is widest (an even spread, never in a clump); another zone
-    when this one has no room left."""
-    for z in [zk] + sorted((z for z in range(5) if z != zk), key=lambda z: -(usable[z] & (taken == 0)).sum()):
-        free = (usable[z] & (taken == 0)).astype(np.uint8)
-        dt = cv2.distanceTransform(free, cv2.DIST_L2, 5) * mpp
-        ys_, xs_ = np.nonzero(dt > min(FOOT[key]) / 2 + gap)
-        if not len(xs_): continue
-        # Big things fit snugly (the tightest spot they fit, so the open ground stays in one piece for the rest);
-        # small things go where the free ground round them is widest (an even spread).
-        score = dt[ys_, xs_] + nrng.uniform(0, 1.5, len(xs_))
-        for j in (np.argsort(score) if pack else np.argsort(-score))[:600]:
-            px, py = xs_[j], ys_[j]
-            y0 = rng.uniform(0, 360)
-            for yaw in (turns(px, py) if turns else [y0, y0 + 90, y0 + 45, y0 + 135]):
-                if fits(px, py, key, yaw, usable[z], gap): put(px, py, key, yaw, role, zone=z); return True
+def free_dt(zk):
+    free = (usable[zk] & (taken == 0)).astype(np.uint8)
+    return cv2.distanceTransform(free, cv2.DIST_L2, 5) * mpp
+def cluster(zk, radius, members, near=None, tries=300, pack=False):
+    """Place a group at once: members(px, py) -> [(key, px, py, yaw, role, y, pile)]. Spots where a circle of radius
+    fits, nearest to `near` (picture point) first, else where the free ground is widest. All or nothing."""
+    global taken
+    dt = free_dt(zk)
+    ys_, xs_ = np.nonzero(dt > radius)
+    if not len(xs_): return False
+    if near is not None: order = np.argsort(np.hypot(xs_ - near[0], ys_ - near[1]) + nrng.uniform(0, 3, len(xs_)))
+    elif pack: order = np.argsort(dt[ys_, xs_] + nrng.uniform(0, 1.0, len(xs_)))
+    else: order = np.argsort(-(dt[ys_, xs_] + nrng.uniform(0, 1.5, len(xs_))))
+    for j in order[:tries]:
+        px, py = xs_[j], ys_[j]
+        keep, n0 = taken.copy(), len(placed)
+        ok = True
+        for key, qx, qy, yaw, role, y, pile in members(px, py):
+            if pile or fits(qx, qy, key, yaw, usable[zk], .5): put(qx, qy, key, yaw, role, y, pile, not pile, zk)
+            else: ok = False; break
+        if ok: return True
+        taken = keep; del placed[n0:]
     return False
-def facing_camera(px, py): f = camera_yaw(rng.uniform(0, 360)); return [f, f + 90, f + 180, f + 270]
+def facing(): return camera_yaw(rng.uniform(0, 360))
+def single(zk, key, turns, near=None, pack=False, gap=.8):
+    """One big thing, trying each of its turns at each spot: nearest `near` first, else (pack) the tightest spot it
+    fits, else where the free ground is widest."""
+    dt = free_dt(zk)
+    ys_, xs_ = np.nonzero(dt > min(FOOT[key]) / 2 + gap)
+    if not len(xs_): return False
+    if near is not None: order = np.argsort(np.hypot(xs_ - near[0], ys_ - near[1]))
+    elif pack: order = np.argsort(dt[ys_, xs_] + nrng.uniform(0, 1.5, len(xs_)))
+    else: order = np.argsort(-(dt[ys_, xs_] + nrng.uniform(0, 1.5, len(xs_))))
+    for j in order[:4000:2]:
+        for yaw in turns:
+            if fits(xs_[j], ys_[j], key, yaw, usable[zk], gap): put(xs_[j], ys_[j], key, yaw, 'middle' if near is not None else 'single', zone=zk); return True
+    return False
 
-# Big things first, spread over each zone.
-for key in ('ferris2', 'castle2', 'castle1', 'carousel2', 'booth', 'cart2', 'ferris1', 'carousel1'):
-    for zk in range(5):
-        for _ in range(per_zone[key][zk]):
-            spread_one(key, zk, 1.5, 'single', facing_camera if PREFAB[key] in ('ferris_wheel_10', 'game_booth_10') else None, pack=True)
+for zk in range(5):
+    # The zone's middle: the point farthest from its roads.
+    dt0 = cv2.distanceTransform(usable[zk].astype(np.uint8), cv2.DIST_L2, 5)
+    my, mx = np.unravel_index(int(np.argmax(dt0)), dt0.shape)
+    # The 4 must all fit round the middle: tries orders and middles near it, keeps the one holding all 4 that
+    # leaves the most open ground for the rest.
+    best = None
+    for trial in range(60):
+        keep, n0 = taken.copy(), len(placed)
+        keys = ['ferris2', 'castle2', 'ferris2', 'castle2']; rng.shuffle(keys)
+        nx, ny = mx + rng.uniform(-8, 8) / mpp * (trial > 0), my + rng.uniform(-8, 8) / mpp * (trial > 0)
+        f = facing()
+        got = sum(single(zk, key, [f, f + 180] if key == 'ferris2' else [f, f + 90, f + 180, f + 270], near=(nx, ny), gap=.5) for key in keys)
+        room = int((free_dt(zk) > 8.5).sum())              # ground left where a carousel with its horses still fits
+        if best is None or (got, room) > best[0]: best = ((got, room), taken.copy(), placed[n0:])
+        taken = keep; del placed[n0:]
+    taken = best[1]; placed.extend(best[2])
+for zk in range(5):
+    lp, gp = ring('pot', zk, POT_OFF, PER['pot'], 0, 'road edge', zone_m[zk])
+    lc, gc = ring('cart1', zk, CART_OFF, PER['cart1'], .4, 'cart ring')
+    print(f'zone {zk}: pots {gp} every {lp / PER["pot"]:.1f} m, carts {gc} every {lc / PER["cart1"]:.1f} m')
+for zk in range(5):
+    for _ in range(PER['castle1']):                        # the castles first: they need the widest gaps
+        f = facing(); single(zk, 'castle1', [f, f + 90, f + 180, f + 270], pack=True, gap=.5)
+    # Big carousels, each with its rocking horses round it, facing along the circle.
+    nh = PER['horse'] // PER['carousel2']
+    r_h = (FOOT['carousel2'][0] / 2 + .6 + FOOT['horse'][1] / 2) / mpp   # the horse's narrow side faces the carousel
+    def carousel_horses(px, py):
+        a0 = rng.uniform(0, 360)
+        out = [('carousel2', px, py, along(a0), 'carousel', 0.0, 0)]     # its square's sides face the horses
+        for h in range(nh):
+            a = math.radians(a0 + 360 * h / nh)
+            out.append(('horse', px + math.cos(a) * r_h, py + math.sin(a) * r_h, along(math.degrees(a) + 90), 'round carousel', 0.0, 0))
+        return out
+    for _ in range(PER['carousel2']):
+        cluster(zk, r_h * mpp + .6, carousel_horses, tries=2500, pack=True)   # room to the horses' middles; their own fit decides
+    # The other big single things after the carousels (they fit smaller gaps).
+    # The booth ring after the carousels (a booth slides along its line round them; the carousels need the room).
+    lb, gb = ring('booth', zk, BOOTH_OFF, PER['booth'], 1.6, 'booth ring')   # its awning reaches past the frame
+    print(f'zone {zk}: booths {gb} every {lb / PER["booth"]:.1f} m')
+    for key in ('carousel1', 'cart2'):
+        for _ in range(PER[key]):
+            f = facing(); single(zk, key, [f, f + 90, f + 180, f + 270], pack=True, gap=.5)
+    # Small ferris wheels in clusters of 3 (a triangle, all facing the same way).
+    def three_wheels(px, py):
+        # Two side by side and one in front, all facing the same way (wheel-local metres, x along the wheel).
+        f = facing(); t = math.radians(-f); ux, uy = math.cos(t), math.sin(t); vx, vy = -uy, ux
+        L_, W_ = FOOT['ferris1']; dx, dy = (L_ + 1.2) / 2, (W_ + 1.2) / 2
+        return [('ferris1', px + (a_ * ux + b_ * vx) / mpp, py + (a_ * uy + b_ * vy) / mpp, f, 'cluster of 3', 0.0, 0)
+                for a_, b_ in ((-dx, -dy), (dx, -dy), (0.0, dy))]
+    for _ in range(PER['ferris1'] // 3):
+        cluster(zk, 4.5, three_wheels, tries=2500, pack=True)
 
-# Popcorn piles (popcorn only): 7 touching, 3 lying in the hollows on top.
+# Popcorn piles (popcorn only): 7 touching, 3 lying in the hollows on top; a smaller one (5 + 1) takes what is left.
 pile_no = 0
-def popcorn_pile(px, py, zk):
+def popcorn_pile(px, py, zk, ring_n=6, top_n=3):
     global pile_no
     pile_no += 1
     pitch = 1.55 / mpp; turn = rng.uniform(0, 60)
-    bottom = [(px, py)] + [(px + math.cos(math.radians(turn + 60 * k)) * pitch, py + math.sin(math.radians(turn + 60 * k)) * pitch) for k in range(6)]
+    bottom = [(px, py)] + [(px + math.cos(math.radians(turn + 60 * k)) * pitch, py + math.sin(math.radians(turn + 60 * k)) * pitch) for k in range(ring_n)]
     for qx, qy in bottom:
         put(qx + rng.uniform(-.1, .1) / mpp, qy + rng.uniform(-.1, .1) / mpp, 'popcorn', rng.uniform(0, 360), 'pile', 0.0, pile_no, False, zk)
-    for k in rng.sample(range(6), 3):
-        a_, b_ = bottom[1 + k], bottom[1 + (k + 1) % 6]
+    pairs = [k for k in range(ring_n if ring_n == 6 else ring_n - 1)]
+    for k in rng.sample(pairs, top_n):
+        a_, b_ = bottom[1 + k], bottom[1 + (k + 1) % ring_n]
         put((px + a_[0] + b_[0]) / 3, (py + a_[1] + b_[1]) / 3, 'popcorn', rng.uniform(0, 360), 'pile', HEIGHT['popcorn'] - .15, pile_no, False, zk)
     cv2.circle(taken, (int(px), int(py)), int(2.6 / mpp), 1, -1)
-# Gift box pyramids (gift boxes only): 3x3, 2x2 on the gaps, 1 on top, square and a little askew.
+# Gift box pyramids (gift boxes only): 3x3, 2x2 on the gaps, 1 on top, square and a little askew; small ones 2x2 + 1.
 def gift_pyramid(px, py, zk, tiers=(3, 2, 1)):
     global pile_no
     pile_no += 1
@@ -222,31 +293,37 @@ def gift_pyramid(px, py, zk, tiers=(3, 2, 1)):
                     along(t) + rng.uniform(-6, 6), 'pyramid', tier * HEIGHT['gift'], pile_no, False, zk)
     cv2.circle(taken, (int(px), int(py)), int(3.0 / mpp), 1, -1)
 def group_spot(zk, radius):
-    free = (usable[zk] & (taken == 0)).astype(np.uint8)
-    dt = cv2.distanceTransform(free, cv2.DIST_L2, 5) * mpp
+    dt = free_dt(zk)
     ys_, xs_ = np.nonzero(dt > radius + .7)
     if not len(xs_): return None
     j = int(np.argmax(dt[ys_, xs_] + nrng.uniform(0, 1.5, len(xs_))))
     return xs_[j], ys_[j]
-n_piles = share(COUNT['popcorn'] // 10, zone_area)
-# Gift boxes: as many 14-box pyramids as leave a multiple of 5 for small 2x2 + 1 ones (330 = 20 x 14 + 10 x 5).
-big = next(b for b in range(COUNT['gift'] // 14, -1, -1) if (COUNT['gift'] - 14 * b) % 5 == 0)
-n_big = share(big, zone_area); n_small = share((COUNT['gift'] - 14 * big) // 5, zone_area)
-n_pyr = [n_big[z] + n_small[z] for z in range(5)]
+def split(n, big, small):
+    """n = a*big + b*small with as many big ones as possible (66 popcorn = 6 x 10 + 1 x 6, 66 gifts = 4 x 14 + 2 x 5)."""
+    for a_ in range(n // big, -1, -1):
+        if (n - a_ * big) % small == 0: return a_, (n - a_ * big) // small
+    return n // big, 0
 for zk in range(5):
-    for k in range(max(n_piles[zk], n_pyr[zk])):              # alternate, so the two kinds mix over the zone
-        if k < n_pyr[zk]:
-            s = group_spot(zk, 3.0)
-            if s: gift_pyramid(*s, zk, (3, 2, 1) if k < n_big[zk] else (2, 1))
-        if k < n_piles[zk]:
-            s = group_spot(zk, 2.6)
-            if s: popcorn_pile(*s, zk)
+    pb, ps = split(PER['popcorn'], 10, 6); gb_, gs = split(PER['gift'], 14, 5)
+    jobs = [('gift', (3, 2, 1))] * gb_ + [('gift', (2, 1))] * gs + [('pop', (6, 3))] * pb + [('pop', (4, 1))] * ps
+    rng.shuffle(jobs)
+    for kind, shape in jobs:
+        s = group_spot(zk, 2.4 if kind == 'gift' else 2.0)   # + .7: the pyramid's corners reach 3.0 m, the pile's 2.3 m
+        if not s: continue
+        if kind == 'gift': gift_pyramid(*s, zk, shape)
+        else: popcorn_pile(*s, zk, *shape)
 
-# Then the single small things.
-for key in ('horse', 'cart1', 'child'):
-    for zk in range(5):
-        for _ in range(per_zone[key][zk]):
-            spread_one(key, zk, .9, 'single')
+# Then the children, one here one there.
+def spread_one(key, zk, gap, role):
+    dt = free_dt(zk)
+    ys_, xs_ = np.nonzero(dt > max(FOOT[key]) / 2 + gap)
+    for j in np.argsort(-(dt[ys_, xs_] + nrng.uniform(0, 1.5, len(xs_))))[:300]:
+        y0 = rng.uniform(0, 360)
+        for yaw in (y0, y0 + 90):
+            if fits(xs_[j], ys_[j], key, yaw, usable[zk], gap): put(xs_[j], ys_[j], key, yaw, role, zone=zk); return True
+    return False
+for zk in range(5):
+    for _ in range(PER['child']): spread_one('child', zk, .9, 'single')
 
 # ------------------------------------------------------------------ 3) bumper cars driving each zone's loop
 def lane(pts, closed=True):
@@ -290,6 +367,25 @@ for k in range(5):
         placed[-1].update(route=len(routes), routeStart=i)
 print('loops', [(r['zone'], round(r['len_m']), f"{r['on_road']:.0%} on the road") for r in routes])
 
+# The finale train (2026-12-03): the whole ring road, in the lane the bumper cars do not use (the other way round).
+ring_loop, _ = resample(ring_mid, 1.0 / mpp, True)
+ring_loop = smooth(ring_loop, 3)
+cars_px = np.vstack([r['px'] for r in routes])
+def clear_of_cars(pts):
+    d = np.hypot(pts[:, None, 0] - cars_px[None, ::7, 0], pts[:, None, 1] - cars_px[None, ::7, 1]).min(1)
+    return float(np.median(d))
+train_loop = max((lane(ring_loop), lane(ring_loop[::-1].copy())), key=clear_of_cars)
+# 2026-12-03: the track moved out onto the road's outer border, next to the edge walls: its middle TRAIN_IN metres in
+# from the shore (the walls reach 0.3 m in, the cars are 1.43 m half-wide at Scale 2), the same way round as before.
+TRAIN_IN = 2.3
+def signed_area(p): return .5 * float(np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]))
+edge_loop = max(cv2.findContours((land & (inside >= TRAIN_IN)).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(float)
+edge_loop, _ = resample(edge_loop, 1.0 / mpp, True); edge_loop = smooth(edge_loop, 3)
+if (signed_area(edge_loop) > 0) != (signed_area(train_loop) > 0): edge_loop = edge_loop[::-1].copy()
+train_loop = edge_loop
+train_on_road = np.mean([road[int(y), int(x)] for x, y in train_loop])
+print(f'finale train loop {len(train_loop)} m, {train_on_road:.0%} on the road, {clear_of_cars(train_loop) * mpp:.1f} m from the car lane')
+
 got = Counter(p['key'] for p in placed)
 print(a.map, 'placed', {k: f'{got[k]}/{COUNT[k]}' for k in COUNT})
 short = {k: COUNT[k] - got[k] for k in COUNT if got[k] < COUNT[k]}
@@ -310,6 +406,7 @@ COL = {'pot': (60, 200, 60), 'child': (0, 220, 255), 'popcorn': (0, 255, 255), '
        'booth': (0, 0, 255), 'carousel2': (255, 110, 0), 'castle1': (160, 160, 255), 'ferris2': (140, 0, 140), 'castle2': (90, 90, 230)}
 img = im.copy()
 for r in routes: cv2.polylines(img, [np.round(r['px']).astype(np.int32)], True, (0, 0, 255), 2)
+cv2.polylines(img, [np.round(train_loop).astype(np.int32)], True, (0, 220, 255), 2)
 for p in sorted(placed, key=lambda p: (-LEVEL[p['key']], p['y'])):
     poly = footprint(p['px'], p['py'], p['key'], p['pyaw'])
     cv2.fillPoly(img, [poly], COL[p['key']]); cv2.polylines(img, [poly], True, (20, 20, 20), 1)
@@ -322,9 +419,14 @@ for n_, p in enumerate(sorted(placed, key=lambda p: (LEVEL[p['key']], p['pile'],
 # The fence and the ground grid follow this island's outline (rebuilt when the outline changes, fix_star_outline.py):
 # 200 long pieces 1.8 m inside the shore (the game's 2.5 m ground grid hides a piece right on it; level 3, as the sheet), the land strips the game reads the ground from.
 FENCES = 200
+# 2026-12-03: the fence moved out onto the edge, as one piece set by hand in Unity: its middle 1.6 m out over the sea,
+# so its inner face is on the shore. The island outline the hole keeps to (boundary below) stays the shore itself.
+FENCE_OUT = 1.6
 template = next(o for o in base['items'] if o['prefabId'].startswith('wall_'))
 shore = max(cv2.findContours((inside >= 1.8).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(float)
-shore_w = np.array([world(*q) for q in shore]); shore_w = np.vstack([shore_w, shore_w[:1]])
+outside = cv2.distanceTransform((~land).astype(np.uint8), cv2.DIST_L2, 5) * mpp
+fence_line = max(cv2.findContours((land | (outside <= FENCE_OUT)).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(float)
+shore_w = np.array([world(*q) for q in fence_line]); shore_w = np.vstack([shore_w, shore_w[:1]])
 cum = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(shore_w, axis=0).T))])
 def at(s_): return np.interp(s_, cum, shore_w[:, 0]), np.interp(s_, cum, shore_w[:, 1])
 fences = []
@@ -349,6 +451,7 @@ base.update(tileZ=strips['z'], tileX0=strips['x0'], tileX1=strips['x1'], tileKin
 print(f'fence {FENCES} pieces of {cum[-1] / FENCES:.2f} m, {len(strips["z"])} ground strips')
 for k, f in enumerate(fences, len(items) + 1): items.append(dict(f, id=f'item_{k:05d}'))
 base.update(items=items, spawnX=spawn[0], spawnZ=spawn[1], botX=[float(b[0]) for b in bots], botZ=[float(b[1]) for b in bots],
-            routes=[dict(x=[round(world(*q)[0], 2) for q in r['px']], z=[round(world(*q)[1], 2) for q in r['px']], speed=CAR_SPEED, loop=True) for r in routes])
+            routes=[dict(x=[round(world(*q)[0], 2) for q in r['px']], z=[round(world(*q)[1], 2) for q in r['px']], speed=CAR_SPEED, loop=True) for r in routes],
+            finaleTrain=dict(x=[round(world(*q)[0], 2) for q in train_loop[::2]], z=[round(world(*q)[1], 2) for q in train_loop[::2]], speed=4.0, loop=True))
 json.dump(base, open(F, 'w', encoding='utf-8'), ensure_ascii=False)
 print('fence', len(fences), 'written', F)

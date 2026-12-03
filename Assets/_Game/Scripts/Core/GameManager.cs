@@ -12,7 +12,7 @@ namespace HoleGame
     /// Game flow: load map and spawn the match -> Home over the live match (no joystick, holes wait) -> PLAY starts
     /// it in place -> result -> next level.
     /// </summary>
-    public class GameManager : MonoBehaviour
+    public partial class GameManager : MonoBehaviour
     {
         enum State { Boot, Home, Loading, Playing, Result }
 
@@ -563,6 +563,7 @@ namespace HoleGame
             m_timeLeft = m_matchTime = RoundSeconds;
             m_eatenCount = m_powerUpCount = 0;
             m_almostShown = m_halfwayShown = m_goalShown = m_warn30Shown = false;
+            SetupFinale();
             m_combo = 0;
             m_endless = PlayerPrefs.GetInt(KeyEndless, 0) == 1;
             if (resume != null)
@@ -973,9 +974,9 @@ namespace HoleGame
             if (kb.sqrMagnitude > 0.01f) input = kb.normalized;
             if (DebugInputOverride.HasValue) input = DebugInputOverride.Value;
             if (!player.GetComponent<BotBrain>())
-                player.MoveInput = player.Alive ? HoleMovementController.ToGround(input) : Vector2.zero;
+                player.MoveInput = player.Alive && !FinaleRunning ? HoleMovementController.ToGround(input) : Vector2.zero;
 
-            if (!m_endless)
+            if (!m_endless && !FinaleRunning)        // the clock stops while the finale train runs into the hole
             {
                 int before = Mathf.CeilToInt(m_timeLeft);
                 m_timeLeft -= Time.deltaTime;
@@ -1043,6 +1044,8 @@ namespace HoleGame
                 Haptics.Play("goal");
                 GameAnalytics.GoalReached(m_selected + 1, AnalyticsMode, MatchElapsed, player.SizeLevel);
             }
+            TickFinale(player);
+            if (FinaleRunning) return;                // the finale ends the round itself
             if (m_endless) return;
             if (m_timeLeft <= 0f) StartCoroutine(EndRoutine(m_goalShown));
             else if (m_goalShown && Time.time >= m_nextLeftCheck)

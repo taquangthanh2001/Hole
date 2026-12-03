@@ -451,6 +451,8 @@ namespace HoleGame
             "Ground", "MapBounds", "Triggers", "SpawnPoints", "Movables", "Coins", "Gems", "LiveOpsSpawners",
             // Generated levels: the ground model and the edge walls are scenery, never food.
             "GroundModel", "Walls",
+            // The finale train and its track: the train is caught only in the finale, never eaten as scenery.
+            "FinaleTrain",
         };
 
         void MakeSceneryEdible()
@@ -1243,7 +1245,8 @@ namespace HoleGame
             {
                 var e = Edibles[i];
                 var c = e.WorldBounds().center;
-                if (IsOnGround(c)) continue;
+                // The edge walls of generated maps stand on the shore on purpose, half over the sea (2026-12-03).
+                if (IsOnGround(c) || e.name.StartsWith("wall_")) continue;
                 if (hidden < 10) Debug.Log($"[MapRuntime] off the ground: {e.name} at {c}");
                 e.gameObject.SetActive(false);
                 Edibles.RemoveAt(i);

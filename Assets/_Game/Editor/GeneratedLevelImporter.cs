@@ -89,6 +89,24 @@ namespace HoleGame.EditorTools
             public float groundSize, groundYaw, groundSurface, seaY;
             public float[] wallX, wallZ, wallYaw, wallLength;
             public GenRoute[] routes;
+            // Optional: the loop of the finale train (FinaleTrain), in its driving direction.
+            public GenRoute finaleTrain;
+        }
+
+        /// <summary>The finale train's loop and cars (Built/toy_train_10, ThemeFixBuilder.BuildTrain), when the level has one.</summary>
+        static void BuildFinaleTrain(Transform arena, GenLevel level)
+        {
+            var r = level.finaleTrain;
+            if (r == null || r.x == null || r.x.Length < 3) return;
+            var train = new GameObject("FinaleTrain").AddComponent<FinaleTrain>();
+            train.transform.SetParent(arena, false);
+            train.Points = Enumerable.Range(0, r.x.Length).Select(i => new Vector3(r.x[i], 0f, r.z[i])).ToList();
+            if (r.speed > 0f) train.Speed = r.speed;
+            const string dir = "Assets/Art/map10_cong_vien_giai_tri/Built/toy_train_10";
+            train.Cars = new[] { "toy_train_engine_10", "toy_train_car1_10", "toy_train_car2_10", "toy_train_car3_10" }
+                .Select(n => AssetDatabase.LoadAssetAtPath<GameObject>($"{dir}/{n}.prefab")).Where(g => g).ToArray();
+            if (train.Cars.Length < 2) Debug.LogWarning("[GeneratedLevels] finale train: build the train first (Tools/Hole Dev/Theme Fix/Build Train)");
+            HoleGame.EditorTools.FinaleRails.Build(train);      // the track it runs on
         }
 
         [MenuItem("Tools/Hole Game/Generated Levels/Import All (Variant A)")]
@@ -161,6 +179,7 @@ namespace HoleGame.EditorTools
             int strips = BuildGround(arena, level);
             BuildSpawns(arena, level);
             BuildItems(arena, level, name);
+            BuildFinaleTrain(arena, level);
             EditorSceneManager.SaveScene(scene);
 
             // Counted from what is in the scene, not from what was asked for.

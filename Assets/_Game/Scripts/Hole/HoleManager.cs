@@ -453,6 +453,9 @@ namespace HoleGame
             return best;
         }
 
+        /// <summary>A hole no other hole may eat (the player during the finale train).</summary>
+        public static Hole Shielded;
+
         void ResolveHoleVsHole()
         {
             for (int i = 0; i < Holes.Count; i++)
@@ -462,7 +465,7 @@ namespace HoleGame
                 for (int j = 0; j < Holes.Count; j++)
                 {
                     var b = Holes[j];
-                    if (i == j || !b.Alive || a.SizeLevel <= b.SizeLevel) continue;
+                    if (i == j || !b.Alive || a.SizeLevel <= b.SizeLevel || b == Shielded) continue;
                     if (a.Radius < b.Radius * 1.08f) continue;
                     var d = a.Position - b.Position;
                     d.y = 0;

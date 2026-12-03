@@ -15,6 +15,12 @@ namespace HoleGame.EditorTools
     /// </summary>
     public static class DevPlayTools
     {
+        [MenuItem("Tools/Hole Dev/Finale Train/Arm")]
+        static void ArmTrain() { if (GameManager.Instance) GameManager.Instance.DebugFinale(false); }
+
+        [MenuItem("Tools/Hole Dev/Finale Train/Run Now")]
+        static void RunTrain() { if (GameManager.Instance) GameManager.Instance.DebugFinale(true); }
+
         [MenuItem("Tools/Hole Dev/Play Level From File")]
         static void PlayLevel()
         {
