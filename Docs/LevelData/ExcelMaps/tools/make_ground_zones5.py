@@ -29,7 +29,9 @@ ROAD_W, RING_IN, DASH_W, DASH_L, DASH_GAP = 8.0, 2.5, .9, 3.5, 2.6   # metres
 
 if not os.path.exists(KEEP):
     os.makedirs(os.path.dirname(KEEP), exist_ok=True); shutil.copy(GLB, KEEP)
-raw = open(KEEP, 'rb').read()
+# The island to paint on: the star with its odd side fixed (fix_star_outline.py) when it is there, else the old model.
+STAR = f'Assets/Art/{MAP}/background/Source~/star_base.glb'
+raw = open(STAR if os.path.exists(STAR) else KEEP, 'rb').read()
 jl = struct.unpack('<I', raw[12:16])[0]
 g = json.loads(raw[20:20 + jl])
 bin_start = 20 + jl + 8
@@ -56,8 +58,11 @@ tips = []
 for i in np.argsort(-rad):
     if all(abs((ang[i] - ang[j] + 180) % 360 - 180) > 50 for j in tips): tips.append(i)
     if len(tips) == 5: break
-tips = sorted(tips, key=lambda i: ang[i])
-tip_ang = [math.radians(ang[i]) for i in tips]
+def tip_middle(i):
+    """The middle of a rounded tip: the mean direction of the outline points within 1 m of its farthest point."""
+    near = (np.abs((ang - ang[i] + 180) % 360 - 180) < 25) & (rad > rad[i] - 1.0 / mpp)
+    d = np.radians(ang[near]); return math.degrees(math.atan2(np.sin(d).mean(), np.cos(d).mean()))
+tip_ang = sorted(math.radians(tip_middle(i)) for i in tips)
 
 # The ring road: a band RING_IN..RING_IN+ROAD_W metres in from the shore; its middle line at RING_IN+ROAD_W/2.
 ring = land & (inside >= RING_IN) & (inside < RING_IN + ROAD_W)

@@ -11,29 +11,7 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 570763
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.3647,
-    0.6,
-    0.2745
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 442231
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.8196,
-    0.8941,
-    0.6902
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 319038
+   "pixels": 556539
   },
   {
    "kind": "area",
@@ -44,7 +22,18 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 313260
+   "pixels": 308942
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.8196,
+    0.8941,
+    0.6902
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 308358
   },
   {
    "kind": "area",
@@ -55,7 +44,7 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 277987
+   "pixels": 306728
   },
   {
    "kind": "area",
@@ -66,7 +55,18 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 275621
+   "pixels": 306649
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.3647,
+    0.6,
+    0.2745
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 306215
   },
   {
    "kind": "area",
@@ -77,7 +77,7 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 104522
+   "pixels": 101449
   },
   {
    "kind": "area",
@@ -88,7 +88,7 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 60333
+   "pixels": 58996
   }
  ]
 }

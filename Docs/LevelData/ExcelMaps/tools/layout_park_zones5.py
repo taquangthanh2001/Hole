@@ -90,7 +90,11 @@ tips = []
 for i in np.argsort(-rad):
     if all(abs((ang[i] - ang[j] + 180) % 360 - 180) > 50 for j in tips): tips.append(i)
     if len(tips) == 5: break
-tip_ang = sorted(math.radians(ang[i]) for i in tips)
+def tip_middle(i):
+    """The middle of a rounded tip: the mean direction of the outline points within 1 m of its farthest point."""
+    near = (np.abs((ang - ang[i] + 180) % 360 - 180) < 25) & (rad > rad[i] - 1.0 / mpp)
+    d = np.radians(ang[near]); return math.degrees(math.atan2(np.sin(d).mean(), np.cos(d).mean()))
+tip_ang = sorted(math.radians(tip_middle(i)) for i in tips)
 def out_to(t, depth):
     for s in np.arange(0, W, .5):
         x, y = cx + math.cos(t) * s, cy + math.sin(t) * s
@@ -310,7 +314,34 @@ for n_, p in enumerate(sorted(placed, key=lambda p: (LEVEL[p['key']], p['pile'],
     items.append(dict(id=f'item_{n_:05d}', prefabId=PREFAB[p['key']], type=TYPE[p['key']], level=LEVEL[p['key']], x=p['x'], z=p['z'],
                       yaw=p['yaw'], kind='rect', radius=0.0, length=SIZE[p['key']], width=SIZE[p['key']], route=p.get('route', 0),
                       routeStart=p.get('routeStart', 0), routeYaw=DRIVE_YAW if p.get('route') else 0.0, y=p['y'], pile=p['pile']))
-fences = [o for o in base['items'] if o['prefabId'].startswith('wall_')]
+# The fence and the ground grid follow this island's outline (rebuilt when the outline changes, fix_star_outline.py):
+# 200 long pieces 1.8 m inside the shore (the game's 2.5 m ground grid hides a piece right on it; level 3, as the sheet), the land strips the game reads the ground from.
+FENCES = 200
+template = next(o for o in base['items'] if o['prefabId'].startswith('wall_'))
+shore = max(cv2.findContours((inside >= 1.8).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(float)
+shore_w = np.array([world(*q) for q in shore]); shore_w = np.vstack([shore_w, shore_w[:1]])
+cum = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(shore_w, axis=0).T))])
+def at(s_): return np.interp(s_, cum, shore_w[:, 0]), np.interp(s_, cum, shore_w[:, 1])
+fences = []
+for k in range(FENCES):
+    p0, p1, m = at(cum[-1] * k / FENCES), at(cum[-1] * (k + 1) / FENCES), at(cum[-1] * (k + .5) / FENCES)
+    fences.append(dict(template, x=round(m[0], 2), z=round(m[1], 2), level=3, length=round(math.dist(p0, p1) + .15, 2),
+                       yaw=round(math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0])) % 360, 1)))
+cell = 2.5; strips = dict(z=[], x0=[], x1=[]); st_ = cell / mpp
+for row in np.arange(0, H, st_):
+    ln = land[int(min(H - 1, row + st_ / 2))]; run = None
+    for col in np.arange(0, W + st_, st_):
+        on = col < W and ln[int(min(W - 1, col + st_ / 2))]
+        if on and run is None: run = col
+        if not on and run is not None:
+            x0, z0 = world(run, row + st_ / 2); x1, _ = world(col, row + st_ / 2)
+            lo, hi = min(x0, x1), max(x0, x1); pieces = max(1, math.ceil((hi - lo) / 60.0))
+            for k in range(pieces):
+                strips['z'].append(round(z0, 2)); strips['x0'].append(round(lo + (hi - lo) * k / pieces, 2)); strips['x1'].append(round(lo + (hi - lo) * (k + 1) / pieces, 2))
+            run = None
+base.update(tileZ=strips['z'], tileX0=strips['x0'], tileX1=strips['x1'], tileKind=[0] * len(strips['z']),
+            boundaryX=[round(float(world(*q)[0]), 2) for q in shore[::8]], boundaryZ=[round(float(world(*q)[1]), 2) for q in shore[::8]])
+print(f'fence {FENCES} pieces of {cum[-1] / FENCES:.2f} m, {len(strips["z"])} ground strips')
 for k, f in enumerate(fences, len(items) + 1): items.append(dict(f, id=f'item_{k:05d}'))
 base.update(items=items, spawnX=spawn[0], spawnZ=spawn[1], botX=[float(b[0]) for b in bots], botZ=[float(b[1]) for b in bots],
             routes=[dict(x=[round(world(*q)[0], 2) for q in r['px']], z=[round(world(*q)[1], 2) for q in r['px']], speed=CAR_SPEED, loop=True) for r in routes])

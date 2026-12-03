@@ -88,6 +88,33 @@ namespace HoleGame.EditorTools
             }
         }
 
+        /// <summary>Only the ground model of the maps in Temp/glb_map.txt (its outline changed), at full quality; the
+        /// items are left as they are.</summary>
+        [MenuItem("Tools/Hole Game/Models/Build Ground Only For Map From File")]
+        static void BuildGroundFromFile()
+        {
+            foreach (var map in MapsFromFile().ToList())
+            {
+                s_map = map;
+                s_fullDetail = true;
+                try
+                {
+                    var report = new StringBuilder();
+                    foreach (var path in Directory.GetFiles($"{ArtRoot}/background", "background_no_wall*.glb"))
+                    {
+                        s_level = 0;
+                        s_keepOrientation = true;
+                        Build(path, Path.GetFileNameWithoutExtension(path), report);
+                    }
+                    AssetDatabase.SaveAssets();
+                    AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                    File.WriteAllText("Temp/glb_build.txt", report.ToString());
+                    Debug.Log("[GlbModelBuilder] ground only\n" + report);
+                }
+                finally { s_map = "map01_khu_cong_nghiep"; s_fullDetail = false; }
+            }
+        }
+
         [MenuItem("Tools/Hole Game/Models/Refresh Ground For Map From File")]
         static void RefreshGroundFromFile()
         {
