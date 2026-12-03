@@ -8,12 +8,13 @@
   - popcorn in piles of popcorn only (7 touching, 3 lying on top), gift boxes in pyramids of gift boxes only
     (3x3, 2x2 and 1 on top);
   - every other item stands on its own, one here one there, spread evenly (no rows, groups or queues);
-  - the 30 bumper cars drive the roads, on the right of the dashed line: each zone has its loop (out along one road,
-    round the ring, back along the next), 6 cars on each;
+  - the 50 bumper cars drive the roads, on the right of the dashed line: each zone has its loop (out along one road,
+    round the ring, back along the next), 10 cars on each;
   - the fence (200 long pieces, level 3) stays along the shore as it was.
 
-Counts and levels: page 5 of the RC85 sheet with level 1 changed on 2026-12-02 (pots 300, children 300, popcorn 350,
-gift boxes 350). Reads Temp/ground_top.png (+ .json) from make_ground_top.py and the fence and settings from the
+Counts and levels: page 5 of the RC85 sheet with the user's data of 2026-12-03: level 1 = 1200 (pots 270, children 270,
+popcorn 330, gift boxes 330), level 3 = 250 (bumper cars 50, fence 200). 330 gift boxes = 20 pyramids of 14 and
+10 small ones of 5 (2x2 + 1). Reads Temp/ground_top.png (+ .json) from make_ground_top.py and the fence and settings from the
 level's unity_level.json (or --base).
 
   python layout_park_zones5.py map10_cong_vien_giai_tri [--base file.json]
@@ -39,13 +40,13 @@ def scaled(foot_at, at_len, new_len): return (round(foot_at[0] * new_len / at_le
 # key: (prefab, item level, count, longest side m, footprint (L, W) m, type, height m). Each level's widest thing is
 # narrower than every thing of a higher level (LevelGrowth caps a size under the next level's smallest thing).
 ITEMS = {
-    'pot':       ('ticket_10',           1, 300, 1.4,  (1.4, 1.4),                         'Đồ vật', 1.2),
-    'child':     ('children_10',         1, 300, 1.4,  (1.4, 1.24),                        'người', 1.6),
-    'popcorn':   ('popcorn_bucket_10',   1, 350, 1.5,  (1.5, 1.5),                         'Đồ vật', 1.92),
-    'gift':      ('gift_box_08',         1, 350, 1.4,  (1.4, 1.4),                         'Đồ vật', 1.74),
+    'pot':       ('ticket_10',           1, 270, 1.4,  (1.4, 1.4),                         'Đồ vật', 1.2),
+    'child':     ('children_10',         1, 270, 1.4,  (1.4, 1.24),                        'người', 1.6),
+    'popcorn':   ('popcorn_bucket_10',   1, 330, 1.5,  (1.5, 1.5),                         'Đồ vật', 1.92),
+    'gift':      ('gift_box_08',         1, 330, 1.4,  (1.4, 1.4),                         'Đồ vật', 1.74),
     'cart1':     ('food_cart_10',        2, 80,  2.4,  (2.4, 1.52),                        'Xe', 2.0),
     'horse':     ('carousel_horse_10',   2, 80,  2.4,  scaled((4.5, 4.2), 4.5, 2.4),       'Đồ vật', 2.0),
-    'bumper':    ('bumper_car_10',       3, 30,  3.2,  (3.2, 2.24),                        'Xe', 1.4),
+    'bumper':    ('bumper_car_10',       3, 50,  3.2,  (3.2, 2.24),                        'Xe', 1.4),
     'ferris1':   ('ferris_wheel_10',     5, 45,  5.5,  scaled((24.0, 13.7), 28.0, 5.5),    'Nhà', 6.0),
     'cart2':     ('food_cart_10',        7, 10,  6.5,  scaled((2.4, 1.52), 2.4, 6.5),      'Xe', 5.2),
     'carousel1': ('carousel_10',         7, 10,  5.5,  (5.5, 5.5),                         'Nhà', 6.2),
@@ -56,7 +57,7 @@ ITEMS = {
     'castle2':   ('fairytale_castle_09', 13, 10, 20.0, (20.0, 17.0),                       'Nhà', 23.0),
 }
 PREFAB, LEVEL, COUNT, SIZE, FOOT, TYPE, HEIGHT = ({k: v[i] for k, v in ITEMS.items()} for i in range(7))
-CARS_PER_ZONE, CAR_SPEED, LANE = 6, 3.5, 2.0               # m/s, metres right of the dashed line
+CARS_PER_ZONE, CAR_SPEED, LANE = 10, 3.5, 2.0               # m/s, metres right of the dashed line
 DRIVE_YAW = 180.0                                          # the bumper car's nose is at the far end of its long side (seen in play)
 
 # ------------------------------------------------------------------ the ground: zones and roads by colour
@@ -209,11 +210,11 @@ def popcorn_pile(px, py, zk):
         put((px + a_[0] + b_[0]) / 3, (py + a_[1] + b_[1]) / 3, 'popcorn', rng.uniform(0, 360), 'pile', HEIGHT['popcorn'] - .15, pile_no, False, zk)
     cv2.circle(taken, (int(px), int(py)), int(2.6 / mpp), 1, -1)
 # Gift box pyramids (gift boxes only): 3x3, 2x2 on the gaps, 1 on top, square and a little askew.
-def gift_pyramid(px, py, zk):
+def gift_pyramid(px, py, zk, tiers=(3, 2, 1)):
     global pile_no
     pile_no += 1
     pitch = 1.42 / mpp; t = rng.uniform(0, 90); ux, uy = math.cos(math.radians(t)), math.sin(math.radians(t)); vx, vy = -uy, ux
-    for tier, n in enumerate((3, 2, 1)):
+    for tier, n in enumerate(tiers):
         for i in range(n):
             for j in range(n):
                 a_, b_ = (i - (n - 1) / 2) * pitch, (j - (n - 1) / 2) * pitch
@@ -227,12 +228,16 @@ def group_spot(zk, radius):
     if not len(xs_): return None
     j = int(np.argmax(dt[ys_, xs_] + nrng.uniform(0, 1.5, len(xs_))))
     return xs_[j], ys_[j]
-n_piles = share(COUNT['popcorn'] // 10, zone_area); n_pyr = share(COUNT['gift'] // 14, zone_area)
+n_piles = share(COUNT['popcorn'] // 10, zone_area)
+# Gift boxes: as many 14-box pyramids as leave a multiple of 5 for small 2x2 + 1 ones (330 = 20 x 14 + 10 x 5).
+big = next(b for b in range(COUNT['gift'] // 14, -1, -1) if (COUNT['gift'] - 14 * b) % 5 == 0)
+n_big = share(big, zone_area); n_small = share((COUNT['gift'] - 14 * big) // 5, zone_area)
+n_pyr = [n_big[z] + n_small[z] for z in range(5)]
 for zk in range(5):
     for k in range(max(n_piles[zk], n_pyr[zk])):              # alternate, so the two kinds mix over the zone
         if k < n_pyr[zk]:
             s = group_spot(zk, 3.0)
-            if s: gift_pyramid(*s, zk)
+            if s: gift_pyramid(*s, zk, (3, 2, 1) if k < n_big[zk] else (2, 1))
         if k < n_piles[zk]:
             s = group_spot(zk, 2.6)
             if s: popcorn_pile(*s, zk)
