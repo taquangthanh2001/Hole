@@ -5,90 +5,90 @@
   {
    "kind": "area",
    "color": [
-    0.5216,
-    0.8627,
-    0.0078
+    0.3529,
+    0.1765,
+    0.4314
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 1201093
+   "pixels": 493918
   },
   {
    "kind": "area",
    "color": [
-    0.8314,
+    0.949,
+    0.9294,
+    0.9804
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 350927
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.5647,
+    0.4078,
+    0.7529
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 298489
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.651,
+    0.5333,
+    0.8314
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 298368
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.7255,
+    0.6235,
+    0.8784
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 298326
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.7961,
+    0.7098,
+    0.9098
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 298321
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.902,
+    0.8667,
+    0.9608
+   ],
+   "detail": "grain",
+   "strength": 0.015,
+   "pixels": 292394
+  },
+  {
+   "kind": "area",
+   "color": [
+    0.9843,
     0.9725,
-    0.2706
+    0.9922
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 679556
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.9922,
-    0.8314,
-    0.8353
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 655474
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.5098,
-    0.8745,
-    0.3059
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 143130
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.5412,
-    0.9569,
-    0.0196
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 123460
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.9922,
-    0.9451,
-    0.898
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 91012
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.9686,
-    0.9725,
-    0.9176
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 48662
-  },
-  {
-   "kind": "area",
-   "color": [
-    1.0,
-    0.9961,
-    0.9941
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 28190
+   "pixels": 58733
   }
  ]
 }

@@ -4,44 +4,50 @@ using UnityEngine;
 namespace HoleGame.EditorTools
 {
     /// <summary>
-    /// Map 8 level 1 (asked 2026-12-03): "nhà gỗ tuyết 2" has 5 floors, 2 points each. The winter cabin is a stack of 3
-    /// (ground floor, middle floor, top floor with the roof); this builds winter_cabin5_08 with the middle floor three
-    /// times, so the hole eats it floor by floor (BuildingSlicer reads the Neon_warehouse_floor stack).
+    /// Buildings with another number of floors, made from a model built as a stack of 3 (ground floor, middle floor, top
+    /// floor with the roof; BuildingSlicer eats them floor by floor from the Neon_warehouse_floor stack):
+    ///   - Map 8 level 1 (2026-12-03): "nhà gỗ tuyết 2" has 5 floors, 2 points each: winter_cabin5_08;
+    ///   - Map 5 level 1 (2026-12-03): "nhà trú động vật" has 2 floors, 5 points each: animal_shelter2_05.
+    /// The points are the layout's (item points), the floors share them evenly.
     /// </summary>
     static class WinterCabin5
     {
-        const string Src = "Assets/Art/map08_thi_tran_mua_dong/Built/winter_cabin_08/winter_cabin_08.prefab";
-        const string Dir = "Assets/Art/map08_thi_tran_mua_dong/Built/winter_cabin5_08";
-        const string Dst = Dir + "/winter_cabin5_08.prefab";
-
         [MenuItem("Tools/Hole Dev/Map 8/Build 5-Floor Cabin")]
-        static void Build()
+        static void Cabin5() => Build("Assets/Art/map08_thi_tran_mua_dong/Built", "winter_cabin_08", "winter_cabin5_08", 5);
+
+        [MenuItem("Tools/Hole Dev/Map 5/Build 2-Floor Shelter")]
+        static void Shelter2() => Build("Assets/Art/map05_vuon_thu/Built", "animal_shelter_05", "animal_shelter2_05", 2);
+
+        static void Build(string built, string srcName, string dstName, int floors)
         {
-            var src = AssetDatabase.LoadAssetAtPath<GameObject>(Src);
-            if (!src) { Debug.LogWarning("[Cabin5] no " + Src); return; }
+            var srcPath = $"{built}/{srcName}/{srcName}.prefab";
+            var src = AssetDatabase.LoadAssetAtPath<GameObject>(srcPath);
+            if (!src) { Debug.LogWarning("[Floors] no " + srcPath); return; }
             var go = (GameObject)PrefabUtility.InstantiatePrefab(src);
             PrefabUtility.UnpackPrefabInstance(go, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
-            go.name = "winter_cabin5_08";
+            go.name = dstName;
             var stack = go.transform.Find("Neon_warehouse_floor");
-            var f1 = stack.Find("Floor1"); var f2 = stack.Find("Floor2");
+            var f1 = stack.Find("Floor1"); var top = stack.Find("Floor2");
             // One floor's height: how far the top floor's body sits above the middle one's.
-            float step = f2.Find("body").localPosition.y - f1.Find("body").localPosition.y;
-            // Floors 2 and 3: copies of the middle floor, each a floor higher; the top floor (with the roof) goes up two.
-            for (int k = 1; k <= 2; k++)
+            float step = top.Find("body").localPosition.y - f1.Find("body").localPosition.y;
+            int middles = floors - 2;                       // floors between the ground floor and the top one
+            for (int k = 1; k < middles; k++)
             {
                 var copy = Object.Instantiate(f1.gameObject, stack).transform;
                 copy.name = "Floor" + (1 + k);
                 copy.Find("body").localPosition += Vector3.up * step * k;
                 copy.SetSiblingIndex(1 + k);
             }
-            f2.name = "Floor4";
-            foreach (Transform c in f2) c.localPosition += Vector3.up * step * 2;
-            f2.SetAsLastSibling();
-            if (!AssetDatabase.IsValidFolder(Dir)) AssetDatabase.CreateFolder("Assets/Art/map08_thi_tran_mua_dong/Built", "winter_cabin5_08");
-            PrefabUtility.SaveAsPrefabAsset(go, Dst);
+            if (middles == 0) Object.DestroyImmediate(f1.gameObject);
+            top.name = "Floor" + (floors - 1);
+            foreach (Transform c in top) c.localPosition += Vector3.up * step * (middles - 1);
+            top.SetAsLastSibling();
+            var dir = $"{built}/{dstName}";
+            if (!AssetDatabase.IsValidFolder(dir)) AssetDatabase.CreateFolder(built, dstName);
+            PrefabUtility.SaveAsPrefabAsset(go, $"{dir}/{dstName}.prefab");
             Object.DestroyImmediate(go);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Cabin5] {Dst}: 5 floors, floor step {step:F3}");
+            Debug.Log($"[Floors] {dir}/{dstName}.prefab: {floors} floors, floor step {step:F3}");
         }
     }
 }

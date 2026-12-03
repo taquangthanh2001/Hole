@@ -13,6 +13,26 @@ MonoBehaviour:
   m_Name: Levels
   m_EditorClassIdentifier: Assembly-CSharp::HoleGame.LevelDatabase
   Levels:
+  - DisplayName: Zoo Park
+    Mode: 0
+    SceneName: L_Map5_A
+    Goal: 250
+    TimeLimit: 240
+    Bots: 6
+    BotSkill: 0.2
+    BotStartLevel: 1
+    CoinReward: 55
+    FreeRoam: 0
+    Night: 0
+    ScoreGoal: 0
+    GoalModels:
+    - feed_bucket_05
+    - tortoise_05
+    GoalCounts: 1900000014000000
+    GrowthPoints: 000000000a0000001e0000004600000078000000a5000000e1000000180100005e010000c20100006c020000340300001a04000000050000e6050000cc060000b2070000980800007e090000640a00004a0b0000300c0000160d0000fc0d0000e20e0000
+    HoleSizes: []
+    PointLevels: 0100000002000000030000000500000007000000090000000a0000000c0000000d000000
+    PointValues: 0100000002000000030000000100000007000000090000000a0000000c0000000e000000
   - DisplayName: Winter Town
     Mode: 0
     SceneName: L_Map8_A
@@ -188,26 +208,6 @@ MonoBehaviour:
     GoalModels:
     - beachgoer_02
     - beach_chair_02
-    GoalCounts: 1900000014000000
-    GrowthPoints: 000000000a000000190000003c0000006e000000a0000000e6000000220100005e010000c20100006c020000200300004c04000046050000400600006c07000098080000c4090000f00a00001c0c0000480d0000740e0000a00f0000
-    HoleSizes: []
-    PointLevels: 01000000020000000400000007000000090000000a0000000c0000000f000000
-    PointValues: 0100000002000000030000000500000007000000080000000a0000000d000000
-  - DisplayName: Zoo Park
-    Mode: 0
-    SceneName: L_Map5_A
-    Goal: 250
-    TimeLimit: 240
-    Bots: 3
-    BotSkill: 0.2
-    BotStartLevel: 1
-    CoinReward: 55
-    FreeRoam: 0
-    Night: 0
-    ScoreGoal: 0
-    GoalModels:
-    - feed_bucket_05
-    - tortoise_05
     GoalCounts: 1900000014000000
     GrowthPoints: 000000000a000000190000003c0000006e000000a0000000e6000000220100005e010000c20100006c020000200300004c04000046050000400600006c07000098080000c4090000f00a00001c0c0000480d0000740e0000a00f0000
     HoleSizes: []
