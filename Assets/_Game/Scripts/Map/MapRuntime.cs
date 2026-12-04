@@ -19,6 +19,9 @@ namespace HoleGame
         public const string PlayerStartName = "GeneratedPlayerStart", BotStartName = "GeneratedBotStart";
         /// <summary>Only on generated levels: where the first round starts. Respawns still pick a free spot.</summary>
         public Vector3? PlayerStart { get; private set; }
+
+        /// <summary>The level's own start (LevelDef.Spawn), over the map's.</summary>
+        public void SetPlayerStart(Vector3 p) { p.y = GroundY; PlayerStart = p; }
         public readonly List<Vector3> BotStarts = new List<Vector3>();
         public readonly List<Edible> Edibles = new List<Edible>();
         public readonly Dictionary<Rigidbody, Edible> ByBody = new Dictionary<Rigidbody, Edible>();

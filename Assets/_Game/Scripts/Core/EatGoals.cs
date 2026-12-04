@@ -41,6 +41,13 @@ namespace HoleGame
             ? s_models.TryGetValue(e, out var m) && m == g.Model
             : s_kinds.TryGetValue(e, out var k) && k == g.Kind;
 
+        /// <summary>"winter_cabin5_08_F3": a floor above the ground one of a sliced building.</summary>
+        static bool IsUpperFloor(string name, string model)
+        {
+            int i = name.IndexOf("_F", model.Length, System.StringComparison.Ordinal);
+            return i >= 0 && int.TryParse(name.Substring(i + 2), out int k) && k > 0;
+        }
+
         /// <summary>The map item is this model: its name, or the name plus a suffix (" (3)", "_F0" for a floor).</summary>
         static bool IsModel(string name, string model)
         {
@@ -67,6 +74,8 @@ namespace HoleGame
                 foreach (var e in map.Edibles)
                 {
                     if (!e || !e.gameObject.activeInHierarchy || e.Current == Edible.State.Eaten || !IsModel(e.name, model)) continue;
+                    // One per thing: a ferris wheel's cabins and a building's upper floors are not more wheels or houses.
+                    if (e.DropsOff || IsUpperFloor(e.name, model)) continue;
                     s_models[e] = model;
                     found++;
                 }

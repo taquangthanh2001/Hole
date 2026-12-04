@@ -38,6 +38,9 @@ namespace HoleGame
         [Tooltip("Fixed points per item level (PointLevels[i] gives PointValues[i]). Empty: points from the object's size.")]
         public List<int> PointLevels = new List<int>();
         public List<int> PointValues = new List<int>();
+        [Tooltip("Start the player here (world x, z) instead of the map's start: levels sharing a map differ by where they start (2026-12-04).")]
+        public bool UseSpawn;
+        public Vector2 Spawn;
 
         /// <summary>Default mode rotation for the built-in campaign: every 5th level is a battle, the 3rd of each block is solo.</summary>
         public static LevelMode DefaultModeFor(int index) => index % 5 == 4 ? LevelMode.Battle : index % 5 == 2 ? LevelMode.Solo : LevelMode.Classic;

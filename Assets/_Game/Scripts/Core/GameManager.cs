@@ -587,6 +587,7 @@ namespace HoleGame
                 hint = "<color=#7CFF4F>Welcome back!</color> " + (hint ?? $"Get <color=#7CFF4F>{m_goal} points</color>!");
             }
 
+            if (m_def.UseSpawn) m_map.SetPlayerStart(new Vector3(m_def.Spawn.x, 0f, m_def.Spawn.y));
             var player = m_holes.SpawnHole(true, 0, 1);
             if (resume != null) RestoreHole(player, resume.Player);
             player.OnAte += OnPlayerAte;
