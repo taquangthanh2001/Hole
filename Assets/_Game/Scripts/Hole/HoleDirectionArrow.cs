@@ -68,7 +68,7 @@ namespace HoleGame
         }
 
         /// <summary>Flat quad on the ground, one unit across, texture top towards +Z.</summary>
-        static Mesh Quad()
+        internal static Mesh Quad()
         {
             if (s_mesh) return s_mesh;
             s_mesh = new Mesh { name = "DirectionArrowQuad" };
@@ -80,7 +80,7 @@ namespace HoleGame
         }
 
         /// <summary>Arrowhead in the hole's colour: sharp tip, curved hollow back, darker edge around a lighter face.</summary>
-        static Texture2D MakeTexture(Color color)
+        internal static Texture2D MakeTexture(Color color)
         {
             const int size = 96;
             var tex = new Texture2D(size, size, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, name = "DirectionArrow" };

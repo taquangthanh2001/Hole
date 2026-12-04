@@ -13,12 +13,19 @@ namespace HoleGame.EditorTools
         /// Rebuilds map 10's item prefabs from the FBX files. Run the level import after it (the scenes hold
         /// unpacked copies of the models) and Build Model LODs.
         /// </summary>
+        static string s_only;
+
+        /// <summary>Only the ferris wheel (made to turn, 2026-12-04); then Import Map 10 again and Build Model LODs.</summary>
+        [MenuItem("Tools/Hole Dev/Theme Fix/Build Ferris Wheel")]
+        static void BuildFerris() { s_only = "ferris_wheel_10"; try { Build(); } finally { s_only = null; } }
+
         [MenuItem("Tools/Hole Dev/Theme Fix/Build Map 10")]
         public static void Build()
         {
             var report = new StringBuilder();
             foreach (var kv in Items)
             {
+                if (s_only != null && kv.Value != s_only) continue;
                 var path = $"{Source}/{kv.Key}.fbx";
                 var importer = AssetImporter.GetAtPath(path) as ModelImporter;
                 if (!importer) { report.AppendLine($"{kv.Value}: MISSING {path}"); continue; }
@@ -42,7 +49,19 @@ namespace HoleGame.EditorTools
                     var parts = Child(root.transform, "Neon_parts_floor");
                     var frame = Child(parts, "Frame");
                     frame.gameObject.AddComponent<ModelPart>();
-                    Add(frame, "frame", Save(Combine(rs.Except(cabins).ToList(), norm, colors), $"{dir}/{kv.Value}_mesh.asset"), mat);
+                    // The stand (pCube3) stays, the wheel (polySurface75) turns about its hub (2026-12-04): its own
+                    // child with the pivot on the hub, FerrisSpin turning it and carrying the cabins round.
+                    var standR = rs.Where(r => r.name == "pCube3").ToList();
+                    var wheelR = rs.Where(r => r.name == "polySurface75").ToList();
+                    Add(frame, "frame", Save(Combine(standR, norm, colors), $"{dir}/{kv.Value}_mesh.asset"), mat);
+                    var hub = norm.MultiplyPoint3x4(wheelR[0].bounds.center);
+                    var wheel = Child(frame, "Wheel");
+                    wheel.localPosition = hub;
+                    Add(wheel, "wheel", Save(Combine(wheelR, Matrix4x4.Translate(-hub) * norm, colors), $"{dir}/ferris_wheel_ring_mesh.asset"), mat);
+                    var spin = frame.gameObject.AddComponent<FerrisSpin>();
+                    spin.Wheel = wheel;
+                    // The ring is flat in the FBX's XY plane: its axis is the FBX's Z.
+                    spin.Axis = norm.MultiplyVector(Vector3.forward).normalized;
                     // The cabins are copies of each other: one mesh drawn eight times.
                     Mesh cabinMesh = null;
                     for (int k = 0; k < cabins.Count; k++)

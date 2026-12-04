@@ -92,7 +92,10 @@ namespace HoleGame
             // A building floor shows the whole building (its other floors); never what stands on or against it (a
             // group can hold those too: a Santa came out sitting in a gift box).
             var parts = new System.Collections.Generic.List<Edible> { e };
-            if (e.Group != null)
+            // Only a floor brings the rest of its building: a pile (popcorn, gift boxes, snowballs) shows one piece, the
+            // goal is about one item (asked 2026-12-04).
+            bool floor = System.Text.RegularExpressions.Regex.IsMatch(e.name, @"_F\d+$");
+            if (floor && e.Group != null)
                 foreach (var m in e.Group.Members)
                     if (m && m != e && BaseName(m.name) == BaseName(e.name)) parts.Add(m);
             Bounds bounds = default;

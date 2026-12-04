@@ -46,7 +46,7 @@ ITEMS = {
     'coin':      ('gold_coin_09',           1, 270, 1.4,  foot(1.4, .647),  'Đồ vật', .97),
     'pine1':     ('snow_pine_tree_08',      2, 80,  2.4,  foot(2.4, .994),  'Cây', 3.5),
     'snowman':   ('snowman_08',             2, 80,  2.4,  foot(2.4, .799),  'Đồ vật', 3.0),
-    'sled':      ('wooden_sled_08',         3, 50,  3.2,  foot(3.2, .467),  'Xe', 1.05),
+    'sled':      ('santa_sled_08',          3, 50,  3.2,  foot(3.2, .467),  'Xe', 1.05),
     'cabin1':    ('winter_cabin5_08',       5, 45,  5.5,  foot(5.5, .898),  'Nhà', 18.0),
     'pine2':     ('snow_pine_tree_08',      7, 10,  6.5,  foot(6.5, .994),  'Cây', 9.5),
     'fountain1': ('stone_fountain_09',      7, 10,  5.5,  foot(5.5, .887),  'Đồ vật', 5.5),
@@ -400,7 +400,8 @@ for n_, p in enumerate(sorted(placed, key=lambda p: (LEVEL[p['key']], p['pile'],
                       routeStart=p.get('routeStart', 0), routeYaw=DRIVE_YAW if p.get('route') else 0.0, y=p['y'], pile=p['pile'],
                       points=POINTS.get(p['key'], 0)))
 # The fence on the shore (its middle 1.6 m out over the sea, as Map 10), the ground strips and the boundary.
-FENCES, FENCE_OUT = 200, 1.6
+# 2026-12-04: 0.5 m out (1.6 left a strip of water between the shore and these thinner fences; the user wants them on the edge)
+FENCES, FENCE_OUT = 200, 0.5
 template = next(o for o in base['items'] if o['prefabId'].startswith('wall_'))
 shore = max(cv2.findContours((inside >= 1.8).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(float)
 outside = cv2.distanceTransform((~land).astype(np.uint8), cv2.DIST_L2, 5) * mpp

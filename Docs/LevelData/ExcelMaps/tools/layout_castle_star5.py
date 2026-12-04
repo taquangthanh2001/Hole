@@ -286,7 +286,8 @@ for n_, p in enumerate(sorted(placed, key=lambda p: (LEVEL[p['key']], p['pile'],
                       routeStart=p.get('routeStart', 0), routeYaw=DRIVE_YAW if p.get('route') else 0.0, y=p['y'], pile=p['pile'],
                       points=POINTS.get(p['key'], 0)))
 # The fence on the shore, its middle 1.6 m out over the sea (as Map 10), the ground strips and the boundary.
-FENCES, FENCE_OUT = 200, 1.6
+# 2026-12-04: 0.5 m out (1.6 left a strip of water between the shore and these thinner fences; the user wants them on the edge)
+FENCES, FENCE_OUT = 200, 0.5
 template = next(o for o in base['items'] if o['prefabId'].startswith('wall_'))
 shore = max(cv2.findContours((inside >= 1.8).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(float)
 outside = cv2.distanceTransform((~land).astype(np.uint8), cv2.DIST_L2, 5) * mpp

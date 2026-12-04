@@ -198,6 +198,9 @@ namespace HoleGame
             Armed = true;
         }
 
+        /// <summary>Where the engine is (TrainArrow points there).</summary>
+        public Vector3 EnginePosition => m_cars.Count > 0 && m_cars[0] ? m_cars[0].position : transform.position;
+
         /// <summary>A point on the road this far ahead of the engine (dev: put the hole in the train's way).</summary>
         public Vector3 AheadOfEngine(float metres)
         {

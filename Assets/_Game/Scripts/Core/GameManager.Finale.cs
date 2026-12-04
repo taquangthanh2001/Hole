@@ -32,6 +32,8 @@ namespace HoleGame
 
         void TickFinale(Hole player)
         {
+            // From hole size 20 an arrow points to the train (asked 2026-12-04).
+            TrainArrow.Track(player, m_endless || m_mode == LevelMode.Battle ? null : m_train);
             if (!m_train || m_endless || m_mode == LevelMode.Battle || m_train.Streaming) return;
             if (!m_train.Armed && (TrainTestAlwaysArmed || (m_goalShown && MatchElapsed >= TrainArmSeconds)))
             {
