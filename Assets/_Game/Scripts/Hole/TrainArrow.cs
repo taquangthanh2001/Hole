@@ -9,7 +9,7 @@ namespace HoleGame
     /// </summary>
     public class TrainArrow : MonoBehaviour
     {
-        public static int FromSize = 20;
+        public static int FromSize => GameManager.TrainArmSize;
         /// <summary>Arrow middle from the hole's centre, in hole radii (the heading arrow sits at 1.5).</summary>
         const float Distance = 2.1f, Length = .6f, Width = .9f, GroundOffset = .22f, PopSeconds = .25f;
         static readonly Color Yellow = new Color(1f, .82f, .18f);

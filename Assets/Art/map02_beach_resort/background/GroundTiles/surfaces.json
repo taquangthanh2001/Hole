@@ -11,7 +11,7 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 375417
+   "pixels": 417714
   },
   {
    "kind": "area",
@@ -22,7 +22,7 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 323361
+   "pixels": 359997
   },
   {
    "kind": "area",
@@ -33,7 +33,7 @@
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 211028
+   "pixels": 233848
   }
  ]
 }

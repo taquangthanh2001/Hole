@@ -39,7 +39,7 @@ namespace HoleGame
                     Transform seat = null;
                     foreach (var t in c.GetComponentsInChildren<Transform>(false))
                         if (t.name.StartsWith("Cabin")) { seat = t; break; }
-                    if (seat) m_cabins.Add((c.transform, Top(seat) - c.transform.position, c));
+                    if (seat) { m_cabins.Add((c.transform, Top(seat) - c.transform.position, c)); c.Carried = true; }
                 }
             else if (transform.parent)
                 foreach (Transform t in transform.parent)

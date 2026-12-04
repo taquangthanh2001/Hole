@@ -72,6 +72,20 @@ namespace HoleGame.EditorTools
             finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene); }
         }
 
+        /// <summary>Temp/dev_shot_prefabs.txt, one "asset path|yaw|out.png" a line (a prefab or a model file).</summary>
+        [MenuItem("Tools/Hole Dev/Shot Prefabs From File")]
+        static void ShotPrefabs()
+        {
+            foreach (var line in File.ReadAllLines("Temp/dev_shot_prefabs.txt").Where(x => x.Trim().Length > 0))
+            {
+                var f = line.Split('|');
+                var go = AssetDatabase.LoadAssetAtPath<GameObject>(f[0]);
+                if (!go) { Debug.LogWarning("[Shot] none " + f[0]); continue; }
+                ShotPrefab(go, float.Parse(f[1], System.Globalization.CultureInfo.InvariantCulture), f[2]);
+            }
+            Debug.Log("[Shot] prefabs done");
+        }
+
         /// <summary>A picture of a prefab, side on from yaw (degrees), 25 degrees down.</summary>
         internal static void ShotPrefab(GameObject prefab, float yaw, string path)
         {

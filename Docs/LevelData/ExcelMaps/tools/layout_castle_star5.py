@@ -114,6 +114,27 @@ usable = [usable_in[k] | usable_rim[k] for k in range(NZ)]
 
 def free_dt(area):
     return cv2.distanceTransform((area & (taken == 0)).astype(np.uint8), cv2.DIST_L2, 5) * mpp
+def three_wheels(zk, area, tries=2500):
+    """Ferris wheels 1 in a group of 3 (asked 2026-12-04, as Map 10): two side by side and one in front, all facing the
+    same way. All or nothing; the tightest spot that takes them first."""
+    global taken
+    f = facing(); t = math.radians(-f); ux, uy = math.cos(t), math.sin(t); vx, vy = -uy, ux
+    L_, W_ = FOOT['ferris1']; dx, dy = (L_ + 1.2) / 2, (W_ + 1.2) / 2
+    spots = [(a_ * ux + b_ * vx, a_ * uy + b_ * vy) for a_, b_ in ((-dx, -dy), (dx, -dy), (0.0, dy))]
+    dt = free_dt(area)
+    ys_, xs_ = np.nonzero(dt > 4.5)
+    if not len(xs_): return 0
+    for j in np.argsort(dt[ys_, xs_] + nrng.uniform(0, 1.0, len(xs_)))[:tries]:
+        px, py = xs_[j], ys_[j]
+        pts = [(px + ox / mpp, py + oy / mpp) for ox, oy in spots]
+        keep, n0 = taken.copy(), len(placed)
+        ok = True
+        for qx, qy in pts:
+            if fits(qx, qy, 'ferris1', f, area, .5): put(qx, qy, 'ferris1', f, 'cluster of 3', zone=zk)
+            else: ok = False; break
+        if ok: return 3
+        taken = keep; del placed[n0:]
+    return 0
 def single(zk, key, turns, area, pack=False, gap=.8, role='single'):
     dt = free_dt(area)
     ys_, xs_ = np.nonzero(dt > min(FOOT[key]) / 2 + gap)
@@ -152,10 +173,18 @@ def town(zk):
     keys = ['castle2'] * PER['castle2'][zk] + ['hall2'] * PER['hall2'][zk]; rng.shuffle(keys)
     for key in keys + ['tower2'] * PER['tower2'][zk]:
         f = facing(); got += single(zk, key, [f, f + 90, f + 180, f + 270], usable_in[zk], gap=rng.choice((.6, 1.0)))
-    for key in ('fountain2', 'tower1', 'chest2', 'fountain1', 'ferris1'):
+    for key in ('fountain2', 'tower1', 'chest2', 'fountain1'):
         for _ in range(PER[key][zk]):
             f = facing(); turns = [f, f + 180] if key.startswith('ferris') else [f, f + 90, f + 180, f + 270]
             got += single(zk, key, turns, usable_in[zk], gap=.8) or single(zk, key, turns, usable_in[zk], pack=True, gap=.5)
+    # Ferris wheels 1 in groups of 3 (a single one only for what a group cannot take).
+    left = PER['ferris1'][zk]
+    while left >= 3:
+        n = three_wheels(zk, usable_in[zk]) or three_wheels(zk, usable[zk])
+        if not n: break
+        got += n; left -= 3
+    for _ in range(left):
+        f = facing(); got += single(zk, 'ferris1', [f, f + 180], usable_in[zk], gap=.8) or single(zk, 'ferris1', [f, f + 180], usable_in[zk], pack=True, gap=.5)
     return got
 for zk in range(NZ):
     want = sum(PER[k][zk] for k in BIG)

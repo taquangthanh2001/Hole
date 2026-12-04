@@ -23,7 +23,7 @@ DEMO = f'Docs/LevelData/LayoutDemo/{MAP}'
 SKETCH = f'{DEMO}/sketch_leaf5.png'
 S, GROUND_M = 2048, 400.0
 mpp = GROUND_M / S
-LEAF_H = 360.0         # the leaf's height in the picture (it lies as in the sketch, tip down-left): ~35,000 m2 of land
+LEAF_H = 378.0         # the leaf's height in the picture (it lies as in the sketch, tip down-left); 360 until 2026-12-04 (90 ferris wheels 1)
 CHANNEL_W = 10.0       # water between the zones
 
 sk = cv2.imread(SKETCH)

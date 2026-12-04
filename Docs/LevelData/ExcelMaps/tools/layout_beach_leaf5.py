@@ -42,7 +42,7 @@ ITEMS = {
     'lounger':   ('beach_chair_02',       2, 80,  2.4,  foot(2.4, .834),   'Đồ vật', 2.2),
     'banana':    ('banana_boat_02',       2, 80,  2.4,  foot(2.4, .425),   'Đồ vật', 1.0),
     'speedboat': ('speedboat_02',         3, 50,  3.2,  foot(3.2, .714),   'Xe', 2.1),
-    'ferris1':   ('ferris_wheel_10',      5, 45,  5.5,  (5.44, 2.69),      'Nhà', 6.0),
+    'ferris1':   ('ferris_wheel_10',      5, 90,  5.5,  (5.44, 2.69),      'Nhà', 6.0),
     'cafe1':     ('beach_cafe_02',        7, 10,  6.5,  foot(6.5, .995),   'Nhà', 19.7),
     'guard1':    ('lifeguard_tower_02',   7, 10,  6.0,  foot(6.0, .790),   'Nhà', 9.8),
     'guard2':    ('lifeguard_tower_02',   9, 20,  8.0,  foot(8.0, .790),   'Nhà', 13.1),
@@ -105,6 +105,27 @@ usable_in = [m & (inside >= 4.5) for m in zone_m]        # inside the ring of su
 
 def free_dt(area):
     return cv2.distanceTransform((area & (taken == 0)).astype(np.uint8), cv2.DIST_L2, 5) * mpp
+def three_wheels(zk, area, tries=2500):
+    """Ferris wheels 1 in a group of 3 (asked 2026-12-04, as Map 10): two side by side and one in front, all facing the
+    same way. All or nothing; the tightest spot that takes them first."""
+    global taken
+    f = facing(); t = math.radians(-f); ux, uy = math.cos(t), math.sin(t); vx, vy = -uy, ux
+    L_, W_ = FOOT['ferris1']; dx, dy = (L_ + 1.2) / 2, (W_ + 1.2) / 2
+    spots = [(a_ * ux + b_ * vx, a_ * uy + b_ * vy) for a_, b_ in ((-dx, -dy), (dx, -dy), (0.0, dy))]
+    dt = free_dt(area)
+    ys_, xs_ = np.nonzero(dt > 4.5)
+    if not len(xs_): return 0
+    for j in np.argsort(dt[ys_, xs_] + nrng.uniform(0, 1.0, len(xs_)))[:tries]:
+        px, py = xs_[j], ys_[j]
+        pts = [(px + ox / mpp, py + oy / mpp) for ox, oy in spots]
+        keep, n0 = taken.copy(), len(placed)
+        ok = True
+        for qx, qy in pts:
+            if fits(qx, qy, 'ferris1', f, area, .5): put(qx, qy, 'ferris1', f, 'cluster of 3', zone=zk)
+            else: ok = False; break
+        if ok: return 3
+        taken = keep; del placed[n0:]
+    return 0
 def single(zk, key, turns, area, pack=False, gap=.8, role='single'):
     dt = free_dt(area)
     ys_, xs_ = np.nonzero(dt > min(FOOT[key]) / 2 + gap)
@@ -142,10 +163,18 @@ def town(zk):
     for key in keys + ['cafe2'] * PER['cafe2'][zk]:
         f = facing(); turns = [f, f + 180] if key.startswith('ferris') else [f, f + 90, f + 180, f + 270]
         got += single(zk, key, turns, usable_in[zk], gap=rng.choice((.6, 1.0)))
-    for key in ('hotel1', 'guard2', 'cafe1', 'guard1', 'ferris1'):
+    for key in ('hotel1', 'guard2', 'cafe1', 'guard1'):
         for _ in range(PER[key][zk]):
             f = facing(); turns = [f, f + 180] if key.startswith('ferris') else [f, f + 90, f + 180, f + 270]
             got += single(zk, key, turns, usable_in[zk], gap=.8) or single(zk, key, turns, usable_in[zk], pack=True, gap=.5)
+    # Ferris wheels 1 in groups of 3 (a single one only for what a group cannot take).
+    left = PER['ferris1'][zk]
+    while left >= 3:
+        n = three_wheels(zk, usable_in[zk]) or three_wheels(zk, usable[zk])
+        if not n: break
+        got += n; left -= 3
+    for _ in range(left):
+        f = facing(); got += single(zk, 'ferris1', [f, f + 180], usable_in[zk], gap=.8) or single(zk, 'ferris1', [f, f + 180], usable_in[zk], pack=True, gap=.5)
     return got
 for zk in range(NZ):
     want = sum(PER[k][zk] for k in BIG)
@@ -154,7 +183,10 @@ for zk in range(NZ):
         keep, n0 = taken.copy(), len(placed)
         got = town(zk)
         room = int((free_dt(usable_in[zk]) > 2.5).sum())
-        if best is None or (got, room) > best[0]: best = ((got, room), taken.copy(), placed[n0:])
+        # The biggest things first (90 wheels 1 since 2026-12-04 crowd a zone): a try that drops a giant wheel or a
+        # hotel never wins over one that places them all.
+        bigs = sum(1 for q in placed[n0:] if q['key'] in ('ferris2', 'hotel2', 'cafe2'))
+        if best is None or (bigs, got, room) > best[0]: best = ((bigs, got, room), taken.copy(), placed[n0:])
         taken = keep; del placed[n0:]
         if got == want and trial >= 9: break
     taken = best[1]; placed.extend(best[2])

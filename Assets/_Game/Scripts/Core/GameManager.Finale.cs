@@ -4,12 +4,14 @@ namespace HoleGame
 {
     /// <summary>
     /// The finale train (asked 2026-12-03, Map 10 level 1 first): on a map whose scene holds a FinaleTrain, the train
-    /// becomes the target once the goal is reached and the round is TrainArmSeconds old. Catching it stops the hole and
+    /// becomes the target once the hole reaches size TrainArmSize. Catching it stops the hole and
     /// the clock; an endless train runs into the hole, each car worth more, then the round is won.
     /// </summary>
     public partial class GameManager
     {
-        public static float TrainArmSeconds = 120f;
+        /// <summary>The train can be caught from this hole size on (asked 2026-12-04: "level 20 mới ăn được tàu"; it was
+        /// the goal reached and the round 2 minutes old before).</summary>
+        public static int TrainArmSize = 20;
         /// <summary>TEST (asked 2026-12-03): the train can be caught from the start, no goal and no 2 minutes needed.
         /// Set back to false for the real rule.</summary>
         public static bool TrainTestAlwaysArmed = false;
@@ -35,7 +37,7 @@ namespace HoleGame
             // From hole size 20 an arrow points to the train (asked 2026-12-04).
             TrainArrow.Track(player, m_endless || m_mode == LevelMode.Battle ? null : m_train);
             if (!m_train || m_endless || m_mode == LevelMode.Battle || m_train.Streaming) return;
-            if (!m_train.Armed && (TrainTestAlwaysArmed || (m_goalShown && MatchElapsed >= TrainArmSeconds)))
+            if (!m_train.Armed && (TrainTestAlwaysArmed || player.SizeLevel >= TrainArmSize))
             {
                 m_train.Arm(player);
                 m_hud.ShowBanner("CATCH THE TRAIN!", 2f);
@@ -44,7 +46,7 @@ namespace HoleGame
             if (m_train.Armed && player.Alive && m_train.Touches(player)) StartFinale(player);
         }
 
-        /// <summary>Dev: arm the train now (as if the goal were reached 2 minutes in); with run, the hole is put on the road
+        /// <summary>Dev: arm the train now (as if the hole were size TrainArmSize); with run, the hole is put on the road
         /// in front of the engine, so the train drives into it.</summary>
         public void DebugFinale(bool run)
         {

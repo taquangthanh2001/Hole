@@ -43,6 +43,9 @@ namespace HoleGame
         public EdibleGroup Group { get; set; }
         /// <summary>Parts hanging on this one (Ferris wheel cabins): they drop off when it starts to fall.</summary>
         public List<Edible> DropOnFall { get; set; }
+        /// <summary>Held up by something that moves it (a ferris wheel's cabin, FerrisSpin): never dropped for having
+        /// nothing under it (2026-12-04, a cabin fell off a turning wheel at its side).</summary>
+        public bool Carried { get; set; }
         /// <summary>A part that hangs on another and drops off with it (cabin, carousel horse): small, but at its ride's level.</summary>
         public bool DropsOff { get; set; }
         /// <summary>Name and spawn position, set when the map is built: finds this item again in a match save.</summary>
@@ -283,6 +286,7 @@ namespace HoleGame
         {
             if (Current != State.Idle) return;
             Current = State.Loose;
+            Carried = false;
             Body.isKinematic = false;
             Body.WakeUp();
             m_restTime = 0f;
@@ -339,6 +343,7 @@ namespace HoleGame
         /// <summary>Anything other than this object right under its bottom face.</summary>
         public bool HasSupport()
         {
+            if (Carried) return true;
             var b = WorldBounds();
             var probe = new Vector3(b.center.x, b.min.y - 0.3f, b.center.z);
             var half = new Vector3(b.extents.x * 0.6f, 0.3f, b.extents.z * 0.6f);
@@ -354,6 +359,7 @@ namespace HoleGame
             if (Current == State.Falling || Current == State.Eaten) return;
             bool wasIdle = Current == State.Idle;
             Current = State.Falling;
+            Carried = false;
             Owner = hole;
             FallStartTime = Time.time;
             RimStall = EdgeStall = 0f;

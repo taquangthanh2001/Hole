@@ -98,6 +98,13 @@ namespace HoleGame
             if (floor && e.Group != null)
                 foreach (var m in e.Group.Members)
                     if (m && m != e && BaseName(m.name) == BaseName(e.name)) parts.Add(m);
+            // A ride shows what hangs on it (a ferris wheel's cabins, a carousel's horses: cut off as edibles of their own).
+            if (e.DropOnFall != null)
+                foreach (var d in e.DropOnFall) if (d && d.Current == Edible.State.Idle) parts.Add(d);
+            // A ride shows what hangs on it (a ferris wheel's cabins, a carousel's horses: cut off as edibles of their own,
+            // asked 2026-12-04).
+            if (e.DropOnFall != null)
+                foreach (var d in e.DropOnFall) if (d && d.Current == Edible.State.Idle) parts.Add(d);
             Bounds bounds = default;
             bool any = false;
             foreach (var part in parts)
