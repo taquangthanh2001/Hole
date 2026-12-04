@@ -4,8 +4,8 @@
   - the leaf is cut into 5 zones by water channels (not roads), every item's count the same in each zone;
   - seashells piled with seashells only, beach balls piled with beach balls only;
   - the sun loungers spread evenly round the edge of each zone (its shore);
-  - the 50 speedboats run up and down the inner water channels (each channel its own narrow loop: up one side, round
-    at the end, back down the other side), shared by length;
+  - the 50 speedboats run round each piece of the leaf, down the channels and round the coast (2026-12-04), 10 a
+    piece;
   - ferris wheels 1 and 2: each cabin 1 point, the wheel itself 2 (item points 2; the cabins drop off at +1);
   - beach cafes 1 and 2: 3 floors of 3 points (item points 9);
   - no fence ("không có tường").
@@ -54,7 +54,7 @@ ITEMS = {
 POINTS = {'ferris1': 2, 'ferris2': 2, 'cafe1': 9, 'cafe2': 9}   # the wheel 2 (its cabins +1 each), the cafe 3 floors x 3
 PREFAB, LEVEL, COUNT, SIZE, FOOT, TYPE, HEIGHT = ({k: v[i] for k, v in ITEMS.items()} for i in range(7))
 BOAT_SPEED, BOAT_LANE = 3.5, 2.0                         # metres right of the channel's middle
-DRIVE_YAW = 0.0                                          # the speedboat's nose along +x of the model (checked in play)
+DRIVE_YAW = 180.0                                        # the speedboat's nose is at -x of the model (it ran backwards at 0, user 2026-12-04)
 NZ = 5
 
 # ------------------------------------------------------------------ the ground: 5 pieces of land, water between them
@@ -206,37 +206,37 @@ for zk in range(NZ):
     for key in ('banana', 'bather', 'pot'):
         for _ in range(PER[key][zk]): spread_one(key, zk, .7)
 
-# 5) Speedboats up and down the water channels: each channel a narrow loop, the boats shared by its length.
+# 5) Speedboats round each piece of the leaf (asked 2026-12-04: "through the channels and round the map"): a loop
+# BOAT_OFF metres off its shore, so it runs down the channels on its sides and round the open coast. Every loop turns
+# the same way round its island: in a channel the two islands' boats pass on either side, the other way.
 def resample(pts, step_px, closed):
     pts = np.asarray(pts, float)
     if closed: pts = np.vstack([pts, pts[:1]])
     seg = np.hypot(*np.diff(pts, axis=0).T); cum = np.concatenate([[0], np.cumsum(seg)])
     t = np.arange(0, cum[-1], step_px)
     return np.stack([np.interp(t, cum, pts[:, 0]), np.interp(t, cum, pts[:, 1])], 1), cum[-1]
+def smooth(pts, k):
+    pad = np.vstack([pts[-2 * k:], pts, pts[:2 * k]]); g = np.exp(-.5 * (np.arange(-2 * k, 2 * k + 1) / k) ** 2); g /= g.sum()
+    return np.stack([np.convolve(pad[:, i], g, 'valid') for i in range(2)], 1)
+def signed_area(p): return .5 * float(np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1]))
+BOAT_OFF = 2.8                                            # channels are 10 m: two loops 4.4 m apart in the middle
 water = ~land
 routes = []
-chans = G['channels']
-lens = [math.dist(c['a'], c['b']) for c in chans]
-counts = [int(round(COUNT['speedboat'] * L / sum(lens))) for L in lens]
-counts[int(np.argmax(lens))] += COUNT['speedboat'] - sum(counts)
-for c, nb in zip(chans, counts):
-    A, B = np.array(c['a']), np.array(c['b'])
-    u = (B - A) / np.linalg.norm(B - A); nrm = np.array([-u[1], u[0]])
-    A, B = A + u * (5 / mpp), B - u * (5 / mpp)           # clear of the crossings and of the open sea
-    o = BOAT_LANE / mpp
-    up = [A + nrm * o + (B - A) * t for t in np.linspace(0, 1, 80)]
-    turn_b = [B + (np.cos(t) * nrm + np.sin(t) * u) * o for t in np.linspace(0, math.pi, 12)[1:-1]]
-    down = [B - nrm * o + (A - B) * t for t in np.linspace(0, 1, 80)]
-    turn_a = [A + (-np.cos(t) * nrm - np.sin(t) * u) * o for t in np.linspace(0, math.pi, 12)[1:-1]]
-    loop, L = resample(np.array(up + turn_b + down + turn_a), 1.0 / mpp, True)
+for zk in range(NZ):
+    off_shore = cv2.distanceTransform((~zone_m[zk]).astype(np.uint8), cv2.DIST_L2, 5) * mpp
+    c = max(cv2.findContours((off_shore <= BOAT_OFF).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=len)[:, 0, :].astype(float)
+    loop, L = resample(c, 1.0 / mpp, True)
+    loop = smooth(loop, 4)
+    if signed_area(loop) < 0: loop = loop[::-1].copy()    # the same way round for every island
     on_water = np.mean([water[int(y), int(x)] for x, y in loop])
     routes.append(dict(px=loop, len_m=L * mpp, on_water=on_water))
-    for s in range(nb):
-        i = int((s + .5) * len(loop) / nb)
+    n = COUNT['speedboat'] // NZ
+    for s in range(n):
+        i = int((s + .5) * len(loop) / n)
         p0, p1 = loop[i], loop[(i + 1) % len(loop)]
-        put(loop[i][0], loop[i][1], 'speedboat', along(math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))), 'boating', mark=False, zone=-1)
+        put(loop[i][0], loop[i][1], 'speedboat', along(math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))), 'boating', mark=False, zone=zk)
         placed[-1].update(route=len(routes), routeStart=i)
-print('boat loops', [(round(r['len_m']), f"{r['on_water']:.0%} on water") for r in routes], 'boats', counts)
+print('boat loops', [(round(r['len_m']), f"{r['on_water']:.0%} on water") for r in routes])
 
 got = Counter(p['key'] for p in placed)
 print(a.map, 'placed', {k: f'{got[k]}/{COUNT[k]}' for k in COUNT})

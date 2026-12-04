@@ -24,11 +24,13 @@ namespace HoleGame.EditorTools
             ("toy_train_car3_10", "4th", new[] { "Wheel_18", "Wheel_19" }),
         };
 
-        /// <summary>The FBX's Octane materials come in grey: their colour by material name (R, W, B, Y, g, O, P).</summary>
+        /// <summary>The FBX's Octane materials come in grey: their colour by material name (R, W, B, Y, g, O, P). Since
+        /// 2026-12-03 the pastel colours of the model's Sketchfab page (the user asked): pink roofs and boiler front, white
+        /// bodies, light blue bases, pale yellow stripes, purple bands and hubs; the gifts keep their bright colours.</summary>
         static readonly Dictionary<string, string> TrainColours = new Dictionary<string, string>
         {
-            { "R", "E8352B" }, { "W", "F6F2E6" }, { "B", "2F6FE0" }, { "Y", "FFCC33" }, { "g", "43B649" }, { "O", "FF8A1F" },
-            { "P", "B65BE0" }, { "Octane Mix Material1", "4A4E5A" }, { "OctMetal1", "B8BEC8" }, { "Octane Material1", "D9D9D9" },
+            { "R", "F27FD6" }, { "W", "F8F6F4" }, { "B", "9CCBF0" }, { "Y", "F5EFA0" }, { "g", "43B649" }, { "O", "FF8A1F" },
+            { "P", "A96BE6" }, { "Octane Mix Material1", "9A6FD8" }, { "OctMetal1", "C9A6F2" }, { "Octane Material1", "E4E0EA" },
         };
         const int BodyTris = 2400, WheelTris = 160;
 

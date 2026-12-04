@@ -27,6 +27,10 @@ namespace HoleGame
         public int FirstPoints = 5, PointsStep = 1;
         [Tooltip("Once armed the train grows at its end, out of sight, up to this long (metres): it reads as endless.")]
         public float MaxLength = 420f;
+        [Tooltip("Before it is armed the train gains a car every GrowEvery seconds (out of sight), up to GrowMaxLength metres.")]
+        public float GrowEvery = 6f, GrowMaxLength = 220f;
+        [Tooltip("Caught: the cars speed up from the train's own speed to this (m/s) over StreamSeconds.")]
+        public float StreamTopSpeed = 45f;
 
         public bool Armed { get; private set; }
         public bool Streaming { get; private set; }
@@ -36,7 +40,7 @@ namespace HoleGame
         readonly List<float> m_len = new List<float>();
         int m_base, m_next = 1;                              // cars of the train itself; the next car type to add at the end
         float[] m_cum;
-        float m_total, m_s, m_y;
+        float m_total, m_s, m_y, m_growT;
 
         void Start() => Build();
 
@@ -50,6 +54,7 @@ namespace HoleGame
             for (int i = m_cars.Count - 1; i >= m_base && i >= 0; i--) { if (m_cars[i]) Destroy(m_cars[i].gameObject); m_cars.RemoveAt(i); m_back.RemoveAt(i); m_len.RemoveAt(i); }
             foreach (Transform c in transform) if (!m_cars.Contains(c) && c.name != "Rails") Destroy(c.gameObject);
             m_next = 1;
+            m_growT = 0f;
             if (m_cum != null)
                 for (int i = 0; i < m_cars.Count; i++)
                     if (!m_cars[i]) m_cars[i] = Spawn(Cars[i]);
@@ -130,6 +135,16 @@ namespace HoleGame
             if (m_cum == null || Streaming) return;
             Drive(Time.deltaTime);
             if (Armed) Extend();                 // only the "CATCH THE TRAIN!" banner shows it, no markers (asked 2026-12-03)
+            else Grow(Time.deltaTime);
+        }
+
+        /// <summary>Before it is armed: a car more every GrowEvery seconds (asked 2026-12-04, the train looked short),
+        /// added at its end only while nobody sees the end; one waiting for that is added as soon as it can be.</summary>
+        void Grow(float dt)
+        {
+            if (Cars.Length < 2 || TailBack >= Mathf.Min(GrowMaxLength, m_total * .8f)) return;
+            m_growT += dt;
+            if (m_growT >= GrowEvery && TryAddCar()) m_growT -= GrowEvery;
         }
 
         /// <summary>From the engine's front to the end of the last car.</summary>
@@ -156,16 +171,21 @@ namespace HoleGame
         {
             if (Cars.Length < 2) return;
             for (int k = 0; k < 3 && TailBack < Mathf.Min(MaxLength, m_total * .8f); k++)
-            {
-                var prefab = Cars[m_next]; float len = Length(prefab), back = TailBack + Gap;
-                Sample(m_s - back, out var a, out _);
-                Sample(m_s - back - len, out var b, out _);
-                if (InView(a, .15f) || InView(b, .15f)) return;
-                NextCar();
-                var t = Spawn(prefab);
-                m_cars.Add(t); m_len.Add(len); m_back.Add(back + len / 2f);
-                Place(t, m_s - m_back[m_cars.Count - 1]);
-            }
+                if (!TryAddCar()) return;
+        }
+
+        /// <summary>The next car at the train's end, if that spot is out of sight.</summary>
+        bool TryAddCar()
+        {
+            var prefab = Cars[m_next]; float len = Length(prefab), back = TailBack + Gap;
+            Sample(m_s - back, out var a, out _);
+            Sample(m_s - back - len, out var b, out _);
+            if (InView(a, .15f) || InView(b, .15f)) return false;
+            NextCar();
+            var t = Spawn(prefab);
+            m_cars.Add(t); m_len.Add(len); m_back.Add(back + len / 2f);
+            Place(t, m_s - m_back[m_cars.Count - 1]);
+            return true;
         }
 
         // ---------------------------------------------------------------- armed: catchable (the banner says so)
@@ -174,6 +194,7 @@ namespace HoleGame
         {
             Build();
             if (m_cum == null) return;
+            Debug.Log($"[Train] armed: {m_cars.Count} cars, {TailBack:F0} m long");
             Armed = true;
         }
 
@@ -200,6 +221,7 @@ namespace HoleGame
         public void StartStream(Hole hole, Action<Vector3, int> onCar, Action onDone)
         {
             if (Streaming) return;
+            Debug.Log($"[Train] caught: {m_cars.Count} cars, {TailBack:F0} m long");
             Streaming = true;
             Armed = false;
             StartCoroutine(Stream(hole, onCar, onDone));
@@ -232,7 +254,8 @@ namespace HoleGame
             while (true)
             {
                 float k = Mathf.Clamp01((Time.time - t0) / StreamSeconds);
-                float speed = Mathf.Lerp(7f, 34f, k * k);
+                // Faster and faster (asked 2026-12-04): from its own speed when caught up to StreamTopSpeed.
+                float speed = Mathf.Lerp(Speed, StreamTopSpeed, Mathf.Pow(k, 1.6f));
                 float step = speed * Time.deltaTime;
                 tail -= step;
                 for (int g = 0; g < 8 && tail < m_total * .8f; g++)
