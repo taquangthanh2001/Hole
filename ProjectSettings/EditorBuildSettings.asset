@@ -15,92 +15,17 @@ EditorBuildSettings:
     path: Assets/_Game/Levels/Generated/L_Map10_A.unity
     guid: 747a1ae4d53719d478bbdb8c681b6b61
   - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map10a_A.unity
-    guid: bb0c037a8441c984ba2400233ee063e7
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map10b_A.unity
-    guid: ff6b8650f39f69f4cbf51732968e1989
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map10c_A.unity
-    guid: 5c0ba7968ce3db84a94af53ba418d6f6
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map10d_A.unity
-    guid: 007c703a8a2d8b64e89895486a29da68
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map10e_A.unity
-    guid: f2fb23e174e897c4fb8b617b6b9bc691
-  - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map2_A.unity
     guid: 9041267aac8bb1340ae42140b5727d5b
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map2a_A.unity
-    guid: 37ea5edf584047e41b3329d249a868d8
   - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map5_A.unity
     guid: eeea057fe63f53845909a080065b6161
   - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map5a_A.unity
-    guid: aa5bfd870ac07b9488dec9fa392000b8
-  - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map8_A.unity
     guid: b2e93e2f00e78dd428ce5847c4f554f5
   - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map8a_A.unity
-    guid: fe4daf42ab8e29543bdcfafd57ae1454
-  - enabled: 1
     path: Assets/_Game/Levels/Generated/L_Map9_A.unity
     guid: 0c5fd5c82fad66a4a9e87515cfee9aa2
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map9a_A.unity
-    guid: adcd9110241c68743b96b6d576b4a7bb
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map2b_A.unity
-    guid: 5c9a8caba93b39f468f768c04cfd1982
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map2c_A.unity
-    guid: c0b1f0a075dc8c142ab704416b16a56d
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map5b_A.unity
-    guid: c458cfba56446e349af19af02cf5c471
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map5c_A.unity
-    guid: cdd139f1ad2f9fb43bdf4a2279ed08be
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map8b_A.unity
-    guid: 81c6cb42d11be6549892245f81bc3a3c
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map8c_A.unity
-    guid: 1786cc2b06212b04eb9f0e1a506d4c20
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map9b_A.unity
-    guid: 70ebe4c1da5a5ad4ab7336cee749442c
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map9c_A.unity
-    guid: 26d67d1a203724843ac8dd89ccc1c59c
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map2d_A.unity
-    guid: aee8c2472099bc248a6c5ca271b71413
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map2e_A.unity
-    guid: bd89ad00896b2cb43946817136b19f7b
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map5d_A.unity
-    guid: 13b495d6428169c45af8e7bbaca44e04
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map5e_A.unity
-    guid: 94f0b2b0be677424fbff336775fed13d
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map8d_A.unity
-    guid: 1d59fa5667138d342b2014ebf538d5e6
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map8e_A.unity
-    guid: 5a9afaa46ed2f924a8127467661c5869
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map9d_A.unity
-    guid: d18a9309a4b3d2d4e9fff96f91faa830
-  - enabled: 1
-    path: Assets/_Game/Levels/Generated/L_Map9e_A.unity
-    guid: ba88c6b1494a4a842b47628f237bc082
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 0bb0021bc40f67a4488b81c6f8a17dc9, type: 2}
   m_UseUCBPForAssetBundles: 0
