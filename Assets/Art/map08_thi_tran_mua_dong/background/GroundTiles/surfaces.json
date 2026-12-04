@@ -5,68 +5,46 @@
   {
    "kind": "area",
    "color": [
-    0.5804,
-    0.8235,
-    0.9373
+    0.4196,
+    0.7412,
+    0.8784
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 889125
+   "pixels": 692539
   },
   {
    "kind": "area",
    "color": [
-    0.1451,
-    0.2706,
-    0.4157
+    0.9922,
+    0.9922,
+    0.9882
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 365783
+   "pixels": 530101
   },
   {
    "kind": "area",
    "color": [
-    0.7686,
-    0.8941,
-    0.9608
+    0.8078,
+    0.949,
+    0.9922
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 235391
+   "pixels": 381321
   },
   {
    "kind": "area",
    "color": [
-    0.4314,
-    0.6667,
-    0.8392
+    0.1176,
+    0.298,
+    0.4667
    ],
    "detail": "grain",
    "strength": 0.015,
-   "pixels": 235388
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.2941,
-    0.5373,
-    0.7373
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 235373
-  },
-  {
-   "kind": "area",
-   "color": [
-    0.9569,
-    0.9725,
-    0.9843
-   ],
-   "detail": "grain",
-   "strength": 0.015,
-   "pixels": 31143
+   "pixels": 317462
   }
  ]
 }

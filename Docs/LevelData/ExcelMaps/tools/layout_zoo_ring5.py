@@ -10,7 +10,7 @@
   - the animal shelter has 2 floors worth 5 points each (animal_shelter2_05, points 10);
   - the fence: 200 long pieces on the shore, round the outside and round the lake (level 3, 1 point).
 
-Counts and levels from the user's sheet row (2026-12-03). Sizes as Map 10: each level's widest thing narrower than
+Counts and levels from the user's sheet row (2026-12-03; on 2026-12-04 fountain 2 = 30, castle 1 = 15, safari centre 2 = 15). Sizes as Map 10: each level's widest thing narrower than
 anything of a higher level. Reads Temp/ground_top.png, Temp/ground_land.png (make_ground_top.py + detect_ground.py
 on the new ground) and LayoutDemo/<map>/ring5.json.
 
@@ -46,9 +46,9 @@ ITEMS = {
     'cart':      ('animal_feed_cart_05',    7, 10,  6.5,  foot(6.5, .741),  'Xe', 5.8),
     'elephant':  ('elephant_05',            7, 10,  5.5,  foot(5.5, .855),  'Động vật', 3.8),
     'safari1':   ('zoo_safari_center_05',   9, 20,  8.0,  foot(8.0, .636),  'Nhà', 4.7),
-    'fountain2': ('stone_fountain_09',      10, 20, 10.0, foot(10.0, .887), 'Đồ vật', 10.0),
-    'castle1':   ('fairytale_castle_09',    12, 10, 14.0, foot(14.0, .849), 'Nhà', 16.6),
-    'safari2':   ('zoo_safari_center_05',   13, 10, 20.0, foot(20.0, .636), 'Nhà', 11.8),
+    'fountain2': ('stone_fountain_09',      10, 30, 10.0, foot(10.0, .887), 'Đồ vật', 10.0),
+    'castle1':   ('fairytale_castle_09',    12, 15, 14.0, foot(14.0, .849), 'Nhà', 16.6),
+    'safari2':   ('zoo_safari_center_05',   13, 15, 20.0, foot(20.0, .636), 'Nhà', 11.8),
     'castle2':   ('fairytale_castle_09',    13, 10, 20.0, foot(20.0, .849), 'Nhà', 23.7),
 }
 POINTS = {'shelter': 10}                                  # 2 floors x 5 points (the rest: the level's points)

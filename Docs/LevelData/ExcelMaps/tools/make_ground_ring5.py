@@ -23,8 +23,8 @@ DEMO = f'Docs/LevelData/LayoutDemo/{MAP}'
 S, GROUND_M = 2048, 299.3
 mpp = GROUND_M / S
 
-OUT_R = 136.0          # the shore
-LAKE_R = 46.0          # the lake in the middle
+OUT_R = 142.0          # the shore (136 until 2026-12-04, when more fountains, castles and safari centres came)
+LAKE_R = 42.0          # the lake in the middle
 ROAD_W = 8.0
 RIM_OUT, RIM_IN = 8.0, 5.0             # land outside the outer road (the pine trees) and between the lake and the inner road
 OUT_ROAD = OUT_R - RIM_OUT - ROAD_W / 2              # middle line of each ring road

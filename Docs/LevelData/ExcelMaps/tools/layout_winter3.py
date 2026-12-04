@@ -9,7 +9,8 @@
     joining roads (the other lane on the rings, so they never meet);
   - the snowy pine trees (both kinds) round the rim of the map, outside the roads;
   - the winter market stalls in groups of 3 (5 a zone: a group of 3 and one of 2);
-  - "nhà gỗ tuyết 2" (level 13) is a 5-floor cabin worth 2 points a floor (winter_cabin5_08, points 10);
+  - 2026-12-04: "nhà gỗ tuyết 1" (level 5) is the 5-floor cabin, 2 points a floor (winter_cabin5_08, points 10);
+    "nhà gỗ tuyết 2" (level 13, 20) is one floor eaten whole (winter_cabin1_08, 14 points);
   - the fence: 200 long pieces on the shore (level 3, 1 point), as on Map 10.
 
 Counts and levels from the user's sheet row (2026-12-03; level 1 changed the same day to snowballs 330, Santas 270,
@@ -46,16 +47,17 @@ ITEMS = {
     'pine1':     ('snow_pine_tree_08',      2, 80,  2.4,  foot(2.4, .994),  'Cây', 3.5),
     'snowman':   ('snowman_08',             2, 80,  2.4,  foot(2.4, .799),  'Đồ vật', 3.0),
     'sled':      ('wooden_sled_08',         3, 50,  3.2,  foot(3.2, .467),  'Xe', 1.05),
-    'cabin1':    ('winter_cabin_08',        5, 45,  5.5,  foot(5.5, .898),  'Nhà', 12.5),
+    'cabin1':    ('winter_cabin5_08',       5, 45,  5.5,  foot(5.5, .898),  'Nhà', 18.0),
     'pine2':     ('snow_pine_tree_08',      7, 10,  6.5,  foot(6.5, .994),  'Cây', 9.5),
     'fountain1': ('stone_fountain_09',      7, 10,  5.5,  foot(5.5, .887),  'Đồ vật', 5.5),
     'stall':     ('winter_market_stall_08', 9, 20,  8.0,  foot(8.0, .756),  'Nhà', 9.0),
-    'fountain2': ('stone_fountain_09',      10, 20, 10.0, foot(10.0, .887), 'Đồ vật', 10.0),
-    'hall1':     ('winter_town_hall_08',    12, 10, 14.0, foot(14.0, .704), 'Nhà', 16.5),
+    'fountain2': ('stone_fountain_09',      10, 30, 10.0, foot(10.0, .887), 'Đồ vật', 10.0),
+    'hall1':     ('winter_town_hall_08',    12, 15, 14.0, foot(14.0, .704), 'Nhà', 16.5),
     'hall2':     ('winter_town_hall_08',    13, 10, 20.0, foot(20.0, .704), 'Nhà', 23.6),
-    'cabin2':    ('winter_cabin5_08',       13, 10, 16.0, foot(16.0, .898), 'Nhà', 52.3),
+    'cabin2':    ('winter_cabin1_08',       13, 20, 16.0, foot(16.0, .898), 'Nhà', 18.0),
 }
-POINTS = {'cabin2': 10}                                    # 5 floors x 2 points (the rest: the level's points)
+# 2026-12-04: cabin 1 has the 5 floors of 2 points; cabin 2 is one floor eaten whole (its level's 14 points).
+POINTS = {'cabin1': 10}
 PREFAB, LEVEL, COUNT, SIZE, FOOT, TYPE, HEIGHT = ({k: v[i] for k, v in ITEMS.items()} for i in range(7))
 CAR_SPEED, LANE = 3.5, 2.0
 DRIVE_YAW = 0.0                                            # the sled's nose along +x of the model (checked in play)
@@ -66,11 +68,12 @@ shot = json.load(open('Temp/ground_top.json'))
 map_w, map_d = shot['metresX'], shot['metresZ']; mpp = map_w / W
 def world(px, py): return -(px / W - .5) * map_w, -(.5 - py / H) * map_d
 def hexbgr(h): return np.array([int(h[5:7], 16), int(h[3:5], 16), int(h[1:3], 16)], float)
-pal = [hexbgr(h) for h in G['rounds']] + [hexbgr(G['middle']), hexbgr(G['road']), hexbgr(G['dash'])]
+# Colours: the rounds (one blue since 2026-12-04, told apart by where they are), the middle, the rim, the road, the dashes.
+pal = [hexbgr(G['rounds'][0]), hexbgr(G['middle']), hexbgr(G.get('rim', G['middle'])), hexbgr(G['road']), hexbgr(G['dash'])]
 dist = np.stack([np.linalg.norm(im.astype(float) - c, axis=2) for c in pal], 2)
 label = dist.argmin(2); near = dist.min(2) < 40
 land = cv2.imread('Temp/ground_land.png', 0) > 0
-road = land & near & (label >= 4)
+road = land & near & (label >= 3)
 road = cv2.morphologyEx(road.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)) > 0
 inside = cv2.distanceTransform(land.astype(np.uint8), cv2.DIST_L2, 5) * mpp
 road_d = cv2.distanceTransform((~road).astype(np.uint8), cv2.DIST_L2, 5) * mpp
@@ -79,11 +82,11 @@ tri_c = np.mean(C, 0)
 yy, xx = np.mgrid[0:H, 0:W]
 dc = np.stack([np.hypot(xx - c[0], yy - c[1]) for c in C], 0)
 nearest = dc.argmin(0); dnear = dc.min(0)
-discs = [(label == k) & near & land & ~road for k in range(3)]
-mid_col = (label == 3) & near & land & ~road
+discs = [(label == 0) & near & land & ~road & (nearest == k) for k in range(3)]
+mid_col = (label == 1) & near & land & ~road
 n_, lab_, st_, _ = cv2.connectedComponentsWithStats(mid_col.astype(np.uint8), 8)
 tri_comp = lab_ == lab_[int(tri_c[1]), int(tri_c[0])]
-rim = mid_col & ~tri_comp
+rim = ((label == 2) & near & land & ~road) | (mid_col & ~tri_comp)
 LAND_R = G['land_r']
 rim_round = [rim & (nearest == k) & (dnear <= LAND_R) for k in range(3)]
 rim_neck = rim & (dnear > LAND_R)
