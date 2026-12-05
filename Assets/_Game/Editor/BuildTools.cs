@@ -10,6 +10,18 @@ namespace HoleGame.EditorTools
     /// <summary>One-click APK build. ponytail: no signing config, debug keystore only - add a release keystore when shipping to the Play Store.</summary>
     static class BuildTools
     {
+        [MenuItem("Tools/Hole Game/Android/Use Stable Graphics")]
+        public static void UseStableAndroidGraphics()
+        {
+            // Redmi crash log: SIGSEGV on UnityGfxDeviceW in Vulkan AcquireNextImage.
+            // Use GLES3 on this Unity version rather than entering the faulty swapchain path.
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android,
+                new[] { UnityEngine.Rendering.GraphicsDeviceType.OpenGLES3 });
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Android Graphics] OpenGLES3 selected; Vulkan swapchain crash workaround enabled.");
+        }
+
         [MenuItem("Tools/Hole Game/Build APK")]
         public static void BuildApk()
         {
@@ -30,6 +42,7 @@ namespace HoleGame.EditorTools
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
+            UseStableAndroidGraphics();
 
             var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             var outDir = Path.Combine(Directory.GetCurrentDirectory(), "Build");
