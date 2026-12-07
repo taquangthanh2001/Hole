@@ -195,7 +195,8 @@ namespace HoleGame
                 // Big enough to tell the model at a glance (a seashell at 96 px was not).
                 var root = UIKit.Rect("Goal", m_goalRow, new Vector2(0.5f, 1f), Vector2.zero, new Vector2(GoalSlotWidth - 10f, 200f));
                 UIKit.Image("Bg", root, GameArt.I.Circle, new Color(0.1f, 0.07f, 0.22f, 0.8f), new Vector2(0f, 30f), new Vector2(148f, 148f));
-                var icon = UIKit.Image("Icon", root, null, Color.white, new Vector2(0f, 30f), new Vector2(128f, 128f));
+                // Inside the round frame with a little room to spare (2026-12-07: at 128 px the corners reached the rim).
+                var icon = UIKit.Image("Icon", root, null, Color.white, new Vector2(0f, 30f), new Vector2(104f, 104f));
                 icon.preserveAspect = true;
                 var check = UIKit.Image("Check", root, GameArt.I.Check, Color.white, new Vector2(54f, -20f), new Vector2(56f, 56f));
                 var count = UIKit.Text("Count", root, "", 38f, Color.white, new Vector2(0f, -68f), new Vector2(GoalSlotWidth, 48f));

@@ -19,6 +19,7 @@ namespace HoleGame
         Rect m_lastSafe;
         Vector2Int m_lastScreen;
         float m_lastScale;
+        int m_lastChildren;
 
         void OnEnable() => Apply();
 
@@ -26,7 +27,11 @@ namespace HoleGame
         {
             var canvas = GetComponentInParent<Canvas>();
             float scale = canvas ? canvas.rootCanvas.scaleFactor : 1f;
-            if (Screen.safeArea == m_lastSafe && m_lastScreen.x == Screen.width && m_lastScreen.y == Screen.height && Mathf.Approximately(scale, m_lastScale)) return;
+            // Also when a child is added: the goal row and the boost row are made after the HUD is enabled, and on a
+            // phone with a notch they stayed up while the bar above them moved down (2026-12-07: the win conditions
+            // covered the score bar on some phones).
+            if (Screen.safeArea == m_lastSafe && m_lastScreen.x == Screen.width && m_lastScreen.y == Screen.height && Mathf.Approximately(scale, m_lastScale)
+                && transform.childCount == m_lastChildren) return;
             Apply();
         }
 
@@ -38,6 +43,7 @@ namespace HoleGame
             m_lastSafe = safe;
             m_lastScreen = new Vector2Int(Screen.width, Screen.height);
             m_lastScale = scale;
+            m_lastChildren = transform.childCount;
             float insetPx = Mathf.Max(0f, Screen.height - safe.yMax);
             float inset = insetPx > 0f ? insetPx / scale + ExtraGap : 0f;
             foreach (Transform t in transform)

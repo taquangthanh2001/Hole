@@ -18,11 +18,13 @@ namespace HoleGame
 
         /// <summary>
         /// Camera angles tried for each icon (pitch, yaw from the front, weight): the one showing the most of the model
-        /// wins, front views first (a face), the top view only for flat things (a seashell, a coin, a ticket).
+        /// wins. Since 2026-12-07 every icon is seen from the side, from the front and a little above (the user: some
+        /// icons were side views, some from straight above). The old list: (12, 0, 1.3), (15, -25, 1.25),
+        /// (15, 25, 1.25), (35, -25, 1.1), (35, 25, 1.1), (60, 0, 1), (88, 0, .95).
         /// </summary>
         static readonly (float pitch, float yaw, float weight)[] Views =
         {
-            (12f, 0f, 1.3f), (15f, -25f, 1.25f), (15f, 25f, 1.25f), (35f, -25f, 1.1f), (35f, 25f, 1.1f), (60f, 0f, 1f), (88f, 0f, 0.95f),
+            (15f, 0f, 1f),
         };
 
         /// <summary>"winter_cabin_08_F2" -> "winter_cabin_08": the floors of one building share it.</summary>
@@ -149,7 +151,8 @@ namespace HoleGame
             // flat is a sliver from the side, a Santa is a red dot from above). Three-quarter views get a small edge.
             Quaternion best = Quaternion.Euler(15f, FrontYaw, 0f);
             float bestScore = -1f;
-            foreach (var (pitch, yaw, weight) in Views)
+            if (Views.Length == 1) best = Quaternion.Euler(Views[0].pitch, FrontYaw + Views[0].yaw, 0f);
+            else foreach (var (pitch, yaw, weight) in Views)
             {
                 var rot = Quaternion.Euler(pitch, FrontYaw + yaw, 0f);
                 var probe = Render(cam, bounds, radius, rot, ProbeSize);

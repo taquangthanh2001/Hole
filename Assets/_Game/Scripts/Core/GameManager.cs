@@ -68,6 +68,8 @@ namespace HoleGame
         /// <summary>Stars by final score / goal: 2 stars from x1.25, 3 from x1.6 (Classic: 3 also needs #1).</summary>
         public static float TwoStarGoal = 1.25f, ThreeStarGoal = 1.6f;
         float m_nextLeftCheck;
+        const float SizeEndDelay = 10f;
+        float m_sizeEndAt = -1f;      // when the round ends after the hole reached TrainArmSize (10 s later, asked 2026-12-07)
 
         LiveLeaderboard m_leaderboard;
         // Analytics: deaths, frames and wall-clock start of the running match, next progress save.
@@ -563,6 +565,7 @@ namespace HoleGame
             m_timeLeft = m_matchTime = RoundSeconds;
             m_eatenCount = m_powerUpCount = 0;
             m_almostShown = m_halfwayShown = m_goalShown = m_warn30Shown = false;
+            m_sizeEndAt = -1f;
             SetupFinale();
             m_combo = 0;
             m_endless = PlayerPrefs.GetInt(KeyEndless, 0) == 1;
@@ -1034,8 +1037,9 @@ namespace HoleGame
                 m_hud.ShowStreak("Almost there!", null);
             }
 
-            // Reaching the goal wins the round but does not end it: keep eating until the timer runs out
-            // (more points = more stars and coins), or until the city is all but eaten.
+            // Reaching the goal wins the round but does not end it: keep eating until the hole reaches size 20 (the round
+            // ends 10 s later; on the train map that size arms the train instead), the timer runs out (more points = more
+            // stars and coins), or the city is all but eaten.
             if (!m_goalShown && progress >= 1f)
             {
                 m_goalShown = true;
@@ -1049,6 +1053,12 @@ namespace HoleGame
             if (FinaleRunning) return;                // the finale ends the round itself
             if (m_endless) return;
             if (m_timeLeft <= 0f) StartCoroutine(EndRoutine(m_goalShown));
+            // Asked 2026-12-07: the goal eaten and the hole at size TrainArmSize (20) ends the round, won, 10 s later.
+            else if (m_goalShown && !m_train && (m_sizeEndAt >= 0f || player.SizeLevel >= TrainArmSize))
+            {
+                if (m_sizeEndAt < 0f) m_sizeEndAt = Time.time + SizeEndDelay;
+                else if (Time.time >= m_sizeEndAt) StartCoroutine(EndRoutine(true));
+            }
             else if (m_goalShown && Time.time >= m_nextLeftCheck)
             {
                 m_nextLeftCheck = Time.time + 1f;

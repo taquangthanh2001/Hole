@@ -22,6 +22,10 @@ namespace HoleGame.EditorTools
         public static int Lod1Tris = 6000, Lod2Tris = 1200;
         const string RegistryPath = "Assets/Resources/ModelLods.asset";
 
+        /// <summary>Models always drawn whole, with no lighter copy: their copies looked like another model (2026-12-07:
+        /// the food cart showed "sometimes the old picture, sometimes the new one" as the camera moved).</summary>
+        static readonly HashSet<string> KeepFull = new HashSet<string> { "food_cart_10_mesh" };
+
         [MenuItem("Tools/Hole Game/Levels/Build Model LODs")]
         public static void Build()
         {
@@ -38,14 +42,14 @@ namespace HoleGame.EditorTools
             registry.Entries.Clear();
             var used = new HashSet<string>(AssetDatabase.GetDependencies(
                 EditorBuildSettings.scenes.Where(sc => sc.enabled).Select(sc => sc.path).ToArray(), true));
-            // Copies of models no level uses any more: removed (built again if a level uses them later).
-            foreach (var unused in meshPaths.Where(p => !used.Contains(p)))
+            // Copies of models no level uses any more, or kept whole: removed (built again if a level uses them later).
+            foreach (var unused in meshPaths.Where(p => !used.Contains(p) || KeepFull.Contains(Path.GetFileNameWithoutExtension(p))))
                 foreach (var suffix in new[] { "_lod1", "_lod2" })
                 {
                     var lodPath = unused.Replace("_mesh.asset", "_mesh" + suffix + ".asset");
                     if (AssetDatabase.LoadAssetAtPath<Mesh>(lodPath)) AssetDatabase.DeleteAsset(lodPath);
                 }
-            meshPaths = meshPaths.Where(used.Contains).ToList();
+            meshPaths = meshPaths.Where(p => used.Contains(p) && !KeepFull.Contains(Path.GetFileNameWithoutExtension(p))).ToList();
             var log = new StringBuilder();
             long before = 0, after1 = 0, after2 = 0;
             try

@@ -20,6 +20,10 @@ namespace HoleGame
         float m_current;   // current speed (eases to 0 while braking)
         bool m_brake;
         float m_blockedFor;
+        float m_passUntil;       // movers are driven through until then (a jam broken, see FixedUpdate)
+        PathMover m_blocker;     // the mover in front it waits for, if any
+        /// <summary>Waiting for another mover (not for a hole, a wall or a prop).</summary>
+        public bool WaitingForMover => m_blocker && m_current <= 0f;
         static readonly RaycastHit[] s_hits = new RaycastHit[16];
         /// <summary>What stopped it last (for the dev dump), empty while driving.</summary>
         public string BlockedBy { get; private set; } = "";
@@ -42,18 +46,22 @@ namespace HoleGame
             int n = Physics.SphereCastNonAlloc(origin, r, dir, s_hits, dist, 1 << GameLayers.OnGround, QueryTriggerInteraction.Ignore);
             bool blocked = false;
             BlockedBy = "";
+            m_blocker = null;
+            bool passMovers = Time.time < m_passUntil;
             for (int i = 0; i < n; i++)
             {
                 var hit = s_hits[i];
                 var rb = hit.collider.attachedRigidbody;
                 if (rb == m_body) continue;
                 if (hit.distance <= 0f && hit.point == Vector3.zero) continue; // already overlapping at start: ignore
-                if (OnlyMovers && !(rb && rb.GetComponent<PathMover>())) continue;
+                var mover = rb ? rb.GetComponent<PathMover>() : null;
+                if (OnlyMovers && !mover) continue;
+                if (mover && passMovers) continue;
                 // Low things on the road (speed bumps, kerb pieces) are driven over, not waited for.
                 if (hit.collider.bounds.max.y < b.min.y + 0.6f) continue;
                 blocked = true;
                 BlockedBy = (rb ? rb.name : hit.collider.name) + " @" + hit.point.ToString("F1");
-                if (rb && rb.GetComponent<PathMover>()) byMover = true;
+                if (mover) { byMover = true; m_blocker = mover; }
             }
             return blocked;
         }
@@ -87,6 +95,20 @@ namespace HoleGame
                 transform.rotation = Quaternion.LookRotation(to.normalized) * Quaternion.Euler(0, m_yawOffset, 0);
                 m_body.rotation = transform.rotation;
             }
+        }
+
+        /// <summary>Following who waits for whom leads back here, and no mover of that ring has a lower id.</summary>
+        bool LowestInWaitingRing()
+        {
+            int id = GetInstanceID();
+            var m = m_blocker;
+            for (int i = 0; i < 24 && m; i++)
+            {
+                if (m == this) return true;
+                if (!m.WaitingForMover || m.GetInstanceID() < id) return false;
+                m = m.m_blocker;
+            }
+            return false;
         }
 
         /// <summary>A hole close in front that can swallow this mover.</summary>
@@ -145,6 +167,15 @@ namespace HoleGame
                 {
                     m_dir = -m_dir;
                     m_index = Mathf.Clamp(m_index + m_dir, 0, m_points.Count - 1);
+                    m_blockedFor = 0f;
+                }
+                // A jam on loops (2026-12-07, the park's bumper cars stuck in the middle crossing, each waiting for the
+                // next one round): in a ring of movers all waiting for each other, the one with the lowest id drives
+                // through the others for a moment. A queue behind a car that waits for something else (a hole in front)
+                // is no ring and keeps waiting.
+                else if (m_loop && byMover && m_blockedFor > 1.5f && LowestInWaitingRing())
+                {
+                    m_passUntil = Time.time + 1.5f;
                     m_blockedFor = 0f;
                 }
             }
