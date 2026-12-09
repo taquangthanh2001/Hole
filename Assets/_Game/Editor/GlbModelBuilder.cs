@@ -193,6 +193,8 @@ namespace HoleGame.EditorTools
                 if (meshes.ContainsKey(v)) report.AppendLine(BuildVariants(v));
             // Map 10 uses hand-made FBX models instead of the generated ones.
             if (s_map == "map10_cong_vien_giai_tri") ThemeFixBuilder.Build();
+            // Models remade by hand (Assets/ThemeFix/Raccoon) replace the generated ones of this map.
+            RaccoonSwap.Build(s_map);
             // Smaller APK, same look: small items' textures at 1024 on Android, meshes stored compressed.
             AssetDatabase.SaveAssets();
             report.Append(PhoneSizeOptimizer.Optimize(s_map));

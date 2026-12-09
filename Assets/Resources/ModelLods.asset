@@ -21,14 +21,6 @@ MonoBehaviour:
     Lods:
     - {fileID: 4300000, guid: f75adc7625608724db3a411951a2891e, type: 2}
     - {fileID: 4300000, guid: 8173e23ff71680744ba5cf19b2756443, type: 2}
-  - Full: {fileID: 4300000, guid: ef5a523b8e2686f449d2adad5909db00, type: 2}
-    Lods:
-    - {fileID: 4300000, guid: 2992c7df785040b4698fe9e9e870efdd, type: 2}
-    - {fileID: 4300000, guid: 584dbd7d5e138a743af81e208f891105, type: 2}
-  - Full: {fileID: 4300000, guid: c7bdd27a1c75cdd4f9acaf0392dbb8e6, type: 2}
-    Lods:
-    - {fileID: 4300000, guid: ee9f5c35fc2f8c74f879b0abca3a6f08, type: 2}
-    - {fileID: 4300000, guid: 5ac088643b19eaf4bb5db5462559a91f, type: 2}
   - Full: {fileID: 4300000, guid: ff3617d0da79b4241a547af3db49e0cf, type: 2}
     Lods:
     - {fileID: 4300000, guid: e7999439bcc11cc488c4df09cf004fa9, type: 2}
