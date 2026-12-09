@@ -38,6 +38,12 @@ namespace HoleGame
                 m_cam.Target.ForceLevel(m_cam.Target.SizeLevel + 1);
             // Test button: play this level again from the start.
             if (gm && GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 140 * u, 58 * u, 24 * u), "RESET")) gm.DebugRestartLevel();
+            // Test button: the player's hole plays itself (bot), kept on for the next levels; for repeatable FPS runs.
+            if (gm && GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 168 * u, 58 * u, 24 * u), GameManager.DebugAutopilot ? "AUTO ON" : "AUTO"))
+            {
+                GameManager.DebugAutopilot = !GameManager.DebugAutopilot;
+                gm.DebugSetAutopilot(GameManager.DebugAutopilot);
+            }
             if (!m_open) return;
             var hole = m_cam.Target;
             if (!hole) return;

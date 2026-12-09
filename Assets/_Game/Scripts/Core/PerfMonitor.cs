@@ -18,8 +18,12 @@ namespace HoleGame
     /// </summary>
     public class PerfMonitor : MonoBehaviour
     {
-        /// <summary>FPS overlay and perf CSV. Off for the normal game; set true for a performance test build.</summary>
+        /// <summary>FPS overlay and perf CSV: on in development (test) builds only, never in the normal game.</summary>
+#if DEVELOPMENT_BUILD && !UNITY_EDITOR
+        public static bool Show = true;
+#else
         public static bool Show = false;
+#endif
 
         public static PerfMonitor I { get; private set; }
 

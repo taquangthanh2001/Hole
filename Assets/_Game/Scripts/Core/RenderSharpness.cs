@@ -42,8 +42,12 @@ namespace HoleGame
             if (m_pipeline) m_pipeline.renderScale = m_original;
         }
 
+        /// <summary>Test builds: holds the render scale at this value (A/B FPS runs).</summary>
+        public static float? ForceScale;
+
         void Update()
         {
+            if (ForceScale.HasValue) { m_pipeline.renderScale = ForceScale.Value; return; }
             // The editor's frame rate says nothing about a phone's.
             if (Application.isEditor || m_step == Steps.Length - 1) return;
             float dt = Time.unscaledDeltaTime;

@@ -171,6 +171,9 @@ namespace HoleGame
             GameplayCalibrationPanel.Create(gameObject, m_joystick, movement, m_camera);
             GameplayDebugOverlay.Create(gameObject, m_joystick, m_camera);
 #endif
+#if DEVELOPMENT_BUILD && !UNITY_EDITOR
+            DevPerfRun.Create(gameObject);
+#endif
             GameAnalytics.Init();
             GameAnalytics.UpdateUserProperties(m_unlocked + 1);
         }
@@ -681,6 +684,9 @@ namespace HoleGame
             FadeInHud();
             SwallowEventDispatcher.RaiseGameplayStarted();
             PerfMonitor.Playing = true;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (DebugAutopilot) DebugSetAutopilot(true);
+#endif
             m_matchFrames = 0;
             m_matchStartReal = Time.realtimeSinceStartup;
             m_nextProgressSave = Time.time + 10f;
@@ -902,6 +908,9 @@ namespace HoleGame
         public Vector2? DebugInputOverride { get; set; }
         /// <summary>Calibration runs: replaces the level goal so a match always lasts the full timer.</summary>
         public static int? DebugGoalOverride { get; set; }
+
+        /// <summary>Test builds: the AUTO button keeps the bot driving the player's hole in every match.</summary>
+        public static bool DebugAutopilot;
 
         public void DebugSetAutopilot(bool on)
         {
