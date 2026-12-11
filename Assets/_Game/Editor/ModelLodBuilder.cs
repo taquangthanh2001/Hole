@@ -23,8 +23,10 @@ namespace HoleGame.EditorTools
         const string RegistryPath = "Assets/Resources/ModelLods.asset";
 
         /// <summary>Models always drawn whole, with no lighter copy: their copies looked like another model (2026-12-07:
-        /// the food cart showed "sometimes the old picture, sometimes the new one" as the camera moved).</summary>
-        static readonly HashSet<string> KeepFull = new HashSet<string> { "food_cart_10_mesh" };
+        /// the food cart showed "sometimes the old picture, sometimes the new one" as the camera moved).
+        /// 2026-12-11: the remade hotel and safari centre came apart in their copies (a spike out of the hotel, safari walls
+        /// gone); they are light already (~9k triangles).</summary>
+        static readonly HashSet<string> KeepFull = new HashSet<string> { "food_cart_10_mesh", "resort_hotel_02_mesh", "zoo_safari_center_05_mesh" };
 
         [MenuItem("Tools/Hole Game/Levels/Build Model LODs")]
         public static void Build()

@@ -20,16 +20,32 @@ namespace HoleGame.EditorTools
         static readonly Dictionary<string, float> Turn = new Dictionary<string, float>
         {
             { "lifeguard_tower_02", 90f }, { "beach_cafe_02", 90f },
+            { "elephant_05", 90f }, { "animal_feed_cart_05", 90f }, { "animal_shelter2_05", 90f },
         };
 
         /// <summary>Stacked buildings: floors, and the height (share of the FBX) above which pieces are roof.</summary>
         static readonly Dictionary<string, (int floors, float roofFrom, float plateBelow)> Stacks = new Dictionary<string, (int, float, float)>
         {
             { "beach_cafe_02", (3, 0.77f, 0.07f) },
+            // Roof is its own part in the FBX ("Mai"), so the cut height is not used.
+            { "animal_shelter2_05", (2, 0f, -1f) },
+            // Map 8 cabins: roof "Mai", floor plate "San", walls "Than" (cabin5's FBX has Than..Than4; floors stay
+            // separate so the hole still eats them one by one).
+            { "winter_cabin1_08", (1, 0f, -1f) },
+            { "winter_cabin5_08", (5, 0f, -1f) },
         };
 
         [MenuItem("Tools/Hole Dev/Raccoon/Build Prefabs")]
         public static void BuildAll() => Build(null);
+
+        [MenuItem("Tools/Hole Dev/Raccoon/Build Prefabs Map 5")]
+        static void BuildMap5() => Build("map05_vuon_thu");
+
+        [MenuItem("Tools/Hole Dev/Raccoon/Build Prefabs Map 8")]
+        static void BuildMap8() => Build("map08_thi_tran_mua_dong");
+
+        [MenuItem("Tools/Hole Dev/Raccoon/Build Prefabs Map 9")]
+        static void BuildMap9() => Build("map09_lau_dai_co_tich");
 
         /// <summary>Builds the remade models of one map folder (map02_beach_resort...), or all of them when map is null.</summary>
         public static string Build(string map)
@@ -71,8 +87,23 @@ namespace HoleGame.EditorTools
                 if (Stacks.TryGetValue(id, out var st))
                 {
                     float height = b.size.y / largest;
-                    var (floor, roof) = SplitAbove(whole, height * st.roofFrom);
-                    var upper = Drop(floor, y => y <= height * st.plateBelow);
+                    var roofParts = rs.Where(r => r.name == "Mai").ToList();
+                    // Parts named Than, Than1, Than2...: one floor's walls each. The ground floor is everything but the
+                    // roof and the upper walls; every upper floor is a copy of the lowest walls ("Than").
+                    var walls = rs.FirstOrDefault(r => r.name == "Than");
+                    var upperWalls = rs.Where(r => System.Text.RegularExpressions.Regex.IsMatch(r.name, "^Than\\d+$")).ToList();
+                    var (floor, roof) = roofParts.Count > 0
+                        ? (Combine(rs.Except(roofParts).Except(upperWalls).ToList(), norm, colors), Combine(roofParts, norm, colors))
+                        : SplitAbove(whole, height * st.roofFrom);
+                    var upper = walls ? Combine(new List<MeshRenderer> { walls }, norm, colors) : Drop(floor, y => y <= height * st.plateBelow);
+                    if (upperWalls.Count > 0)
+                    {
+                        // The roof sits on the highest walls in the FBX; bring it down onto the lowest, as the stack
+                        // below lifts it with the top floor.
+                        float drop = Combine(upperWalls, norm, colors).bounds.max.y - upper.bounds.max.y;
+                        roof.SetVertices(roof.vertices.Select(p => p - Vector3.up * drop).ToList());
+                        roof.RecalculateBounds();
+                    }
                     floor = Save(floor, $"{dir}/{id}_floor_mesh.asset");
                     upper = Save(upper, $"{dir}/{id}_upper_mesh.asset");
                     roof = Save(roof, $"{dir}/{id}_roof_mesh.asset");
@@ -127,6 +158,9 @@ namespace HoleGame.EditorTools
                 AssetDatabase.ImportAsset(old, Force);
             }
         }
+
+        /// <summary>The remade models looked darker than the rest in game (2026-12-11): their colour is lifted by this.</summary>
+        const float Brightness = 1.2f;
 
         static int Tris(Mesh m) => (int)Enumerable.Range(0, m.subMeshCount).Sum(s => (long)m.GetIndexCount(s)) / 3;
 
@@ -262,7 +296,7 @@ namespace HoleGame.EditorTools
             var matPath = $"{dir}/{id}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(matPath);
             if (!mat) { mat = new Material(Shader.Find("Hole/Master Shader")); AssetDatabase.CreateAsset(mat, matPath); }
-            mat.SetColor("_Color", Color.white);
+            mat.SetColor("_Color", new Color(Brightness, Brightness, Brightness, 1f));
             mat.SetTexture("_MainTex", tex);
             mat.EnableKeyword("_MS_USE_TEXTURE");
             EditorUtility.SetDirty(mat);

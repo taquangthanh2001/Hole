@@ -14,10 +14,17 @@ namespace HoleGame.EditorTools
     public static partial class RaccoonSwap
     {
         public const string Source = "Assets/ThemeFix/Raccoon";
+        /// <summary>Every folder the remade models come in (one per delivery).</summary>
+        public static readonly string[] Sources =
+        {
+            Source, "Assets/ThemeFix/Map 5",
+            // 2026-12-11 delivery (its Map 5 subfolder is the same files as ThemeFix/Map 5, so it is not listed).
+            "Assets/ThemeFix/anh Thanh/anh Thanh/Map 8", "Assets/ThemeFix/anh Thanh/anh Thanh/Map 9",
+        };
 
         public static IEnumerable<(string fbx, string id)> Models()
         {
-            foreach (var path in Directory.GetFiles(Source, "*.fbx").Select(p => p.Replace('\\', '/')).OrderBy(p => p))
+            foreach (var path in Sources.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, "*.fbx")).Select(p => p.Replace('\\', '/')).OrderBy(p => Path.GetFileName(p)))
             {
                 var name = Path.GetFileNameWithoutExtension(path);
                 var m = System.Text.RegularExpressions.Regex.Match(name, "^\\d+_(.+)$");

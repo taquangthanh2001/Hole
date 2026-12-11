@@ -60,7 +60,7 @@ ITEMS = {
 POINTS = {'cabin1': 10}
 PREFAB, LEVEL, COUNT, SIZE, FOOT, TYPE, HEIGHT = ({k: v[i] for k, v in ITEMS.items()} for i in range(7))
 CAR_SPEED, LANE = 3.5, 2.0
-DRIVE_YAW = 0.0                                            # the sled's nose along +x of the model (checked in play)
+DRIVE_YAW = 180.0  # turned round 2026-12-11: with 0 the sled drove backwards (Santa facing the wrong way)
 
 # ------------------------------------------------------------------ the ground
 im = cv2.imread('Temp/ground_top.png'); H, W = im.shape[:2]

@@ -11,12 +11,14 @@ namespace HoleGame.EditorTools
         /// <summary>The model's texture next to the FBX (NN_id_Tex.png / .jpg), or null.</summary>
         public static Texture2D TextureOf(string fbx)
         {
-            var stem = fbx.Substring(0, fbx.Length - 4) + "_Tex";
-            foreach (var ext in new[] { ".png", ".jpg", ".jpeg" })
-            {
-                var t = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + ext);
-                if (t) return t;
-            }
+            // NN_id_Tex.png/jpg, or NN_id.png/jpg beside the FBX.
+            var bare = fbx.Substring(0, fbx.Length - 4);
+            foreach (var stem in new[] { bare + "_Tex", bare })
+                foreach (var ext in new[] { ".png", ".jpg", ".jpeg" })
+                {
+                    var t = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + ext);
+                    if (t) return t;
+                }
             return null;
         }
 
