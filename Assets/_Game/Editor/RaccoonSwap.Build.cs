@@ -47,8 +47,12 @@ namespace HoleGame.EditorTools
         [MenuItem("Tools/Hole Dev/Raccoon/Build Prefabs Map 9")]
         static void BuildMap9() => Build("map09_lau_dai_co_tich");
 
+        /// <summary>The fence pieces of every map (wall_straight_NN), 2026-12-11.</summary>
+        [MenuItem("Tools/Hole Dev/Raccoon/Build Walls")]
+        static void BuildWalls() { File.Delete("Temp/wall_posts.txt"); Build(null, id => id.StartsWith("wall_straight")); }
+
         /// <summary>Builds the remade models of one map folder (map02_beach_resort...), or all of them when map is null.</summary>
-        public static string Build(string map)
+        public static string Build(string map, System.Func<string, bool> only = null)
         {
             var report = new StringBuilder();
             foreach (var (fbx, id) in Models())
@@ -56,6 +60,7 @@ namespace HoleGame.EditorTools
                 var old = OldPrefabPath(id);
                 if (old == null) { report.AppendLine($"{id}: no game prefab, skipped"); continue; }
                 if (map != null && !old.Contains("/" + map + "/")) continue;
+                if (only != null && !only(id)) continue;
                 var importer = AssetImporter.GetAtPath(fbx) as ModelImporter;
                 if (importer && !importer.isReadable) { importer.isReadable = true; importer.SaveAndReimport(); }
                 var src = AssetDatabase.LoadAssetAtPath<GameObject>(fbx);
@@ -77,6 +82,9 @@ namespace HoleGame.EditorTools
                     }
                 }
                 float largest = Mathf.Max(b.size.x, b.size.z);
+                // Wall pieces (2026-12-11, posts at both ends): one unit is from end post centre to end post centre,
+                // so the next piece's end post lands on this one's instead of standing beside it.
+                if (id.StartsWith("wall_straight")) largest = b.size.x - EndPostWidth(rs, rot, b);
                 var norm = Matrix4x4.Scale(Vector3.one / largest) * Matrix4x4.Translate(-new Vector3(b.center.x, b.min.y, b.center.z)) * rot;
 
                 var dir = Path.GetDirectoryName(old).Replace('\\', '/');
@@ -161,6 +169,39 @@ namespace HoleGame.EditorTools
 
         /// <summary>The remade models looked darker than the rest in game (2026-12-11): their colour is lifted by this.</summary>
         const float Brightness = 1.2f;
+
+        /// <summary>How wide the post at the -x end is: the stretch from the end where the piece is (nearly) full height.</summary>
+        static float EndPostWidth(List<MeshRenderer> rs, Matrix4x4 rot, Bounds b)
+        {
+            const int Bins = 200;
+            var top = new float[Bins];
+            for (int i = 0; i < Bins; i++) top[i] = b.min.y;
+            foreach (var r in rs)
+            {
+                var m = rot * r.transform.localToWorldMatrix;
+                var mesh = r.GetComponent<MeshFilter>().sharedMesh;
+                var v = mesh.vertices; var t = mesh.triangles;
+                // Triangles, not vertices: a long panel edge has no vertices in the middle.
+                for (int k = 0; k < t.Length; k += 3)
+                {
+                    var p0 = m.MultiplyPoint3x4(v[t[k]]); var p1 = m.MultiplyPoint3x4(v[t[k + 1]]); var p2 = m.MultiplyPoint3x4(v[t[k + 2]]);
+                    float lo = Mathf.Min(p0.x, p1.x, p2.x), hi = Mathf.Max(p0.x, p1.x, p2.x), y = Mathf.Max(p0.y, p1.y, p2.y);
+                    int a = Mathf.Clamp((int)((lo - b.min.x) / b.size.x * Bins), 0, Bins - 1), c = Mathf.Clamp((int)((hi - b.min.x) / b.size.x * Bins), 0, Bins - 1);
+                    for (int i = a; i <= c; i++) top[i] = Mathf.Max(top[i], y);
+                }
+            }
+            // The post: from the end until the outline drops well below the post's top (to the rails/panel).
+            float postTop = top.Take(Bins / 8).Max();
+            float high = b.min.y + (postTop - b.min.y) * .85f;
+            // Bins at the very end can sit low (a rounded base); count from the first high one.
+            int s = 0; while (s < Bins / 8 && top[s] <= high) s++;
+            int n = s; while (n < Bins / 3 && top[n] > high) n++;
+            // Twice the post centre from the end: a cap narrower than the post still finds its middle.
+            float w = (s + n) * b.size.x / Bins;
+            File.AppendAllText("Temp/wall_posts.txt", $"post {w / b.size.x:P1} | " +
+                string.Join(" ", Enumerable.Range(0, Bins / 2).Where(i => i % 2 == 0).Select(i => ((top[i] - b.min.y) / (postTop - b.min.y) * 100f).ToString("0"))) + "\n");
+            return w;
+        }
 
         static int Tris(Mesh m) => (int)Enumerable.Range(0, m.subMeshCount).Sum(s => (long)m.GetIndexCount(s)) / 3;
 

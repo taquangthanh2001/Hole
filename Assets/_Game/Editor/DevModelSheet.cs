@@ -53,9 +53,25 @@ namespace HoleGame.EditorTools
 
         static string Sheet(string id, string path, int lod, float pitch)
         {
+            // "wall_straight_09*3": three fence pieces in a row as a level places them (scale length x 5 x 5, each
+            // 0.2 m shorter apart than long), to see how the pieces join.
+            int row = 0;
+            if (id.Contains("*")) { row = int.Parse(id.Substring(id.IndexOf('*') + 1)); id = id.Substring(0, id.IndexOf('*')); }
             var prefab = FindPrefab(id);
             if (!prefab) return $"{id}\tERROR\tno prefab";
-            var go = (GameObject)Object.Instantiate(prefab);
+            GameObject go;
+            if (row > 0)
+            {
+                go = new GameObject(id + " row");
+                const float Length = 6f, Height = 5f;
+                for (int i = 0; i < row; i++)
+                {
+                    var piece = (GameObject)Object.Instantiate(prefab, go.transform);
+                    piece.transform.localScale = new Vector3(Length, Height, Height);
+                    piece.transform.localPosition = new Vector3((i - (row - 1) * .5f) * (Length - .2f), 0f, 0f);
+                }
+            }
+            else go = (GameObject)Object.Instantiate(prefab);
             go.transform.SetPositionAndRotation(new Vector3(0f, -800f, 0f), Quaternion.identity);
             go.transform.localScale = Vector3.one;
             var camGo = new GameObject("SheetCamera");

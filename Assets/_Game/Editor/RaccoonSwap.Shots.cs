@@ -13,7 +13,9 @@ namespace HoleGame.EditorTools
         {
             // NN_id_Tex.png/jpg, or NN_id.png/jpg beside the FBX.
             var bare = fbx.Substring(0, fbx.Length - 4);
-            foreach (var stem in new[] { bare + "_Tex", bare })
+            // Or one texture shared by a set (Wall_straight/wall_straight.jpg for NN_wall_straight_MM.fbx).
+            var shared = Path.GetDirectoryName(fbx).Replace('\\', '/') + "/" + System.Text.RegularExpressions.Regex.Replace(Path.GetFileName(bare), @"^\d+_|_\d+$", "");
+            foreach (var stem in new[] { bare + "_Tex", bare, shared })
                 foreach (var ext in new[] { ".png", ".jpg", ".jpeg" })
                 {
                     var t = AssetDatabase.LoadAssetAtPath<Texture2D>(stem + ext);

@@ -20,6 +20,7 @@ namespace HoleGame.EditorTools
             Source, "Assets/ThemeFix/Map 5",
             // 2026-12-11 delivery (its Map 5 subfolder is the same files as ThemeFix/Map 5, so it is not listed).
             "Assets/ThemeFix/anh Thanh/anh Thanh/Map 8", "Assets/ThemeFix/anh Thanh/anh Thanh/Map 9",
+            "Assets/ThemeFix/anh Thanh/anh Thanh/Wall_straight",
         };
 
         public static IEnumerable<(string fbx, string id)> Models()
