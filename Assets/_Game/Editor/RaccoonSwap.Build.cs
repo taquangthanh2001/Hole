@@ -311,6 +311,16 @@ namespace HoleGame.EditorTools
             return mesh;
         }
 
+        /// <summary>Palette tweaks per model. 2026-12-15 (user: "khách sạn nghỉ dưỡng vàng quá"): the resort hotel's
+        /// strong yellows are softened to sand / cream, the blue glass and red roofs stay.</summary>
+        static Color Recolour(string id, Color c)
+        {
+            if (id != "resort_hotel_02") return c;
+            Color.RGBToHSV(c, out var h, out var s, out var v);
+            if (h < 0.09f || h > 0.18f || s < 0.4f) return c;
+            return Color.HSVToRGB(h, s * 0.45f, Mathf.Min(v, 0.82f));
+        }
+
         static Material MaterialFor(string dir, string id, Texture2D tex, List<Color> colors)
         {
             if (!tex)
@@ -318,7 +328,7 @@ namespace HoleGame.EditorTools
                 const int cell = 16;
                 var t = new Texture2D(colors.Count * cell, cell, TextureFormat.RGBA32, false);
                 for (int x = 0; x < t.width; x++)
-                    for (int y = 0; y < cell; y++) { var c = colors[x / cell]; c.a = 1f; t.SetPixel(x, y, c); }
+                    for (int y = 0; y < cell; y++) { var c = Recolour(id, colors[x / cell]); c.a = 1f; t.SetPixel(x, y, c); }
                 t.Apply();
                 var texPath = $"{dir}/{id}_albedo.png";
                 File.WriteAllBytes(texPath, t.EncodeToPNG());

@@ -25,8 +25,14 @@ namespace HoleGame.EditorTools
         /// <summary>Models always drawn whole, with no lighter copy: their copies looked like another model (2026-12-07:
         /// the food cart showed "sometimes the old picture, sometimes the new one" as the camera moved).
         /// 2026-12-11: the remade hotel and safari centre came apart in their copies (a spike out of the hotel, safari walls
-        /// gone); they are light already (~9k triangles).</summary>
-        static readonly HashSet<string> KeepFull = new HashSet<string> { "food_cart_10_mesh", "resort_hotel_02_mesh", "zoo_safari_center_05_mesh" };
+        /// gone); they are light already (~9k triangles).
+        /// 2026-12-15 (user: castle "nhìn xuyên thấu", town hall and fountain "bị mỏng"): their copies lost walls too; ~9-13k triangles.</summary>
+        static readonly HashSet<string> KeepFull = new HashSet<string> { "food_cart_10_mesh", "resort_hotel_02_mesh", "zoo_safari_center_05_mesh",
+            "fairytale_castle_09_mesh", "winter_town_hall_08_mesh", "stone_fountain_09_mesh" };
+
+        /// <summary>Heavier first copy for remade characters whose 6000-triangle copy looked lumpy (2026-12-15, user: santa
+        /// and tortoise "xấu"; ~36k triangles full).</summary>
+        static readonly Dictionary<string, int> Lod1Of = new Dictionary<string, int> { { "santa_claus_08_mesh", 14000 }, { "tortoise_05_mesh", 14000 } };
 
         [MenuItem("Tools/Hole Game/Levels/Build Model LODs")]
         public static void Build()
@@ -66,7 +72,8 @@ namespace HoleGame.EditorTools
                     var lods = new List<Mesh>();
                     var src = full;
                     int srcTris = tris;
-                    foreach (var (target, suffix) in new[] { (Lod1Tris, "_lod1"), (Lod2Tris, "_lod2") })
+                    int lod1 = Lod1Of.TryGetValue(Path.GetFileNameWithoutExtension(path), out var o) ? o : Lod1Tris;
+                    foreach (var (target, suffix) in new[] { (lod1, "_lod1"), (Lod2Tris, "_lod2") })
                     {
                         if (srcTris <= target * 1.3f)
                         {

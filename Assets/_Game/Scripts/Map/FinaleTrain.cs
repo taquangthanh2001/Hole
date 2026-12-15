@@ -273,19 +273,22 @@ namespace HoleGame
                     tail += Gap + len;
                     Place(t, sHole - queue[queue.Count - 1].left);
                 }
+                // A car drops once its middle is past the hole's rim (asked 2026-12-15: they rode the hidden rails over the
+                // opening to the middle and were pulled to the centre, a line of cars across the hole). The rim moves out as the hole grows.
+                float rim = RimBefore(sHole, centre, hole ? hole.Radius * .9f : 1f);
                 for (int i = 0; i < queue.Count; i++)
                 {
                     var q = queue[i];
                     q.left -= step;
                     queue[i] = q;
-                    if (q.left > 0f) Place(q.t, sHole - q.left);
+                    if (q.left > rim) Place(q.t, sHole - q.left);
                 }
-                while (queue.Count > 0 && queue[0].left <= 0f)
+                while (queue.Count > 0 && queue[0].left <= rim)
                 {
                     var q = queue[0];
                     queue.RemoveAt(0);
-                    StartCoroutine(Sink(q.t, centre, hole ? hole.Radius : 1f));
-                    if (scoring) { onCar?.Invoke(centre, points); points += PointsStep; }
+                    StartCoroutine(Sink(q.t, q.t.forward * speed));
+                    if (scoring) { onCar?.Invoke(q.t.position, points); points += PointsStep; }
                 }
                 if (scoring && Time.time - t0 >= StreamSeconds) { scoring = false; doneAt = Time.time + .4f; }
                 if (doneAt > 0f && Time.time >= doneAt) { doneAt = -1f; onDone?.Invoke(); }
@@ -293,21 +296,39 @@ namespace HoleGame
             }
         }
 
-        IEnumerator Sink(Transform t, Vector3 centre, float holeRadius)
+        /// <summary>How far before sHole (along the road) the road enters the hole's mouth of this radius: the cars drop from there.</summary>
+        float RimBefore(float sHole, Vector3 centre, float radius)
         {
-            var from = t.position; var rot = t.rotation; var s0 = t.localScale;
-            // Small enough to drop through the hole, nose first.
-            float fit = Mathf.Clamp(holeRadius * 1.6f / Mathf.Max(.1f, Scale * 2.9f), .15f, 1f);
-            const float dur = .35f;
-            for (float a = 0f; a < 1f; a += Time.deltaTime / dur)
+            float r2 = radius * radius, left = 0f;
+            for (float l = .25f; l < m_total / 2f; l += .25f)
             {
-                float e = a * a;
-                t.position = Vector3.Lerp(from, centre, Mathf.Min(1f, a * 1.6f)) + Vector3.down * (e * 4f * Scale);
-                t.rotation = rot * Quaternion.Euler(e * 70f, 0f, 0f);
-                t.localScale = s0 * Mathf.Lerp(1f, fit * .6f, a);
+                Sample(sHole - l, out var p, out _);
+                if (Flat(p - centre).sqrMagnitude > r2) break;
+                left = l;
+            }
+            return left;
+        }
+
+        /// <summary>Off the rim: the car keeps its run (slowed by the air), gravity pulls it down and its nose tips over,
+        /// so it plunges in where it went over the edge instead of being drawn to the centre.</summary>
+        IEnumerator Sink(Transform t, Vector3 velocity)
+        {
+            var rot = t.rotation;
+            float pitch = 0f, vy = 0f, life = 0f;
+            float g = 28f * Scale / 2f;
+            while (life < 2.5f && t)
+            {
+                float dt = Time.deltaTime;
+                life += dt;
+                velocity *= Mathf.Exp(-2.2f * dt);
+                vy -= g * dt;
+                t.position += velocity * dt + Vector3.up * (vy * dt);
+                pitch = Mathf.Min(80f, pitch + (40f + 120f * life) * dt);
+                t.rotation = rot * Quaternion.Euler(pitch, 0f, 0f);
+                if (t.position.y < m_y - 14f * Scale) break;
                 yield return null;
             }
-            Destroy(t.gameObject);
+            if (t) Destroy(t.gameObject);
         }
 
 #if UNITY_EDITOR
