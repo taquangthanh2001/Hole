@@ -3,6 +3,7 @@ using UnityEngine;
 namespace HoleGame
 {
     /// <summary>Item level (1-15, from LevelConfig; it is the hole size that eats it) of a generated level's object. Its presence switches the map to level-matched growth (LevelGrowth).</summary>
+    [SelectionBase] // editor: a Scene view click picks the item root, not its mesh
     public class ItemLevelTag : MonoBehaviour
     {
         public int Level = 1;
