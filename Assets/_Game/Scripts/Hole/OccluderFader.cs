@@ -61,6 +61,9 @@ namespace HoleGame
                     if (e.Group != null && e.IsBuilding && e.Current != Edible.State.Idle) continue;
                     // Only things still too big to swallow get in the way; edible ones stay solid.
                     if (Target.CanSwallow(e)) continue;
+                    // 2026-12-16 (user: big items "mờ" before the hole goes in): only once the hole reaches the item, its rim
+                    // over the footprint; one still ahead of it stays solid even if it hides the hole for a moment.
+                    if (!Reached(e)) continue;
                     foreach (var member in ClusterOf(e))
                     {
                         // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
@@ -177,6 +180,16 @@ namespace HoleGame
             }
             foreach (var m in cluster) if (!m_clusterCache.ContainsKey(m)) m_clusterCache[m] = cluster;
             return cluster;
+        }
+
+        /// <summary>The hole's rim is over the item's footprint (ground plan, height ignored).</summary>
+        bool Reached(Edible e)
+        {
+            var b = e.WorldBounds();
+            var p = Target.Position;
+            float dx = Mathf.Max(0f, Mathf.Abs(p.x - b.center.x) - b.extents.x);
+            float dz = Mathf.Max(0f, Mathf.Abs(p.z - b.center.z) - b.extents.z);
+            return dx * dx + dz * dz <= Target.Radius * Target.Radius;
         }
 
         /// <summary>A building piece whose group still has a standing piece the hole cannot swallow.</summary>

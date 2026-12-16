@@ -944,6 +944,9 @@ namespace HoleGame
             DebugPlay(next);
         }
 
+        /// <summary>Test button (PREV LV): plays the level before this one now; before level 1, the last level.</summary>
+        public void DebugPrevLevel() => DebugPlay((m_selected - 1 + m_levels.Levels.Count) % m_levels.Levels.Count);
+
         /// <summary>Test button: the level being played starts over (fresh map, time and size).</summary>
         public void DebugRestartLevel() => DebugPlay(m_selected);
 

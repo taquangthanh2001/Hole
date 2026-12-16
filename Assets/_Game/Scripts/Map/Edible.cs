@@ -282,9 +282,13 @@ namespace HoleGame
             return new Bounds(center, size);
         }
 
-        public void MakeLoose()
+        /// <param name="shakeOff">The ride it rides on is going down (DropOnFall). A carried piece (a cabin on the turning
+        /// wheel) ignores every other release: 2026-12-16 (user) cabins dropped off the wheel on their own when things
+        /// falling into a hole nearby knocked them, or a stack release reached them.</param>
+        public void MakeLoose(bool shakeOff = false)
         {
             if (Current != State.Idle) return;
+            if (Carried && !shakeOff) return;
             Current = State.Loose;
             Carried = false;
             Body.isKinematic = false;
@@ -379,7 +383,7 @@ namespace HoleGame
                 foreach (var d in DropOnFall)
                 {
                     if (!d || d.Current != State.Idle) continue;
-                    d.MakeLoose();
+                    d.MakeLoose(true);
                     // Shaken off the turning wheel: a little sideways push and spin.
                     d.Body.linearVelocity = new Vector3(Random.Range(-3f, 3f), Random.Range(0f, 2f), Random.Range(-3f, 3f));
                     d.Body.angularVelocity = Random.insideUnitSphere * 3f;
