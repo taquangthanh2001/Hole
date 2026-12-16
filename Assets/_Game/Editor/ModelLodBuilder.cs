@@ -31,11 +31,18 @@ namespace HoleGame.EditorTools
             "fairytale_castle_09_mesh", "winter_town_hall_08_mesh", "stone_fountain_09_mesh",
         // 2026-12-16 (user, phone: fences "mỏng nhìn xuyên thấu", ferris wheels "hơi lỗi"): their thin bars tore in the copies.
         "wall_straight_02_mesh", "wall_straight_05_mesh", "wall_straight_08_mesh", "wall_straight_09_mesh", "wall_straight_10_mesh",
-        "ferris_wheel_ring_mesh", "ferris_cabin0_mesh" };
+        "ferris_wheel_ring_mesh", "ferris_cabin0_mesh",
+        // 2026-12-16 (user: watchtower "bị mỏng"): its copies tore the walls; ~9k triangles.
+        "castle_watchtower_09_mesh" };
 
         /// <summary>Heavier first copy for remade characters whose 6000-triangle copy looked lumpy (2026-12-15, user: santa
         /// and tortoise "xấu"; ~36k triangles full).</summary>
         static readonly Dictionary<string, int> Lod1Of = new Dictionary<string, int> { { "santa_claus_08_mesh", 14000 }, { "tortoise_05_mesh", 14000 } };
+
+        /// <summary>Far copy budget per model. 2026-12-16 (user, phone: tortoise far away "vẫn bị", fine up close): its far copy
+        /// was all sharp facets, still so at 5000 triangles (santa too), so these two have none: far away they keep the first
+        /// copy (a budget at the first copy's size makes no far copy).</summary>
+        static readonly Dictionary<string, int> Lod2Of = new Dictionary<string, int> { { "santa_claus_08_mesh", 14000 }, { "tortoise_05_mesh", 14000 } };
 
         [MenuItem("Tools/Hole Game/Levels/Build Model LODs")]
         public static void Build()
@@ -76,12 +83,13 @@ namespace HoleGame.EditorTools
                     var src = full;
                     int srcTris = tris;
                     int lod1 = Lod1Of.TryGetValue(Path.GetFileNameWithoutExtension(path), out var o) ? o : Lod1Tris;
-                    foreach (var (target, suffix) in new[] { (lod1, "_lod1"), (Lod2Tris, "_lod2") })
+                    int lod2 = Lod2Of.TryGetValue(Path.GetFileNameWithoutExtension(path), out var o2) ? o2 : Lod2Tris;
+                    foreach (var (target, suffix) in new[] { (lod1, "_lod1"), (lod2, "_lod2") })
                     {
                         if (srcTris <= target * 1.3f)
                         {
                             // Map 10's hand-made models are light already: no first copy, but a lightest one far away.
-                            if (target == Lod2Tris || !path.Contains("map10_cong_vien_giai_tri") || srcTris <= Lod2Tris * 1.3f) break;
+                            if (suffix == "_lod2" || !path.Contains("map10_cong_vien_giai_tri") || srcTris <= Lod2Tris * 1.3f) break;
                             lods.Add(full);
                             continue;
                         }

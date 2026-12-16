@@ -30,12 +30,8 @@ namespace HoleGame
         {
             float u = Screen.height / 1000f;
             if (GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 28 * u, 58 * u, 24 * u), m_open ? "HIDE" : "DEBUG")) m_open = !m_open;
-            // Test button: straight to the next level (unlocked on the way), back to level 1 after the last.
+            // NEXT LV and SIZE+ live in TestButtons (every build, 2026-12-16).
             var gm = GameManager.Instance;
-            if (gm && GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 84 * u, 58 * u, 24 * u), "NEXT LV")) gm.DebugNextLevel();
-            // Test button: one size up at once, to try a big hole in a dense spot (performance tests).
-            if (gm && m_cam.Target && GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 112 * u, 58 * u, 24 * u), "SIZE+"))
-                m_cam.Target.ForceLevel(m_cam.Target.SizeLevel + 1);
             // Test button: play this level again from the start.
             if (gm && GUI.Button(new Rect(Screen.width - 62 * u, Screen.height * 0.22f + 140 * u, 58 * u, 24 * u), "RESET")) gm.DebugRestartLevel();
             // Test button: the player's hole plays itself (bot), kept on for the next levels; for repeatable FPS runs.

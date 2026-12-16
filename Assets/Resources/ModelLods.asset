@@ -64,7 +64,6 @@ MonoBehaviour:
   - Full: {fileID: 4300000, guid: 865063649c3fa9e46ad0f897ec6895f4, type: 2}
     Lods:
     - {fileID: 4300000, guid: 94e5b28b15bfe4048a849c75286b29d7, type: 2}
-    - {fileID: 4300000, guid: 09af948742646d04daffafa44841b4ec, type: 2}
   - Full: {fileID: 4300000, guid: 6ebe753e1d0faac409932b2b7b07c509, type: 2}
     Lods:
     - {fileID: 4300000, guid: 155956000d860314da5319b8c824ec09, type: 2}
@@ -76,7 +75,6 @@ MonoBehaviour:
   - Full: {fileID: 4300000, guid: 96154cf1b3958e44693340fe02d94f5a, type: 2}
     Lods:
     - {fileID: 4300000, guid: 19cd5be4a4a03b840940a4bf5df58698, type: 2}
-    - {fileID: 4300000, guid: 0cece82c949a18543af1b6e069c6c017, type: 2}
   - Full: {fileID: 4300000, guid: ea184b4cba81052419268044e3e48c48, type: 2}
     Lods:
     - {fileID: 4300000, guid: 8d67e5d8d234b754ba110338a4b24878, type: 2}
@@ -97,10 +95,6 @@ MonoBehaviour:
     Lods:
     - {fileID: 4300000, guid: 3d1ad920c345c7444a08bfbf37988fd2, type: 2}
     - {fileID: 4300000, guid: a672a05b1d645d04fb5d6830c012aa6a, type: 2}
-  - Full: {fileID: 4300000, guid: 1e2bdd6d5a9657c45b246b102d9e2a8a, type: 2}
-    Lods:
-    - {fileID: 4300000, guid: 323581dbc8b3d1f4c9d5919e0415310c, type: 2}
-    - {fileID: 4300000, guid: 6e8da8ab699a73142bf57a6f8c508321, type: 2}
   - Full: {fileID: 4300000, guid: e69fcb8dbbdbbf449a7a1fa5444b097a, type: 2}
     Lods:
     - {fileID: 4300000, guid: 11286bdaf01eb0f46be2ea1aa71590b9, type: 2}

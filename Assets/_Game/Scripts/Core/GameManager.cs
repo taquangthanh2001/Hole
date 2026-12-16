@@ -165,6 +165,7 @@ namespace HoleGame
             m_hud.HomeButton.onClick.AddListener(QuitToHome);
             m_transition = HoleTransition.Create(transform);
             var movement = gameObject.AddComponent<HoleMovementController>();
+            TestButtons.Create(gameObject); // TEMPORARY test buttons in every build
             m_intro = m_camera.gameObject.AddComponent<GameplayIntroCameraController>();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             gameObject.AddComponent<GameplayVFXDebugPanel>();
