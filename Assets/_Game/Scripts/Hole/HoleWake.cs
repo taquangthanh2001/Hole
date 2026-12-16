@@ -24,6 +24,8 @@ namespace HoleGame
         MaterialPropertyBlock m_block;
         Vector3 m_last, m_side = Vector3.right;
         float m_foamAmount;
+        bool m_wasEmitting;
+        Vector3 m_leftAt, m_rightAt;
 
         public static void Attach(Hole hole)
         {
@@ -35,6 +37,7 @@ namespace HoleGame
         {
             m_hole = hole;
             m_last = hole.Position;
+            m_leftAt = m_rightAt = hole.Position;
             if (!s_trailMat)
             {
                 var shader = Shader.Find("Hole/Wake");
@@ -99,11 +102,23 @@ namespace HoleGame
             float r = m_hole.Radius;
             bool onWater = m_hole.Alive && WaterShore.Sea && WaterShore.DistanceToLand(p) > r * 0.6f;
             bool emit = onWater && speed > 1f;
-            var up = Vector3.up * 0.06f;
-            m_left.transform.position = p + m_side * (r * 0.9f) + up;
-            m_right.transform.position = p - m_side * (r * 0.9f) + up;
-            m_left.widthMultiplier = m_right.widthMultiplier = 0.35f + r * 0.3f;
+            // A trail always reaches its object, emitting or not: following the hole onto land drew a straight white band
+            // from the shore to the hole, and two lines by its rim (user video 2026-12-16, "sọc trắng"). Off the water the
+            // ribbons stay where they last were and fade there; back on it they start afresh.
+            if (emit)
+            {
+                // A short stop on the water keeps the ribbon; coming back from land starts a new one (no band across).
+                if (!m_wasEmitting && (p - m_leftAt).sqrMagnitude > r * r * 4f) { m_left.Clear(); m_right.Clear(); }
+                var up = Vector3.up * 0.06f;
+                m_leftAt = p + m_side * (r * 0.9f) + up;
+                m_rightAt = p - m_side * (r * 0.9f) + up;
+                m_left.widthMultiplier = m_right.widthMultiplier = 0.35f + r * 0.3f;
+            }
+            // Children of the hole: put back every frame, or they would ride along with it.
+            m_left.transform.position = m_leftAt;
+            m_right.transform.position = m_rightAt;
             m_left.emitting = m_right.emitting = emit;
+            m_wasEmitting = emit;
 
             m_foamAmount = Mathf.MoveTowards(m_foamAmount, onWater ? 1f : 0f, Time.deltaTime * 3f);
             m_foamRenderer.enabled = m_foamAmount > 0.01f;

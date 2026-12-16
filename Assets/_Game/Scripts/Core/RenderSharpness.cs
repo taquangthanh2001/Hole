@@ -7,10 +7,12 @@ namespace HoleGame
     /// <summary>
     /// Draws at the screen's full resolution and steps down only when the phone cannot keep up
     /// (the fixed 0.75 of the pipeline asset made everything soft, also on fast phones).
+    /// 2026-12-16 (user: the build must look like the editor): no step down any more, always full resolution.
+    /// Put 0.9f, 0.8f back after 1f to let slow phones trade sharpness for FPS again.
     /// </summary>
     public class RenderSharpness : MonoBehaviour
     {
-        static readonly float[] Steps = { 1f, 0.9f, 0.8f };
+        static readonly float[] Steps = { 1f };
         const float SlowFps = 38f;
         const float SlowSeconds = 4f;
 

@@ -28,7 +28,10 @@ namespace HoleGame.EditorTools
         /// gone); they are light already (~9k triangles).
         /// 2026-12-15 (user: castle "nhìn xuyên thấu", town hall and fountain "bị mỏng"): their copies lost walls too; ~9-13k triangles.</summary>
         static readonly HashSet<string> KeepFull = new HashSet<string> { "food_cart_10_mesh", "resort_hotel_02_mesh", "zoo_safari_center_05_mesh",
-            "fairytale_castle_09_mesh", "winter_town_hall_08_mesh", "stone_fountain_09_mesh" };
+            "fairytale_castle_09_mesh", "winter_town_hall_08_mesh", "stone_fountain_09_mesh",
+        // 2026-12-16 (user, phone: fences "mỏng nhìn xuyên thấu", ferris wheels "hơi lỗi"): their thin bars tore in the copies.
+        "wall_straight_02_mesh", "wall_straight_05_mesh", "wall_straight_08_mesh", "wall_straight_09_mesh", "wall_straight_10_mesh",
+        "ferris_wheel_ring_mesh", "ferris_cabin0_mesh" };
 
         /// <summary>Heavier first copy for remade characters whose 6000-triangle copy looked lumpy (2026-12-15, user: santa
         /// and tortoise "xấu"; ~36k triangles full).</summary>

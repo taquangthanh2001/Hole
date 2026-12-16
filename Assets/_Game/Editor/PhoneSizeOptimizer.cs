@@ -1,26 +1,20 @@
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 
 namespace HoleGame.EditorTools
 {
     /// <summary>
-    /// Makes the APK smaller without a visible change. Small items (level 1-5) and wall pieces are a few dozen pixels
-    /// on a phone: their textures go to 1024 on Android (2048 stays everywhere else and for the big models). Meshes are
-    /// stored with Low compression (16-bit positions and UVs: no visible shift, the triangles stay all there).
-    /// The ground keeps its uncompressed texture.
+    /// 2026-12-16 (user: the build must look like the editor): no longer makes anything smaller. Every built model keeps
+    /// its texture at the editor size in ASTC 5x5 quality 100 on Android (5.1 bits a pixel, at least as sharp as the editor's
+    /// DXT1; 4x4 cost ~70 MB more, the user chose 5x5) and its meshes (LOD copies too) uncompressed.
+    /// (Before: small items and walls went to 1024 ASTC 6x6 and meshes to Low compression, visibly worse on the phone.)
+    /// The ground keeps its uncompressed texture. Only the lossless LZ4HC build compression is still set.
     /// </summary>
     public static class PhoneSizeOptimizer
     {
-        const int SmallLevelMax = 5;
-        const int SmallTexture = 1024;
-        const int BigTexture = 2048;
-        const ModelImporterMeshCompression MeshCompression = ModelImporterMeshCompression.Low;
-
         [MenuItem("Tools/Hole Game/Models/Optimize Map Models For Phone")]
         public static void OptimizeAll()
         {
@@ -33,64 +27,46 @@ namespace HoleGame.EditorTools
             Debug.Log("[PhoneSizeOptimizer]\n" + report);
         }
 
-        /// <summary>Texture sizes and mesh compression for one map's built models (e.g. map03_dao_nui_lua).</summary>
+        /// <summary>Editor-quality textures and meshes for one map's built models (e.g. map03_dao_nui_lua).</summary>
         public static string Optimize(string map)
         {
-            var art = "Assets/Art/" + map;
-            var built = art + "/Built";
+            var built = "Assets/Art/" + map + "/Built";
             var report = new StringBuilder();
             if (!Directory.Exists(built)) return report.ToString();
-            var levels = new Dictionary<string, int>();
-            if (Directory.Exists(art + "/items"))
-                foreach (var glb in Directory.GetFiles(art + "/items", "*.glb", SearchOption.AllDirectories))
-                {
-                    var m = Regex.Match(Path.GetFileNameWithoutExtension(glb), "^L(\\d+)_(.+)$");
-                    if (m.Success) levels[m.Groups[2].Value] = int.Parse(m.Groups[1].Value);
-                }
-            int small = 0, big = 0, meshes = 0;
+            int changes = 0;
             foreach (var dir in Directory.GetDirectories(built))
-            {
-                var name = Path.GetFileName(dir);
-                if (!name.StartsWith("background"))
-                {
-                    int size = IsSmall(name, levels) ? SmallTexture : BigTexture;
-                    foreach (var png in Directory.GetFiles(dir, "*_albedo*.png"))
-                        if (SetAndroidSize(png.Replace('\\', '/'), size)) { if (size == SmallTexture) small++; else big++; }
-                }
-                foreach (var path in Directory.GetFiles(dir, "*_mesh.asset"))
-                {
-                    var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path.Replace('\\', '/'));
-                    if (!mesh || MeshUtility.GetMeshCompression(mesh) == MeshCompression) continue;
-                    MeshUtility.SetMeshCompression(mesh, MeshCompression);
-                    EditorUtility.SetDirty(mesh);
-                    meshes++;
-                }
-            }
-            report.AppendLine($"{map}: {small} textures to {SmallTexture}, {big} kept {BigTexture}, {meshes} meshes compressed");
+                if (!Path.GetFileName(dir).StartsWith("background")) changes += KeepSharp(dir);
+            report.AppendLine($"{map}: {changes} textures/meshes set back to editor quality");
             return report.ToString();
         }
 
-        static bool IsSmall(string name, Dictionary<string, int> levels)
+        /// <summary>Android texture at the editor size in ASTC 5x5 quality 100, meshes (LOD copies too) uncompressed.</summary>
+        static int KeepSharp(string dir)
         {
-            if (name.StartsWith("wall_")) return true;
-            // Colour variants (<name>_v1) and the like take their model's level.
-            var key = levels.Keys.Where(k => name == k || name.StartsWith(k + "_")).OrderByDescending(k => k.Length).FirstOrDefault();
-            return key != null && levels[key] <= SmallLevelMax;
-        }
-
-        /// <summary>Android override: ASTC 6x6 at the given size. False when it was already so.</summary>
-        static bool SetAndroidSize(string path, int size)
-        {
-            if (!(AssetImporter.GetAtPath(path) is TextureImporter ti)) return false;
-            var android = ti.GetPlatformTextureSettings("Android");
-            if (android.overridden && android.maxTextureSize == size && android.format == TextureImporterFormat.ASTC_6x6) return false;
-            android.overridden = true;
-            android.maxTextureSize = size;
-            android.format = TextureImporterFormat.ASTC_6x6;
-            android.compressionQuality = 100;
-            ti.SetPlatformTextureSettings(android);
-            ti.SaveAndReimport();
-            return true;
+            int n = 0;
+            foreach (var png in Directory.GetFiles(dir, "*_albedo*.png"))
+            {
+                if (!(AssetImporter.GetAtPath(png.Replace('\\', '/')) is TextureImporter ti)) continue;
+                var android = ti.GetPlatformTextureSettings("Android");
+                if (ti.textureCompression == TextureImporterCompression.Uncompressed && !android.overridden) continue;
+                if (android.overridden && android.maxTextureSize >= ti.maxTextureSize && (android.format == TextureImporterFormat.ASTC_5x5 || android.format == TextureImporterFormat.ASTC_4x4)) continue;
+                android.overridden = true;
+                android.maxTextureSize = ti.maxTextureSize;
+                android.format = TextureImporterFormat.ASTC_5x5;
+                android.compressionQuality = 100;
+                ti.SetPlatformTextureSettings(android);
+                ti.SaveAndReimport();
+                n++;
+            }
+            foreach (var path in Directory.GetFiles(dir, "*_mesh*.asset"))
+            {
+                var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(path.Replace('\\', '/'));
+                if (!mesh || MeshUtility.GetMeshCompression(mesh) == ModelImporterMeshCompression.Off) continue;
+                MeshUtility.SetMeshCompression(mesh, ModelImporterMeshCompression.Off);
+                EditorUtility.SetDirty(mesh);
+                n++;
+            }
+            return n;
         }
 
         /// <summary>Test build of the scenes in Build Settings to Temp/size_test.apk (LZ4HC), sizes in Temp/size_test.txt.</summary>

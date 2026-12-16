@@ -30,7 +30,7 @@ Mesh:
   m_BonesAABB: []
   m_VariableBoneCountWeights:
     m_Data: 
-  m_MeshCompression: 1
+  m_MeshCompression: 0
   m_IsReadable: 0
   m_KeepVertices: 0
   m_KeepIndices: 0

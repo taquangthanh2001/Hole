@@ -1113,7 +1113,7 @@ namespace HoleGame.EditorTools
             p.transform.position = best;
             p.GetComponent<Rigidbody>().position = best;
             var toLand = WaterShore.DirectionToLand(best);
-            var dir = outward ? -toLand : Vector3.Cross(Vector3.up, toLand);
+            var dir = outward ? -toLand : args.Length > 1 && args[1] == "in" ? toLand : Vector3.Cross(Vector3.up, toLand);
             gm.DebugInputOverride = new Vector2(dir.x, dir.z);
             Debug.Log($"[Dev] sailing from {best} dist={WaterShore.DistanceToLand(best):F1} out={outward}");
         }
