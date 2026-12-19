@@ -24,7 +24,13 @@ namespace HoleGame.EditorTools
         {
             var lines = File.ReadAllLines("Temp/scene_shot.txt").Where(l => l.Trim().Length > 0).ToArray();
             var log = new StringBuilder();
-            var scene = EditorSceneManager.OpenScene(lines[0].Trim(), OpenSceneMode.Additive);
+            var already = EditorSceneManager.GetSceneByPath(lines[0].Trim());
+            bool opened = !(already.IsValid() && already.isLoaded);
+            var scene = opened ? EditorSceneManager.OpenScene(lines[0].Trim(), OpenSceneMode.Additive) : already;
+            // Other open scenes stay out of the picture.
+            var others = Enumerable.Range(0, UnityEngine.SceneManagement.SceneManager.sceneCount).Select(UnityEngine.SceneManagement.SceneManager.GetSceneAt)
+                .Where(s => s != scene && s.isLoaded).SelectMany(s => s.GetRootGameObjects()).SelectMany(g => g.GetComponentsInChildren<Renderer>(true)).Where(r => r.enabled).ToList();
+            foreach (var r in others) r.enabled = false;
             var camGo = new GameObject("ShotCamera");
             try
             {
@@ -78,7 +84,8 @@ namespace HoleGame.EditorTools
             finally
             {
                 Object.DestroyImmediate(camGo);
-                EditorSceneManager.CloseScene(scene, true);
+                foreach (var r in others) if (r) r.enabled = true;
+                if (opened) EditorSceneManager.CloseScene(scene, true);
                 File.WriteAllText("Temp/scene_shot_log.txt", log.ToString());
             }
         }
