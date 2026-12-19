@@ -14,7 +14,7 @@ namespace HoleGame.EditorTools
     /// Size of one kind of item inside one map only (the model and the other maps stay as they are), asked 2026-12-16.
     /// "Dump" lists every item kind of the 5 level scenes in Temp/map_items.txt: scene, key (root name without its number),
     /// item level, count, scale, size in metres. "Apply" reads Temp/map_item_scale.txt, one line per change:
-    /// "scene|key|level or *|factor" (e.g. "L_Map9_A|fairytale_castle|*|1.4"), multiplies each matching item root's scale
+    /// "scene|key|level or *|factor" (e.g. "L_Map9_A|fairytale_castle|*|1.4"; "=1.4" sets that scale instead), multiplies each matching item root's scale
     /// in place (position kept, it stands on the same spot) and saves the scene; result and the items the grown ones now
     /// touch in Temp/map_item_scale_log.txt. Open scenes with unsaved changes are skipped.
     /// </summary>
@@ -56,12 +56,16 @@ namespace HoleGame.EditorTools
                 {
                     var all = Items(scene).ToList();
                     var hits = new List<(Transform t, float f)>();
+                    var taken = new HashSet<Transform>();
                     foreach (var r in mine)
                     {
-                        float f = float.Parse(r[3], CultureInfo.InvariantCulture);
+                        // "=1.8" sets the scale itself (2026-12-19), "1.8" multiplies it.
+                        bool absolute = r[3].StartsWith("=");
+                        float f = float.Parse(r[3].TrimStart('='), CultureInfo.InvariantCulture);
                         var hit = all.Where(t => (Key(t) == r[1] || t.name == r[1] || t.name.StartsWith(r[1] + " ")) && (r[2] == "*" || "L" + t.GetComponent<ItemLevelTag>().Level == r[2] || t.GetComponent<ItemLevelTag>().Level.ToString() == r[2])).ToList();
-                        hits.AddRange(hit.Select(t => (t, f)));
-                        sb.AppendLine($"{name}\t{r[1]}\t{r[2]}\tx{f}\t{hit.Count} items");
+                        hit = hit.Where(t => taken.Add(t)).ToList();   // two rules naming one item: the first wins
+                        hits.AddRange(hit.Select(t => (t, absolute ? f / t.localScale.x : f)));
+                        sb.AppendLine($"{name}\t{r[1]}\t{r[2]}\t{(absolute ? "=" : "x")}{f}\t{hit.Count} items");
                     }
                     // Only touches the growing makes are reported (items placed against each other on purpose were so before).
                     var before = hits.ToDictionary(h => h.t, h => new HashSet<Transform>(Touching(h.t, all)));
@@ -79,6 +83,21 @@ namespace HoleGame.EditorTools
                 });
             }
             File.WriteAllText("Temp/map_item_scale_log.txt", sb.ToString());
+        }
+
+        /// <summary>Writes a copy of every open scene with unsaved changes to Temp/unsaved_&lt;name&gt;.unity (the scene stays as it is),
+        /// to see what an unsaved scene holds before touching it.</summary>
+        [MenuItem("Tools/Hole Dev/Generated Levels/Copy Unsaved Scenes To Temp")]
+        static void CopyUnsaved()
+        {
+            var sb = new StringBuilder();
+            for (int i = 0; i < EditorSceneManager.sceneCount; i++)
+            {
+                var sc = EditorSceneManager.GetSceneAt(i);
+                sb.AppendLine($"{sc.path} loaded={sc.isLoaded} dirty={sc.isDirty}");
+                if (sc.isLoaded && sc.isDirty) EditorSceneManager.SaveScene(sc, $"Temp/unsaved_{sc.name}.unity", true);
+            }
+            File.WriteAllText("Temp/unsaved_scenes.txt", sb.ToString());
         }
 
         static IEnumerable<Transform> Items(UnityEngine.SceneManagement.Scene scene) =>

@@ -42,6 +42,11 @@ namespace HoleGame
         public static int[] FixedXp;
         /// <summary>Hole width (metres across the opening) for size 1, 2, 3... (LevelDef.HoleSizes); null: computed.</summary>
         public static float[] FixedWidths;
+        /// <summary>
+        /// Hole widths set by hand: a size eats its item levels whatever their footprint (Hole.CanSwallow), so a model made
+        /// bigger on one map (2026-12-19, user: "size hố không đổi") is still eaten by a hole of the old width.
+        /// </summary>
+        public static bool WidthsByHand => FixedWidths != null && FixedWidths.Length > 0;
 
         public static bool Active => Hole.LevelRadii != null;
 
@@ -131,12 +136,12 @@ namespace HoleGame
                 for (int g = 1; g <= top; g++)
                     radii[g] = g <= FixedWidths.Length ? FixedWidths[g - 1] * 0.5f : radii[g - 1] * Mathf.Max(ExtraStep, computed[g] / Mathf.Max(0.01f, computed[g - 1]));
                 log.AppendLine($"  hole widths set by hand: {string.Join(", ", FixedWidths.Select(w => w.ToString("F2")))}");
-                // A size too narrow for its own widest object would never eat it (Hole.CanSwallow): say which.
+                // Objects wider than their size's hole: eaten all the same (WidthsByHand), they go past the rim. Listed.
                 foreach (var group in levels)
                 {
                     var widest = group.OrderByDescending(x => x.e.FitSize).First().e;
                     if (widest.FitSize > radii[group.Key] * 2f * Hole.FitSlack)
-                        Debug.LogWarning($"[LevelGrowth] size {group.Key} is {radii[group.Key] * 2f:F2} m across: too narrow for its own {widest.name} ({widest.FitSize:F2} m corner to corner), it cannot be eaten");
+                        log.AppendLine($"  size {group.Key} is {radii[group.Key] * 2f:F2} m across, narrower than its own {widest.name} ({widest.FitSize:F2} m corner to corner): eaten by level");
                 }
             }
             radii[0] = radii[1];

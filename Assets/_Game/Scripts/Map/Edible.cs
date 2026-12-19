@@ -351,7 +351,7 @@ namespace HoleGame
             var b = WorldBounds();
             var probe = new Vector3(b.center.x, b.min.y - 0.3f, b.center.z);
             var half = new Vector3(b.extents.x * 0.6f, 0.3f, b.extents.z * 0.6f);
-            int mask = ~(1 << GameLayers.InHole);
+            int mask = ~((1 << GameLayers.InHole) | (1 << GameLayers.WideDrop));
             int n = Physics.OverlapBoxNonAlloc(probe, half, s_supportHits, Quaternion.identity, mask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < n; i++)
                 if (s_supportHits[i].attachedRigidbody != Body) return true;
