@@ -86,6 +86,39 @@ namespace HoleGame.EditorTools
             Debug.Log("[Dev] teleported under " + big.name);
         }
 
+        /// <summary>
+        /// Occlusion test: puts the hole on the camera's line through the nearest big object (too big to eat, over 4 m
+        /// tall). Temp/dev_behind.txt = metres from the object's far edge along the view: negative = in front of or under
+        /// it, positive = past it (behind it on screen). Reports the object to Temp/dev_behind_out.txt.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Place Hole Behind Big Object")]
+        static void PlaceBehind()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            var cam = Camera.main;
+            if (!p || !cam) return;
+            var big = hm.Map.Edibles.Where(e => e && e.Current == Edible.State.Idle && !p.CanSwallow(e) && e.WorldBounds().size.y > 4f)
+                .OrderBy(e => (e.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
+            if (!big) { File.WriteAllText("Temp/dev_behind_out.txt", "none"); return; }
+            float d = File.Exists("Temp/dev_behind.txt") ? float.Parse(File.ReadAllText("Temp/dev_behind.txt").Trim(), System.Globalization.CultureInfo.InvariantCulture) : 1f;
+            var b = big.WorldBounds();
+            var fwd = Vector3.ProjectOnPlane(cam.transform.forward, Vector3.up).normalized;
+            float edge = Mathf.Abs(fwd.x) * b.extents.x + Mathf.Abs(fwd.z) * b.extents.z;
+            var at = new Vector3(b.center.x, p.Position.y, b.center.z) + fwd * (edge + d);
+            p.transform.position = at;
+            p.GetComponent<Rigidbody>().position = at;
+            File.WriteAllText("Temp/dev_behind_out.txt", $"{big.name} size {b.size:F1}, hole radius {p.Radius:F2}, hole {d:F1} m past its far edge");
+        }
+
+        /// <summary>Ray hits of the hole's occlusion check (OccluderFader) to Temp/dev_occluders.txt; the first call turns logging on.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Occluders")]
+        static void DumpOccluders()
+        {
+            if (OccluderFader.DebugLog == null) OccluderFader.DebugLog = new StringBuilder();
+            File.WriteAllText("Temp/dev_occluders.txt", OccluderFader.DebugLog.ToString());
+        }
+
         /// <summary>Grows the player hole just enough for the nearest floor stack (building) and puts it under it.
         /// Temp/dev_stack_offset.txt (0..1, default 0) shifts the hole towards the stack's edge: 0 = fully under it.</summary>
         [MenuItem("Tools/Hole Dev/Go Under Nearest Floor Stack")]
