@@ -111,6 +111,51 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_behind_out.txt", $"{big.name} size {b.size:F1}, hole radius {p.Radius:F2}, hole {d:F1} m past its far edge");
         }
 
+        /// <summary>
+        /// Puts the player hole under the nearest idle item of exactly its size's level that is wider than the hole (an item
+        /// made bigger than its size's hole), and writes it to Temp/dev_wide_item.txt; "none" if there is none.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Go Under Wide Item Of My Size")]
+        static void GoUnderWideItem()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            if (!p) return;
+            var e = hm.Map.Edibles.Where(x => x && x.Current == Edible.State.Idle && x.ItemLevel == p.SizeLevel && x.FitSize > p.Radius * 2f)
+                .OrderBy(x => (x.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
+            if (!e) { File.WriteAllText("Temp/dev_wide_item.txt", "none"); return; }
+            var c = e.WorldBounds().center;
+            var at = new Vector3(c.x, p.Position.y, c.z);
+            p.transform.position = at;
+            p.GetComponent<Rigidbody>().position = at;
+            File.WriteAllText("Temp/dev_wide_item.txt", $"{e.name} id {e.GetInstanceID()} level {e.ItemLevel} fit {e.FitSize:F1} m, hole {p.Radius * 2f:F1} m, can swallow {p.CanSwallow(e)}");
+        }
+
+        /// <summary>HoleSizes count of every level in Levels.asset (and of the level being played) to Temp/dev_levels.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Level Hole Sizes")]
+        static void DumpLevelHoleSizes()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<LevelDatabase>(AssetDatabase.GUIDToAssetPath(AssetDatabase.FindAssets("t:LevelDatabase")[0]));
+            var sb = new StringBuilder($"{AssetDatabase.GetAssetPath(db)} dirty={EditorUtility.IsDirty(db)}\n");
+            foreach (var l in db.Levels) sb.AppendLine($"{l.SceneName} {l.DisplayName}: HoleSizes {l.HoleSizes?.Count ?? -1} first {(l.HoleSizes != null && l.HoleSizes.Count > 0 ? l.HoleSizes[0] : 0f):F2}");
+            var def = GameManager.Instance ? GameManager.Instance.DebugDef : null;
+            if (def != null) sb.AppendLine($"playing {def.SceneName}: HoleSizes {def.HoleSizes?.Count ?? -1}, LevelGrowth.WidthsByHand {LevelGrowth.WidthsByHand}");
+            File.WriteAllText("Temp/dev_levels.txt", sb.ToString());
+        }
+
+        /// <summary>State of an item by instance id from Temp/dev_wide_item.txt ("id N"), appended to the same file.</summary>
+        [MenuItem("Tools/Hole Dev/Wide Item State")]
+        static void WideItemState()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            var t = File.ReadAllText("Temp/dev_wide_item.txt");
+            var m = System.Text.RegularExpressions.Regex.Match(t, @"id (-?\d+)");
+            if (!hm || !m.Success) return;
+            int id = int.Parse(m.Groups[1].Value);
+            var e = hm.Map.Edibles.FirstOrDefault(x => x && x.GetInstanceID() == id);
+            File.AppendAllText("Temp/dev_wide_item.txt", $"\nstate {(e ? e.Current.ToString() : "gone")} y {(e ? e.WorldBounds().center.y : 0f):F1}");
+        }
+
         /// <summary>Ray hits of the hole's occlusion check (OccluderFader) to Temp/dev_occluders.txt; the first call turns logging on.</summary>
         [MenuItem("Tools/Hole Dev/Dump Occluders")]
         static void DumpOccluders()

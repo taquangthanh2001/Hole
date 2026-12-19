@@ -139,7 +139,7 @@ namespace HoleGame
         /// the hole's capacity.
         /// </summary>
         public bool CanSwallow(Edible e) => e.ItemLevel > 0 && LevelGrowth.Active
-            ? e.ItemLevel <= SizeLevel && e.FitSize <= Radius * 2f * FitSlack
+            ? e.ItemLevel <= SizeLevel && (LevelGrowth.WidthsByHand || e.FitSize <= Radius * 2f * FitSlack)
             : e.SwallowSize <= Capacity;
         /// <summary>
         /// The opening is a plain gap: what cannot fit through it lying flat (a long edge wall on a small hole) is not

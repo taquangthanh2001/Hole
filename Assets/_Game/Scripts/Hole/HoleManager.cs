@@ -420,6 +420,11 @@ namespace HoleGame
                 }
                 if (!e.PassesRimOf && e.RimStall > LyingAcrossAfter)
                     SetPassRim(e, owner);
+                // Hole widths set by hand: a piece wider than the opening, once past the rim, would rest on what stands
+                // round the hole and hang there; it drops straight through instead.
+                if (LevelGrowth.WidthsByHand && e.PassesRimOf == owner && e.gameObject.layer != GameLayers.WideDrop
+                    && e.FitSize > owner.Radius * 2f * Hole.FitSlack)
+                    GameLayers.SetLayerRecursive(e.gameObject, GameLayers.WideDrop);
                 rb.AddForce(Vector3.down * FallBoost, ForceMode.Acceleration);
 
             }
