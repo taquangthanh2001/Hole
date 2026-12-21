@@ -42,7 +42,16 @@ namespace HoleGame.EditorTools
                 cam.enabled = false;
                 cam.orthographic = true;
                 cam.orthographicSize = Mathf.Max(b.extents.x, b.extents.z);
-                cam.transform.SetPositionAndRotation(new Vector3(b.center.x, b.max.y + 50f, b.center.z), Quaternion.Euler(90f, 0f, 0f));
+                var centre = b.center;
+                // Optional Temp/scene_shot_area.txt "cx cz half": a closer square instead of the whole scene.
+                if (File.Exists("Temp/scene_shot_area.txt"))
+                {
+                    var a = File.ReadAllText("Temp/scene_shot_area.txt").Trim().Split(' ').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                    centre = new Vector3(a[0], b.center.y, a[1]);
+                    cam.orthographicSize = a[2];
+                    log.AppendLine($"area {a[0]} {a[1]} half {a[2]}");
+                }
+                cam.transform.SetPositionAndRotation(new Vector3(centre.x, b.max.y + 50f, centre.z), Quaternion.Euler(90f, 0f, 0f));
                 cam.nearClipPlane = 0.1f;
                 cam.farClipPlane = b.size.y + 200f;
                 cam.clearFlags = CameraClearFlags.SolidColor;
