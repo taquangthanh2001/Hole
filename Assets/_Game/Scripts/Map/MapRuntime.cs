@@ -1149,11 +1149,32 @@ namespace HoleGame
         {
             var groundRoot = Arena.Find("Ground");
             if (!groundRoot) { Debug.Log("[MapRuntime] walk grid: no Arena/Ground"); return; }
-            var rects = groundRoot.GetComponentsInChildren<Renderer>(true)
-                .Where(r => r.enabled && r.gameObject.activeInHierarchy && !(r is SpriteRenderer))
-                .Select(r => r.bounds)
+            var rends = groundRoot.GetComponentsInChildren<Renderer>(true)
+                .Where(r => r.enabled && r.gameObject.activeInHierarchy && !(r is SpriteRenderer)).ToList();
+            var rects = rends.Select(r => r.bounds)
                 .Where(b => b.size.x < 300f && b.size.z < 300f && b.size.x * b.size.z > 0.5f && b.max.y > GroundY - 1.5f)
                 .ToList();
+            // 2026-12-21: the remade grounds (ThemeFix mapNN, one mesh of 300-480 m) were left out by the size limit above
+            // (meant for the 1600 m sea), so the grid only had the old strips: on Map 9 a hundred items on the island,
+            // knight statues among them, were hidden as "outside the ground". Such a mesh is laid into the grid by its
+            // own upward faces, so the grid follows the island's real outline.
+            var meshes = new List<(Vector3[] v, int[] t)>();
+            // The remade ground sits in Arena/GroundModel (next to the sea plane), not under Arena/Ground.
+            var model = Arena.Find("GroundModel");
+            var big = model ? rends.Concat(model.GetComponentsInChildren<Renderer>(true).Where(r => r.enabled && r.gameObject.activeInHierarchy)) : rends;
+            foreach (var r in big)
+            {
+                var b = r.bounds;
+                if (b.size.x < 300f && b.size.z < 300f) continue;
+                if (b.size.x > 1000f || b.size.z > 1000f || b.max.y < GroundY - 1.5f) continue;
+                var mf = r.GetComponent<MeshFilter>();
+                var mesh = mf ? mf.sharedMesh : null;
+                if (!mesh || !mesh.isReadable) continue;
+                var v = mesh.vertices;
+                for (int i = 0; i < v.Length; i++) v[i] = r.transform.TransformPoint(v[i]);
+                meshes.Add((v, mesh.triangles));
+                rects.Add(b);
+            }
             if (rects.Count == 0) { Debug.Log($"[MapRuntime] walk grid: no usable ground renderers ({groundRoot.GetComponentsInChildren<Renderer>(true).Length} under Ground)"); return; }
             m_gridMin = new Vector2(rects.Min(b => b.min.x), rects.Min(b => b.min.z));
             m_gridMax = new Vector2(rects.Max(b => b.max.x), rects.Max(b => b.max.z));
@@ -1163,18 +1184,46 @@ namespace HoleGame
             m_cells = new bool[m_gw * m_gh];
             foreach (var b in rects)
             {
+                if (b.size.x >= 300f || b.size.z >= 300f) continue;   // a big ground mesh: laid in by its faces below
                 int x0 = Mathf.FloorToInt((b.min.x - m_gridMin.x) / CellSize), x1 = Mathf.FloorToInt((b.max.x - m_gridMin.x) / CellSize);
                 int z0 = Mathf.FloorToInt((b.min.z - m_gridMin.y) / CellSize), z1 = Mathf.FloorToInt((b.max.z - m_gridMin.y) / CellSize);
                 for (int z = Mathf.Max(0, z0); z <= Mathf.Min(m_gh - 1, z1); z++)
                     for (int x = Mathf.Max(0, x0); x <= Mathf.Min(m_gw - 1, x1); x++)
                         m_cells[z * m_gw + x] = true;
             }
+            foreach (var (v, tris) in meshes)
+                for (int i = 0; i + 2 < tris.Length; i += 3)
+                {
+                    Vector3 a = v[tris[i]], b = v[tris[i + 1]], c = v[tris[i + 2]];
+                    if (Mathf.Abs(Vector3.Cross(b - a, c - a).normalized.y) < 0.3f) continue;     // sides of the island
+                    if (Mathf.Max(a.y, Mathf.Max(b.y, c.y)) < GroundY - 1.5f) continue;            // under the sea
+                    int x0 = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.x, Mathf.Min(b.x, c.x)) - m_gridMin.x) / CellSize));
+                    int x1 = Mathf.Min(m_gw - 1, Mathf.FloorToInt((Mathf.Max(a.x, Mathf.Max(b.x, c.x)) - m_gridMin.x) / CellSize));
+                    int z0 = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.z, Mathf.Min(b.z, c.z)) - m_gridMin.y) / CellSize));
+                    int z1 = Mathf.Min(m_gh - 1, Mathf.FloorToInt((Mathf.Max(a.z, Mathf.Max(b.z, c.z)) - m_gridMin.y) / CellSize));
+                    for (int z = z0; z <= z1; z++)
+                        for (int x = x0; x <= x1; x++)
+                        {
+                            if (m_cells[z * m_gw + x]) continue;
+                            var p = new Vector2(m_gridMin.x + (x + 0.5f) * CellSize, m_gridMin.y + (z + 0.5f) * CellSize);
+                            if (InTriangle(p, new Vector2(a.x, a.z), new Vector2(b.x, b.z), new Vector2(c.x, c.z))) m_cells[z * m_gw + x] = true;
+                        }
+                }
             LandCells = (bool[])m_cells.Clone();
             LandWidth = m_gw;
             LandHeight = m_gh;
             LandMin = m_gridMin;
             KeepLargestGroundArea();
             m_hasGrid = true;
+        }
+
+        static bool InTriangle(Vector2 p, Vector2 a, Vector2 b, Vector2 c)
+        {
+            float d1 = (p.x - b.x) * (a.y - b.y) - (a.x - b.x) * (p.y - b.y);
+            float d2 = (p.x - c.x) * (b.y - c.y) - (b.x - c.x) * (p.y - c.y);
+            float d3 = (p.x - a.x) * (c.y - a.y) - (c.x - a.x) * (p.y - a.y);
+            bool neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
+            return !(neg && pos);
         }
 
         /// <summary>Islands cut off by water would trap holes: keep only the biggest connected ground area.</summary>

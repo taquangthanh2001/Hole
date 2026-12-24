@@ -131,6 +131,188 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_wide_item.txt", $"{e.name} id {e.GetInstanceID()} level {e.ItemLevel} fit {e.FitSize:F1} m, hole {p.Radius * 2f:F1} m, can swallow {p.CanSwallow(e)}");
         }
 
+        /// <summary>
+        /// Eat test: puts the player hole under the nearest idle item it can swallow, then after 3 s writes that item's
+        /// state, the hole's score and why nearby ones stay (Temp/dev_eat_test.txt).
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Eat Test Nearest")]
+        static void EatTest()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            if (!p) return;
+            // Temp/dev_eat_name.txt: part of an item name to test that item (even if not swallowable yet); empty = nearest swallowable.
+            string want = File.Exists("Temp/dev_eat_name.txt") ? File.ReadAllText("Temp/dev_eat_name.txt").Trim() : "";
+            var e = hm.Map.Edibles.Where(x => x && x.Current == Edible.State.Idle && (want.Length > 0 ? x.name.Contains(want) : p.CanSwallow(x)))
+                .OrderBy(x => (x.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
+            if (!e) { File.WriteAllText("Temp/dev_eat_test.txt", "nothing swallowable"); return; }
+            var b0 = e.WorldBounds();
+            var at = new Vector3(b0.center.x, p.Position.y, b0.center.z);
+            p.transform.position = at;
+            p.GetComponent<Rigidbody>().position = at;
+            int score0 = p.Score;
+            GameManager.Instance.StartCoroutine(Later());
+            System.Collections.IEnumerator Later()
+            {
+                yield return new WaitForSeconds(6f);
+                var sb = new StringBuilder();
+                var b = e ? e.WorldBounds() : default;
+                sb.AppendLine($"hole size {p.SizeLevel} can swallow {p.CanSwallow(e)}");
+                sb.AppendLine($"{e.name} level {e.ItemLevel} fit {e.FitSize:F2} hole {p.Radius * 2f:F2} at {b0.center} min.y {b0.min.y:F2} size {b0.size:F1} kin {e.Body.isKinematic} layer {LayerMask.LayerToName(e.gameObject.layer)}");
+                sb.AppendLine($"after 6 s: state {(e ? e.Current.ToString() : "destroyed")} centre now {(e ? b.center.ToString() : "-")} hole at {p.Position} score {score0} -> {p.Score}");
+                var hits = Physics.RaycastAll(at + Vector3.up * 30f, Vector3.down, 40f, ~0, QueryTriggerInteraction.Ignore);
+                foreach (var h in hits.OrderBy(h => h.distance))
+                    sb.AppendLine($"  down ray hits {h.collider.name} ({h.collider.GetType().Name}) layer {LayerMask.LayerToName(h.collider.gameObject.layer)} y {h.point.y:F2} body {(h.collider.attachedRigidbody ? h.collider.attachedRigidbody.name : "-")}");
+                File.WriteAllText("Temp/dev_eat_test.txt", sb.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Eat test of every item type of the map: for each model name, the player hole is set to that item's level, put
+        /// under the nearest idle one (ground-level pieces first) and given 6 s. Result per type: eaten or still there,
+        /// to Temp/dev_eat_all.txt (written as it goes).
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Eat Test Every Type")]
+        static void EatTestAll()
+        {
+            var gm = GameManager.Instance;
+            var hm = gm ? gm.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            if (!p) return;
+            string Base(string n) { int i = n.IndexOf(" ("); return i > 0 ? n.Substring(0, i) : n; }
+            var types = hm.Map.Edibles.Where(x => x && x.ItemLevel > 0).GroupBy(x => Base(x.name))
+                .Select(g => (name: g.Key, level: g.Max(x => x.ItemLevel))).OrderBy(t => t.level).ToList();
+            gm.StartCoroutine(Run());
+            System.Collections.IEnumerator Run()
+            {
+                var sb = new StringBuilder($"{types.Count} types" + System.Environment.NewLine);
+                foreach (var t in types)
+                {
+                    var e = hm.Map.Edibles.Where(x => x && x.Current == Edible.State.Idle && Base(x.name) == t.name)
+                        .OrderBy(x => x.WorldBounds().min.y > hm.Map.GroundY + 0.5f ? 1 : 0)
+                        .ThenBy(x => (x.WorldBounds().center - p.Position).sqrMagnitude).FirstOrDefault();
+                    if (!e) { sb.AppendLine($"{t.name} L{t.level}: none idle left"); continue; }
+                    if (p.SizeLevel != e.ItemLevel) p.ForceLevel(e.ItemLevel);
+                    yield return new WaitForSeconds(0.5f);
+                    var b0 = e.WorldBounds();
+                    var at = new Vector3(b0.center.x, p.Position.y, b0.center.z);
+                    p.transform.position = at;
+                    p.GetComponent<Rigidbody>().position = at;
+                    bool can = p.CanSwallow(e);
+                    float t0 = Time.time;
+                    while (Time.time - t0 < 6f && e && e.Current != Edible.State.Eaten) yield return null;
+                    string state = e ? e.Current.ToString() : "destroyed";
+                    sb.AppendLine($"{(e && e.Current != Edible.State.Eaten ? "NOT EATEN" : "ok")} {t.name} L{e?.ItemLevel} hole size {p.SizeLevel} ({p.Radius * 2f:F1} m) can {can} fit {(e ? e.FitSize : 0):F1} m size {b0.size:F1} min.y {b0.min.y:F2} at ({b0.center.x:F0}, {b0.center.z:F0}) state {state} in {Time.time - t0:F1} s layer {(e ? LayerMask.LayerToName(e.gameObject.layer) : "-")} kin {(e ? e.Body.isKinematic.ToString() : "-")}");
+                    File.WriteAllText("Temp/dev_eat_all.txt", sb.ToString());
+                }
+                sb.AppendLine("done");
+                File.WriteAllText("Temp/dev_eat_all.txt", sb.ToString());
+            }
+        }
+
+        /// <summary>
+        /// Everything at the player hole (6 m around): colliders with layer, body and edible state, and renderers with no
+        /// edible at all, to find a model that cannot be eaten (Temp/dev_at_hole.txt).
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Dump Everything At Hole")]
+        static void DumpAtHole()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            var p = hm ? hm.Player : null;
+            if (!p) return;
+            var c = p.Position;
+            var sb = new StringBuilder($"hole {c} size {p.SizeLevel} r {p.Radius:F2}" + System.Environment.NewLine + "COLLIDERS" + System.Environment.NewLine);
+            foreach (var col in Physics.OverlapSphere(c, 6f, ~0, QueryTriggerInteraction.Collide).OrderBy(x => (x.bounds.center - c).sqrMagnitude))
+            {
+                var rb = col.attachedRigidbody;
+                var ed = col.GetComponentInParent<Edible>();
+                string reg = rb && hm.Map.ByBody.TryGetValue(rb, out var re) ? $"registered {re.name} {re.Current} L{re.ItemLevel} can {p.CanSwallow(re)}" : "NOT registered";
+                sb.AppendLine($"  {PathOf(col.transform)} [{col.GetType().Name}{(col.isTrigger ? " trigger" : "")} {(col.enabled ? "" : "DISABLED ")}] layer {LayerMask.LayerToName(col.gameObject.layer)} body {(rb ? rb.name + (rb.isKinematic ? " kin" : "") : "-")} edible {(ed ? ed.name + " " + ed.Current + " L" + ed.ItemLevel + (ed.enabled ? "" : " DISABLED") : "-")} {reg} bottom {col.bounds.min.y:F2}");
+            }
+            sb.AppendLine("RENDERERS over the hole");
+            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+            {
+                if (!r.enabled || !r.gameObject.activeInHierarchy) continue;
+                var b = r.bounds;
+                if (c.x < b.min.x - 1f || c.x > b.max.x + 1f || c.z < b.min.z - 1f || c.z > b.max.z + 1f || b.size.x > 60f) continue;
+                var ed = r.GetComponentInParent<Edible>();
+                sb.AppendLine($"  {PathOf(r.transform)} layer {LayerMask.LayerToName(r.gameObject.layer)} edible {(ed ? ed.name + " " + ed.Current + " L" + ed.ItemLevel : "NONE")} colliders {r.GetComponentsInParent<Collider>(true).Length + r.GetComponentsInChildren<Collider>(true).Length} bounds {b.center:F1} {b.size:F1}");
+            }
+            File.WriteAllText("Temp/dev_at_hole.txt", sb.ToString());
+        }
+
+        /// <summary>
+        /// Edible components that are active in the scene but missing from the map's list (holes cannot eat them), by
+        /// parent folder, to Temp/dev_unregistered.txt.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Dump Unregistered Edibles")]
+        static void DumpUnregistered()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            if (!hm) return;
+            var known = new HashSet<Edible>(hm.Map.Edibles);
+            var sb = new StringBuilder();
+            int n = 0;
+            foreach (var e in Object.FindObjectsByType<Edible>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            {
+                if (known.Contains(e)) continue;
+                n++;
+                if (n <= 300) sb.AppendLine($"{PathOf(e.transform)} state {e.Current} L{e.ItemLevel} at {e.transform.position:F1} body {(e.Body ? "yes" : "none")} inByBody {(e.Body && hm.Map.ByBody.ContainsKey(e.Body))} scene {e.gameObject.scene.name}");
+            }
+            sb.Insert(0, $"{n} active edibles not in the map list (map list {hm.Map.Edibles.Count}, map arena {(hm.Map.Arena ? PathOf(hm.Map.Arena) + " scene " + hm.Map.Arena.gameObject.scene.name : "-")})" + System.Environment.NewLine);
+            File.WriteAllText("Temp/dev_unregistered.txt", sb.ToString());
+        }
+
+        /// <summary>
+        /// Items whose model is drawn away from their colliders (the hole eats by collider, so it misses them), worst
+        /// first, with the count per model, to Temp/dev_offsets.txt.
+        /// </summary>
+        [MenuItem("Tools/Hole Dev/Dump Collider Offsets")]
+        static void DumpOffsets()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            if (!hm) return;
+            var rows = new List<(float d, string line, string model)>();
+            int all = 0;
+            foreach (var e in hm.Map.Edibles.Where(x => x && x.Current == Edible.State.Idle))
+            {
+                var rends = e.GetComponentsInChildren<Renderer>().Where(r => r.enabled && !(r is ParticleSystemRenderer)).ToArray();
+                if (rends.Length == 0) continue;
+                all++;
+                var rb = rends[0].bounds; foreach (var r in rends) rb.Encapsulate(r.bounds);
+                var cb = e.WorldBounds();
+                var d = new Vector2(rb.center.x - cb.center.x, rb.center.z - cb.center.z).magnitude;
+                string model = e.name; int k = model.IndexOf(" ("); if (k > 0) model = model.Substring(0, k);
+                rows.Add((d, $"{d:F2} m {PathOf(e.transform)} model {rb.center:F1} size {rb.size:F1} collider {cb.center:F1} size {cb.size:F1}", model));
+            }
+            var sb = new StringBuilder($"{rows.Count(r => r.d > 0.5f)} of {all} idle items drawn over 0.5 m from their colliders" + System.Environment.NewLine);
+            foreach (var g in rows.Where(r => r.d > 0.5f).GroupBy(r => r.model).OrderByDescending(g => g.Count()))
+                sb.AppendLine($"  {g.Key}: {g.Count()} (of {rows.Count(r => r.model == g.Key)}), offset {g.Min(r => r.d):F1}-{g.Max(r => r.d):F1} m");
+            foreach (var r in rows.OrderByDescending(r => r.d).Take(60)) sb.AppendLine(r.line);
+            File.WriteAllText("Temp/dev_offsets.txt", sb.ToString());
+        }
+
+        /// <summary>Every idle edible whose bottom is off the ground (over 0.3 m) or under it, to Temp/dev_raised.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Dump Raised Edibles")]
+        static void DumpRaised()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            if (!hm) return;
+            float g = hm.Map.GroundY;
+            var sb = new StringBuilder($"ground y {g:F2}" + System.Environment.NewLine);
+            int all = 0, off = 0;
+            foreach (var e in hm.Map.Edibles.Where(x => x && x.Current == Edible.State.Idle))
+            {
+                all++;
+                var b = e.WorldBounds();
+                if (Mathf.Abs(b.min.y - g) < 0.3f) continue;
+                off++;
+                sb.AppendLine($"{e.name} level {e.ItemLevel} at ({b.center.x:F1}, {b.center.z:F1}) min.y {b.min.y:F2} size {b.size:F1} group {(e.Group != null ? e.Group.Members.Count : 0)}");
+            }
+            sb.Insert(0, $"{off} of {all} idle edibles off the ground" + System.Environment.NewLine);
+            File.WriteAllText("Temp/dev_raised.txt", sb.ToString());
+        }
+
         /// <summary>HoleSizes count of every level in Levels.asset (and of the level being played) to Temp/dev_levels.txt.</summary>
         [MenuItem("Tools/Hole Dev/Dump Level Hole Sizes")]
         static void DumpLevelHoleSizes()

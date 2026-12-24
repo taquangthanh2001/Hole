@@ -25,13 +25,11 @@ namespace HoleGame
         MaterialPropertyBlock m_block;
         readonly HashSet<Renderer> m_wanted = new HashSet<Renderer>();
         readonly List<Renderer> m_tmp = new List<Renderer>();
-        readonly RaycastHit[] m_hits = new RaycastHit[64];
+        readonly Collider[] m_hits = new Collider[64];
         readonly Dictionary<Edible, Renderer[]> m_rendererCache = new Dictionary<Edible, Renderer[]>();
         readonly Dictionary<Edible, List<Edible>> m_clusterCache = new Dictionary<Edible, List<Edible>>();
         readonly Collider[] m_overlap = new Collider[64];
-        readonly Vector3[] m_points = new Vector3[5];
-        readonly Dictionary<List<Edible>, int> m_hidden = new Dictionary<List<Edible>, int>();
-        HashSet<List<Edible>> m_fadedItems = new HashSet<List<Edible>>(), m_nowFaded = new HashSet<List<Edible>>();
+        readonly Vector3[] m_points = new Vector3[4];
         /// <summary>Dev: set to a StringBuilder to get each check's ray hits (Tools/Hole Dev/Dump Occluders).</summary>
         public static System.Text.StringBuilder DebugLog;
         const int MaxCluster = 40;
@@ -53,61 +51,45 @@ namespace HoleGame
 
             if (Target && Target.Alive && Map != null)
             {
-                // 2026-12-19 (user): back to fading what hides the hole from the camera (2026-12-16 faded only items the
-                // hole was under, so a hole behind a house was lost), but only once the hole is really behind it: the
-                // hole's centre and its rim on every side are hidden. The old wide sphere cast faded a house the hole
-                // was only passing in front of. Once faded, an item stays so while the hole's centre is hidden (no flicker at the edge).
+                // 2026-12-21 (user): a model bigger than the hole fades only when it really covers the hole. The old wide
+                // sphere cast also faded models the hole was standing in front of or beside. Lines of sight to the hole's
+                // centre, its near rim and both side rims: one of them blocked = covered. The far rim alone does not count
+                // (the hole is then in front of the model, only touching its foot).
                 var from = transform.position;
                 var c = Target.Position + Vector3.up * 0.2f;
                 var fwd = Vector3.ProjectOnPlane(c - from, Vector3.up);
                 fwd = fwd.sqrMagnitude > 1e-4f ? fwd.normalized : Vector3.forward;
                 var side = Vector3.Cross(Vector3.up, fwd);
                 float rim = Target.Radius * 0.8f;
-                m_points[0] = c; m_points[1] = c + fwd * rim; m_points[2] = c - fwd * rim; m_points[3] = c + side * rim; m_points[4] = c - side * rim;
-                m_hidden.Clear();
+                m_points[0] = c; m_points[1] = c - fwd * rim; m_points[2] = c + side * rim; m_points[3] = c - side * rim;
                 DebugLog?.Clear();
                 for (int p = 0; p < m_points.Length; p++)
                 {
-                    var dir = m_points[p] - from;
-                    float dist = dir.magnitude;
-                    int n = Physics.RaycastNonAlloc(from, dir / dist, m_hits, dist, 1 << GameLayers.OnGround, QueryTriggerInteraction.Ignore);
+                    // A thin capsule instead of a ray (2026-12-23, Map 9 fountain): a raycast misses a collider it starts
+                    // inside, so a big model whose box holds both the camera and the hole never faded.
+                    int n = Physics.OverlapCapsuleNonAlloc(from, m_points[p], 0.02f, m_hits, 1 << GameLayers.OnGround, QueryTriggerInteraction.Ignore);
                     for (int i = 0; i < n; i++)
                     {
-                        var rb = m_hits[i].collider.attachedRigidbody;
+                        var rb = m_hits[i].attachedRigidbody;
                         if (!rb || !Map.ByBody.TryGetValue(rb, out var e) || e.Current == Edible.State.Eaten) continue;
                         // A building already collapsing (its bottom floor eaten) tumbles down onto the hole: keep it solid.
                         if (e.Group != null && e.IsBuilding && e.Current != Edible.State.Idle) continue;
-                        // Only things still too big to swallow get in the way; edible ones stay solid.
-                        if (Target.CanSwallow(e)) continue;
-                        // Counted per stack: one ray may meet the roof, the next a floor of the same building.
-                        var cluster = ClusterOf(e);
-                        if (DebugLog != null) DebugLog.Append($"ray {p} hits {e.name} (cluster of {cluster.Count}: {cluster[0].name})").AppendLine();
-                        m_hidden.TryGetValue(cluster, out int mask);
-                        m_hidden[cluster] = mask | (1 << p);
-                    }
-                }
-                m_nowFaded.Clear();
-                foreach (var kv in m_hidden)
-                {
-                    int bits = kv.Value, count = 0;
-                    for (int p = 0; p < m_points.Length; p++) if ((bits & (1 << p)) != 0) count++;
-                    bool behind = count == m_points.Length;
-                    bool stay = m_fadedItems.Contains(kv.Key) && (bits & 1) != 0;
-                    if (!behind && !stay) continue;
-                    m_nowFaded.Add(kv.Key);
-                    foreach (var member in kv.Key)
-                    {
-                        // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
-                        if (!member || member.Current != Edible.State.Idle) continue;
-                        // Floors of one building fade together: a small roof slice must not stay solid above see-through floors.
-                        if (Target.CanSwallow(member) && !GroupTooBig(member)) continue;
-                        if (!m_rendererCache.TryGetValue(member, out var rends)) m_rendererCache[member] = rends = member.GetComponentsInChildren<Renderer>(true);
-                        foreach (var r in rends) if (r) m_wanted.Add(r);
+                        // Only models bigger than the hole get in the way; small ones stay solid.
+                        if (!BiggerThanHole(e)) continue;
+                        if (DebugLog != null) DebugLog.Append($"ray {p} hits {m_hits[i].name} of {e.name}").AppendLine();
+                        foreach (var member in ClusterOf(e))
+                        {
+                            // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
+                            if (!member || member.Current != Edible.State.Idle) continue;
+                            // Floors of one building fade together: a small roof slice must not stay solid above see-through floors.
+                            if (!BiggerThanHole(member) && !GroupTooBig(member)) continue;
+                            if (!m_rendererCache.TryGetValue(member, out var rends)) m_rendererCache[member] = rends = member.GetComponentsInChildren<Renderer>(true);
+                            foreach (var r in rends) if (r) m_wanted.Add(r);
+                        }
                     }
                 }
             }
-            (m_fadedItems, m_nowFaded) = (m_nowFaded, m_fadedItems);
-            m_nowFaded.Clear();
+
         }
 
         /// <summary>Eases every tracked renderer towards Alpha (in the way) or back to solid, then restores its materials.</summary>
@@ -215,11 +197,18 @@ namespace HoleGame
         }
 
         /// <summary>A building piece whose group still has a standing piece the hole cannot swallow.</summary>
+        /// <summary>
+        /// A model bigger than the hole: one it cannot eat yet, or one wider than the opening. Since 2026-12-19 the hole
+        /// eats by item level (fixed widths, LevelGrowth.WidthsByHand), so CanSwallow alone also passed the enlarged
+        /// landmarks of the hole's own level and they stayed solid over the hole (2026-12-21, all maps).
+        /// </summary>
+        bool BiggerThanHole(Edible e) => !Target.CanSwallow(e) || e.FitSize > Target.Radius * 2f * Hole.FitSlack;
+
         bool GroupTooBig(Edible e)
         {
             if (e.Group == null || !e.IsBuilding) return false;
             foreach (var m in e.Group.Members)
-                if (m && m.Current == Edible.State.Idle && !Target.CanSwallow(m)) return true;
+                if (m && m.Current == Edible.State.Idle && BiggerThanHole(m)) return true;
             return false;
         }
 
@@ -259,9 +248,6 @@ namespace HoleGame
             m_wanted.Clear();
             m_rendererCache.Clear();
             m_clusterCache.Clear();
-            m_fadedItems.Clear();
-            m_nowFaded.Clear();
-            m_hidden.Clear();
         }
     }
 }
