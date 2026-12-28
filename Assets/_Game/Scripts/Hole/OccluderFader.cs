@@ -40,6 +40,7 @@ namespace HoleGame
         readonly Dictionary<Edible, Proxy> m_proxies = new Dictionary<Edible, Proxy>();
         readonly Dictionary<Collider, Edible> m_proxyOwner = new Dictionary<Collider, Edible>();
         readonly List<Edible> m_staleProxies = new List<Edible>();
+        Dictionary<Edible, Edible> m_rideOf;
         readonly RaycastHit[] m_proxyHits = new RaycastHit[32];
         UnityEngine.SceneManagement.Scene m_proxyScene;
         PhysicsScene m_proxyPhysics;
@@ -134,7 +135,7 @@ namespace HoleGame
                         // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
                         if (!member || member.Current != Edible.State.Idle) continue;
                         // Floors of one building fade together: a small roof slice must not stay solid above see-through floors.
-                        if (!BiggerThanHole(member) && !GroupTooBig(member)) continue;
+                        if (!BiggerThanHole(member) && !GroupTooBig(member) && !(RideOf(member) is Edible ride && ride.Current == Edible.State.Idle && BiggerThanHole(ride))) continue;
                         if (!m_rendererCache.TryGetValue(member, out var rends)) m_rendererCache[member] = rends = member.GetComponentsInChildren<Renderer>(true);
                         foreach (var r in rends) if (r) m_wanted.Add(r);
                     }
@@ -320,10 +321,15 @@ namespace HoleGame
             var seen = new HashSet<Edible> { start };
             if (start.Group != null)
                 foreach (var m in start.Group.Members) if (m && seen.Add(m)) cluster.Add(m);
+            // A ride and what it carries fade together (2026-12-28: the ferris wheel faded, its cabins stayed solid).
+            // The cabins hang inside the frame's height, so the stacking test below does not link them.
+            if (RideOf(start) is Edible ride && seen.Add(ride)) cluster.Add(ride);
 
             for (int i = 0; i < cluster.Count && cluster.Count < MaxCluster; i++)
             {
                 var c = cluster[i];
+                if (c.DropOnFall != null)
+                    foreach (var d in c.DropOnFall) if (d && seen.Add(d)) cluster.Add(d);
                 if (c.Current != Edible.State.Idle) continue;
                 var b = c.WorldBounds();
                 int n = Physics.OverlapBoxNonAlloc(b.center, b.extents + new Vector3(0.05f, 0.3f, 0.05f), m_overlap, Quaternion.identity, 1 << GameLayers.OnGround, QueryTriggerInteraction.Ignore);
@@ -339,6 +345,19 @@ namespace HoleGame
             }
             foreach (var m in cluster) if (!m_clusterCache.ContainsKey(m)) m_clusterCache[m] = cluster;
             return cluster;
+        }
+
+        /// <summary>The ride an edible is carried by (a cabin's ferris wheel), from the map's DropOnFall lists.</summary>
+        Edible RideOf(Edible e)
+        {
+            if (m_rideOf == null)
+            {
+                m_rideOf = new Dictionary<Edible, Edible>();
+                foreach (var r in Map.Edibles)
+                    if (r && r.DropOnFall != null)
+                        foreach (var d in r.DropOnFall) if (d) m_rideOf[d] = r;
+            }
+            return m_rideOf.TryGetValue(e, out var ride) ? ride : null;
         }
 
         /// <summary>A building piece whose group still has a standing piece the hole cannot swallow.</summary>
@@ -405,6 +424,7 @@ namespace HoleGame
             foreach (var e in m_staleProxies) DestroyProxy(e);
             m_proxies.Clear();
             m_proxyOwner.Clear();
+            m_rideOf = null;
         }
     }
 }
