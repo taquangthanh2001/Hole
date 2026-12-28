@@ -34,6 +34,15 @@ namespace HoleGame
         public static System.Text.StringBuilder DebugLog;
         const int MaxCluster = 40;
         float m_next;
+        readonly HashSet<Edible> m_candidates = new HashSet<Edible>();
+        readonly HashSet<Edible> m_covering = new HashSet<Edible>();
+        readonly Dictionary<Edible, int> m_blocked = new Dictionary<Edible, int>();
+        readonly Dictionary<Edible, Proxy> m_proxies = new Dictionary<Edible, Proxy>();
+        readonly Dictionary<Collider, Edible> m_proxyOwner = new Dictionary<Collider, Edible>();
+        readonly List<Edible> m_staleProxies = new List<Edible>();
+        readonly RaycastHit[] m_proxyHits = new RaycastHit[32];
+        UnityEngine.SceneManagement.Scene m_proxyScene;
+        PhysicsScene m_proxyPhysics;
 
         void LateUpdate()
         {
@@ -63,10 +72,13 @@ namespace HoleGame
                 float rim = Target.Radius * 0.8f;
                 m_points[0] = c; m_points[1] = c - fwd * rim; m_points[2] = c + side * rim; m_points[3] = c - side * rim;
                 DebugLog?.Clear();
+                DropStaleProxies();
+
+                // 1. Coarse: big models whose box collider touches a line of sight. A thin capsule rather than a ray, so a
+                //    box holding the camera counts too (2026-12-23, Map 9 fountain).
+                m_candidates.Clear();
                 for (int p = 0; p < m_points.Length; p++)
                 {
-                    // A thin capsule instead of a ray (2026-12-23, Map 9 fountain): a raycast misses a collider it starts
-                    // inside, so a big model whose box holds both the camera and the hole never faded.
                     int n = Physics.OverlapCapsuleNonAlloc(from, m_points[p], 0.02f, m_hits, 1 << GameLayers.OnGround, QueryTriggerInteraction.Ignore);
                     for (int i = 0; i < n; i++)
                     {
@@ -76,20 +88,153 @@ namespace HoleGame
                         if (e.Group != null && e.IsBuilding && e.Current != Edible.State.Idle) continue;
                         // Only models bigger than the hole get in the way; small ones stay solid.
                         if (!BiggerThanHole(e)) continue;
-                        if (DebugLog != null) DebugLog.Append($"ray {p} hits {m_hits[i].name} of {e.name}").AppendLine();
-                        foreach (var member in ClusterOf(e))
-                        {
-                            // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
-                            if (!member || member.Current != Edible.State.Idle) continue;
-                            // Floors of one building fade together: a small roof slice must not stay solid above see-through floors.
-                            if (!BiggerThanHole(member) && !GroupTooBig(member)) continue;
-                            if (!m_rendererCache.TryGetValue(member, out var rends)) m_rendererCache[member] = rends = member.GetComponentsInChildren<Renderer>(true);
-                            foreach (var r in rends) if (r) m_wanted.Add(r);
-                        }
+                        m_candidates.Add(e);
                     }
                 }
-            }
 
+                // 2. Exact: the box is far bigger than a castle or carousel (empty corners, the space in front of the
+                //    stairs, above the roof), so it faded models the hole only stood near, or that sat behind the camera
+                //    (2026-12-24, Map 10). A line of sight must cross the model's real mesh (copies in a physics scene of
+                //    their own, so they never touch the game's physics).
+                m_covering.Clear();
+                m_blocked.Clear();
+                if (m_candidates.Count > 0 && EnsureProxyScene())
+                {
+                    bool moved = false;
+                    foreach (var e in m_candidates) moved |= SyncProxy(ProxyOf(e));
+                    if (moved) Physics.SyncTransforms();
+                    for (int p = 0; p < m_points.Length; p++)
+                    {
+                        var dir = m_points[p] - from;
+                        float dist = dir.magnitude;
+                        int n = m_proxyPhysics.Raycast(from, dir / dist, m_proxyHits, dist, ~0, QueryTriggerInteraction.Ignore);
+                        for (int i = 0; i < n; i++)
+                            if (m_proxyOwner.TryGetValue(m_proxyHits[i].collider, out var e) && m_candidates.Contains(e))
+                            {
+                                m_blocked.TryGetValue(e, out int mask);
+                                m_blocked[e] = mask | (1 << p);
+                                if (DebugLog != null) DebugLog.Append($"ray {p} hits {e.name} at {e.transform.position:F1} point {m_proxyHits[i].point:F1} {m_proxyHits[i].distance:F1}/{dist:F1}").AppendLine();
+                            }
+                    }
+                }
+                // Covered = the centre or the near rim hidden, or both side rims. One side rim alone is only the
+                // model's edge clipping the hole (2026-12-24: a castle wall beside the hole faded).
+                foreach (var kv in m_blocked)
+                    if ((kv.Value & 0b0011) != 0 || (kv.Value & 0b1100) == 0b1100) m_covering.Add(kv.Key);
+                foreach (var e in m_candidates)
+                    if (!ProxyOf(e).Exact)
+                    {
+                        m_covering.Add(e); // no readable mesh: the box decides
+                        if (DebugLog != null) DebugLog.Append($"box hits {e.name} at {e.transform.position:F1}").AppendLine();
+                    }
+
+                foreach (var e in m_covering)
+                    foreach (var member in ClusterOf(e))
+                    {
+                        // Pieces of the stack the hole can already swallow (or that are dropping in) stay solid too.
+                        if (!member || member.Current != Edible.State.Idle) continue;
+                        // Floors of one building fade together: a small roof slice must not stay solid above see-through floors.
+                        if (!BiggerThanHole(member) && !GroupTooBig(member)) continue;
+                        if (!m_rendererCache.TryGetValue(member, out var rends)) m_rendererCache[member] = rends = member.GetComponentsInChildren<Renderer>(true);
+                        foreach (var r in rends) if (r) m_wanted.Add(r);
+                    }
+            }
+        }
+
+        /// <summary>Mesh copies of one model in the proxy physics scene.</summary>
+        class Proxy { public Transform[] Src; public Transform[] Dst; public bool Exact; }
+
+        bool EnsureProxyScene()
+        {
+            if (m_proxyScene.IsValid()) return true;
+            m_proxyScene = UnityEngine.SceneManagement.SceneManager.CreateScene("OccluderProxies_" + GetInstanceID(),
+                new UnityEngine.SceneManagement.CreateSceneParameters(UnityEngine.SceneManagement.LocalPhysicsMode.Physics3D));
+            m_proxyPhysics = m_proxyScene.GetPhysicsScene();
+            return m_proxyScene.IsValid();
+        }
+
+        Proxy ProxyOf(Edible e)
+        {
+            if (m_proxies.TryGetValue(e, out var proxy)) return proxy;
+            proxy = new Proxy();
+            m_proxies[e] = proxy;
+            // The model's meshes: one LOD level when it has LODs (the second one, close enough and lighter to cook).
+            var filters = new List<MeshFilter>();
+            var lodGroup = e.GetComponentInChildren<LODGroup>();
+            if (lodGroup)
+            {
+                var lods = lodGroup.GetLODs();
+                if (lods.Length > 0)
+                    foreach (var r in lods[Mathf.Min(1, lods.Length - 1)].renderers)
+                        if (r && r.TryGetComponent<MeshFilter>(out var f)) filters.Add(f);
+            }
+            if (filters.Count == 0)
+                foreach (var f in e.GetComponentsInChildren<MeshFilter>())
+                    if (f.TryGetComponent<Renderer>(out var r) && r.enabled) filters.Add(f);
+            if (filters.Count == 0 || !m_proxyScene.IsValid()) return proxy;
+            foreach (var f in filters) if (!f.sharedMesh || !f.sharedMesh.isReadable) return proxy;
+
+            proxy.Src = new Transform[filters.Count];
+            proxy.Dst = new Transform[filters.Count];
+            for (int i = 0; i < filters.Count; i++)
+            {
+                var go = new GameObject(e.name + "_occluder");
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go, m_proxyScene);
+                var mc = go.AddComponent<MeshCollider>();
+                proxy.Src[i] = filters[i].transform;
+                proxy.Dst[i] = go.transform;
+                go.transform.SetPositionAndRotation(proxy.Src[i].position, proxy.Src[i].rotation);
+                go.transform.localScale = proxy.Src[i].lossyScale;
+                mc.sharedMesh = filters[i].sharedMesh;
+                m_proxyOwner[mc] = e;
+            }
+            proxy.Exact = true;
+            return proxy;
+        }
+
+        /// <summary>Moves the copies onto the model (rides and spinning parts move); true when one moved.</summary>
+        static bool SyncProxy(Proxy proxy)
+        {
+            if (!proxy.Exact) return false;
+            bool moved = false;
+            for (int i = 0; i < proxy.Src.Length; i++)
+            {
+                var s = proxy.Src[i];
+                var d = proxy.Dst[i];
+                if (!s || !d) continue;
+                if (s.position == d.position && s.rotation == d.rotation) continue;
+                d.SetPositionAndRotation(s.position, s.rotation);
+                d.localScale = s.lossyScale;
+                moved = true;
+            }
+            return moved;
+        }
+
+        /// <summary>Drops the copies of models that were eaten or started falling.</summary>
+        void DropStaleProxies()
+        {
+            m_staleProxies.Clear();
+            foreach (var kv in m_proxies)
+                if (!kv.Key || kv.Key.Current != Edible.State.Idle) m_staleProxies.Add(kv.Key);
+            foreach (var e in m_staleProxies) DestroyProxy(e);
+        }
+
+        void DestroyProxy(Edible e)
+        {
+            if (!m_proxies.TryGetValue(e, out var proxy)) return;
+            if (proxy.Dst != null)
+                foreach (var d in proxy.Dst)
+                    if (d)
+                    {
+                        m_proxyOwner.Remove(d.GetComponent<MeshCollider>());
+                        Destroy(d.gameObject);
+                    }
+            m_proxies.Remove(e);
+        }
+
+        void OnDestroy()
+        {
+            if (m_proxyScene.IsValid() && m_proxyScene.isLoaded) UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(m_proxyScene);
         }
 
         /// <summary>Eases every tracked renderer towards Alpha (in the way) or back to solid, then restores its materials.</summary>
@@ -219,8 +364,15 @@ namespace HoleGame
             if (ox <= 0f || oz <= 0f) return false;
             float smaller = Mathf.Min(a.size.x * a.size.z, b.size.x * b.size.z);
             if (ox * oz < smaller * 0.4f) return false;
-            float gap = Mathf.Max(a.min.y - b.max.y, b.min.y - a.max.y);
-            return gap < 0.3f;
+            // One must sit on the other: its bottom clearly above the other's bottom. Two models standing on the same
+            // ground side by side are not a stack (2026-12-28, Map 10: a carousel and food cart inside a castle's box
+            // faded with the castle).
+            var lower = a.min.y <= b.min.y ? a : b;
+            var upper = a.min.y <= b.min.y ? b : a;
+            if (upper.min.y < lower.min.y + 0.5f) return false;
+            // ...and rest on its top: a carousel's horses 1 m up beside a 35 m castle are not on the castle.
+            float gap = upper.min.y - lower.max.y;
+            return gap < 0.3f && gap > -1f;
         }
 
         Material FadedCopy(Material src)
@@ -248,6 +400,11 @@ namespace HoleGame
             m_wanted.Clear();
             m_rendererCache.Clear();
             m_clusterCache.Clear();
+            m_staleProxies.Clear();
+            m_staleProxies.AddRange(m_proxies.Keys);
+            foreach (var e in m_staleProxies) DestroyProxy(e);
+            m_proxies.Clear();
+            m_proxyOwner.Clear();
         }
     }
 }

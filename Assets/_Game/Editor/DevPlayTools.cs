@@ -292,6 +292,26 @@ namespace HoleGame.EditorTools
             File.WriteAllText("Temp/dev_offsets.txt", sb.ToString());
         }
 
+        /// <summary>Edibles whose name contains Temp/dev_find.txt: model bounds and every collider (type, bounds), to Temp/dev_find_out.txt.</summary>
+        [MenuItem("Tools/Hole Dev/Find Edibles From File")]
+        static void FindEdibles()
+        {
+            var hm = GameManager.Instance ? GameManager.Instance.DebugHoles : null;
+            if (!hm) return;
+            var key = File.ReadAllText("Temp/dev_find.txt").Trim();
+            var sb = new StringBuilder();
+            foreach (var e in hm.Map.Edibles.Where(x => x && x.name.Contains(key)))
+            {
+                var rends = e.GetComponentsInChildren<Renderer>().Where(r => r.enabled && !(r is ParticleSystemRenderer)).ToArray();
+                var rb = rends.Length > 0 ? rends[0].bounds : new Bounds(e.transform.position, Vector3.zero);
+                foreach (var r in rends) rb.Encapsulate(r.bounds);
+                sb.AppendLine($"{PathOf(e.transform)} {e.Current} L{e.ItemLevel} fit {e.FitSize:F1} model {rb.center:F1} size {rb.size:F1}");
+                foreach (var c in e.GetComponentsInChildren<Collider>(true))
+                    sb.AppendLine($"    {c.GetType().Name}{(c is MeshCollider mc ? (mc.convex ? " convex" : " concave") : "")} {c.name} en {c.enabled} layer {LayerMask.LayerToName(c.gameObject.layer)} bounds {c.bounds.center:F1} size {c.bounds.size:F1}");
+            }
+            File.WriteAllText("Temp/dev_find_out.txt", sb.ToString());
+        }
+
         /// <summary>Every idle edible whose bottom is off the ground (over 0.3 m) or under it, to Temp/dev_raised.txt.</summary>
         [MenuItem("Tools/Hole Dev/Dump Raised Edibles")]
         static void DumpRaised()
