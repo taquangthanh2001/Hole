@@ -767,7 +767,9 @@ namespace HoleGame
             }
             // The lowest quality level has shadows off; shadows are part of the look, so force them on.
             if (QualitySettings.shadows == ShadowQuality.Disable) QualitySettings.shadows = ShadowQuality.All;
-            sun.shadows = LightShadows.Soft;
+            // Hard shadows (2026-12-30, user's choice): soft filtering cost ~40% of the frame on a Redmi Note 13
+            // at hole size 7 (17 -> 26 fps; 31 with MSAA off in GamePipeline.asset).
+            sun.shadows = LightShadows.Hard;
             sun.shadowStrength = 1f;
             sun.shadowBias = 0.6f;
             sun.shadowNormalBias = 0.6f;

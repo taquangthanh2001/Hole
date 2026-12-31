@@ -13,7 +13,9 @@ namespace HoleGame
     /// by the bot (AUTO) for up to the given number of seconds, one after another, and PerfMonitor writes perf_log.csv.
     /// File content: "seconds" or "seconds first last" (level numbers from 1). The file is deleted when the run starts.
     /// A/B mode: first line "ab level seconds", then one line per run: "label key=value ..." with keys
-    /// scale (render scale), msaa (1/2/4), shadow (0 off, 1 hard, 2 soft), fader (0/1). Results in perf_ab.txt.
+    /// scale (render scale), msaa (1/2/4), shadow (0 off, 1 hard, 2 soft), fader (0/1),
+    /// size (N = the player's hole stands still at size N: same picture every run), groundcast (0 = ground casts no shadow),
+    /// models / ground / sea / scenery = 0 (not drawn), hud = 0 (screen UI off), post = 0 (no post-processing): diagnostics only. Results in perf_ab.txt.
     /// </summary>
     public class DevPerfRun : MonoBehaviour
     {
@@ -39,6 +41,7 @@ namespace HoleGame
                 var parts = lines[li].Split(new[] { ' ', '\t', '\r' }, System.StringSplitOptions.RemoveEmptyEntries);
                 if (parts.Length == 0) continue;
                 string label = parts[0];
+                GameManager.DebugAutopilot = !HasKey(parts, "size");
                 gm.DebugPlay(level);
                 float wait = 0f;
                 while (PerfMonitor.Playing && wait < 10f) { wait += Time.unscaledDeltaTime; yield return null; }
@@ -47,15 +50,39 @@ namespace HoleGame
                 yield return new WaitForSecondsRealtime(1f);
 
                 // defaults, then this run's changes
-                float scale = 0.8f; int msaa = msaa0, shadow = -1, fader = 1;
+                float scale = -1f; int msaa = msaa0, shadow = -1, fader = 1, size = 0, groundcast = 1, models = 1, groundv = 1, sea = 1, scenery = 1, hud = 1, post = 1;
                 for (int k = 1; k < parts.Length; k++)
                 {
                     var kv = parts[k].Split('=');
                     if (kv.Length != 2) continue;
                     float v = float.Parse(kv[1], System.Globalization.CultureInfo.InvariantCulture);
-                    switch (kv[0]) { case "scale": scale = v; break; case "msaa": msaa = (int)v; break; case "shadow": shadow = (int)v; break; case "fader": fader = (int)v; break; }
+                    switch (kv[0]) { case "scale": scale = v; break; case "msaa": msaa = (int)v; break; case "shadow": shadow = (int)v; break; case "fader": fader = (int)v; break; case "size": size = (int)v; break; case "groundcast": groundcast = (int)v; break; case "models": models = (int)v; break; case "ground": groundv = (int)v; break; case "sea": sea = (int)v; break; case "scenery": scenery = (int)v; break; case "hud": hud = (int)v; break; case "post": post = (int)v; break; }
                 }
-                RenderSharpness.ForceScale = scale;
+                float scale0 = pipeline ? pipeline.renderScale : 1f;
+                if (scale > 0f) RenderSharpness.ForceScale = scale;
+                var casts = new System.Collections.Generic.List<Renderer>();
+                if (groundcast == 0) foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None)) if (r.sharedMaterial && r.sharedMaterial.shader && r.sharedMaterial.shader.name == "Hole/Ground Surfaces" && r.shadowCastingMode != ShadowCastingMode.Off) { r.shadowCastingMode = ShadowCastingMode.Off; casts.Add(r); }
+                if (size > 0 && PerfMonitor.Player) { PerfMonitor.Player.ForceLevel(size); yield return new WaitForSecondsRealtime(5f); }
+                var offR = new System.Collections.Generic.List<Renderer>();
+                if (models == 0 || groundv == 0 || sea == 0 || scenery == 0)
+                    foreach (var r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+                    {
+                        if (r.forceRenderingOff || string.IsNullOrEmpty(r.gameObject.scene.name)) continue;
+                        if (!r.gameObject.scene.name.StartsWith("L_")) continue;
+                        bool edible = r.GetComponentInParent<Edible>() != null;
+                        string sh = r.sharedMaterial && r.sharedMaterial.shader ? r.sharedMaterial.shader.name : "";
+                        bool water = sh.Contains("Water");
+                        bool grnd = !edible && !water && (r.gameObject.layer == GameLayers.Ground || sh == "Hole/Ground Surfaces");
+                        bool off = edible ? models == 0 : water ? sea == 0 : grnd ? groundv == 0 : scenery == 0;
+                        if (off) { r.forceRenderingOff = true; offR.Add(r); }
+                    }
+                var offC = new System.Collections.Generic.List<Canvas>();
+                if (hud == 0) foreach (var c in FindObjectsByType<Canvas>(FindObjectsSortMode.None)) if (c.isRootCanvas && c.enabled && c.name != "PerfCanvas") { c.enabled = false; offC.Add(c); }
+                var camData = Camera.main ? Camera.main.GetComponent<UniversalAdditionalCameraData>() : null;
+                bool post0 = camData && camData.renderPostProcessing;
+                if (camData && post == 0) camData.renderPostProcessing = false;
+                Debug.Log($"[AB] {label}: off renderers {offR.Count}, canvases {offC.Count}");
+                Debug.Log($"[AB] {label}: ground casts off {casts.Count}, size {(PerfMonitor.Player ? PerfMonitor.Player.SizeLevel : -1)}");
                 if (pipeline) pipeline.msaaSampleCount = msaa;
                 Light sun = RenderSettings.sun;
                 if (!sun) foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None)) if (l.type == LightType.Directional) { sun = l; break; }
@@ -81,12 +108,19 @@ namespace HoleGame
                 File.AppendAllText(outPath, line + "\n");
 
                 RenderSharpness.ForceScale = null;
+                if (pipeline) pipeline.renderScale = scale0;
                 if (pipeline) pipeline.msaaSampleCount = msaa0;
                 if (sun) sun.shadows = shadow0;
                 if (fade) fade.enabled = true;
+                foreach (var r in casts) if (r) r.shadowCastingMode = ShadowCastingMode.On;
+                foreach (var r in offR) if (r) r.forceRenderingOff = false;
+                foreach (var c in offC) if (c) c.enabled = true;
+                if (camData) camData.renderPostProcessing = post0;
             }
             File.WriteAllText(Path.Combine(Application.persistentDataPath, "perf_run_done.txt"), System.DateTime.Now.ToString("s"));
         }
+
+        static bool HasKey(string[] parts, string key) { for (int k = 1; k < parts.Length; k++) if (parts[k].StartsWith(key + "=")) return true; return false; }
 
         static string Inv(System.FormattableString f) => System.FormattableString.Invariant(f);
 
